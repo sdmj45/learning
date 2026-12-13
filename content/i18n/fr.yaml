@@ -436,3 +436,4 @@ strings:
   p.code.cancel: "Annuler"
   p.code.new: "Nouveau code de {name} (4 chiffres)"
   p.code.saved: "Le code de {name} a été modifié."
+  p.leave: "Quitter l'espace parents"

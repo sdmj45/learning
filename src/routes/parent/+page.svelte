@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import { errorPatterns } from '../../engine/errors';
   import { computeMastery } from '../../engine/mastery';
   import { childRewards } from '$lib/stars';
@@ -41,9 +42,25 @@
   async function reload() {
     family = await db.family.get('family');
     children = await db.children.toArray();
-    if (!children.some((c) => c.id === selected)) selected = children[0]?.id ?? '';
-    await show(selected);
+    if (selected) await show(selected);
   }
+
+  /** Deux niveaux : la liste des enfants, puis les réglages d'un enfant (?enfant=…). */
+  const view = $derived(unlocked ? (page.url.searchParams.get('enfant') ?? '') : '');
+  /** Vrai quand la fiche a été ouverte depuis la liste : « retour » remonte alors l'historique. */
+  let opened = false;
+
+  $effect(() => {
+    message = editing = '';
+    if (view) void show(view);
+  });
+
+  function open(id: string) {
+    opened = true;
+    void goto(`/parent?enfant=${id}`);
+  }
+
+  const back = () => (opened ? history.back() : goto('/parent', { replaceState: true }));
 
   async function show(id: string) {
     selected = id;
@@ -88,6 +105,8 @@
   async function deleteProfile() {
     if (!confirm(t('p.confirm'))) return;
     await removeChild(selected);
+    selected = '';
+    await back();
     await reload();
   }
 
@@ -165,8 +184,13 @@
   const date = (at: number | null) => (at === null ? '–' : new Date(at).toLocaleDateString('fr-FR'));
 </script>
 
-<p><a href="/">← {t('back')}</a></p>
-<h1>{t('p.title')}</h1>
+{#if view && current}
+  <p><button onclick={back}>← {t('p.title')}</button></p>
+  <h1>{current.displayName}</h1>
+{:else}
+  <p><a href="/">← {t('p.leave')}</a></p>
+  <h1>{t('p.title')}</h1>
+{/if}
 {#if message}<p class="notice" role="status">{message}</p>{/if}
 
 {#if !unlocked && family}
@@ -178,15 +202,16 @@
   {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
   {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
 
-  <p class="row">
-    {#each children as c (c.id)}
-      <button class:selected={selected === c.id} onclick={() => show(c.id)}>{c.displayName}</button>
-    {/each}
-  </p>
+  {#if !view}
+    <div class="grid">
+      {#each children as c (c.id)}
+        <button onclick={() => open(c.id)}><span aria-hidden="true">{c.gender === 'girl' ? '👧' : '👦'}</span>{c.displayName} ›</button>
+      {/each}
+    </div>
+  {:else if current}
   <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars} · 🏆 {reward.points}
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
-  {#if current}
     <div class="card">
       <p class="row">
         🔑 {t('p.code')} : <strong>{current.code ?? t('login.nocode')}</strong>
@@ -217,22 +242,6 @@
         </select>
       </label>
     </p>
-  {/if}
-
-  <details class="card">
-    <summary>➕ {t('setup.add')}</summary>
-    <form class="row" onsubmit={createChild}>
-      <label>{t('setup.name')} <input bind:value={newName} maxlength="30" /></label>
-      <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={newAge} /></label>
-      <label>{t('setup.gender')}
-        <select bind:value={newGender}>
-          <option value="boy">{t('setup.boy')}</option>
-          <option value="girl">{t('setup.girl')}</option>
-        </select>
-      </label>
-      <button class="primary">{t('profile.save')}</button>
-    </form>
-  </details>
 
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
@@ -281,12 +290,37 @@
 
   <h2>⚙️</h2>
   <p class="row">
-    <button onclick={download}>{t('p.export')}</button>
-    <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
-  </p>
-  <p class="row">
     <button onclick={wipeChild}>{t('p.deleteChild')}</button>
     {#if children.length > 1}<button onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
+  </p>
+  {/if}
+
+  {#if !view}
+  <details class="card">
+    <summary>➕ {t('setup.add')}</summary>
+    <form class="row" onsubmit={createChild}>
+      <label>{t('setup.name')} <input bind:value={newName} maxlength="30" /></label>
+      <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={newAge} /></label>
+      <label>{t('setup.gender')}
+        <select bind:value={newGender}>
+          <option value="boy">{t('setup.boy')}</option>
+          <option value="girl">{t('setup.girl')}</option>
+        </select>
+      </label>
+      <button class="primary">{t('profile.save')}</button>
+    </form>
+  </details>
+
+  <h2>⚙️</h2>
+  <p class="row">
+    <button onclick={download}>{t('p.export')}</button>
+    <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
     <button onclick={wipeAll}>{t('p.deleteAll')}</button>
   </p>
+  {/if}
 {/if}
+
+<style>
+  .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
+  .grid span { font-size: 3.5rem; line-height: 1.2; }
+</style>
