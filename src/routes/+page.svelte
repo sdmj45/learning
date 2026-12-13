@@ -7,7 +7,7 @@
   import { t } from '$lib/i18n';
   import { currentChild, login, setCode } from '$lib/session';
 
-  /** « login » : saisir son code ; « create » : en choisir un ; « forgot » : un parent le retrouve. */
+  /** « login » : choisir son profil puis taper son code ; « create » : en choisir un ; « forgot » : un parent le retrouve. */
   let mode = $state<'login' | 'create' | 'forgot'>('login');
   let loaded = $state(false);
   let children = $state.raw<Child[]>([]);
@@ -22,7 +22,6 @@
   const blank = (): Omit<Child, 'id'> => ({ displayName: '', birthYear: year - 7, schoolLevel: '', gender: 'boy' });
   /** Une famille commence avec un enfant et en ajoute autant qu'il faut. */
   let forms = $state([blank()]);
-  const withoutCode = $derived(children.filter((c) => !c.code));
 
   onMount(async () => {
     children = await db.children.toArray();
@@ -31,12 +30,15 @@
     loaded = true;
   });
 
-  function go(next: typeof mode) {
+  function go(next: typeof mode, child?: Child) {
     mode = next;
     code = first = message = '';
-    chosen = undefined;
+    chosen = child;
     parentOk = false;
   }
+
+  /** On choisit d'abord qui se connecte ; sans code, on en crée un. */
+  const pick = (child: Child) => go(child.code ? 'login' : 'create', child);
 
   function enter(id: string) {
     login(id);
@@ -47,9 +49,8 @@
   async function typed(value: string) {
     if (value.length < 4) return;
     code = '';
-    if (mode === 'login') {
-      const found = children.find((c) => c.code === value);
-      if (found) return enter(found.id);
+    if (mode === 'login' && chosen) {
+      if (chosen.code === value) return enter(chosen.id);
       message = t('login.wrong');
     } else if (mode === 'create' && chosen) {
       if (!first) return void ((first = value), (message = ''));
@@ -75,7 +76,7 @@
     await createFamily(pin, forms.map((f) => ({ ...f, displayName: f.displayName.trim() })));
     navigator.storage?.persist?.();
     children = await db.children.toArray();
-    go('create');
+    go('login');
   }
 </script>
 
@@ -109,15 +110,17 @@
   </form>
 {:else if loaded}
   <div class="login">
-    {#if mode === 'login'}
-      <PinPad bind:value={code} label={t('login.title')} />
-    {:else if mode === 'create'}
-      {#if !chosen}
-        <h2>{t('login.who')}</h2>
-        {#each withoutCode as child (child.id)}<button class="primary" onclick={() => (chosen = child)}>{child.displayName}</button>{/each}
-      {:else}
-        <PinPad bind:value={code} label={t(first ? 'login.again' : 'login.choose', { name: chosen.displayName })} />
-      {/if}
+    {#if mode !== 'forgot' && !chosen}
+      <h2>{t('login.who')}</h2>
+      <div class="row who bounce">
+        {#each children as child (child.id)}
+          <button onclick={() => pick(child)}><span aria-hidden="true">{child.gender === 'girl' ? '👧' : '👦'}</span>{child.displayName}</button>
+        {/each}
+      </div>
+    {:else if mode === 'login' && chosen}
+      <PinPad bind:value={code} label={t('login.name', { name: chosen.displayName })} />
+    {:else if mode === 'create' && chosen}
+      <PinPad bind:value={code} label={t(first ? 'login.again' : 'login.choose', { name: chosen.displayName })} />
     {:else if !parentOk}
       <PinPad bind:value={code} label={t('login.parentpin')} />
     {:else}
@@ -128,8 +131,7 @@
 
     {#if message}<p class="notice" role="status">{message}</p>{/if}
 
-    {#if mode === 'login'}
-      {#if withoutCode.length}<button onclick={() => go('create')}>✨ {t('login.create')}</button>{/if}
+    {#if mode === 'login' && !chosen}
       <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
       <InstallButton />
     {:else}
@@ -140,4 +142,7 @@
 
 <style>
   .login { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .who { justify-content: center; }
+  .who button { flex-direction: column; min-width: 10rem; padding: 0.8rem 1.6rem; border-radius: 1.6rem; font-size: 1.6rem; }
+  .who span { font-size: 4.5rem; line-height: 1.2; }
 </style>

@@ -361,7 +361,7 @@ strings:
   music.label: "Musique"
   login.title: "Tape ton code secret"
   login.wrong: "Code inconnu. Essaie encore."
-  login.create: "Première fois ? Créer mon code"
+  login.name: "{name}, tape ton code secret"
   login.forgot: "J'ai oublié mon code"
   login.who: "Qui es-tu ?"
   login.choose: "{name}, choisis 4 chiffres"
