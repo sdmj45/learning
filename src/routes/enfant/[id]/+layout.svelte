@@ -6,7 +6,10 @@
   import BreakScreen from '$lib/components/BreakScreen.svelte';
   import { db, playRule, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
-  import { tick } from '../../../engine/playtime';
+  import { tick, warning } from '../../../engine/playtime';
+  import { bell } from '$lib/fun';
+  import { speak } from '$lib/speech';
+  import { petName } from '$lib/pet';
 
   let { children } = $props();
   /** Chaque enfant n'ouvre que son propre profil, après avoir tapé son code. */
@@ -25,6 +28,28 @@
     return Math.max(0, Math.ceil((playRule(child).playMin * 60_000 - (child.playMs ?? 0) - since) / 1000));
   });
   const time = $derived(new Date(now).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
+
+  /** Alerte avant la pause : un grand message, une sonnerie et la phrase lue à voix haute. */
+  let alert = $state<string>();
+  let before: number | undefined;
+  let hide: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => {
+    if (!child || locked) {
+      before = undefined;
+      alert = undefined;
+      return;
+    }
+    const passed = warning(before, left);
+    before = left;
+    if (!passed) return;
+    const message = t(passed > 60 ? 'timer.soon.minutes' : 'timer.soon.seconds', { pet: petName(child) });
+    alert = message;
+    bell();
+    clearTimeout(hide);
+    hide = setTimeout(() => (alert = undefined), 9000);
+    // La voix après la sonnerie.
+    setTimeout(() => void speak(message, undefined, true), 1500);
+  });
 
   /** Ajoute le temps écoulé à l'écran ; la pause est enregistrée pour résister au rechargement. */
   async function count(elapsed: number) {
@@ -69,6 +94,9 @@
       <strong>⏳ <span class="word">{t('timer.left')}</span> {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
       <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
     </div>
+  {/if}
+  {#if alert}
+    <button class="warn noprint pop" onclick={() => (alert = undefined)} aria-live="assertive"><span aria-hidden="true">⏰</span> {alert}</button>
   {/if}
   {#key page.url.pathname}
     {@render children()}

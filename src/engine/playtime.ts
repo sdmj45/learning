@@ -20,3 +20,15 @@ export function tick(state: PlayState, rule: PlayRule, now: number, elapsedMs: n
   if (playMs < rule.playMin * 60_000) return { playMs, lastPlayAt: now, lockedUntil: 0 };
   return { playMs: 0, lastPlayAt: now, lockedUntil: now + rule.breakMin * 60_000 };
 }
+
+/** Moments où l'on prévient l'enfant, en secondes avant la pause. */
+export const WARNINGS = [120, 30];
+
+/**
+ * Seuil d'alerte franchi entre deux affichages ; à l'arrivée sur la page (before absent),
+ * on prévient s'il reste déjà peu de temps.
+ */
+export function warning(before: number | undefined, left: number): number | undefined {
+  if (left <= 0) return;
+  return [...WARNINGS].reverse().find((w) => left <= w && (before === undefined || before > w));
+}

@@ -430,3 +430,5 @@ strings:
   calc-fractions.n12: "1,2 × 10 ="
   path.calcul: "Je calcule"
   path.calcul-eveil: "Je calcule avec des images"
+  timer.soon.minutes: "Attention ! Plus que deux minutes avant la sieste de {pet}."
+  timer.soon.seconds: "Encore trente secondes ! Termine ta question."

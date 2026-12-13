@@ -82,6 +82,28 @@ export function fanfare() {
   }
 }
 
+/** Deux « ding-dong » doux : la pause approche. */
+export function bell() {
+  try {
+    audio ??= new AudioContext();
+    void audio.resume();
+    [880, 660, 880, 660].forEach((frequency, i) => {
+      const start = audio!.currentTime + i * 0.35;
+      const gain = audio!.createGain();
+      const tone = audio!.createOscillator();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.25, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.5);
+      tone.connect(gain).connect(audio!.destination);
+      tone.start(start);
+      tone.stop(start + 0.55);
+    });
+  } catch {
+    // pas de son disponible : sans conséquence
+  }
+}
+
 export function chime() {
   try {
     audio ??= new AudioContext();
