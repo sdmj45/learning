@@ -26,6 +26,8 @@ export interface Template {
   promptKey?(p: Params): string;
   figure?(p: Params): Figure;
   apples?(p: Params): number;
+  pic?(p: Params): string | undefined;
+  foreign?(p: Params): string | undefined;
   choices?(p: Params): Choice[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];

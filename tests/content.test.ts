@@ -2,7 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { activities, concepts, objectives, templates } from '../src/lib/content';
 import { checkPack, findCycle } from '../src/lib/content/check';
 import { locales } from '../src/lib/i18n';
+import { generate, validate, view } from '../src/modules';
 import { templates as implemented } from '../src/modules/math-geometry/templates';
+
+describe('questions à choix', () => {
+  it.each(templates.filter((t) => t.items))('$id : chaque tirage a exactement une bonne réponse', (config) => {
+    for (let seed = 0; seed < 200; seed++) {
+      const exercise = generate(config, 1, seed, 'test');
+      const ids = view(exercise).choices!.map((c) => c.id);
+      expect(ids.filter((id) => validate(exercise, id).correct)).toEqual(['0']);
+    }
+  });
+
+  it('assez de questions pour une séance sans répétition', () => {
+    for (const a of activities) {
+      const items = templates.find((t) => t.id === a.templates[0])!.items;
+      if (items) expect(items.length).toBeGreaterThanOrEqual(a.count);
+    }
+  });
+});
 
 describe('paquet de cours', () => {
   it('est cohérent et entièrement traduit en français', () => {
@@ -11,8 +29,9 @@ describe('paquet de cours', () => {
   });
 
   it('contient entre 15 et 25 notions et le parcours en 8 étapes', () => {
-    expect(concepts.concepts.length).toBeGreaterThanOrEqual(15);
-    expect(concepts.concepts.length).toBeLessThanOrEqual(25);
+    const math = concepts.concepts.filter((c) => /^(geo|eveil)\./.test(c.id));
+    expect(math.length).toBeGreaterThanOrEqual(15);
+    expect(math.length).toBeLessThanOrEqual(25);
     expect(activities.filter((a) => a.domain === 'geometrie').map((a) => a.step)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 

@@ -1,0 +1,17 @@
+version: 0.1.0
+subject: { id: english, kind: language, defaultLocales: [fr] }
+topics:
+  - { id: en-eveil, order: 1 }
+  - { id: en-cm, order: 2 }
+concepts:
+  - { id: en.colours, topicId: en-eveil, kind: skill }
+  - { id: en.animals, topicId: en-eveil, kind: skill }
+  - { id: en.numbers, topicId: en-eveil, kind: skill }
+  - { id: en.words, topicId: en-cm, kind: skill }
+  - { id: en.be, topicId: en-cm, kind: method }
+  - { id: en.plural, topicId: en-cm, kind: method }
+  - { id: en.sentences, topicId: en-cm, kind: comprehension }
+edges:
+  - { from: en.words, to: en.sentences, type: prerequisite }
+  - { from: en.be, to: en.sentences, type: prerequisite }
+curriculumRefs: []

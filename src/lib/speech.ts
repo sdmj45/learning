@@ -1,23 +1,73 @@
 let manifest: Promise<Record<string, string>> | null = null;
 
-/** Audio pré-généré s'il existe (npm run audio), sinon synthèse vocale du navigateur. */
-export async function speak(text: string) {
+/** Voix françaises fiables, par ordre de préférence. */
+const PREFERRED = ['Google français', 'Thomas', 'Marie', 'Amélie', 'Jacques'];
+const PREFERRED_EN = ['Google UK English Female', 'Google US English', 'Samantha', 'Daniel'];
+/** Voix haute qualité téléchargées sur l'appareil, les plus naturelles. */
+const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure/i;
+
+/**
+ * Choisit explicitement une voix : sur macOS, la voix par défaut de Chrome peut rester muette.
+ */
+export function pickVoice<V extends { name: string; lang: string; localService: boolean }>(
+  voices: V[],
+  online = true,
+  lang: 'fr' | 'en' = 'fr'
+): V | undefined {
+  // Une voix distante ne fonctionne pas hors connexion.
+  const french = voices.filter((v) => v.lang.replace('_', '-').startsWith(lang) && (online || v.localService));
+  const best = french.find((v) => HIGH_QUALITY.test(v.name));
+  if (best) return best;
+  for (const name of lang === 'fr' ? PREFERRED : PREFERRED_EN) {
+    const found = french.find((v) => v.name === name);
+    if (found) return found;
+  }
+  return french.find((v) => v.localService && v.lang.replace('_', '-') === (lang === 'fr' ? 'fr-FR' : 'en-GB')) ?? french[0];
+}
+
+/** Écrit les unités en toutes lettres pour qu'elles soient lues correctement. */
+export function spoken(text: string): string {
+  return text
+    .replace(/(\d+|\?) ?(cm|m)²/g, (_, n, u) => `${n} ${u === 'cm' ? 'centimètres' : 'mètres'} carrés`)
+    .replace(/(\d+) ?cm\b/g, '$1 centimètres')
+    .replace(/(\d+) m(?![\p{L}²])/gu, '$1 mètres')
+    .replace(/\b1 (centimètre|mètre)s( carré)?s?/g, (_, u, c) => `1 ${u}${c ?? ''}`)
+    .replace(/ × /g, ' fois ');
+}
+
+// Chrome charge la liste des voix en différé : on la demande dès l'ouverture.
+globalThis.speechSynthesis?.getVoices();
+
+function utterance(text: string, lang: 'fr' | 'en') {
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+  const voice = pickVoice(speechSynthesis.getVoices(), navigator.onLine, lang);
+  if (voice) u.voice = voice;
+  u.rate = lang === 'fr' ? 0.95 : 0.85;
+  return u;
+}
+
+/**
+ * Lit la consigne en français puis, s'il y en a un, le mot ou la phrase en anglais.
+ * Audio pré-généré s'il existe (npm run audio), sinon synthèse vocale du navigateur.
+ */
+export async function speak(text: string, english?: string) {
   manifest ??= fetch('/audio/manifest.json')
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
   const file = (await manifest)[text];
-  if (file) {
+  const synth = 'speechSynthesis' in window;
+  if (synth) speechSynthesis.cancel();
+  let played = false;
+  if (file && !english) {
     try {
       await new Audio(`/audio/${file}`).play();
-      return;
+      played = true;
     } catch {
       // lecture refusée ou fichier absent : on tente la synthèse
     }
   }
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'fr-FR';
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
+  if (!synth || played) return;
+  speechSynthesis.speak(utterance(spoken(text), 'fr'));
+  if (english) speechSynthesis.speak(utterance(english.replace('___', '...'), 'en'));
 }

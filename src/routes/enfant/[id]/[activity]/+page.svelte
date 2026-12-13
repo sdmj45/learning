@@ -9,7 +9,7 @@
   import { db, todayMs } from '$lib/db';
   import { t } from '$lib/i18n';
   import { speak } from '$lib/speech';
-  import { generate, parseNumber, validate, view } from '../../../../modules/math-geometry';
+  import { generate, parseNumber, validate, view } from '../../../../modules';
 
   const activity = activities.find((a) => a.id === page.params.activity);
   const childId = page.params.id!;
@@ -28,19 +28,37 @@
   let byParent = $state(false);
   let saving = $state(false);
   let limitReached = $state(false);
+  let advance: ReturnType<typeof setTimeout> | undefined;
+  /** Laisse le temps de voir (et d'entendre) la réussite avant la question suivante. */
+  const ADVANCE_MS = 2000;
 
   const config = $derived(templates.find((c) => c.id === exercise?.templateId));
   const v = $derived(exercise && view(exercise));
   const prompt = $derived(v ? t(v.promptKey, v.params) : '');
   const done = $derived(!!activity && index >= activity.count);
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
-  const young = activity?.domain === 'eveil';
+  const young = !!activity && activity.ageRange[1] <= 7;
+  const back = `/enfant/${childId}?matiere=${activity?.subject ?? ''}`;
+  /** Questions déjà posées pendant cette séance, pour ne pas les répéter. */
+  const asked = new Set<string>();
+
+  function read() {
+    const current = view(exercise!);
+    speak(t(current.promptKey, current.params), current.foreign);
+  }
 
   function load() {
     if (!activity || index >= activity.count) return;
     const id = activity.templates[index % activity.templates.length];
-    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-    exercise = generate(templates.find((c) => c.id === id)!, activity.difficulty, seed, concepts.version);
+    const template = templates.find((c) => c.id === id)!;
+    let next: ExerciseInstance;
+    let tries = 0;
+    do {
+      const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+      next = generate(template, activity.difficulty, seed, template.version);
+    } while (next.params.item && asked.has(String(next.params.item)) && ++tries < 50);
+    if (next.params.item) asked.add(String(next.params.item));
+    exercise = next;
     instanceId = crypto.randomUUID();
     shownAt = Date.now();
     answer = '';
@@ -48,8 +66,11 @@
     hints = 0;
     wrongs = 0;
     feedback = null;
-    if (young) speak(t(view(exercise).promptKey, exercise.params));
+    // La consigne est lue dès l'arrivée de chaque question.
+    read();
   }
+
+  let left = false;
 
   onMount(() => {
     let timer: ReturnType<typeof setInterval>;
@@ -78,7 +99,9 @@
     })();
     return () => {
       gone = true;
+      left = true;
       clearInterval(timer);
+      clearTimeout(advance);
       removeEventListener('pointerdown', touch);
       removeEventListener('keydown', touch);
       globalThis.speechSynthesis?.cancel();
@@ -113,11 +136,17 @@
     if (!verdict.correct) wrongs++;
     if (young) speak(verdict.correct ? t('play.correct') : t('error.other'));
     saving = false;
+    // La page a pu être quittée pendant l'enregistrement.
+    if (verdict.correct && !left) advance = setTimeout(next, ADVANCE_MS);
   }
 
   function next() {
+    clearTimeout(advance);
     index++;
-    if (!limitReached) load();
+    // Sans ceci, le message de limite quotidienne resterait masqué.
+    feedback = null;
+    if (limitReached) exercise = undefined;
+    else load();
   }
 
   function hint() {
@@ -132,34 +161,42 @@
   }
 </script>
 
-<p><a href="/enfant/{childId}">← {t('back')}</a></p>
+<p><a href={back}>← {t('back')}</a></p>
 
 {#if ready && activity}
   <h1>{t(`act.${activity.id}`)}</h1>
   {#if done}
     <p class="card">🎉 {t('play.done')}</p>
-    <a class="button primary" href="/enfant/{childId}">{t('play.next')}</a>
+    <a class="button primary" href={back}>{t('play.next')}</a>
   {:else if limitReached && (!exercise || feedback === null)}
     <p class="notice">🌙 {t('play.limit')}</p>
   {:else if exercise && v}
     <p class="small">{t('play.question', { n: index + 1, total: activity.count })} · {t(`diff.${activity.difficulty}`)}</p>
     <div class="card">
       <p><strong>{prompt}</strong></p>
-      <button onclick={() => speak(prompt)}>🔊 {t('play.listen')}</button>
+      <button onclick={read}>🔊 {t('play.listen')}</button>
+      {#if v.pic}<p style="font-size:4rem; margin:0.5rem 0">{v.pic}</p>{/if}
+      {#if v.foreign}
+        <!-- Pour les plus jeunes le mot n'est qu'entendu : c'est l'écoute qu'on travaille. -->
+        {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
+      {/if}
       {#if v.figure}<div><Figure figure={v.figure} /></div>{/if}
       {#if v.apples}<p style="font-size:3rem">{'🍎'.repeat(v.apples)}</p>{/if}
 
       {#if v.choices}
         <div class="row">
           {#each v.choices as c (c.id)}
-            <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ?? c.shape ?? c.id}>
+            <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? t(c.label) : (c.shape ?? c.id)}>
               {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
               {:else if c.apples}<span style="font-size:2rem; max-width:9rem">{'🍎'.repeat(c.apples)}</span>
               {:else if c.rect}<span>
                   <svg width={c.rect.w * 14} height={c.rect.h * 14} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
                   <br />{c.label}
                 </span>
-              {:else}<span style="font-size:2rem">{c.label}</span>{/if}
+              {:else}
+                {@const label = t(c.label!)}
+                <span style:font-size={[...label].length > 3 ? '1.2rem' : '2.5rem'}>{label}</span>
+              {/if}
             </button>
           {/each}
         </div>

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { templates } from '../src/lib/content';
-import { generate, parseNumber, validate, view } from '../src/modules/math-geometry';
+import { generate, parseNumber, validate, view } from '../src/modules';
 import { templates as impl } from '../src/modules/math-geometry/templates';
 
 describe('générateurs et validateurs', () => {
-  it.each(templates)('$id : exercices valides à tous les niveaux', (config) => {
+  it.each(templates.filter((t) => !t.items))('$id : exercices valides à tous les niveaux', (config) => {
     for (let difficulty = 1; difficulty <= 6; difficulty++) {
       for (let seed = 0; seed < 300; seed++) {
         const ex = generate(config, difficulty, seed, 'test');

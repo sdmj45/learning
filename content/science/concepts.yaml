@@ -1,0 +1,15 @@
+version: 0.1.0
+subject: { id: science, kind: science, defaultLocales: [fr] }
+topics:
+  - { id: sc-eveil, order: 1 }
+  - { id: sc-cm, order: 2 }
+concepts:
+  - { id: sc.animaux, topicId: sc-eveil, kind: comprehension }
+  - { id: sc.sens, topicId: sc-eveil, kind: comprehension }
+  - { id: sc.saisons, topicId: sc-eveil, kind: comprehension }
+  - { id: sc.matiere, topicId: sc-cm, kind: comprehension }
+  - { id: sc.systeme-solaire, topicId: sc-cm, kind: comprehension }
+  - { id: sc.corps, topicId: sc-cm, kind: comprehension }
+  - { id: sc.chaines, topicId: sc-cm, kind: skill }
+edges: []
+curriculumRefs: []

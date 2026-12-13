@@ -191,3 +191,7 @@ strings:
   errname.unit: Unité
   errname.reading: Lecture de la question
   errname.other: Autre
+  subject.math: Mathématiques
+  subject.english: Anglais
+  subject.science: Sciences
+  subject.choose: Que veux-tu apprendre ?

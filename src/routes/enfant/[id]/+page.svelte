@@ -6,7 +6,7 @@
   import { rewards } from '../../../engine/rewards';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
-  import { activities, concepts, rules } from '$lib/content';
+  import { activities, concepts, rules, subjects } from '$lib/content';
   import { childAttempts, db, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
 
@@ -22,23 +22,38 @@
   });
 
   const age = $derived(child ? new Date().getFullYear() - child.birthYear : 0);
+  const subject = $derived(subjects.find((s) => s === page.url.searchParams.get('matiere')));
+  const inSubject = $derived(activities.filter((a) => a.subject === subject));
   // L'âge ne fait que filtrer l'affichage : toutes les activités restent accessibles.
-  const suited = $derived(activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]));
-  const shown = $derived(showAll || suited.length === 0 ? activities : suited);
+  const suited = $derived(inSubject.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]));
+  const shown = $derived(showAll || suited.length === 0 ? inSubject : suited);
   const suggestion = $derived(
-    recommend(suited.length ? suited : activities, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
+    recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
   const reward = $derived(rewards(rules, attempts));
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
-<p><a href="/">← {t('back')}</a></p>
+<p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {t('back')}</a></p>
 {#if child}
   <h1>{child.displayName}</h1>
   <p class="row">
     <span>⭐ {t('stars', { n: reward.stars })}</span>
     {#each reward.badges as badge (badge.id)}<span class="card">🏅 {t(`reward.${badge.recognizes}`)}</span>{/each}
   </p>
+
+  {#if !subject}
+    <h2>{t('subject.choose')}</h2>
+    <div class="grid">
+      {#each subjects as s (s)}
+        <a class="card" href="/enfant/{child.id}?matiere={s}">
+          <h2>{{ math: '📐', english: '🇬🇧', science: '🔬' }[s]} {t(`subject.${s}`)}</h2>
+        </a>
+      {/each}
+    </div>
+  {:else}
+    <h2>{t(`subject.${subject}`)}</h2>
+  {/if}
 
   {#each domains as domain (domain)}
     <h2>{t(`path.${domain}`)}</h2>
@@ -54,8 +69,8 @@
     </div>
   {/each}
 
-  <p class="row">
+  <p class="row" hidden={!subject}>
     <button onclick={() => (showAll = !showAll)} aria-pressed={showAll}>{t('path.all')}</button>
-    <a class="button" href="/fiche">{t('offline.card')}</a>
+    {#if subject === 'math'}<a class="button" href="/fiche">{t('offline.card')}</a>{/if}
   </p>
 {/if}

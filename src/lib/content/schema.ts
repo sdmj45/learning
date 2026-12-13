@@ -16,7 +16,27 @@ export const conceptsSchema = z.strictObject({
 
 export const templatesSchema = z.strictObject({
   templates: z.array(
-    z.strictObject({ id, conceptId: id, range: z.tuple([z.number(), z.number()]), grow: z.number(), hints: z.number().int().min(1) })
+    z.strictObject({
+      id,
+      conceptId: id,
+      hints: z.number().int().min(1),
+      // Modèles paramétrés (générateur en code) :
+      range: z.tuple([z.number(), z.number()]).default([0, 0]),
+      grow: z.number().default(0),
+      // Modèles à questions déclaratives ; la première option est la bonne.
+      items: z
+        .array(
+          z.strictObject({
+            id,
+            q: z.string().optional(),
+            pic: z.string().optional(),
+            word: z.string().optional(),
+            options: z.array(z.string().min(1)).min(2)
+          })
+        )
+        .min(1)
+        .optional()
+    })
   )
 });
 

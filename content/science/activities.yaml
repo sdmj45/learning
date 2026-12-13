@@ -1,0 +1,16 @@
+objectives:
+  - { id: o.sc-animaux, conceptId: sc.animaux, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-sens, conceptId: sc.sens, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-saisons, conceptId: sc.saisons, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-matiere, conceptId: sc.matiere, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.sc-solaire, conceptId: sc.systeme-solaire, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.sc-corps, conceptId: sc.corps, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.sc-chaines, conceptId: sc.chaines, band: core, ageRange: [8, 12], minutes: 6 }
+activities:
+  - { id: sc-animaux, step: 1, objectiveId: o.sc-animaux, mode: training, stage: discover, difficulty: 1, templates: [sc-animaux], count: 5 }
+  - { id: sc-sens, step: 2, objectiveId: o.sc-sens, mode: training, stage: practise, difficulty: 1, templates: [sc-sens], count: 5 }
+  - { id: sc-saisons, step: 3, objectiveId: o.sc-saisons, mode: mission, stage: apply, difficulty: 1, templates: [sc-saisons], count: 5 }
+  - { id: sc-matiere, step: 1, objectiveId: o.sc-matiere, mode: training, stage: discover, difficulty: 2, templates: [sc-matiere], count: 5 }
+  - { id: sc-solaire, step: 2, objectiveId: o.sc-solaire, mode: training, stage: practise, difficulty: 2, templates: [sc-solaire], count: 5 }
+  - { id: sc-corps, step: 3, objectiveId: o.sc-corps, mode: mission, stage: apply, difficulty: 2, templates: [sc-corps], count: 5 }
+  - { id: sc-chaines, step: 4, objectiveId: o.sc-chaines, mode: training, stage: challenge, difficulty: 2, templates: [sc-chaines], count: 5 }

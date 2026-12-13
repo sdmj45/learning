@@ -1,10 +1,13 @@
+import english from '../../content/english/fr.yaml';
 import en from '../../content/i18n/en.yaml';
 import fr from '../../content/i18n/fr.yaml';
 import zh from '../../content/i18n/zh.yaml';
+import science from '../../content/science/fr.yaml';
 import { localeSchema } from './content/schema';
 
 export const locales = {
-  fr: localeSchema.parse(fr).strings,
+  // Chaque matière apporte ses propres chaînes.
+  fr: Object.assign({}, ...[fr, english, science].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
   en: localeSchema.parse(en).strings,
   zh: localeSchema.parse(zh).strings
 };

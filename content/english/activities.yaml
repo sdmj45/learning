@@ -1,0 +1,16 @@
+objectives:
+  - { id: o.en-colours, conceptId: en.colours, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.en-animals, conceptId: en.animals, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.en-numbers, conceptId: en.numbers, band: extension, ageRange: [4, 7], minutes: 5 }
+  - { id: o.en-words, conceptId: en.words, band: core, ageRange: [8, 12], minutes: 8 }
+  - { id: o.en-be, conceptId: en.be, band: core, ageRange: [8, 12], minutes: 8 }
+  - { id: o.en-plural, conceptId: en.plural, band: extension, ageRange: [8, 12], minutes: 8 }
+  - { id: o.en-sentences, conceptId: en.sentences, band: extension, ageRange: [8, 12], minutes: 8 }
+activities:
+  - { id: en1-colours, step: 1, objectiveId: o.en-colours, mode: training, stage: discover, difficulty: 1, templates: [en-colours], count: 5 }
+  - { id: en2-animals, step: 2, objectiveId: o.en-animals, mode: mission, stage: practise, difficulty: 1, templates: [en-animals], count: 5 }
+  - { id: en3-numbers, step: 3, objectiveId: o.en-numbers, mode: challenge, stage: apply, difficulty: 2, templates: [en-numbers], count: 5 }
+  - { id: en4-words, step: 1, objectiveId: o.en-words, mode: training, stage: discover, difficulty: 1, templates: [en-words], count: 6 }
+  - { id: en5-be, step: 2, objectiveId: o.en-be, mode: training, stage: practise, difficulty: 2, templates: [en-be], count: 6 }
+  - { id: en6-plural, step: 3, objectiveId: o.en-plural, mode: mission, stage: apply, difficulty: 3, templates: [en-plural], count: 6 }
+  - { id: en7-sentences, step: 4, objectiveId: o.en-sentences, mode: challenge, stage: challenge, difficulty: 4, templates: [en-sentences], count: 5 }

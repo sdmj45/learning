@@ -6,9 +6,9 @@ LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语�
 架构评审见 `docs/architecture.md`。
 
 ## 核心目录结构
-- `content/` 课程包 YAML（`math/` 概念图谱、活动、题型模板；`i18n/`；`rewards.yaml`）
+- `content/` 课程包 YAML（`math/`、`english/`、`science/`：概念、活动、题型；`i18n/`；`rewards.yaml`）；新增学科要在 `src/lib/content/index.ts` 和 `src/lib/i18n.ts` 登记
 - `src/engine/` 纯函数内核：掌握度、复习、错误统计、奖励、推荐（无 IO/UI）
-- `src/modules/math-geometry/` 题型生成器与确定性校验器
+- `src/modules/` 题型注册表；`math-geometry/` 生成器与校验器；`quiz.ts` 声明式选择题（英语、科学）
 - `src/lib/` 内容加载与校验、IndexedDB（Dexie）、i18n、语音朗读、组件
 - `src/routes/` 页面：首页/建档、`enfant/`、`parent/`、`fiche/`
 - `tests/` 单元测试
@@ -36,7 +36,7 @@ LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语�
 - 数学答案只由确定性校验器判定，AI 不参与判分；AI 负载不得含孩子姓名/ID/历史。
 - 不绑定付费服务，不自动升级付费计划；AI 必须可关闭、可替换。
 - 难度属于活动，不属于孩子；掌握度挂在概念（conceptId）上。
-- 仅在用户授权时 commit/push。
+- 本项目已授权：改动完成且测试通过后直接 commit 并 push，无需再询问（2026-12-13 起）。
 
 ## 文档索引
 - `docs/architecture.md` — 技术架构评审（含决策、数据模型、AI 架构、MVP 范围、路线图）；按需读取相关小节，不要通读。

@@ -1,19 +1,42 @@
-import activitiesYaml from '../../../content/math/activities.yaml';
-import conceptsYaml from '../../../content/math/concepts.yaml';
-import templatesYaml from '../../../content/math/templates.yaml';
+import englishActivities from '../../../content/english/activities.yaml';
+import englishConcepts from '../../../content/english/concepts.yaml';
+import englishTemplates from '../../../content/english/templates.yaml';
+import mathActivities from '../../../content/math/activities.yaml';
+import mathConcepts from '../../../content/math/concepts.yaml';
+import mathTemplates from '../../../content/math/templates.yaml';
 import rewardsYaml from '../../../content/rewards.yaml';
+import scienceActivities from '../../../content/science/activities.yaml';
+import scienceConcepts from '../../../content/science/concepts.yaml';
+import scienceTemplates from '../../../content/science/templates.yaml';
 import { activitiesSchema, conceptsSchema, rewardsSchema, templatesSchema } from './schema';
 
-export const concepts = conceptsSchema.parse(conceptsYaml);
-export const { templates } = templatesSchema.parse(templatesYaml);
-const acts = activitiesSchema.parse(activitiesYaml);
+// Ajouter une matière : un dossier sous content/ et une ligne ici.
+const packs = [
+  [mathConcepts, mathTemplates, mathActivities],
+  [englishConcepts, englishTemplates, englishActivities],
+  [scienceConcepts, scienceTemplates, scienceActivities]
+].map(([c, t, a]) => ({
+  ...conceptsSchema.parse(c),
+  templates: templatesSchema.parse(t).templates,
+  ...activitiesSchema.parse(a)
+}));
+
+export const subjects = packs.map((p) => p.subject.id);
+export const concepts = {
+  concepts: packs.flatMap((p) => p.concepts),
+  edges: packs.flatMap((p) => p.edges)
+};
+export const templates = packs.flatMap((p) => p.templates.map((t) => ({ ...t, version: p.version })));
 export const { rules } = rewardsSchema.parse(rewardsYaml);
 
-export const objectives = acts.objectives;
-export const activities = acts.activities.map((a) => {
-  const objective = objectives.find((o) => o.id === a.objectiveId)!;
-  const topicId = concepts.concepts.find((c) => c.id === objective.conceptId)!.topicId;
-  const domain = concepts.topics.find((t) => t.id === topicId)!.parentId ?? topicId;
-  return { ...a, conceptId: objective.conceptId, band: objective.band, ageRange: objective.ageRange, domain };
-});
+export const objectives = packs.flatMap((p) => p.objectives);
+export const activities = packs.flatMap((pack) =>
+  pack.activities.map((a) => {
+    const objective = pack.objectives.find((o) => o.id === a.objectiveId)!;
+    const topicId = pack.concepts.find((c) => c.id === objective.conceptId)!.topicId;
+    const domain = pack.topics.find((t) => t.id === topicId)!.parentId ?? topicId;
+    const { conceptId, band, ageRange } = objective;
+    return { ...a, conceptId, band, ageRange, domain, subject: pack.subject.id };
+  })
+);
 export type Activity = (typeof activities)[number];

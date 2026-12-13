@@ -1,0 +1,83 @@
+templates:
+  - id: en-colours
+    conceptId: en.colours
+    hints: 2
+    items:
+      - { id: red, word: red, options: ["🔴", "🔵", "🟢"] }
+      - { id: blue, word: blue, options: ["🔵", "🟡", "🔴"] }
+      - { id: green, word: green, options: ["🟢", "🔴", "🟣"] }
+      - { id: yellow, word: yellow, options: ["🟡", "🟢", "🔵"] }
+      - { id: orange, word: orange, options: ["🟠", "🟣", "🟢"] }
+      - { id: purple, word: purple, options: ["🟣", "🟠", "🟡"] }
+      - { id: black, word: black, options: ["⚫", "⚪", "🔴"] }
+      - { id: white, word: white, options: ["⚪", "⚫", "🔵"] }
+  - id: en-animals
+    conceptId: en.animals
+    hints: 2
+    items:
+      - { id: dog, word: dog, options: ["🐶", "🐱", "🐟"] }
+      - { id: cat, word: cat, options: ["🐱", "🐰", "🐴"] }
+      - { id: fish, word: fish, options: ["🐟", "🐦", "🐶"] }
+      - { id: bird, word: bird, options: ["🐦", "🐸", "🐱"] }
+      - { id: rabbit, word: rabbit, options: ["🐰", "🐭", "🐮"] }
+      - { id: horse, word: horse, options: ["🐴", "🐷", "🐑"] }
+      - { id: cow, word: cow, options: ["🐮", "🐶", "🐘"] }
+      - { id: frog, word: frog, options: ["🐸", "🐢", "🐝"] }
+  - id: en-numbers
+    conceptId: en.numbers
+    hints: 2
+    items:
+      - { id: one, word: one, options: ["1", "4", "9"] }
+      - { id: two, word: two, options: ["2", "5", "7"] }
+      - { id: three, word: three, options: ["3", "8", "2"] }
+      - { id: four, word: four, options: ["4", "1", "5"] }
+      - { id: five, word: five, options: ["5", "9", "3"] }
+      - { id: six, word: six, options: ["6", "2", "10"] }
+      - { id: seven, word: seven, options: ["7", "6", "1"] }
+      - { id: ten, word: ten, options: ["10", "2", "6"] }
+  - id: en-words
+    conceptId: en.words
+    hints: 2
+    items:
+      - { id: apple, pic: "🍎", options: [apple, orange, bread, cheese] }
+      - { id: house, pic: "🏠", options: [house, horse, mouse, school] }
+      - { id: book, pic: "📕", options: [book, box, bag, pen] }
+      - { id: chair, pic: "🪑", options: [chair, table, bed, door] }
+      - { id: sun, pic: "☀️", options: [sun, moon, star, sky] }
+      - { id: water, pic: "💧", options: [water, fire, wind, snow] }
+      - { id: clock, pic: "🕒", options: [clock, watch, cloud, key] }
+      - { id: bike, pic: "🚲", options: [bike, car, bus, train] }
+  - id: en-be
+    conceptId: en.be
+    hints: 2
+    items:
+      - { id: i, word: "I ___ ten years old.", options: [am, is, are] }
+      - { id: he, word: "He ___ my brother.", options: [is, am, are] }
+      - { id: they, word: "They ___ in the garden.", options: [are, is, am] }
+      - { id: she, word: "She ___ very happy.", options: [is, are, am] }
+      - { id: we, word: "We ___ friends.", options: [are, am, is] }
+      - { id: you, word: "You ___ late.", options: [are, is, am] }
+      - { id: it, word: "It ___ a big dog.", options: [is, are, am] }
+      - { id: cats, word: "The cats ___ black.", options: [are, is, am] }
+  - id: en-plural
+    conceptId: en.plural
+    hints: 2
+    items:
+      - { id: box, word: "one box, two ___", options: [boxes, boxs, boxies] }
+      - { id: child, word: "one child, two ___", options: [children, childs, childes] }
+      - { id: baby, word: "one baby, two ___", options: [babies, babys, babyes] }
+      - { id: mouse, word: "one mouse, two ___", options: [mice, mouses, mices] }
+      - { id: foot, word: "one foot, two ___", options: [feet, foots, feets] }
+      - { id: bus, word: "one bus, two ___", options: [buses, bus, busies] }
+      - { id: man, word: "one man, two ___", options: [men, mans, mens] }
+      - { id: dog, word: "one dog, two ___", options: [dogs, doges, dog] }
+  - id: en-sentences
+    conceptId: en.sentences
+    hints: 2
+    items:
+      - { id: cat, word: "The cat is under the table.", options: [en.s.cat.a, en.s.cat.b, en.s.cat.c] }
+      - { id: milk, word: "I don't like milk.", options: [en.s.milk.a, en.s.milk.b, en.s.milk.c] }
+      - { id: sister, word: "My sister has a red bike.", options: [en.s.sister.a, en.s.sister.b, en.s.sister.c] }
+      - { id: swim, word: "Can you swim?", options: [en.s.swim.a, en.s.swim.b, en.s.swim.c] }
+      - { id: rain, word: "It is raining today.", options: [en.s.rain.a, en.s.rain.b, en.s.rain.c] }
+      - { id: books, word: "There are three books on the bed.", options: [en.s.books.a, en.s.books.b, en.s.books.c] }

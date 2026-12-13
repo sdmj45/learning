@@ -1,6 +1,14 @@
-import type { ErrorType, ExerciseInstance, Unit } from '../../engine/types';
-import { rng } from './rng';
-import { templates } from './templates';
+import type { ErrorType, ExerciseInstance, Unit } from '../engine/types';
+import { rng } from './math-geometry/rng';
+import { templates as generators, type Template } from './math-geometry/templates';
+import { quiz } from './quiz';
+import { templates as contentTemplates } from '../lib/content';
+
+/** Générateurs en code, complétés par les modèles purement déclaratifs du contenu. */
+const templates: Record<string, Template> = {
+  ...generators,
+  ...Object.fromEntries(contentTemplates.flatMap((t) => (t.items ? [[t.id, quiz(t.id, t.items)]] : [])))
+};
 
 export interface TemplateConfig {
   id: string;
@@ -25,6 +33,8 @@ export function view(exercise: ExerciseInstance) {
     figure: t.figure?.(p),
     apples: t.apples?.(p),
     choices: t.choices?.(p),
+    pic: t.pic?.(p),
+    foreign: t.foreign?.(p),
     units: t.units
   };
 }

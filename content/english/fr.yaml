@@ -1,0 +1,57 @@
+status: draft
+strings:
+  path.en-eveil: Mes premiers mots en anglais
+  path.en-cm: L'anglais au CM2
+  concept.en.colours: Les couleurs en anglais
+  concept.en.animals: Les animaux en anglais
+  concept.en.numbers: Les nombres en anglais
+  concept.en.words: Vocabulaire anglais
+  concept.en.be: Le verbe « be »
+  concept.en.plural: Le pluriel anglais
+  concept.en.sentences: Comprendre une phrase
+  act.en1-colours: Les couleurs
+  act.en2-animals: Les animaux
+  act.en3-numbers: Les nombres
+  act.en4-words: Les mots de tous les jours
+  act.en5-be: am, is ou are ?
+  act.en6-plural: Un, deux… le pluriel
+  act.en7-sentences: Qu'est-ce que ça veut dire ?
+  q.en-colours: Écoute le mot anglais et touche la bonne couleur.
+  q.en-animals: Écoute le mot anglais et touche le bon animal.
+  q.en-numbers: Écoute le mot anglais et touche le bon nombre.
+  q.en-words: Comment dit-on cela en anglais ?
+  q.en-be: Complète la phrase.
+  q.en-plural: Choisis le bon pluriel.
+  q.en-sentences: Que veut dire cette phrase ?
+  hint.en-colours.1: Réécoute le mot avec le bouton.
+  hint.en-colours.2: Répète le mot à voix haute, puis choisis.
+  hint.en-animals.1: Réécoute le mot avec le bouton.
+  hint.en-animals.2: Répète le mot et imite le cri de l'animal.
+  hint.en-numbers.1: Compte en anglais sur tes doigts.
+  hint.en-numbers.2: "one, two, three… jusqu'à entendre le mot."
+  hint.en-words.1: Dis le mot français, puis cherche dans ta mémoire.
+  hint.en-words.2: Élimine les mots que tu connais déjà et qui ne conviennent pas.
+  hint.en-be.1: Regarde qui fait l'action, au début de la phrase.
+  hint.en-be.2: "« I » a sa propre forme ; une seule personne et plusieurs n'ont pas la même."
+  hint.en-plural.1: La plupart des mots ajoutent un s, mais pas tous.
+  hint.en-plural.2: Certains mots ajoutent « es », d'autres changent complètement.
+  hint.en-sentences.1: Repère les mots que tu connais.
+  hint.en-sentences.2: Qui fait quoi, et où ?
+  en.s.cat.a: Le chat est sous la table.
+  en.s.cat.b: Le chat est sur la table.
+  en.s.cat.c: Le chien est sous la table.
+  en.s.milk.a: Je n'aime pas le lait.
+  en.s.milk.b: J'aime le lait.
+  en.s.milk.c: Je n'ai pas de lait.
+  en.s.sister.a: Ma sœur a un vélo rouge.
+  en.s.sister.b: Mon frère a un vélo rouge.
+  en.s.sister.c: Ma sœur veut un vélo bleu.
+  en.s.swim.a: Sais-tu nager ?
+  en.s.swim.b: Veux-tu chanter ?
+  en.s.swim.c: Où est la piscine ?
+  en.s.rain.a: Il pleut aujourd'hui.
+  en.s.rain.b: Il neige aujourd'hui.
+  en.s.rain.c: Il pleuvait hier.
+  en.s.books.a: Il y a trois livres sur le lit.
+  en.s.books.b: Il y a trois livres sous le lit.
+  en.s.books.c: Il y a deux livres sur le lit.

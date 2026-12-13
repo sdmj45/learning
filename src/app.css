@@ -10,6 +10,7 @@ button, .button { cursor: pointer; touch-action: manipulation; text-decoration: 
 button.primary, .button.primary { background: var(--green); border-color: var(--green); color: #fff; }
 button.selected { border-color: var(--green); box-shadow: 0 0 0 3px var(--green); }
 button:disabled { opacity: 0.45; cursor: default; }
+[hidden] { display: none !important; }
 .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.75rem; }
 .card { background: var(--card); border: 2px solid var(--line); border-radius: 1rem; padding: 1rem; }
