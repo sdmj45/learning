@@ -23,6 +23,28 @@ export const stickerCount = (stars: number) => Math.min(STICKERS.length, Math.fl
 let audio: AudioContext | undefined;
 
 /** Petit carillon de réussite, synthétisé : aucun fichier à charger. */
+/** Deux notes douces qui descendent : « pas encore », sans gronder. */
+export function oops() {
+  try {
+    audio ??= new AudioContext();
+    void audio.resume();
+    [330, 247].forEach((frequency, i) => {
+      const start = audio!.currentTime + i * 0.18;
+      const gain = audio!.createGain();
+      const tone = audio!.createOscillator();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.18, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+      tone.connect(gain).connect(audio!.destination);
+      tone.start(start);
+      tone.stop(start + 0.4);
+    });
+  } catch {
+    // pas de son disponible : sans conséquence
+  }
+}
+
 export function chime() {
   try {
     audio ??= new AudioContext();

@@ -100,3 +100,7 @@ a.card.finished { border-color: var(--green); }
 .top .tag { border-width: 3px; box-shadow: 0 3px 0 #e9a800; }
 .words { justify-content: center; align-items: flex-end; margin-top: 1rem; }
 .words figure { margin: 0; text-align: center; font-weight: bold; }
+.brand { text-align: center; }
+.brand img { max-width: 60vw; height: auto; background: #fff; padding: 0.4rem 0.8rem; border-radius: 1.5rem; box-shadow: 0 6px 14px rgb(43 42 76 / 0.15); }
+.brand h1 { margin: 0.2rem 0; font-size: 2.8rem; }
+.brand p { margin: 0 0 0.8rem; }

@@ -9,7 +9,7 @@
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
   import { db, todayMs } from '$lib/db';
-  import { chime, level } from '$lib/fun';
+  import { chime, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
   import { petName } from '$lib/pet';
@@ -189,7 +189,10 @@
       }
       chime();
     }
-    if (!verdict.correct) wrongs++;
+    if (!verdict.correct) {
+      wrongs++;
+      oops();
+    }
     saving = false;
     const current = view(exercise);
     if (verdict.correct) {

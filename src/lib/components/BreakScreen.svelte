@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { db, hashPin, type Child } from '$lib/db';
+  import { holdMusic } from '$lib/music';
+  import PinPad from './PinPad.svelte';
   import { t } from '$lib/i18n';
   import { petName } from '$lib/pet';
   import Mascot from './Mascot.svelte';
@@ -8,6 +11,11 @@
   let pin = $state('');
   let wrong = $state(false);
   const clock = $derived(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
+
+  onMount(() => {
+    holdMusic(true);
+    return () => holdMusic(false);
+  });
 
   async function unlock(event: SubmitEvent) {
     event.preventDefault();
@@ -27,7 +35,7 @@
   <details>
     <summary>{t('break.parent')}</summary>
     <form onsubmit={unlock} class="row">
-      <label>{t('p.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label>
+      <PinPad bind:value={pin} label={t('p.pin')} />
       <button>{t('break.unlock')}</button>
     </form>
     {#if wrong}<p class="notice">{t('p.badpin')}</p>{/if}

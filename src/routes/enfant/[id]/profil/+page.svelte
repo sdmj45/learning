@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import Mascot from '$lib/components/Mascot.svelte';
+  import PinPad from '$lib/components/PinPad.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
   import { subjects } from '$lib/content';
   import { childAttempts, db, hashPin, type Child } from '$lib/db';
@@ -95,7 +96,7 @@
     <label>{t('setup.name')} <input bind:value={form.displayName} maxlength="30" /></label>
     <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={form.age} /></label>
     {#if ageChanged}
-      <label>{t('profile.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label>
+      <PinPad bind:value={pin} label={t('profile.pin')} />
     {/if}
     <label>{t('setup.gender')}
       <select bind:value={form.gender}>

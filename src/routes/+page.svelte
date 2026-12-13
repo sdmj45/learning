@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Mascot from '$lib/components/Mascot.svelte';
+  import InstallButton from '$lib/components/InstallButton.svelte';
+  import PinPad from '$lib/components/PinPad.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
   import { childAttempts, createFamily, db, type Child } from '$lib/db';
   import { level } from '$lib/fun';
@@ -42,7 +44,11 @@
   }
 </script>
 
-<h1>LearnNest <span class="small">{t('app.tagline')}</span></h1>
+<header class="brand">
+  <img src="/couyaya-logo.png" alt="Couyaya" width="180" />
+  <h1>LearnNest</h1>
+  <p class="chip">{t('app.tagline')}</p>
+</header>
 
 {#if loaded && children.length === 0}
   <form onsubmit={setup}>
@@ -61,7 +67,7 @@
         <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
       </fieldset>
     {/each}
-    <p><label>{t('setup.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label></p>
+    <PinPad bind:value={pin} label={t('setup.pin')} />
     {#if problem}<p class="notice">{t('setup.invalid')}</p>{/if}
     <button class="primary">{t('setup.start')}</button>
   </form>
@@ -76,5 +82,8 @@
       </a>
     {/each}
   </div>
-  <p><a href="/parent">{t('parent.space')}</a></p>
+{/if}
+
+{#if loaded}
+  <div class="row" style="margin-top:1rem"><InstallButton /></div>
 {/if}

@@ -9,6 +9,7 @@
   import { concepts } from '$lib/content';
   import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
+  import PinPad from '$lib/components/PinPad.svelte';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
   let family = $state.raw<Family>();
@@ -132,7 +133,7 @@
 
 {#if !unlocked && family}
   <form onsubmit={unlock} class="row">
-    <label>{t('p.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label>
+    <PinPad bind:value={pin} label={t('p.pin')} />
     <button class="primary">{t('p.enter')}</button>
   </form>
 {:else if unlocked && family}

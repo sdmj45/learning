@@ -357,3 +357,6 @@ strings:
   profile.pin: "Code parent (pour changer l'âge)"
   update.busy: "Mise à jour en cours…"
   timer.left: "Pause dans"
+  install.button: "Installer l'application"
+  install.help: "Dans Chrome, ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+  music.label: "Musique"

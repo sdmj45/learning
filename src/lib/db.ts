@@ -28,7 +28,7 @@ export interface Child {
   lockedUntil?: number;
 }
 
-export const playRule = (child: Child) => ({ playMin: child.playMin ?? 20, breakMin: child.breakMin ?? 10 });
+export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
 export interface Session {
   id: string;
   childId: string;
