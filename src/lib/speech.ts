@@ -1,3 +1,4 @@
+import { quietFor } from './music';
 let manifest: Promise<Record<string, string>> | null = null;
 
 /** Voix françaises fiables, par ordre de préférence. */
@@ -80,6 +81,11 @@ export async function speak(text: string, english?: string, slow = false, lang: 
     }
   }
   if (!synth || played) return;
-  speechSynthesis.speak(utterance(lang === 'fr' ? spoken(text) : text, lang, slow));
-  if (english) speechSynthesis.speak(utterance(english.replace('___', '...'), 'en', slow));
+  const queue = [utterance(lang === 'fr' ? spoken(text) : text, lang, slow)];
+  if (english) queue.push(utterance(english.replace('___', '...'), 'en', slow));
+  // La musique se tait le temps de la lecture, avec une durée maximale au cas où la fin ne soit pas signalée.
+  quietFor(Math.min(12_000, 1500 + queue.reduce((n, u) => n + u.text.length, 0) * 110));
+  const last = queue[queue.length - 1];
+  last.onend = last.onerror = () => quietFor(300);
+  for (const u of queue) speechSynthesis.speak(u);
 }

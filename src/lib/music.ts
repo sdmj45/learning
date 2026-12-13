@@ -7,6 +7,11 @@ let audio: AudioContext | undefined;
 let timer: ReturnType<typeof setInterval> | undefined;
 let step = 0;
 let held = false;
+/** Fin prévue de la lecture à voix haute. L'état du navigateur peut rester bloqué : on ne s'y fie pas. */
+let quietUntil = 0;
+
+export const quietFor = (ms: number) => (quietUntil = Date.now() + ms);
+export const isPlaying = () => !!timer && audio?.state === 'running';
 
 export const musicWanted = () => globalThis.localStorage?.getItem(KEY) !== 'off';
 
@@ -26,7 +31,9 @@ function tone(frequency: number, volume: number) {
 
 function beat() {
   // Silence pendant la lecture à voix haute et quand l'écran est caché.
-  if (held || document.visibilityState !== 'visible' || globalThis.speechSynthesis?.speaking) return;
+  if (held || document.visibilityState !== 'visible' || Date.now() < quietUntil) return;
+  // Sur tablette, la voix peut suspendre le son : on le relance.
+  if (audio!.state !== 'running') void audio!.resume();
   tone(NOTES[step % NOTES.length], 0.035);
   if (step % 4 === 0) tone(NOTES[step % NOTES.length] / 4, 0.03);
   step++;
@@ -34,11 +41,11 @@ function beat() {
 
 /** À appeler après un premier geste : les navigateurs interdisent le son avant. */
 export function startMusic() {
-  if (timer || !musicWanted()) return;
+  if (!musicWanted()) return;
   try {
     audio ??= new AudioContext();
     void audio.resume();
-    timer = setInterval(beat, BEAT_MS);
+    timer ??= setInterval(beat, BEAT_MS);
   } catch {
     // pas de son disponible : sans conséquence
   }

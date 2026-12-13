@@ -53,7 +53,7 @@
   .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .sky span { position: absolute; }
   .land { position: absolute; bottom: 0; width: 100%; height: min(60vh, 26rem); }
-  .sun { left: 2%; top: 2%; font-size: 4.5rem; animation: spin 24s linear infinite; }
+  .sun { right: 3%; top: 4.5rem; font-size: 4.5rem; animation: spin 24s linear infinite; }
   .drift { left: -12vw; font-size: 4rem; opacity: 0.8; animation: drift 60s linear infinite; }
   .balloon { top: 105%; font-size: 3rem; animation: rise 28s linear infinite; }
   @keyframes drift { to { transform: translateX(125vw); } }

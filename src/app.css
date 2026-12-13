@@ -101,7 +101,7 @@ a.card.finished { border-color: var(--green); }
 .words { justify-content: center; align-items: flex-end; margin-top: 1rem; }
 .words figure { margin: 0; text-align: center; font-weight: bold; }
 .brand { text-align: center; }
-.couyaya { position: absolute; right: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
+.couyaya { position: absolute; left: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
 .brand h1 { margin: 0.2rem 0; font-size: 2.8rem; }
 .brand p { margin: 0 0 0.8rem; }
 /* Sur téléphone, le logo et la musique ont leur propre bandeau au-dessus du contenu. */
