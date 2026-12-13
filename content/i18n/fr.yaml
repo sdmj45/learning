@@ -380,3 +380,5 @@ strings:
   p.removeChild: "Supprimer ce profil enfant"
   profile.petname: "Nom de mon compagnon"
   pet.rename: "Changer le nom de {pet}"
+  screen.full: "Plein écran"
+  screen.exit: "Quitter le plein écran"
