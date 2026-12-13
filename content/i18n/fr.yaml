@@ -46,6 +46,20 @@ strings:
   cause.concept: Notion à comprendre
   cause.careless: Étourderie de calcul
   cause.reading: Erreur de lecture de l'énoncé
+  mask.title: "Préparer un document"
+  mask.privacy: "La photo reste sur cet appareil. Vous la recadrez, puis vous masquez les noms ; seule l'image retraitée peut être enregistrée."
+  mask.pick: "Choisir une photo"
+  mask.error: "Impossible de lire cette image."
+  mask.crop: "Faites glisser pour encadrer uniquement l'exercice."
+  mask.crop.ok: "Valider le cadrage"
+  mask.brush: "Passez le doigt sur tout ce qui est personnel (prénom, nom, école, classe)."
+  mask.size: "Taille du pinceau"
+  mask.undo: "Annuler"
+  mask.confirm: "J'ai vérifié : rien de personnel n'est visible."
+  mask.export: "Enregistrer l'image masquée"
+  mask.cancel: "Annuler"
+  mask.done: "Image prête (aucune donnée n'a été envoyée)."
+  mask.download: "Télécharger l'image"
   wish.sent: Proposition envoyée ! Un parent doit la valider.
   offline.card: Fiche à faire sans écran
   stars: "{n} étoiles"

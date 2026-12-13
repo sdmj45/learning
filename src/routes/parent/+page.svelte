@@ -12,6 +12,7 @@
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
+  import UploadMask from '$lib/components/UploadMask.svelte';
   import { setCode } from '$lib/session';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
@@ -25,6 +26,11 @@
   let overrides = $state.raw<Override[]>([]);
   let minutes = $state(0);
   let persisted = $state(true);
+  let masked = $state<string>();
+  const keepMasked = (blob: Blob) => {
+    if (masked) URL.revokeObjectURL(masked);
+    masked = URL.createObjectURL(blob);
+  };
 
   onMount(async () => {
     family = await db.family.get('family');
@@ -247,6 +253,12 @@
     </p>
 
   <PlanPanel child={current} save={change} />
+
+  <h2>{t('mask.title')}</h2>
+  <UploadMask onexport={keepMasked} />
+  {#if masked}
+    <p class="card">✅ {t('mask.done')}<br /><img src={masked} alt="" style="max-width:20rem" /><br /><a class="button" href={masked} download="document-masque.png">{t('mask.download')}</a></p>
+  {/if}
 
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
