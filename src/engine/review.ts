@@ -25,3 +25,22 @@ export function nextReview(firsts: Attempt[]): number | null {
   }
   return due;
 }
+
+export interface Due {
+  conceptId: string;
+  nextReviewAt: number | null;
+  score: number;
+  state: string;
+}
+
+/**
+ * File de révision du jour : notions commencées dont l'échéance est passée,
+ * la plus en retard d'abord, à égalité la moins bien maîtrisée. `limit` évite de noyer l'enfant.
+ */
+export function reviewQueue(items: Due[], now: number, limit = 3): string[] {
+  return items
+    .filter((m) => m.state !== 'none' && m.nextReviewAt !== null && m.nextReviewAt <= now)
+    .sort((a, b) => a.nextReviewAt! - b.nextReviewAt! || a.score - b.score)
+    .slice(0, limit)
+    .map((m) => m.conceptId);
+}

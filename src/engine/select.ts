@@ -1,3 +1,4 @@
+import { reviewQueue } from './review';
 import type { Mastery } from './types';
 
 export interface Candidate {
@@ -31,10 +32,13 @@ export function recommend<T extends Candidate>(
   };
   const list = order ? [...activities].sort((a, b) => rank(a.conceptId) - rank(b.conceptId)) : activities;
 
-  const due = list.find((a) => {
-    const m = mastery(a.conceptId);
-    return m.state !== 'none' && m.nextReviewAt !== null && m.nextReviewAt <= now;
-  });
+  // Révision échue : la plus en retard d'abord.
+  const queue = reviewQueue(
+    [...new Set(list.map((a) => a.conceptId))].map((id) => mastery(id)),
+    now,
+    1
+  );
+  const due = list.find((a) => a.conceptId === queue[0]);
   if (due) return { activity: due, reason: 'review' };
 
   const done = (id: string) => ['mastered', 'consolidated'].includes(mastery(id).state);

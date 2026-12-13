@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Grade } from '../../engine/curriculum';
-  import { GRADES, gradeOf } from '../../engine/curriculum';
-  import { confirm, planOf, reject, setMode, toggleConcept, type Plan } from '../../engine/plan';
+  import { GRADES, cycleOf, gradeOf } from '../../engine/curriculum';
+  import { confirm, planOf, reject, setMode, setTier, toggleConcept, toggleSchoolConcept, type Plan, type Tier } from '../../engine/plan';
   import type { Child } from '$lib/db';
   import { concepts } from '$lib/content';
   import { t } from '$lib/i18n';
@@ -45,8 +45,25 @@
   {#if plan.mode === 'custom'}
     <div class="row">
       {#each concepts.concepts as c (c.id)}
-        <label><input type="checkbox" checked={plan.concepts.includes(c.id)} onchange={() => update(toggleConcept(plan, c.id))} /> {t(`concept.${c.id}`)} <span class="small">({c.grade})</span></label>
+        <label><input type="checkbox" checked={plan.concepts.includes(c.id)} onchange={() => update(toggleConcept(plan, c.id))} /> {t(`concept.${c.id}`)} <span class="small">(C{c.grade ? cycleOf(c.grade) : '?'} · {c.grade})</span></label>
       {/each}
     </div>
   {/if}
+</div>
+
+<h2>{t('school.title')}</h2>
+<div class="card">
+  <p class="small">{t('school.hint')}</p>
+  <label>{t('school.tier')}
+    <select value={plan.school?.tier ?? 'sync'} disabled={!plan.school} onchange={(e) => update(setTier(plan, e.currentTarget.value as Tier))}>
+      <option value="preview">{t('school.preview')}</option>
+      <option value="sync">{t('school.sync')}</option>
+      <option value="review">{t('school.review')}</option>
+    </select>
+  </label>
+  <div class="row">
+    {#each concepts.concepts.filter((c) => c.id.match(/^(geo|eveil|calc)\./)) as c (c.id)}
+      <label><input type="checkbox" checked={plan.school?.concepts.includes(c.id) ?? false} onchange={() => update(toggleSchoolConcept(plan, c.id))} /> {t(`concept.${c.id}`)}</label>
+    {/each}
+  </div>
 </div>

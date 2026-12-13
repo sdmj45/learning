@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { errorPatterns } from '../../engine/errors';
+  import { categoryCounts, errorPatterns, mistakeBook } from '../../engine/errors';
   import { computeMastery } from '../../engine/mastery';
   import { childRewards } from '$lib/stars';
   import { dayKey } from '../../engine/time';
@@ -75,6 +75,8 @@
       .map((c) => ({ m: computeMastery(c.id, attempts), manual: overrides.find((o) => o.conceptId === c.id) }))
       .filter((r) => r.m.evidenceCount > 0 || r.manual)
   );
+  const book = $derived(mistakeBook(attempts));
+  const causes = $derived(categoryCounts(book));
   const errors = $derived(errorPatterns(attempts).filter((e) => e.count >= 2));
   const recent = $derived(attempts.slice(-10).reverse());
   const reward = $derived(childRewards(attempts));
@@ -280,6 +282,16 @@
   <ul>
     {#each errors as e (e.conceptId + e.errorType)}
       <li>{t(`concept.${e.conceptId}`)} — {t(`errname.${e.errorType}`)} × {e.count} ({date(e.lastAt)})</li>
+    {/each}
+  </ul>
+
+  <h2>{t('mistakes.title')}</h2>
+  <p class="row">
+    {#each ['concept', 'careless', 'reading'] as const as cat (cat)}<span class="chip">{t(`cause.${cat}`)} : {causes[cat]}</span>{/each}
+  </p>
+  <ul>
+    {#each book.filter((m) => !m.resolved).slice(0, 10) as m (m.instanceId)}
+      <li>{date(m.at)} · {t(`concept.${m.conceptId}`)} — {t(`cause.${m.category}`)}</li>
     {/each}
   </ul>
 

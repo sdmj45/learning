@@ -34,6 +34,18 @@ strings:
   diag.done: Merci ! Le parcours est prêt.
   wish.title: Je voudrais apprendre…
   wish.send: Proposer
+  school.title: Progression à l'école
+  school.hint: Cochez ce que l'école enseigne en ce moment ; les exercices s'alignent dessus.
+  school.tier: Rythme
+  school.preview: Prévoir (un cran en avance)
+  school.sync: Suivre l'école
+  school.review: Revoir (consolider avant)
+  mistakes.title: Cahier d'erreurs
+  mistakes.empty: Aucune erreur à revoir, bravo !
+  mistakes.practise: S'entraîner
+  cause.concept: Notion à comprendre
+  cause.careless: Étourderie de calcul
+  cause.reading: Erreur de lecture de l'énoncé
   wish.sent: Proposition envoyée ! Un parent doit la valider.
   offline.card: Fiche à faire sans écran
   stars: "{n} étoiles"

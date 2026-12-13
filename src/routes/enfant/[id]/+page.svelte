@@ -6,6 +6,7 @@
   import { gradeOf, standardPath } from '../../../engine/curriculum';
   import { activeConcepts, planOf, propose } from '../../../engine/plan';
   import { progress } from '../../../engine/progress';
+  import { schoolOrder } from '../../../engine/school';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
   import LevelMap from '$lib/components/LevelMap.svelte';
@@ -44,10 +45,11 @@
   const active = $derived(activeConcepts(plan, standard));
   const custom = $derived(plan.mode === 'custom' && plan.concepts.length > 0);
   const shown = $derived(path.filter((a) => a.subject === subject && (!custom || active.includes(a.conceptId))));
+  const order = $derived(schoolOrder(active, plan.school, concepts.edges));
   const known = $derived(new Map(baselines.map((b) => [b.conceptId, { known: b.known, at: b.at }])));
   const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts).levels.filter((l) => l.open).map((l) => l.activity.id)));
   const suggestion = $derived(
-    recommend(shown, concepts.edges, (id) => computeMastery(id, attempts, Date.now(), known.get(id)), Date.now(), active)
+    recommend(shown, concepts.edges, (id) => computeMastery(id, attempts, Date.now(), known.get(id)), Date.now(), order)
   );
   const reward = $derived(childRewards(attempts));
   const pet = $derived(petName(child));
@@ -107,6 +109,7 @@
       {/each}
     </div>
     <p><a class="button" href="/fiche">{tr('missions.button')}</a></p>
+    <p><a class="button" href="/enfant/{child.id}/erreurs">📒 {tr('mistakes.title')}</a></p>
     {#if baselines.length === 0}
       <p class="card"><a class="button" href="/enfant/{child.id}/diagnostic">🧭 {tr('diag.start')}</a></p>
     {/if}
