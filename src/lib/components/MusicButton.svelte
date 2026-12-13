@@ -14,5 +14,5 @@
 <button class="music noprint" aria-pressed={on} aria-label={t('music.label')} onclick={() => setMusic((on = !on))}>{on ? '🎵' : '🔇'}</button>
 
 <style>
-  .music { position: fixed; right: 0.5rem; top: 0.5rem; z-index: 25; width: 3.2rem; padding: 0; font-size: 1.4rem; }
+  .music { position: fixed; right: 0.5rem; top: 4.6rem; z-index: 25; width: 3.2rem; padding: 0; font-size: 1.4rem; }
 </style>

@@ -9,6 +9,7 @@
 
 <Scenery />
 <MusicButton />
+<img class="couyaya noprint" src="/couyaya-logo.png" alt="Couyaya" />
 
 <main>
   <UpdateBanner />

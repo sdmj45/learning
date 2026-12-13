@@ -81,8 +81,7 @@
 </script>
 
 <header class="brand">
-  <img src="/couyaya-logo.png" alt="Couyaya" width="180" />
-  <h1>LearnNest</h1>
+  <h1>🐤 Piou-Piou</h1>
   <p class="chip">{t('app.tagline')}</p>
 </header>
 
