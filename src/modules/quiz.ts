@@ -19,6 +19,7 @@ export function quiz(templateId: string, items: QuizItem[]): Template {
       return { item: chosen.id, order: r.shuffle(chosen.options.map((_, i) => i)).join(',') };
     },
     solve: () => ({ choice: '0' }),
+    key: (p) => String(p.item),
     promptKey: (p) => item(p).q ?? `q.${templateId}`,
     choices: (p) =>
       String(p.order)

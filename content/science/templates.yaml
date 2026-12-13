@@ -72,3 +72,28 @@ templates:
       - { id: carnivore, q: sc-chaines.carnivore, options: ["sc-chaines.carnivore.0", "sc-chaines.carnivore.1", "sc-chaines.carnivore.2"] }
       - { id: omnivore, q: sc-chaines.omnivore, options: ["sc-chaines.omnivore.0", "sc-chaines.omnivore.1", "sc-chaines.omnivore.2"] }
       - { id: fleche, q: sc-chaines.fleche, options: ["sc-chaines.fleche.0", "sc-chaines.fleche.1", "sc-chaines.fleche.2"] }
+  - id: sc-cris
+    conceptId: sc.cris
+    hints: 2
+    items:
+      - { id: vache, q: sc-cris.vache, options: ["🐮", "🐶", "🐑"] }
+      - { id: chien, q: sc-cris.chien, options: ["🐶", "🐱", "🐷"] }
+      - { id: chat, q: sc-cris.chat, options: ["🐱", "🐮", "🐔"] }
+      - { id: coq, q: sc-cris.coq, options: ["🐓", "🦆", "🐸"] }
+      - { id: mouton, q: sc-cris.mouton, options: ["🐑", "🐴", "🐶"] }
+      - { id: grenouille, q: sc-cris.grenouille, options: ["🐸", "🐍", "🐱"] }
+      - { id: canard, q: sc-cris.canard, options: ["🦆", "🐔", "🐷"] }
+      - { id: abeille, q: sc-cris.abeille, options: ["🐝", "🐞", "🐟"] }
+  - id: sc-aliments
+    conceptId: sc.aliments
+    hints: 2
+    items:
+      - { id: legume1, q: sc-aliments.legume1, options: ["🥕", "🍎", "🍰"] }
+      - { id: legume2, q: sc-aliments.legume2, options: ["🥦", "🍓", "🍞"] }
+      - { id: fruit1, q: sc-aliments.fruit1, options: ["🍌", "🥔", "🧀"] }
+      - { id: fruit2, q: sc-aliments.fruit2, options: ["🍇", "🥔", "🍕"] }
+      - { id: boisson, q: sc-aliments.boisson, options: ["🥛", "🍪", "🥕"] }
+      - { id: pain, q: sc-aliments.pain, options: ["🥖", "🐟", "🍉"] }
+      - { id: lait, q: sc-aliments.lait, options: ["🧀", "🍅", "🌽"] }
+      - { id: mer, q: sc-aliments.mer, options: ["🐟", "🥚", "🍎"] }
+      - { id: arbre, q: sc-aliments.arbre, options: ["🍎", "🥕", "🍞"] }

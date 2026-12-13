@@ -55,3 +55,13 @@ strings:
   en.s.books.a: Il y a trois livres sur le lit.
   en.s.books.b: Il y a trois livres sous le lit.
   en.s.books.c: Il y a deux livres sur le lit.
+  q.en-fruits: "Écoute le mot anglais et touche le bon fruit."
+  concept.en.fruits: "Les fruits en anglais"
+  act.en-fruits: "Les fruits"
+  hint.en-fruits.1: "Réécoute le mot avec le bouton."
+  hint.en-fruits.2: "Répète le mot, puis cherche l'image."
+  q.en-body: "Écoute le mot anglais et touche la bonne image."
+  concept.en.body: "Le corps en anglais"
+  act.en-body: "Mon corps"
+  hint.en-body.1: "Réécoute le mot avec le bouton."
+  hint.en-body.2: "Montre cette partie sur ton corps en répétant le mot."

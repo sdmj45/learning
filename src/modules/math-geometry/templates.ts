@@ -2,7 +2,7 @@ import type { ErrorType, Unit } from '../../engine/types';
 import type { Rng } from './rng';
 
 export type Params = Record<string, number | string>;
-export type Shape = 'circle' | 'square' | 'triangle' | 'rectangle';
+export type Shape = 'circle' | 'square' | 'triangle' | 'rectangle' | 'star' | 'heart' | 'hexagon';
 export type Figure =
   | { kind: 'grid'; w: number; h: number; cutW: number; cutH: number }
   | { kind: 'triangle'; a: number; b: number; c: number }
@@ -31,9 +31,11 @@ export interface Template {
   choices?(p: Params): Choice[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
+  /** Ce qui fait qu'un enfant perçoit deux exercices comme « le même ». */
+  key?(p: Params): string;
 }
 
-const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'rectangle'];
+const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'hexagon'];
 const COLORS = ['#d1495b', '#2e86ab', '#e9a820', '#4f9d69'];
 const LENGTH: Unit[] = ['cm', 'cm²', 'm', 'm²'];
 const n = (v: number | string) => Number(v);
@@ -60,6 +62,7 @@ const counts = (v: number): Choice[] =>
 
 const countTemplate: Template = {
   sample: (r, min, max) => ({ count: r.int(min, max) }),
+  key: (p) => String(p.count),
   solve: (p) => ({ choice: String(p.count) }),
   apples: (p) => n(p.count),
   choices: (p) => counts(n(p.count))
@@ -187,6 +190,7 @@ export const templates: Record<string, Template> = {
     },
     solve: (p) => ({ choice: String(p.target) }),
     promptKey: (p) => `q.shape-name.${p.target}`,
+    key: (p) => String(p.target),
     choices: (p) => list(p.options).map((s) => ({ id: s, shape: s as Shape, color: COLORS[1] }))
   },
   count: countTemplate,
@@ -197,12 +201,14 @@ export const templates: Record<string, Template> = {
       return { a, b };
     },
     solve: (p) => ({ choice: n(p.a) > n(p.b) ? 'a' : 'b' }),
+    key: (p) => [n(p.a), n(p.b)].sort().join('-'),
     choices: (p) => [
       { id: 'a', apples: n(p.a) },
       { id: 'b', apples: n(p.b) }
     ]
   },
   'odd-shape': {
+    key: (p) => `${p.base}-${p.odd}`,
     sample: (r, count) => {
       const [base, odd] = r.shuffle(SHAPES.filter((s) => s !== 'rectangle'));
       return { base, odd, at: r.int(0, count), size: count + 1, color: r.pick(COLORS) };
@@ -216,6 +222,7 @@ export const templates: Record<string, Template> = {
       }))
   },
   'odd-color': {
+    key: (p) => `${p.base}-${p.odd}`,
     sample: (r, count) => {
       const [base, odd] = r.shuffle(COLORS);
       return { base, odd, at: r.int(0, count), size: count + 1, shape: r.pick(SHAPES) };

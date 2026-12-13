@@ -83,6 +83,7 @@
         {@const picked = suggestion?.activity.id === a.id}
         <a class="card {subject}" class:recommended={picked} href="/enfant/{child.id}/{a.id}">
           {#if picked}<div>👉 {t(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
+          {#if !attempts.some((x) => x.activityId === a.id)}<div class="small">{t('play.new')}</div>{/if}
           <strong>{a.step}. {t(`act.${a.id}`)}</strong>
           <div class="small">{t(`mode.${a.mode}`)} · {t(`diff.${a.difficulty}`)} · {t(`band.${a.band}`)}</div>
         </a>

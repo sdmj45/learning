@@ -35,7 +35,9 @@ export function view(exercise: ExerciseInstance) {
     choices: t.choices?.(p),
     pic: t.pic?.(p),
     foreign: t.foreign?.(p),
-    units: t.units
+    units: t.units,
+    // Par défaut, les paramètres identifient l'exercice.
+    key: `${exercise.templateId}:${t.key?.(p) ?? JSON.stringify(p)}`
   };
 }
 

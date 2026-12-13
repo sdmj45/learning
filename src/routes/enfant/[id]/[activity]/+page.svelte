@@ -10,6 +10,7 @@
   import { activities, concepts, templates } from '$lib/content';
   import { db, todayMs } from '$lib/db';
   import { chime, stage } from '$lib/fun';
+  import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
   import { speak } from '$lib/speech';
   import { rules } from '$lib/content';
@@ -38,7 +39,7 @@
   let limitReached = $state(false);
   let advance: ReturnType<typeof setTimeout> | undefined;
   /** Laisse le temps de voir (et d'entendre) la réussite avant la question suivante. */
-  const ADVANCE_MS = 2000;
+  const ADVANCE_MS = 3500;
 
   const config = $derived(templates.find((c) => c.id === exercise?.templateId));
   const v = $derived(exercise && view(exercise));
@@ -47,8 +48,8 @@
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}?matiere=${activity?.subject ?? ''}`;
-  /** Questions déjà posées pendant cette séance, pour ne pas les répéter. */
-  const asked = new Set<string>();
+  /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
+  let history: string[] = [];
 
   function read() {
     const current = view(exercise!);
@@ -59,13 +60,12 @@
     if (!activity || index >= activity.count) return;
     const id = activity.templates[index % activity.templates.length];
     const template = templates.find((c) => c.id === id)!;
-    let next: ExerciseInstance;
-    let tries = 0;
-    do {
+    const draw = () => {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      next = generate(template, activity.difficulty, seed, template.version);
-    } while (next.params.item && asked.has(String(next.params.item)) && ++tries < 50);
-    if (next.params.item) asked.add(String(next.params.item));
+      return generate(template, activity.difficulty, seed, template.version);
+    };
+    const next = freshest(draw, (e) => view(e).key, history);
+    history.push(view(next).key);
     exercise = next;
     instanceId = crypto.randomUUID();
     shownAt = Date.now();
@@ -93,7 +93,9 @@
       limitReached = used >= limit;
       ready = true;
       if (limitReached) return;
-      stars = rewards(rules, await db.attempts.where({ childId }).toArray()).stars;
+      const past = await db.attempts.where({ childId }).sortBy('at');
+      stars = rewards(rules, past).stars;
+      history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [view(a.exercise).key] : []));
       load();
       addEventListener('pointerdown', touch);
       addEventListener('keydown', touch);

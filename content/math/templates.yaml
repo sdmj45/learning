@@ -16,3 +16,31 @@ templates:
   - { id: more, conceptId: eveil.comparer, range: [1, 6], grow: 0, hints: 2 }
   - { id: odd-shape, conceptId: eveil.trier-formes, range: [3, 4], grow: 0, hints: 2 }
   - { id: odd-color, conceptId: eveil.trier-couleurs, range: [3, 4], grow: 0, hints: 2 }
+  - id: suites
+    conceptId: eveil.suites
+    hints: 2
+    items:
+      - { id: s1, pic: "🔴🔵🔴🔵❓", options: ["🔴", "🔵", "🟢"] }
+      - { id: s2, pic: "🟡🔵🟡🔵🟡❓", options: ["🔵", "🔴", "🟡"] }
+      - { id: s3, pic: "🍎🍌🍎🍌❓", options: ["🍎", "🍌", "🍇"] }
+      - { id: s4, pic: "🐱🐶🐱🐶🐱❓", options: ["🐶", "🐱", "🐰"] }
+      - { id: s5, pic: "⭐⭐🌙⭐⭐❓", options: ["🌙", "⭐", "☀️"] }
+      - { id: s6, pic: "🟢🟡🟡🟢🟡🟡❓", options: ["🟢", "🟡", "🔴"] }
+      - { id: s7, pic: "🚲🚗🚲🚗🚲❓", options: ["🚗", "🚲", "✈️"] }
+      - { id: s8, pic: "🍀🌸🌸🍀🌸🌸🍀🌸❓", options: ["🌸", "🍀", "🍁"] }
+      - { id: s9, pic: "🟦🔺🟦🔺🟦❓", options: ["🔺", "🟦", "⚫"] }
+      - { id: s10, pic: "🍊🍓🍊🍓🍊❓", options: ["🍓", "🍊", "🍐"] }
+  - id: additions
+    conceptId: eveil.addition
+    hints: 2
+    items:
+      - { id: a11, pic: "🍎 + 🍎", options: ["2", "3", "1"] }
+      - { id: a21, pic: "🍌🍌 + 🍌", options: ["3", "4", "2"] }
+      - { id: a13, pic: "🍓 + 🍓🍓🍓", options: ["4", "5", "3"] }
+      - { id: a22, pic: "🐟🐟 + 🐟🐟", options: ["4", "5", "3"] }
+      - { id: a32, pic: "⭐⭐⭐ + ⭐⭐", options: ["5", "6", "4"] }
+      - { id: a41, pic: "🎈🎈🎈🎈 + 🎈", options: ["5", "6", "4"] }
+      - { id: a33, pic: "🌸🌸🌸 + 🌸🌸🌸", options: ["6", "7", "5"] }
+      - { id: a51, pic: "🚗🚗🚗🚗🚗 + 🚗", options: ["6", "7", "5"] }
+      - { id: a43, pic: "🐞🐞🐞🐞 + 🐞🐞🐞", options: ["7", "8", "6"] }
+      - { id: a52, pic: "🍪🍪🍪🍪🍪 + 🍪🍪", options: ["7", "8", "6"] }

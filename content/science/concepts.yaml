@@ -11,5 +11,7 @@ concepts:
   - { id: sc.systeme-solaire, topicId: sc-cm, kind: comprehension }
   - { id: sc.corps, topicId: sc-cm, kind: comprehension }
   - { id: sc.chaines, topicId: sc-cm, kind: skill }
+  - { id: sc.cris, topicId: sc-eveil, kind: skill }
+  - { id: sc.aliments, topicId: sc-eveil, kind: skill }
 edges: []
 curriculumRefs: []

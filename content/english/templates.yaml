@@ -81,3 +81,28 @@ templates:
       - { id: swim, word: "Can you swim?", options: [en.s.swim.a, en.s.swim.b, en.s.swim.c] }
       - { id: rain, word: "It is raining today.", options: [en.s.rain.a, en.s.rain.b, en.s.rain.c] }
       - { id: books, word: "There are three books on the bed.", options: [en.s.books.a, en.s.books.b, en.s.books.c] }
+  - id: en-fruits
+    conceptId: en.fruits
+    hints: 2
+    items:
+      - { id: apple, word: apple, options: ["🍎", "🍌", "🍇"] }
+      - { id: banana, word: banana, options: ["🍌", "🍓", "🍐"] }
+      - { id: strawberry, word: strawberry, options: ["🍓", "🍎", "🍊"] }
+      - { id: grapes, word: grapes, options: ["🍇", "🍒", "🍋"] }
+      - { id: pear, word: pear, options: ["🍐", "🍉", "🍑"] }
+      - { id: lemon, word: lemon, options: ["🍋", "🍍", "🍎"] }
+      - { id: watermelon, word: watermelon, options: ["🍉", "🥝", "🍌"] }
+      - { id: pineapple, word: pineapple, options: ["🍍", "🍐", "🍇"] }
+      - { id: cherry, word: cherry, options: ["🍒", "🍓", "🥕"] }
+  - id: en-body
+    conceptId: en.body
+    hints: 2
+    items:
+      - { id: eye, word: eye, options: ["👁️", "👂", "👃"] }
+      - { id: ear, word: ear, options: ["👂", "👄", "🦶"] }
+      - { id: nose, word: nose, options: ["👃", "✋", "👁️"] }
+      - { id: mouth, word: mouth, options: ["👄", "👂", "👃"] }
+      - { id: hand, word: hand, options: ["✋", "🦶", "🦷"] }
+      - { id: foot, word: foot, options: ["🦶", "✋", "👁️"] }
+      - { id: tooth, word: tooth, options: ["🦷", "👅", "👂"] }
+      - { id: tongue, word: tongue, options: ["👅", "🦷", "👃"] }

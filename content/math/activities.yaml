@@ -13,6 +13,8 @@ objectives:
   - { id: o.compter10, conceptId: eveil.compter-10, band: extension, ageRange: [4, 7], minutes: 5 }
   - { id: o.plus, conceptId: eveil.comparer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.suites, conceptId: eveil.suites, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.additions, conceptId: eveil.addition, band: core, ageRange: [4, 7], minutes: 6 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -29,3 +31,5 @@ activities:
   - { id: e3-plus, step: 3, objectiveId: o.plus, mode: mission, stage: apply, difficulty: 1, templates: [more], count: 5 }
   - { id: e4-trier, step: 4, objectiveId: o.trier, mode: mission, stage: apply, difficulty: 2, templates: [odd-shape, odd-color], count: 6 }
   - { id: e5-compter10, step: 5, objectiveId: o.compter10, mode: challenge, stage: challenge, difficulty: 3, templates: [count-10], count: 5 }
+  - { id: suites, step: 6, objectiveId: o.suites, mode: mission, stage: practise, difficulty: 1, templates: [suites], count: 5 }
+  - { id: additions, step: 7, objectiveId: o.additions, mode: mission, stage: practise, difficulty: 2, templates: [additions], count: 5 }
