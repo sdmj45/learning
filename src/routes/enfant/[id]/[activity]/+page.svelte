@@ -225,7 +225,7 @@
   <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
-      <Mascot level={level(best)} size={180} happy />
+      <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy /></div>
       <p>🎉 {tr('play.done')}</p>
       <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
       <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
@@ -253,7 +253,10 @@
         <Mascot level={level(best)} size={90} happy={feedback === 'correct'} />
       {/key}
     </div>
-    {#if feedback === 'correct'}<Confetti />{/if}
+    {#if feedback === 'correct'}
+      <Confetti />
+      <span class="cheer" aria-hidden="true">{['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]}</span>
+    {/if}
     {#key exercise}
     <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
       {#if solved.has(v.key) && feedback !== 'correct'}<div><span class="badge">✔️ {tr('play.already')}</span></div>{/if}

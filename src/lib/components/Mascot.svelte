@@ -19,15 +19,15 @@
     {@const body = stage >= 3 ? plumage : '#ffd23f'}
     <circle cx="60" cy={stage === 1 ? 62 : 58} r={stage === 1 ? 24 : 34} fill={body} />
     {#if stage >= 2}
-      <ellipse cx="27" cy="66" rx="9" ry="17" fill={body} transform="rotate(30 27 66)" />
-      <ellipse cx="93" cy="66" rx="9" ry="17" fill={body} transform="rotate(-30 93 66)" />
+      <g class="wing left"><ellipse cx="27" cy="66" rx="9" ry="17" fill={body} transform="rotate(30 27 66)" /></g>
+      <g class="wing right"><ellipse cx="93" cy="66" rx="9" ry="17" fill={body} transform="rotate(-30 93 66)" /></g>
     {/if}
     {#if stage >= 3}<ellipse cx="60" cy="72" rx="20" ry="17" fill="#fff4d6" />{/if}
     {#each [49, 71] as x (x)}
       {#if happy}
         <path d="M{x - 6} 54 q6 -8 12 0" fill="none" stroke="#2b2a4c" stroke-width="3.5" stroke-linecap="round" />
       {:else}
-        <circle cx={x} cy="52" r="5.5" fill="#2b2a4c" /><circle cx={x + 2} cy="50" r="1.8" fill="#fff" />
+        <g class="eye"><circle cx={x} cy="52" r="5.5" fill="#2b2a4c" /><circle cx={x + 2} cy="50" r="1.8" fill="#fff" /></g>
       {/if}
     {/each}
     <path d="M52 62 L68 62 L60 73 Z" fill="#ff8a3d" />
@@ -59,6 +59,13 @@
 <style>
   .mascot { animation: float 3s ease-in-out infinite; overflow: visible; }
   .happy { animation: jump 0.6s ease-out 2; }
+  .eye { animation: blink 4s infinite; transform-origin: 60px 52px; }
+  .wing { animation: flap 1.6s ease-in-out infinite; }
+  .wing.left { transform-origin: 32px 56px; }
+  .wing.right { transform-origin: 88px 56px; animation-name: flap-right; }
+  @keyframes blink { 93%, 97% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+  @keyframes flap { 50% { transform: rotate(18deg); } }
+  @keyframes flap-right { 50% { transform: rotate(-18deg); } }
   @keyframes float { 50% { transform: translateY(-5px); } }
   @keyframes jump { 40% { transform: translateY(-18px) scale(1.08); } }
 </style>

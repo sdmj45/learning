@@ -1,22 +1,28 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
+  import { afterNavigate } from '$app/navigation';
   import { t } from '$lib/i18n';
 
   let waiting = $state<ServiceWorker | null>(null);
 
+  let registration: ServiceWorkerRegistration | undefined;
+  const check = () => document.visibilityState === 'visible' && registration?.update().catch(() => {});
+  // Une application installée reste ouverte longtemps : on vérifie à chaque page et toutes les 15 minutes.
+  afterNavigate(() => {
+    check();
+  });
+
   onMount(() => {
     const sw = navigator.serviceWorker;
     if (!sw) return;
-    let registration: ServiceWorkerRegistration | undefined;
     // Le tout premier contrôle n'est pas une mise à jour : pas de rechargement.
     let controlled = !!sw.controller;
     // Quand la nouvelle version prend la main, chaque page ouverte se recharge pour rester cohérente.
     const onChange = () => (controlled ? location.reload() : (controlled = true));
-    const check = () => document.visibilityState === 'visible' && registration?.update().catch(() => {});
 
     sw.addEventListener('controllerchange', onChange);
     document.addEventListener('visibilitychange', check);
+    const timer = setInterval(check, 15 * 60_000);
     sw.ready.then((r) => {
       registration = r;
       if (r.waiting) waiting = r.waiting;
@@ -29,16 +35,20 @@
       check();
     });
     return () => {
+      clearInterval(timer);
       sw.removeEventListener('controllerchange', onChange);
       document.removeEventListener('visibilitychange', check);
     };
   });
 </script>
 
-<!-- Jamais pendant un exercice : on ne propose la mise à jour qu'en dehors des questions. -->
-{#if waiting && !page.params.activity}
-  <p class="notice row noprint" role="status">
-    <span>✨ {t('update.ready')}</span>
-    <button class="primary" onclick={() => waiting?.postMessage('update')}>{t('update.apply')}</button>
+<!-- Disponible sur toutes les pages, exercices compris : les réponses déjà données sont enregistrées. -->
+{#if waiting}
+  <p class="update noprint" role="status">
+    <button class="primary" onclick={() => waiting?.postMessage('update')}>✨ {t('update.ready')} · {t('update.apply')}</button>
   </p>
 {/if}
+
+<style>
+  .update { position: fixed; right: 0.75rem; bottom: 0.75rem; z-index: 20; margin: 0; max-width: calc(100vw - 1.5rem); }
+</style>

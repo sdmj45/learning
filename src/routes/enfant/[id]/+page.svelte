@@ -6,6 +6,7 @@
   import { progress } from '../../../engine/progress';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
+  import LevelMap from '$lib/components/LevelMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import { activities, concepts, subjects } from '$lib/content';
   import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
@@ -35,6 +36,8 @@
   const suggestion = $derived(
     recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
+  /** Le parcours en niveaux couvre toutes les matières adaptées à l'âge. */
+  const forAge = $derived(activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]));
   const reward = $derived(childRewards(attempts));
   const petLevel = $derived(level(reward.best));
   const floor = $derived(levelPoints(petLevel));
@@ -53,8 +56,12 @@
   </p>
 
   {#if !subject}
-    <div class="row card">
-      <Mascot level={petLevel} size={150} />
+    <LevelMap activities={forAge.length ? forAge : activities} {attempts} childId={child.id} {petLevel} />
+    <div class="row card" style="margin-top:1rem">
+      <a class="pet-link" href="/enfant/{child.id}/pip">
+        <Mascot level={petLevel} size={150} />
+        <span class="button">🏠 {tr('pet.visit')}</span>
+      </a>
       <div>
         <p class="score">🏆 {tr('points', { n: reward.points })}</p>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel })} · {title}</h2>
