@@ -12,7 +12,7 @@
   import { chime, stage } from '$lib/fun';
   import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
-  import { speak } from '$lib/speech';
+  import { echo, speak } from '$lib/speech';
   import { rules } from '$lib/content';
   import { rewards } from '../../../../engine/rewards';
   import { generate, parseNumber, validate, view } from '../../../../modules';
@@ -152,11 +152,23 @@
     }
     if (!verdict.correct) wrongs++;
     saving = false;
-    // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
-    if (!verdict.correct && hints < config.hints) hint();
-    else if (young) speak(verdict.correct ? t('play.correct') : t('error.other'), undefined, true);
+    const current = view(exercise);
+    const english = activity.subject === 'english';
+    if (verdict.correct) {
+      // En anglais, on réentend la bonne réponse pour la mémoriser.
+      const chosen = current.choices?.find((c) => c.id === answer)?.label;
+      if (english && chosen) speak(t('play.correct'), echo(current.foreign, t(chosen)), young);
+      else if (young) speak(t('play.correct'), undefined, true);
+    } else if (hints < config.hints) {
+      // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
+      hint();
+    } else if (young || english) {
+      speak(t('error.other'), current.foreign, young);
+    }
     // La page a pu être quittée pendant l'enregistrement.
-    if (verdict.correct && !left) advance = setTimeout(next, ADVANCE_MS);
+    // Un peu plus long en anglais, le temps de réentendre la réponse.
+    const delay = activity.subject === 'english' ? ADVANCE_MS + 1500 : ADVANCE_MS;
+    if (verdict.correct && !left) advance = setTimeout(next, delay);
   }
 
   function next() {
@@ -172,7 +184,8 @@
 
   function hint() {
     hints++;
-    speak(hintText(hints), undefined, young);
+    // L'anglais est rejoué après l'aide, sans dévoiler la réponse.
+    speak(hintText(hints), activity?.subject === 'english' ? view(exercise!).foreign : undefined, young);
   }
 
   /** Toucher une réponse suffit : elle est vérifiée aussitôt. */

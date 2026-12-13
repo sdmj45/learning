@@ -271,3 +271,5 @@ strings:
   q.shape-name.heart: "Touche le cœur."
   q.shape-name.hexagon: "Touche la forme à six côtés."
   play.new: "✨ Nouveau"
+  play.finished: Terminé
+  play.ongoing: "En cours : {n} sur {total}"

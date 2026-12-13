@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { computeMastery } from '../../../engine/mastery';
+  import { progress } from '../../../engine/progress';
   import { rewards } from '../../../engine/rewards';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
@@ -81,9 +82,16 @@
     <div class="grid bounce">
       {#each shown.filter((a) => a.domain === domain).sort((a, b) => a.step - b.step) as a (a.id)}
         {@const picked = suggestion?.activity.id === a.id}
-        <a class="card {subject}" class:recommended={picked} href="/enfant/{child.id}/{a.id}">
+        {@const done = progress(a.id, a.count, attempts)}
+        <a class="card {subject}" class:recommended={picked} class:finished={done.rounds > 0} href="/enfant/{child.id}/{a.id}">
           {#if picked}<div>👉 {t(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
-          {#if !attempts.some((x) => x.activityId === a.id)}<div class="small">{t('play.new')}</div>{/if}
+          {#if done.rounds > 0}
+            <div><span class="badge">✅ {t('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
+          {:else if done.seen > 0}
+            <div class="small">⏳ {t('play.ongoing', { n: done.current, total: a.count })}</div>
+          {:else}
+            <div class="small">{t('play.new')}</div>
+          {/if}
           <strong>{a.step}. {t(`act.${a.id}`)}</strong>
           <div class="small">{t(`mode.${a.mode}`)} · {t(`diff.${a.difficulty}`)} · {t(`band.${a.band}`)}</div>
         </a>

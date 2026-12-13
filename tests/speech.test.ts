@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { pickVoice, rate, spoken } from '../src/lib/speech';
+import { echo, pickVoice, rate, spoken } from '../src/lib/speech';
 
 const voice = (name: string, lang = 'fr-FR', localService = true) => ({ name, lang, localService });
 
@@ -27,4 +27,10 @@ it('lit les unités en toutes lettres', () => {
 
 it('parle plus lentement aux plus jeunes', () => {
   for (const lang of ['fr', 'en'] as const) expect(rate(lang, true)).toBeLessThan(rate(lang, false));
+});
+
+it('fait réentendre la réponse en anglais', () => {
+  expect(echo('He ___ my brother.', 'is')).toBe('He is my brother.');
+  expect(echo('red', '🔴')).toBe('red');
+  expect(echo(undefined, 'apple')).toBe('apple');
 });
