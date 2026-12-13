@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { templates } from '../src/lib/content';
+import { generate, parseNumber, validate, view } from '../src/modules/math-geometry';
+import { templates as impl } from '../src/modules/math-geometry/templates';
+
+describe('générateurs et validateurs', () => {
+  it.each(templates)('$id : exercices valides à tous les niveaux', (config) => {
+    for (let difficulty = 1; difficulty <= 6; difficulty++) {
+      for (let seed = 0; seed < 300; seed++) {
+        const ex = generate(config, difficulty, seed, 'test');
+        expect(generate(config, difficulty, seed, 'test')).toEqual(ex);
+        const solution = impl[config.id].solve(ex.params);
+        const v = view(ex);
+        if ('choice' in solution) {
+          const ids = v.choices!.map((c) => c.id);
+          expect(new Set(ids).size).toBe(ids.length);
+          expect(ids).toContain(solution.choice);
+          expect(validate(ex, solution.choice).correct).toBe(true);
+          expect(validate(ex, ids.find((i) => i !== solution.choice)!).correct).toBe(false);
+        } else {
+          expect(Number.isInteger(solution.value) && solution.value > 0).toBe(true);
+          expect(validate(ex, String(solution.value), solution.unit).correct).toBe(true);
+          for (const [value] of impl[config.id].traps?.(ex.params) ?? []) {
+            if (value !== solution.value) expect(validate(ex, String(value), solution.unit).correct).toBe(false);
+          }
+        }
+      }
+    }
+  });
+
+  it('calcule et classe les erreurs sur un rectangle', () => {
+    const ex = { templateId: 'rect-perimeter', seed: 0, contentVersion: 't', params: { w: 7, h: 3, u: 'cm' } };
+    expect(validate(ex, '20', 'cm')).toEqual({ correct: true, errorType: null });
+    expect(validate(ex, '20', 'cm²').errorType).toBe('unit');
+    expect(validate(ex, '21', 'cm').errorType).toBe('confusion');
+    expect(validate(ex, '10', 'cm').errorType).toBe('incomplete');
+    expect(validate(ex, '19', 'cm').errorType).toBe('calculation');
+    expect(validate(ex, '99', 'cm').errorType).toBe('other');
+  });
+
+  it('compare deux rectangles de même périmètre', () => {
+    const ex = { templateId: 'compare-area', seed: 0, contentVersion: 't', params: { s: 10, a: 5, b: 2 } };
+    expect(validate(ex, 'a').correct).toBe(true);
+  });
+
+  it('lit la virgule décimale et refuse le reste', () => {
+    expect(parseNumber(' 2,5 ')).toBe(2.5);
+    expect(parseNumber('')).toBeNaN();
+    expect(parseNumber('1e3')).toBeNaN();
+  });
+});

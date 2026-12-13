@@ -2,23 +2,26 @@
 
 ## 项目定位与技术栈
 LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语界面的数学几何模块，2 个独立孩子档案）。
-技术栈（已确定方向，代码尚未创建）：TypeScript + SvelteKit（静态输出）+ PWA（离线、IndexedDB 本地优先）；MVP 无后端、无账号、无 AI；以安卓 Chrome 平板为主测试目标。
-架构评审文档见项目线程中的《LearnNest 技术架构评审》。
+技术栈：TypeScript + SvelteKit（静态输出）+ PWA（离线、IndexedDB 本地优先）；MVP 无后端、无账号、无 AI；以安卓 Chrome 平板为主测试目标。
+架构评审见 `docs/architecture.md`。
 
-## 核心目录结构（规划，创建时同步更新）
-- `content/` 课程包（YAML/JSON：概念图谱、目标、活动、题型模板、i18n），Git 版本管理
-- `src/engine/` 纯函数学习内核：选题、判分、错误分类、掌握度、复习调度（无 IO/UI）
-- `src/modules/` 学科模块（首个：math-geometry），含题型生成器与确定性校验器
-- `src/lib/` 平台核心：家庭/孩子档案、attempt 事件存储、奖励、i18n、AI 适配层（默认关闭）
-- `src/routes/` SvelteKit 页面（孩子端、家长面板）
-- `tests/` 单元测试（计算、校验器、掌握度逻辑）
+## 核心目录结构
+- `content/` 课程包 YAML（`math/` 概念图谱、活动、题型模板；`i18n/`；`rewards.yaml`）
+- `src/engine/` 纯函数内核：掌握度、复习、错误统计、奖励、推荐（无 IO/UI）
+- `src/modules/math-geometry/` 题型生成器与确定性校验器
+- `src/lib/` 内容加载与校验、IndexedDB（Dexie）、i18n、语音朗读、组件
+- `src/routes/` 页面：首页/建档、`enfant/`、`parent/`、`fiche/`
+- `tests/` 单元测试
 
-## 常用命令（尚未配置，建立后在此补全）
-- 单测（单文件）：待定
-- 全量测试：待定
-- lint：待定
-- typecheck：待定
-- build：待定
+## 常用命令
+- 单测（单文件）：`npx vitest run tests/math.test.ts`
+- 全量测试：`npm test`
+- 课程包校验：`npm run validate`
+- typecheck：`npm run typecheck`
+- build：`npm run build`；本地预览：`npm run preview`
+- 生成法语音频（macOS）：`npm run audio`（改过 `fr.yaml` 后重跑）
+- 部署（Cloudflare Pages，项目 `learnnest`）：`npm run deploy`（会删除 `static/audio/`，线上用浏览器朗读）
+- lint：未配置
 
 ## 工作规则（省 token）
 - 先用 grep/Glob 定位，只读相关文件；跳过 node_modules、dist、build、锁文件、生成物、数据目录。

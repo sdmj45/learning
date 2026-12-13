@@ -1,0 +1,193 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { errorPatterns } from '../../engine/errors';
+  import { computeMastery } from '../../engine/mastery';
+  import { rewards } from '../../engine/rewards';
+  import { dayKey } from '../../engine/time';
+  import type { Attempt, MasteryState } from '../../engine/types';
+  import { concepts, rules } from '$lib/content';
+  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, todayMs, type Child, type Family, type Override } from '$lib/db';
+  import { t } from '$lib/i18n';
+
+  const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
+  let family = $state.raw<Family>();
+  let unlocked = $state(false);
+  let pin = $state('');
+  let message = $state('');
+  let children = $state.raw<Child[]>([]);
+  let selected = $state('');
+  let attempts = $state.raw<Attempt[]>([]);
+  let overrides = $state.raw<Override[]>([]);
+  let minutes = $state(0);
+  let persisted = $state(true);
+
+  onMount(async () => {
+    family = await db.family.get('family');
+    if (!family) return goto('/');
+    persisted = (await navigator.storage?.persist?.()) ?? false;
+  });
+
+  async function unlock(event: SubmitEvent) {
+    event.preventDefault();
+    if ((await hashPin(pin, family!.pinSalt)) !== family!.pinHash) return void (message = t('p.badpin'));
+    pin = message = '';
+    unlocked = true;
+    await reload();
+  }
+
+  async function reload() {
+    family = await db.family.get('family');
+    children = await db.children.toArray();
+    if (!children.some((c) => c.id === selected)) selected = children[0]?.id ?? '';
+    await show(selected);
+  }
+
+  async function show(id: string) {
+    selected = id;
+    attempts = await childAttempts(id);
+    overrides = await db.overrides.where({ childId: id }).toArray();
+    minutes = Math.round((await todayMs(id)) / 60_000);
+  }
+
+  const rows = $derived(
+    concepts.concepts
+      .map((c) => ({ m: computeMastery(c.id, attempts), manual: overrides.find((o) => o.conceptId === c.id) }))
+      .filter((r) => r.m.evidenceCount > 0 || r.manual)
+  );
+  const errors = $derived(errorPatterns(attempts).filter((e) => e.count >= 2));
+  const recent = $derived(attempts.slice(-10).reverse());
+  const reward = $derived(rewards(rules, attempts));
+  const backupDue = $derived(!!family && attempts.length > 0 && Date.now() - (family.lastBackupAt ?? 0) > 7 * 86_400_000);
+
+  async function override(conceptId: string, state: string) {
+    const id = `${selected}:${conceptId}`;
+    if (!state) await db.overrides.delete(id);
+    else await db.overrides.put({ id, childId: selected, conceptId, state: state as MasteryState, at: Date.now() });
+    await show(selected);
+  }
+
+  async function setLimit(value: number) {
+    if (value >= 5 && value <= 240) await db.family.update('family', { dailyLimitMin: value });
+  }
+
+  async function download() {
+    await db.family.update('family', { lastBackupAt: Date.now() });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([await exportData()], { type: 'application/json' }));
+    a.download = `learnnest-${dayKey(Date.now())}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    family = await db.family.get('family');
+  }
+
+  async function upload(event: Event & { currentTarget: HTMLInputElement }) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (file && confirm(t('p.importConfirm'))) {
+      try {
+        await importData(await file.text());
+        // Le code parent importé peut différer : on le redemande.
+        family = await db.family.get('family');
+        unlocked = false;
+        message = t('p.imported');
+      } catch {
+        message = t('p.importBad');
+      }
+    }
+    input.value = '';
+  }
+
+  async function wipeChild() {
+    if (!confirm(t('p.confirm'))) return;
+    await deleteHistory(selected);
+    await show(selected);
+  }
+
+  async function wipeAll() {
+    if (!confirm(t('p.confirm'))) return;
+    await deleteAll();
+    goto('/');
+  }
+
+  const percent = (v: number | null) => (v === null ? '–' : `${Math.round(v * 100)} %`);
+  const date = (at: number | null) => (at === null ? '–' : new Date(at).toLocaleDateString('fr-FR'));
+</script>
+
+<p><a href="/">← {t('back')}</a></p>
+<h1>{t('p.title')}</h1>
+{#if message}<p class="notice" role="status">{message}</p>{/if}
+
+{#if !unlocked && family}
+  <form onsubmit={unlock} class="row">
+    <label>{t('p.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label>
+    <button class="primary">{t('p.enter')}</button>
+  </form>
+{:else if unlocked && family}
+  {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
+  {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
+
+  <p class="row">
+    {#each children as c (c.id)}
+      <button class:selected={selected === c.id} onclick={() => show(c.id)}>{c.displayName}</button>
+    {/each}
+  </p>
+  <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars}
+    {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
+
+  <h2>{t('p.concepts')}</h2>
+  {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>{t('p.concepts')}</th><th>{t('p.state')}</th><th>Compréh.</th><th>Méthode</th><th>Aisance</th><th>Applic.</th><th>Raisonn.</th><th>{t('p.evidence')}</th><th>{t('p.confidence')}</th><th>{t('p.review')}</th><th>{t('p.override')}</th></tr>
+        </thead>
+        <tbody>
+          {#each rows as { m, manual } (m.conceptId)}
+            <tr>
+              <td>{t(`concept.${m.conceptId}`)}</td>
+              <td>{t(`state.${manual?.state ?? m.state}`)}{manual ? ' ✎' : ''}</td>
+              {#each [m.dims.understanding, m.dims.method, m.dims.fluency, m.dims.application, m.dims.reasoning] as d, i (i)}<td>{percent(d)}</td>{/each}
+              <td>{m.evidenceCount}</td>
+              <td>{t(`conf.${m.confidence}`)}</td>
+              <td>{date(m.nextReviewAt)}</td>
+              <td>
+                <select value={manual?.state ?? ''} onchange={(e) => override(m.conceptId, e.currentTarget.value)}>
+                  <option value="">{t('p.auto')}</option>
+                  {#each STATES as s (s)}<option value={s}>{t(`state.${s}`)}</option>{/each}
+                </select>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  {/if}
+
+  <h2>{t('p.errors')}</h2>
+  {#if errors.length === 0}<p>{t('p.none')}</p>{/if}
+  <ul>
+    {#each errors as e (e.conceptId + e.errorType)}
+      <li>{t(`concept.${e.conceptId}`)} — {t(`errname.${e.errorType}`)} × {e.count} ({date(e.lastAt)})</li>
+    {/each}
+  </ul>
+
+  <h2>{t('p.recent')}</h2>
+  {#if recent.length === 0}<p>{t('p.none')}</p>{/if}
+  <ul>
+    {#each recent as a (a.id)}
+      <li>{date(a.at)} · {t(`act.${a.activityId}`)} · {a.correct ? '✅' : '↻'} {a.inputMethod === 'parent' ? '(parent)' : ''}</li>
+    {/each}
+  </ul>
+
+  <h2>⚙️</h2>
+  <p><label>{t('p.limit')} <input type="number" min="5" max="240" value={family.dailyLimitMin} onchange={(e) => setLimit(e.currentTarget.valueAsNumber)} /></label></p>
+  <p class="row">
+    <button onclick={download}>{t('p.export')}</button>
+    <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
+  </p>
+  <p class="row">
+    <button onclick={wipeChild}>{t('p.deleteChild')}</button>
+    <button onclick={wipeAll}>{t('p.deleteAll')}</button>
+  </p>
+{/if}

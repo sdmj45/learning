@@ -1,0 +1,193 @@
+status: draft
+strings:
+  app.tagline: Apprendre à son rythme
+  who: Qui joue aujourd'hui ?
+  parent.space: Espace parents
+  back: Retour
+  setup.title: Bienvenue ! Préparons votre famille
+  setup.pin: Code parent (4 chiffres)
+  setup.child: Enfant {n}
+  setup.name: Prénom ou surnom
+  setup.year: Année de naissance
+  setup.level: Classe
+  setup.start: Commencer
+  setup.invalid: Choisissez un code à 4 chiffres et remplissez les deux profils.
+  path.geometrie: Le parcours du géomètre
+  path.eveil: Les formes et les nombres
+  path.all: Voir toutes les activités
+  path.recommended: Proposé pour toi
+  path.review: À revoir
+  offline.card: Fiche à faire sans écran
+  stars: "{n} étoiles"
+  mode.training: Entraînement
+  mode.mission: Mission
+  mode.challenge: Défi
+  mode.project: Projet
+  diff.1: Facile
+  diff.2: Moyen
+  diff.3: Avancé
+  diff.4: Expert
+  diff.5: Génie
+  diff.6: Défi Génie
+  band.core: Au programme
+  band.extension: Pour aller plus loin
+  band.advanced: Approfondissement
+  band.competition: Concours
+  play.question: Question {n} sur {total}
+  play.check: Je valide
+  play.hint: Un indice
+  play.next: Suivant
+  play.skip: Passer cette question
+  play.listen: Écouter
+  play.parent: Un parent répond pour moi
+  play.unit: Unité
+  play.correct: Bravo, c'est juste !
+  play.done: Activité terminée. Bien travaillé !
+  play.limit: C'est assez pour aujourd'hui. À demain !
+  error.confusion: Attention, le tour (périmètre) et la surface (aire) sont deux choses différentes.
+  error.incomplete: Il manque une partie. As-tu compté tous les côtés ou toutes les étapes ?
+  error.calculation: Ta méthode semble bonne. Vérifie ton calcul.
+  error.unit: Le nombre est juste, mais regarde bien l'unité.
+  error.reading: Relis la question. Qu'est-ce qu'on te demande de trouver ?
+  error.other: Pas encore. Essaie autrement, tu peux demander un indice.
+  act.a1-tour: Faire le tour
+  act.a2-polygone: Additionner les côtés
+  act.a3-rectangle: Le périmètre du rectangle
+  act.a4-carreaux: Paver avec des carreaux
+  act.a5-aire: L'aire du rectangle
+  act.a6-inverse: Le côté mystère
+  act.a7-composee: La maison à deux pièces
+  act.a8-comparer: Même tour, même surface ?
+  act.e1-formes: Les formes
+  act.e2-compter: Je compte
+  act.e3-plus: Où y en a-t-il le plus ?
+  act.e4-trier: Trouve l'intrus
+  act.e5-compter10: Je compte jusqu'à 10
+  q.grid-perimeter: Chaque petit côté mesure 1 cm. Quel est le périmètre de la figure ?
+  q.polygon-perimeter: Quel est le périmètre de ce triangle ?
+  q.rect-perimeter: Un rectangle mesure {w} {u} de long et {h} {u} de large. Quel est son périmètre ?
+  q.grid-area: Chaque carreau mesure 1 cm². Quelle est l'aire de la figure ?
+  q.rect-area: Un rectangle mesure {w} {u} de long et {h} {u} de large. Quelle est son aire ?
+  q.reverse-perimeter: Un rectangle a un périmètre de {p} cm. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-area: Un rectangle a une aire de {a} cm². Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.composite-area: On a retiré un coin à ce rectangle. Quelle est l'aire de la figure ?
+  q.compare-area: Ces deux rectangles ont le même périmètre. Lequel a la plus grande aire ?
+  q.shape-name.circle: Touche le rond.
+  q.shape-name.square: Touche le carré.
+  q.shape-name.triangle: Touche le triangle.
+  q.shape-name.rectangle: Touche le rectangle.
+  q.count: Combien y a-t-il de pommes ?
+  q.count-10: Combien y a-t-il de pommes ?
+  q.more: Touche le groupe où il y a le plus de pommes.
+  q.odd-shape: Touche la forme qui n'est pas comme les autres.
+  q.odd-color: Touche la couleur qui n'est pas comme les autres.
+  hint.grid-perimeter.1: Le périmètre, c'est la longueur du tour. Suis le bord avec ton doigt.
+  hint.grid-perimeter.2: Compte les petits côtés un par un, sans compter l'intérieur.
+  hint.grid-perimeter.3: Compte le haut, puis la droite, puis le bas, puis la gauche, et additionne.
+  hint.polygon-perimeter.1: Que parcourt une fourmi qui fait tout le tour ?
+  hint.polygon-perimeter.2: Il y a trois côtés. Les as-tu tous ?
+  hint.polygon-perimeter.3: Additionne les trois longueurs, deux d'abord puis la troisième.
+  hint.rect-perimeter.1: Dessine le rectangle. Combien a-t-il de côtés ?
+  hint.rect-perimeter.2: Les côtés opposés ont la même longueur.
+  hint.rect-perimeter.3: Additionne une longueur et une largeur, puis pense qu'il y en a deux de chaque.
+  hint.grid-area.1: L'aire, c'est la place à l'intérieur. On compte les carreaux.
+  hint.grid-area.2: Compte les carreaux d'une rangée.
+  hint.grid-area.3: Combien de rangées ? Chaque rangée a le même nombre de carreaux.
+  hint.rect-area.1: Imagine le rectangle couvert de carreaux de 1 sur 1.
+  hint.rect-area.2: Combien de carreaux dans une rangée ? Combien de rangées ?
+  hint.rect-area.3: Multiplie le nombre de carreaux par rangée par le nombre de rangées.
+  hint.reverse-perimeter.1: Dessine le rectangle et note ce que tu connais.
+  hint.reverse-perimeter.2: La moitié du périmètre, c'est une longueur plus une largeur.
+  hint.reverse-perimeter.3: Prends la moitié du périmètre, puis enlève le côté connu.
+  hint.reverse-area.1: L'aire, c'est des rangées de carreaux.
+  hint.reverse-area.2: Un côté te dit combien de carreaux il y a dans une rangée.
+  hint.reverse-area.3: Combien de fois ce nombre entre-t-il dans l'aire ?
+  hint.composite-area.1: Peux-tu découper la figure en rectangles ?
+  hint.composite-area.2: Ou bien partir du grand rectangle. Qu'est-ce qui a été retiré ?
+  hint.composite-area.3: Calcule l'aire du grand rectangle, puis enlève celle du coin.
+  hint.compare-area.1: Le même tour ne veut pas dire la même surface.
+  hint.compare-area.2: Calcule l'aire de chaque rectangle.
+  hint.compare-area.3: Compare les deux nombres de carreaux.
+  hint.shape-name.1: Compte les coins de chaque forme avec ton doigt.
+  hint.shape-name.2: Le rond n'a pas de coin, le triangle en a trois, le carré a quatre côtés pareils.
+  hint.count.1: Touche chaque pomme une seule fois en comptant.
+  hint.count.2: Le dernier nombre que tu dis, c'est combien il y en a.
+  hint.count-10.1: Compte doucement, une pomme après l'autre.
+  hint.count-10.2: Fais des petits paquets de cinq.
+  hint.more.1: Compte chaque groupe.
+  hint.more.2: Associe les pommes deux par deux. Quel groupe en a encore ?
+  hint.odd-shape.1: Regarde les coins.
+  hint.odd-shape.2: Trois formes sont pareilles. Laquelle change ?
+  hint.odd-color.1: Regarde les couleurs, pas les formes.
+  hint.odd-color.2: Trois sont de la même couleur. Laquelle change ?
+  reward.effort: Grand travailleur
+  reward.persistence: Je n'abandonne pas
+  reward.courage: J'ose le difficile
+  reward.autonomy: Je réfléchis seul
+  reward.regularity: Je reviens souvent
+  concept.geo.contour: Le contour d'une figure
+  concept.geo.unite-longueur: Les unités de longueur
+  concept.geo.perimetre-quadrillage: Périmètre sur quadrillage
+  concept.geo.perimetre-polygone: Périmètre d'un polygone
+  concept.geo.perimetre-rectangle: Périmètre du rectangle
+  concept.geo.surface: La surface
+  concept.geo.unite-aire: Les unités d'aire
+  concept.geo.aire-rectangle: Aire du rectangle
+  concept.geo.probleme-inverse: Problèmes inverses
+  concept.geo.figures-composees: Figures composées
+  concept.geo.perimetre-vs-aire: Périmètre ou aire ?
+  concept.eveil.formes: Reconnaître les formes
+  concept.eveil.compter-5: Compter jusqu'à 5
+  concept.eveil.compter-10: Compter jusqu'à 10
+  concept.eveil.comparer: Comparer des quantités
+  concept.eveil.trier-formes: Trier par forme
+  concept.eveil.trier-couleurs: Trier par couleur
+  card.title: La chasse aux périmètres
+  card.need: "Matériel : une ficelle, une règle, un crayon."
+  card.1: Choisis trois objets rectangulaires (livre, table, coussin).
+  card.2: Devine lequel a le plus grand tour.
+  card.3: Entoure chaque objet avec la ficelle, puis mesure la ficelle.
+  card.4: Vérifie en mesurant les côtés et en calculant.
+  card.5: Explique à un parent pourquoi tu avais deviné juste ou non.
+  card.print: Imprimer
+  p.title: Tableau de bord parents
+  p.pin: Entrez le code parent
+  p.badpin: Code incorrect
+  p.enter: Entrer
+  p.concepts: Notions
+  p.state: État
+  p.evidence: Preuves
+  p.confidence: Confiance
+  p.review: Prochaine révision
+  p.errors: Erreurs répétées
+  p.recent: Activités récentes
+  p.none: Pas encore de données.
+  p.override: Corriger à la main
+  p.auto: Automatique
+  p.limit: Limite par jour (minutes)
+  p.today: "Aujourd'hui : {n} min"
+  p.badges: Badges
+  p.export: Exporter une sauvegarde
+  p.import: Importer une sauvegarde
+  p.importConfirm: Remplacer TOUTES les données de cet appareil par cette sauvegarde ?
+  p.importBad: Fichier de sauvegarde non valide.
+  p.imported: Sauvegarde importée.
+  p.deleteChild: Effacer l'historique de cet enfant
+  p.deleteAll: Tout effacer
+  p.confirm: Cette action est définitive. Continuer ?
+  p.backupDue: Pensez à exporter une sauvegarde (aucune depuis plus de 7 jours).
+  p.persistNo: Le navigateur ne garantit pas la conservation des données. Exportez régulièrement.
+  state.none: Pas commencé
+  state.discovering: Découverte
+  state.practising: En entraînement
+  state.mastered: Maîtrisé
+  state.consolidated: Consolidé
+  conf.low: faible
+  conf.medium: moyenne
+  conf.high: bonne
+  errname.confusion: Confusion périmètre / aire
+  errname.incomplete: Étape oubliée
+  errname.calculation: Calcul
+  errname.unit: Unité
+  errname.reading: Lecture de la question
+  errname.other: Autre

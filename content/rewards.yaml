@@ -1,0 +1,8 @@
+# Les récompenses reconnaissent l'effort et la démarche, jamais la vitesse.
+rules:
+  - { id: effort, trigger: attemptsInDay, threshold: 8, reward: badge, recognizes: effort }
+  - { id: perseverance, trigger: correctAfterError, threshold: 3, reward: badge, recognizes: persistence }
+  - { id: courage, trigger: hardAttempts, threshold: 5, reward: badge, recognizes: courage }
+  - { id: autonomie, trigger: correctWithoutHint, threshold: 10, reward: badge, recognizes: autonomy }
+  - { id: regularite, trigger: activeDays, threshold: 3, reward: badge, recognizes: regularity }
+  - { id: star, trigger: solvedInstance, threshold: 1, reward: star, recognizes: effort }

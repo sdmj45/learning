@@ -1,0 +1,44 @@
+version: 0.1.0
+subject: { id: math, kind: math, defaultLocales: [fr] }
+topics:
+  - { id: geometrie, order: 1 }
+  - { id: perimetre-aire, parentId: geometrie, order: 1 }
+  - { id: eveil, order: 2 }
+  - { id: formes-nombres, parentId: eveil, order: 1 }
+concepts:
+  - { id: geo.contour, topicId: perimetre-aire, kind: comprehension }
+  - { id: geo.unite-longueur, topicId: perimetre-aire, kind: comprehension }
+  - { id: geo.perimetre-quadrillage, topicId: perimetre-aire, kind: method }
+  - { id: geo.perimetre-polygone, topicId: perimetre-aire, kind: method }
+  - { id: geo.perimetre-rectangle, topicId: perimetre-aire, kind: method }
+  - { id: geo.surface, topicId: perimetre-aire, kind: comprehension }
+  - { id: geo.unite-aire, topicId: perimetre-aire, kind: comprehension }
+  - { id: geo.aire-rectangle, topicId: perimetre-aire, kind: method }
+  - { id: geo.probleme-inverse, topicId: perimetre-aire, kind: skill }
+  - { id: geo.figures-composees, topicId: perimetre-aire, kind: skill }
+  - { id: geo.perimetre-vs-aire, topicId: perimetre-aire, kind: comprehension }
+  - { id: eveil.formes, topicId: formes-nombres, kind: comprehension }
+  - { id: eveil.compter-5, topicId: formes-nombres, kind: skill }
+  - { id: eveil.compter-10, topicId: formes-nombres, kind: skill }
+  - { id: eveil.comparer, topicId: formes-nombres, kind: comprehension }
+  - { id: eveil.trier-formes, topicId: formes-nombres, kind: skill }
+  - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill }
+edges:
+  - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
+  - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }
+  - { from: geo.perimetre-quadrillage, to: geo.perimetre-polygone, type: prerequisite }
+  - { from: geo.perimetre-polygone, to: geo.perimetre-rectangle, type: prerequisite }
+  - { from: geo.surface, to: geo.unite-aire, type: prerequisite }
+  - { from: geo.unite-aire, to: geo.aire-rectangle, type: prerequisite }
+  - { from: geo.perimetre-rectangle, to: geo.probleme-inverse, type: prerequisite }
+  - { from: geo.aire-rectangle, to: geo.probleme-inverse, type: prerequisite }
+  - { from: geo.aire-rectangle, to: geo.figures-composees, type: extends }
+  - { from: geo.perimetre-rectangle, to: geo.perimetre-vs-aire, type: related }
+  - { from: geo.aire-rectangle, to: geo.perimetre-vs-aire, type: prerequisite }
+  - { from: eveil.compter-5, to: eveil.compter-10, type: prerequisite }
+  - { from: eveil.compter-5, to: eveil.comparer, type: related }
+  - { from: eveil.formes, to: eveil.trier-formes, type: prerequisite }
+# verified: false = référence à contrôler dans le programme officiel avant de s'y fier.
+curriculumRefs:
+  - { conceptId: geo.perimetre-rectangle, system: fr-eduscol, level: CM2, refText: "Grandeurs et mesures : périmètre du carré et du rectangle", verified: false }
+  - { conceptId: geo.aire-rectangle, system: fr-eduscol, level: CM2, refText: "Grandeurs et mesures : aire du carré et du rectangle", verified: false }

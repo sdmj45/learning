@@ -1,0 +1,10 @@
+node_modules/
+build/
+.svelte-kit/
+coverage/
+.env*
+.dev.vars
+*.log
+.DS_Store
+static/audio/
+.wrangler/

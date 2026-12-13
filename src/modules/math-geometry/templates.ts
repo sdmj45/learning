@@ -1,0 +1,229 @@
+import type { ErrorType, Unit } from '../../engine/types';
+import type { Rng } from './rng';
+
+export type Params = Record<string, number | string>;
+export type Shape = 'circle' | 'square' | 'triangle' | 'rectangle';
+export type Figure =
+  | { kind: 'grid'; w: number; h: number; cutW: number; cutH: number }
+  | { kind: 'triangle'; a: number; b: number; c: number }
+  | { kind: 'rect'; w: number; h: number; labelW: string; labelH: string; cutW?: number; cutH?: number };
+export interface Choice {
+  id: string;
+  shape?: Shape;
+  color?: string;
+  apples?: number;
+  rect?: { w: number; h: number };
+  label?: string;
+}
+export type Solution = { value: number; unit?: Unit } | { choice: string };
+
+export interface Template {
+  sample(r: Rng, min: number, max: number): Params;
+  /** Seule autorité sur la bonne réponse. */
+  solve(p: Params): Solution;
+  /** Réponses fausses caractéristiques, pour classer l'erreur. */
+  traps?(p: Params): [number, ErrorType][];
+  promptKey?(p: Params): string;
+  figure?(p: Params): Figure;
+  apples?(p: Params): number;
+  choices?(p: Params): Choice[];
+  /** Saisie libre d'une unité exigée. */
+  units?: Unit[];
+}
+
+const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'rectangle'];
+const COLORS = ['#d1495b', '#2e86ab', '#e9a820', '#4f9d69'];
+const LENGTH: Unit[] = ['cm', 'cm²', 'm', 'm²'];
+const n = (v: number | string) => Number(v);
+const list = (v: number | string) => String(v).split(',');
+
+const rectParams = (r: Rng, min: number, max: number) => {
+  const h = r.int(min, max - 1);
+  return { w: r.int(h + 1, max), h };
+};
+const rectFigure = (w: number, h: number, u: string): Figure => ({ kind: 'rect', w, h, labelW: `${w} ${u}`, labelH: `${h} ${u}` });
+const rectPerimeter = (w: number, h: number): [number, ErrorType][] => [
+  [w + h, 'incomplete'],
+  [w * h, 'confusion'],
+  [2 * w + h, 'incomplete'],
+  [w + 2 * h, 'incomplete']
+];
+const rectArea = (w: number, h: number): [number, ErrorType][] => [
+  [2 * (w + h), 'confusion'],
+  [w + h, 'confusion']
+];
+/** Choix numériques : la bonne valeur et deux voisines strictement positives. */
+const counts = (v: number): Choice[] =>
+  (v === 1 ? [1, 2, 3] : [v - 1, v, v + 1]).map((x) => ({ id: String(x), label: String(x) }));
+
+const countTemplate: Template = {
+  sample: (r, min, max) => ({ count: r.int(min, max) }),
+  solve: (p) => ({ choice: String(p.count) }),
+  apples: (p) => n(p.count),
+  choices: (p) => counts(n(p.count))
+};
+
+export const templates: Record<string, Template> = {
+  'grid-perimeter': {
+    units: LENGTH,
+    sample: rectParams,
+    solve: (p) => ({ value: 2 * (n(p.w) + n(p.h)), unit: 'cm' }),
+    traps: (p) => rectPerimeter(n(p.w), n(p.h)),
+    figure: (p) => ({ kind: 'grid', w: n(p.w), h: n(p.h), cutW: 0, cutH: 0 })
+  },
+  'polygon-perimeter': {
+    units: LENGTH,
+    sample: (r, min, max) => {
+      const a = r.int(min + 1, max);
+      const b = r.int(min + 1, max);
+      // Inégalité triangulaire stricte.
+      const c = r.int(Math.max(min, Math.abs(a - b) + 1), Math.min(max, a + b - 1));
+      return { a, b, c };
+    },
+    solve: (p) => ({ value: n(p.a) + n(p.b) + n(p.c), unit: 'cm' }),
+    traps: (p) => [
+      [n(p.a) + n(p.b), 'incomplete'],
+      [n(p.a) + n(p.c), 'incomplete'],
+      [n(p.b) + n(p.c), 'incomplete']
+    ],
+    figure: (p) => ({ kind: 'triangle', a: n(p.a), b: n(p.b), c: n(p.c) })
+  },
+  'rect-perimeter': {
+    units: LENGTH,
+    sample: (r, min, max) => ({ ...rectParams(r, min, max), u: r.pick(['cm', 'm']) }),
+    solve: (p) => ({ value: 2 * (n(p.w) + n(p.h)), unit: p.u as Unit }),
+    traps: (p) => rectPerimeter(n(p.w), n(p.h)),
+    figure: (p) => rectFigure(n(p.w), n(p.h), String(p.u))
+  },
+  'grid-area': {
+    units: LENGTH,
+    sample: rectParams,
+    solve: (p) => ({ value: n(p.w) * n(p.h), unit: 'cm²' }),
+    traps: (p) => rectArea(n(p.w), n(p.h)),
+    figure: (p) => ({ kind: 'grid', w: n(p.w), h: n(p.h), cutW: 0, cutH: 0 })
+  },
+  'rect-area': {
+    units: LENGTH,
+    sample: (r, min, max) => ({ ...rectParams(r, min, max), u: r.pick(['cm', 'm']) }),
+    solve: (p) => ({ value: n(p.w) * n(p.h), unit: `${p.u}²` as Unit }),
+    traps: (p) => rectArea(n(p.w), n(p.h)),
+    figure: (p) => rectFigure(n(p.w), n(p.h), String(p.u))
+  },
+  'reverse-perimeter': {
+    units: LENGTH,
+    sample: (r, min, max) => {
+      const w = r.int(min, max);
+      const h = r.int(min, max);
+      return { w, p: 2 * (w + h) };
+    },
+    solve: (p) => ({ value: n(p.p) / 2 - n(p.w), unit: 'cm' }),
+    traps: (p) => [
+      [n(p.p) - n(p.w), 'incomplete'],
+      [n(p.p) - 2 * n(p.w), 'incomplete'],
+      [n(p.p) / 2, 'incomplete'],
+      [n(p.w), 'reading']
+    ],
+    figure: (p) => ({ kind: 'rect', w: 6, h: 4, labelW: '?', labelH: `${p.w} cm` })
+  },
+  'reverse-area': {
+    units: LENGTH,
+    sample: (r, min, max) => {
+      const w = r.int(min, max);
+      return { w, a: w * r.int(min, max) };
+    },
+    solve: (p) => ({ value: n(p.a) / n(p.w), unit: 'cm' }),
+    traps: (p) => [
+      [n(p.a) - n(p.w), 'confusion'],
+      [n(p.a) / 2 - n(p.w), 'confusion'],
+      [n(p.w), 'reading']
+    ],
+    figure: (p) => ({ kind: 'rect', w: 6, h: 4, labelW: '?', labelH: `${p.w} cm` })
+  },
+  'composite-area': {
+    units: LENGTH,
+    sample: (r, min, max) => {
+      const w = r.int(min, max);
+      const h = r.int(min, max);
+      return { w, h, cutW: r.int(1, w - 2), cutH: r.int(1, h - 2) };
+    },
+    solve: (p) => ({ value: n(p.w) * n(p.h) - n(p.cutW) * n(p.cutH), unit: 'cm²' }),
+    traps: (p) => [
+      [n(p.w) * n(p.h), 'incomplete'],
+      [n(p.cutW) * n(p.cutH), 'reading'],
+      [2 * (n(p.w) + n(p.h)), 'confusion']
+    ],
+    figure: (p) => ({
+      kind: 'rect',
+      w: n(p.w),
+      h: n(p.h),
+      cutW: n(p.cutW),
+      cutH: n(p.cutH),
+      labelW: `${p.w} cm`,
+      labelH: `${p.h} cm`
+    })
+  },
+  'compare-area': {
+    sample: (r, min, max) => {
+      // Même demi-périmètre, formes différentes, donc aires différentes.
+      const s = r.int(2 * min + 3, min + max + 2);
+      const widths = Array.from({ length: Math.floor(s / 2) - min + 1 }, (_, i) => min + i);
+      const [a, b] = r.shuffle(widths);
+      return { s, a, b };
+    },
+    solve: (p) => ({ choice: n(p.a) * (n(p.s) - n(p.a)) > n(p.b) * (n(p.s) - n(p.b)) ? 'a' : 'b' }),
+    choices: (p) =>
+      (['a', 'b'] as const).map((id) => {
+        const h = n(p[id]);
+        const w = n(p.s) - h;
+        return { id, rect: { w, h }, label: `${w} cm × ${h} cm` };
+      })
+  },
+  'shape-name': {
+    sample: (r, count) => {
+      const options = r.shuffle(SHAPES).slice(0, count);
+      return { target: r.pick(options), options: options.join(',') };
+    },
+    solve: (p) => ({ choice: String(p.target) }),
+    promptKey: (p) => `q.shape-name.${p.target}`,
+    choices: (p) => list(p.options).map((s) => ({ id: s, shape: s as Shape, color: COLORS[1] }))
+  },
+  count: countTemplate,
+  'count-10': countTemplate,
+  more: {
+    sample: (r, min, max) => {
+      const [a, b] = r.shuffle(Array.from({ length: max - min + 1 }, (_, i) => min + i));
+      return { a, b };
+    },
+    solve: (p) => ({ choice: n(p.a) > n(p.b) ? 'a' : 'b' }),
+    choices: (p) => [
+      { id: 'a', apples: n(p.a) },
+      { id: 'b', apples: n(p.b) }
+    ]
+  },
+  'odd-shape': {
+    sample: (r, count) => {
+      const [base, odd] = r.shuffle(SHAPES.filter((s) => s !== 'rectangle'));
+      return { base, odd, at: r.int(0, count), size: count + 1, color: r.pick(COLORS) };
+    },
+    solve: (p) => ({ choice: String(p.at) }),
+    choices: (p) =>
+      Array.from({ length: n(p.size) }, (_, i) => ({
+        id: String(i),
+        shape: (i === n(p.at) ? p.odd : p.base) as Shape,
+        color: String(p.color)
+      }))
+  },
+  'odd-color': {
+    sample: (r, count) => {
+      const [base, odd] = r.shuffle(COLORS);
+      return { base, odd, at: r.int(0, count), size: count + 1, shape: r.pick(SHAPES) };
+    },
+    solve: (p) => ({ choice: String(p.at) }),
+    choices: (p) =>
+      Array.from({ length: n(p.size) }, (_, i) => ({
+        id: String(i),
+        shape: p.shape as Shape,
+        color: String(i === n(p.at) ? p.odd : p.base)
+      }))
+  }
+};

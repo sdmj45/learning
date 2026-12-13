@@ -1,0 +1,191 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
+  import Figure from '$lib/components/Figure.svelte';
+  import ShapeIcon from '$lib/components/ShapeIcon.svelte';
+  import { activities, concepts, templates } from '$lib/content';
+  import { db, todayMs } from '$lib/db';
+  import { t } from '$lib/i18n';
+  import { speak } from '$lib/speech';
+  import { generate, parseNumber, validate, view } from '../../../../modules/math-geometry';
+
+  const activity = activities.find((a) => a.id === page.params.activity);
+  const childId = page.params.id!;
+  const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
+
+  let ready = $state(false);
+  let index = $state(0);
+  let exercise = $state.raw<ExerciseInstance>();
+  let instanceId = '';
+  let shownAt = 0;
+  let answer = $state('');
+  let unit = $state<Unit>();
+  let hints = $state(0);
+  let wrongs = $state(0);
+  let feedback = $state<'correct' | ErrorType | null>(null);
+  let byParent = $state(false);
+  let saving = $state(false);
+  let limitReached = $state(false);
+
+  const config = $derived(templates.find((c) => c.id === exercise?.templateId));
+  const v = $derived(exercise && view(exercise));
+  const prompt = $derived(v ? t(v.promptKey, v.params) : '');
+  const done = $derived(!!activity && index >= activity.count);
+  const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
+  const young = activity?.domain === 'eveil';
+
+  function load() {
+    if (!activity || index >= activity.count) return;
+    const id = activity.templates[index % activity.templates.length];
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    exercise = generate(templates.find((c) => c.id === id)!, activity.difficulty, seed, concepts.version);
+    instanceId = crypto.randomUUID();
+    shownAt = Date.now();
+    answer = '';
+    unit = undefined;
+    hints = 0;
+    wrongs = 0;
+    feedback = null;
+    if (young) speak(t(view(exercise).promptKey, exercise.params));
+  }
+
+  onMount(() => {
+    let timer: ReturnType<typeof setInterval>;
+    let gone = false;
+    let lastActive = Date.now();
+    const touch = () => (lastActive = Date.now());
+    (async () => {
+      const [child, family, used] = await Promise.all([db.children.get(childId), db.family.get('family'), todayMs(childId)]);
+      if (gone) return;
+      if (!activity || !child || !family) return goto('/');
+      const limit = family.dailyLimitMin * 60_000;
+      limitReached = used >= limit;
+      ready = true;
+      if (limitReached) return;
+      load();
+      addEventListener('pointerdown', touch);
+      addEventListener('keydown', touch);
+      // Seul le temps actif compte : écran visible et interaction récente.
+      timer = setInterval(() => {
+        if (document.visibilityState !== 'visible' || Date.now() - lastActive > 120_000 || done) return;
+        session.durationMs += 5000;
+        db.sessions.put({ ...session });
+        // La limite s'applique entre deux questions, sans interrompre celle en cours.
+        if (used + session.durationMs >= limit) limitReached = true;
+      }, 5000);
+    })();
+    return () => {
+      gone = true;
+      clearInterval(timer);
+      removeEventListener('pointerdown', touch);
+      removeEventListener('keydown', touch);
+      globalThis.speechSynthesis?.cancel();
+    };
+  });
+
+  async function check() {
+    if (!exercise || !activity || !config || saving || !canCheck) return;
+    saving = true;
+    const verdict = validate(exercise, answer, unit);
+    await db.attempts.add({
+      id: crypto.randomUUID(),
+      childId,
+      conceptId: config.conceptId,
+      activityId: activity.id,
+      instanceId,
+      exercise,
+      mode: activity.mode,
+      stage: activity.stage,
+      difficulty: activity.difficulty,
+      answer,
+      unit,
+      inputMethod: byParent ? 'parent' : 'tap',
+      correct: verdict.correct,
+      hintsUsed: hints,
+      timeMs: Date.now() - shownAt,
+      errorType: verdict.errorType,
+      explanationScore: null,
+      at: Date.now()
+    });
+    feedback = verdict.correct ? 'correct' : verdict.errorType;
+    if (!verdict.correct) wrongs++;
+    if (young) speak(verdict.correct ? t('play.correct') : t('error.other'));
+    saving = false;
+  }
+
+  function next() {
+    index++;
+    if (!limitReached) load();
+  }
+
+  function hint() {
+    hints++;
+    if (young) speak(t(`hint.${exercise!.templateId}.${hints}`));
+  }
+
+  function choose(id: string) {
+    if (feedback === 'correct') return;
+    answer = id;
+    feedback = null;
+  }
+</script>
+
+<p><a href="/enfant/{childId}">← {t('back')}</a></p>
+
+{#if ready && activity}
+  <h1>{t(`act.${activity.id}`)}</h1>
+  {#if done}
+    <p class="card">🎉 {t('play.done')}</p>
+    <a class="button primary" href="/enfant/{childId}">{t('play.next')}</a>
+  {:else if limitReached && (!exercise || feedback === null)}
+    <p class="notice">🌙 {t('play.limit')}</p>
+  {:else if exercise && v}
+    <p class="small">{t('play.question', { n: index + 1, total: activity.count })} · {t(`diff.${activity.difficulty}`)}</p>
+    <div class="card">
+      <p><strong>{prompt}</strong></p>
+      <button onclick={() => speak(prompt)}>🔊 {t('play.listen')}</button>
+      {#if v.figure}<div><Figure figure={v.figure} /></div>{/if}
+      {#if v.apples}<p style="font-size:3rem">{'🍎'.repeat(v.apples)}</p>{/if}
+
+      {#if v.choices}
+        <div class="row">
+          {#each v.choices as c (c.id)}
+            <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ?? c.shape ?? c.id}>
+              {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
+              {:else if c.apples}<span style="font-size:2rem; max-width:9rem">{'🍎'.repeat(c.apples)}</span>
+              {:else if c.rect}<span>
+                  <svg width={c.rect.w * 14} height={c.rect.h * 14} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
+                  <br />{c.label}
+                </span>
+              {:else}<span style="font-size:2rem">{c.label}</span>{/if}
+            </button>
+          {/each}
+        </div>
+      {:else}
+        <p class="row">
+          <input inputmode="decimal" bind:value={answer} oninput={() => (feedback = null)} disabled={feedback === 'correct'} size="6" aria-label="Réponse" />
+          <span>{t('play.unit')}</span>
+          {#each v.units! as u (u)}
+            <button class:selected={unit === u} disabled={feedback === 'correct'} onclick={() => ((unit = u), (feedback = null))}>{u}</button>
+          {/each}
+        </p>
+      {/if}
+    </div>
+
+    {#each { length: hints } as _, i (i)}<p class="notice">💡 {t(`hint.${exercise.templateId}.${i + 1}`)}</p>{/each}
+    <p role="status">{#if feedback}<strong>{feedback === 'correct' ? `✅ ${t('play.correct')}` : t(`error.${feedback}`)}</strong>{/if}</p>
+
+    <p class="row">
+      {#if feedback === 'correct'}
+        <button class="primary" onclick={next}>{t('play.next')} →</button>
+      {:else}
+        <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{t('play.check')}</button>
+        <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}>💡 {t('play.hint')}</button>
+        {#if wrongs >= 3}<button onclick={next}>{t('play.skip')}</button>{/if}
+      {/if}
+    </p>
+    {#if young}<label class="small"><input type="checkbox" bind:checked={byParent} style="min-height:auto" /> {t('play.parent')}</label>{/if}
+  {/if}
+{/if}

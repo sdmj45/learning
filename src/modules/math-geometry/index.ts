@@ -1,0 +1,53 @@
+import type { ErrorType, ExerciseInstance, Unit } from '../../engine/types';
+import { rng } from './rng';
+import { templates } from './templates';
+
+export interface TemplateConfig {
+  id: string;
+  conceptId: string;
+  range: [number, number];
+  grow: number;
+  hints: number;
+}
+
+export function generate(config: TemplateConfig, difficulty: number, seed: number, contentVersion: string): ExerciseInstance {
+  const [min, max] = config.range;
+  const params = templates[config.id].sample(rng(seed), min, max + config.grow * (difficulty - 1));
+  return { templateId: config.id, seed, params, contentVersion };
+}
+
+export function view(exercise: ExerciseInstance) {
+  const t = templates[exercise.templateId];
+  const p = exercise.params;
+  return {
+    promptKey: t.promptKey?.(p) ?? `q.${exercise.templateId}`,
+    params: p,
+    figure: t.figure?.(p),
+    apples: t.apples?.(p),
+    choices: t.choices?.(p),
+    units: t.units
+  };
+}
+
+export type Verdict = { correct: true; errorType: null } | { correct: false; errorType: ErrorType };
+
+/** Accepte « 12 », « 12,5 » ou « 12.5 » ; toute autre saisie vaut NaN. */
+export function parseNumber(text: string): number {
+  const s = text.trim().replace(',', '.');
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+
+export function validate(exercise: ExerciseInstance, answer: string, unit?: Unit): Verdict {
+  const t = templates[exercise.templateId];
+  const solution = t.solve(exercise.params);
+  const wrong = (errorType: ErrorType): Verdict => ({ correct: false, errorType });
+  if ('choice' in solution) return answer === solution.choice ? { correct: true, errorType: null } : wrong('other');
+
+  const value = parseNumber(answer);
+  if (Number.isNaN(value)) return wrong('other');
+  const same = (x: number) => Math.abs(x - value) < 1e-9;
+  if (same(solution.value)) return unit === solution.unit ? { correct: true, errorType: null } : wrong('unit');
+  const trap = t.traps?.(exercise.params).find(([x]) => same(x));
+  if (trap) return wrong(trap[1]);
+  return wrong(Math.abs(value - solution.value) <= 2 ? 'calculation' : 'other');
+}

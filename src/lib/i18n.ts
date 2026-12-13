@@ -1,0 +1,20 @@
+import en from '../../content/i18n/en.yaml';
+import fr from '../../content/i18n/fr.yaml';
+import zh from '../../content/i18n/zh.yaml';
+import { localeSchema } from './content/schema';
+
+export const locales = {
+  fr: localeSchema.parse(fr).strings,
+  en: localeSchema.parse(en).strings,
+  zh: localeSchema.parse(zh).strings
+};
+export type Locale = keyof typeof locales;
+
+export function format(text: string, vars: Record<string, string | number> = {}): string {
+  return text.replace(/\{(\w+)\}/g, (all, name) => String(vars[name] ?? all));
+}
+
+/** Le français sert de repli pour les langues encore incomplètes. */
+export function t(key: string, vars?: Record<string, string | number>, locale: Locale = 'fr'): string {
+  return format(locales[locale][key] ?? locales.fr[key] ?? key, vars);
+}

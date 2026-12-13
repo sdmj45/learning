@@ -1,0 +1,59 @@
+import { z } from 'zod';
+
+const id = z.string().min(1);
+const difficulty = z.number().int().min(1).max(6);
+
+export const conceptsSchema = z.strictObject({
+  version: z.string(),
+  subject: z.strictObject({ id, kind: z.string(), defaultLocales: z.array(z.string()) }),
+  topics: z.array(z.strictObject({ id, parentId: id.optional(), order: z.number() })),
+  concepts: z.array(z.strictObject({ id, topicId: id, kind: z.enum(['comprehension', 'method', 'skill']) })),
+  edges: z.array(z.strictObject({ from: id, to: id, type: z.enum(['prerequisite', 'related', 'extends']) })),
+  curriculumRefs: z.array(
+    z.strictObject({ conceptId: id, system: z.string(), level: z.string(), refText: z.string(), verified: z.boolean() })
+  )
+});
+
+export const templatesSchema = z.strictObject({
+  templates: z.array(
+    z.strictObject({ id, conceptId: id, range: z.tuple([z.number(), z.number()]), grow: z.number(), hints: z.number().int().min(1) })
+  )
+});
+
+export const activitiesSchema = z.strictObject({
+  objectives: z.array(
+    z.strictObject({
+      id,
+      conceptId: id,
+      band: z.enum(['core', 'extension', 'advanced', 'competition']),
+      ageRange: z.tuple([z.number(), z.number()]),
+      minutes: z.number()
+    })
+  ),
+  activities: z.array(
+    z.strictObject({
+      id,
+      step: z.number().int(),
+      objectiveId: id,
+      mode: z.enum(['training', 'mission', 'challenge', 'project']),
+      stage: z.enum(['discover', 'practise', 'apply', 'reverse', 'challenge']),
+      difficulty,
+      templates: z.array(id).min(1),
+      count: z.number().int().min(1)
+    })
+  )
+});
+
+export const rewardsSchema = z.strictObject({
+  rules: z.array(
+    z.strictObject({
+      id,
+      trigger: z.enum(['attemptsInDay', 'correctAfterError', 'hardAttempts', 'correctWithoutHint', 'activeDays', 'solvedInstance']),
+      threshold: z.number().int().min(1),
+      reward: z.enum(['star', 'badge']),
+      recognizes: z.string()
+    })
+  )
+});
+
+export const localeSchema = z.strictObject({ status: z.enum(['draft', 'reviewed']), strings: z.record(z.string(), z.string()) });

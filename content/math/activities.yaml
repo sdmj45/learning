@@ -1,0 +1,31 @@
+# band : core | extension | advanced | competition. stage : discover | practise | apply | reverse | challenge
+objectives:
+  - { id: o.tour, conceptId: geo.perimetre-quadrillage, band: core, ageRange: [8, 12], minutes: 8 }
+  - { id: o.polygone, conceptId: geo.perimetre-polygone, band: core, ageRange: [8, 12], minutes: 8 }
+  - { id: o.rectangle, conceptId: geo.perimetre-rectangle, band: core, ageRange: [8, 12], minutes: 10 }
+  - { id: o.carreaux, conceptId: geo.unite-aire, band: core, ageRange: [8, 12], minutes: 8 }
+  - { id: o.aire, conceptId: geo.aire-rectangle, band: core, ageRange: [8, 12], minutes: 10 }
+  - { id: o.inverse, conceptId: geo.probleme-inverse, band: extension, ageRange: [9, 12], minutes: 10 }
+  - { id: o.composee, conceptId: geo.figures-composees, band: extension, ageRange: [9, 12], minutes: 10 }
+  - { id: o.comparer, conceptId: geo.perimetre-vs-aire, band: advanced, ageRange: [9, 12], minutes: 10 }
+  - { id: o.formes, conceptId: eveil.formes, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.compter, conceptId: eveil.compter-5, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.compter10, conceptId: eveil.compter-10, band: extension, ageRange: [4, 7], minutes: 5 }
+  - { id: o.plus, conceptId: eveil.comparer, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
+activities:
+  # Parcours périmètre et aire en 8 étapes
+  - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
+  - { id: a2-polygone, step: 2, objectiveId: o.polygone, mode: training, stage: practise, difficulty: 2, templates: [polygon-perimeter], count: 6 }
+  - { id: a3-rectangle, step: 3, objectiveId: o.rectangle, mode: training, stage: practise, difficulty: 2, templates: [rect-perimeter], count: 6 }
+  - { id: a4-carreaux, step: 4, objectiveId: o.carreaux, mode: mission, stage: discover, difficulty: 1, templates: [grid-area], count: 5 }
+  - { id: a5-aire, step: 5, objectiveId: o.aire, mode: training, stage: practise, difficulty: 2, templates: [rect-area], count: 6 }
+  - { id: a6-inverse, step: 6, objectiveId: o.inverse, mode: challenge, stage: reverse, difficulty: 3, templates: [reverse-perimeter, reverse-area], count: 6 }
+  - { id: a7-composee, step: 7, objectiveId: o.composee, mode: mission, stage: apply, difficulty: 4, templates: [composite-area], count: 4 }
+  - { id: a8-comparer, step: 8, objectiveId: o.comparer, mode: challenge, stage: challenge, difficulty: 5, templates: [compare-area], count: 5 }
+  # Éveil (avec un parent)
+  - { id: e1-formes, step: 1, objectiveId: o.formes, mode: training, stage: discover, difficulty: 1, templates: [shape-name], count: 5 }
+  - { id: e2-compter, step: 2, objectiveId: o.compter, mode: training, stage: practise, difficulty: 1, templates: [count], count: 5 }
+  - { id: e3-plus, step: 3, objectiveId: o.plus, mode: mission, stage: apply, difficulty: 1, templates: [more], count: 5 }
+  - { id: e4-trier, step: 4, objectiveId: o.trier, mode: mission, stage: apply, difficulty: 2, templates: [odd-shape, odd-color], count: 6 }
+  - { id: e5-compter10, step: 5, objectiveId: o.compter10, mode: challenge, stage: challenge, difficulty: 3, templates: [count-10], count: 5 }
