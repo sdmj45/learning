@@ -25,6 +25,7 @@ concepts:
   - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill }
   - { id: eveil.suites, topicId: formes-nombres, kind: skill }
   - { id: eveil.addition, topicId: formes-nombres, kind: skill }
+  - { id: eveil.addition-10, topicId: formes-nombres, kind: skill }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

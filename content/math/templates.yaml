@@ -64,3 +64,5 @@ templates:
       - { id: a54x, pic: "🐌🐌🐌🐌🐌 + 🐌🐌🐌🐌", options: ["9", "10", "8"] }
       - { id: a55x, pic: "🖐️🖐️🖐️🖐️🖐️ + 🖐️🖐️🖐️🖐️🖐️", options: ["10", "11", "9"] }
       - { id: a62x, pic: "🍒🍒🍒🍒🍒🍒 + 🍒🍒", options: ["8", "9", "7"] }
+  - { id: add-pictures, conceptId: eveil.addition-10, range: [2, 10], grow: 0, hints: 2 }
+  - { id: add-numbers, conceptId: eveil.addition-10, range: [2, 10], grow: 0, hints: 2 }

@@ -68,7 +68,24 @@ const countTemplate: Template = {
   choices: (p) => counts(n(p.count))
 };
 
+const FRUITS = ['🍎', '🍓', '🍌', '🐟', '⭐', '🎈'];
+
+/** Addition dont la somme reste dans les bornes du modèle. */
+const addition = (pictures: boolean): Template => ({
+  sample: (r, min, max) => {
+    const sum = r.int(min, max);
+    const a = r.int(1, sum - 1);
+    return { a, b: sum - a, fruit: r.pick(FRUITS) };
+  },
+  solve: (p) => ({ choice: String(n(p.a) + n(p.b)) }),
+  key: (p) => `${p.a}+${p.b}`,
+  pic: pictures ? (p) => `${String(p.fruit).repeat(n(p.a))} + ${String(p.fruit).repeat(n(p.b))}` : (p) => `${p.a} + ${p.b}`,
+  choices: (p) => counts(n(p.a) + n(p.b))
+});
+
 export const templates: Record<string, Template> = {
+  'add-pictures': addition(true),
+  'add-numbers': addition(false),
   'grid-perimeter': {
     units: LENGTH,
     sample: rectParams,

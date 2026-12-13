@@ -28,6 +28,17 @@ describe('générateurs et validateurs', () => {
     }
   });
 
+  it('les additions des plus jeunes ne dépassent jamais 10', () => {
+    for (const config of templates.filter((t) => t.id.startsWith('add-'))) {
+      for (let seed = 0; seed < 500; seed++) {
+        const { a, b } = generate(config, 3, seed, 't').params as { a: number; b: number };
+        expect(a).toBeGreaterThan(0);
+        expect(b).toBeGreaterThan(0);
+        expect(a + b).toBeLessThanOrEqual(10);
+      }
+    }
+  });
+
   it('calcule et classe les erreurs sur un rectangle', () => {
     const ex = { templateId: 'rect-perimeter', seed: 0, contentVersion: 't', params: { w: 7, h: 3, u: 'cm' } };
     expect(validate(ex, '20', 'cm')).toEqual({ correct: true, errorType: null });
