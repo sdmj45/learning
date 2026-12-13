@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
+  import DragMatch from '$lib/components/DragMatch.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
   import Figure from '$lib/components/Figure.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
@@ -302,7 +303,9 @@
       {#if v.figure}<div class="figure"><Figure figure={v.figure} /></div>{/if}
       {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span>🍎</span>{/each}</p>{/if}
 
-      {#if v.choices}
+      {#if v.choices && v.interaction === 'drag' && v.target}
+        <DragMatch target={v.target} choices={v.choices} onpick={choose} disabled={saving || feedback === 'correct'} />
+      {:else if v.choices}
         <div class="row bounce">
           {#each v.choices as c (c.id)}
             <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? tr(c.label) : (c.shape ?? c.id)}>

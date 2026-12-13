@@ -119,3 +119,8 @@ main:has(.update) .actions { bottom: 7.5rem; }
   .timer .small, .timer .word { display: none; }
   h1 { font-size: 2rem; }
 }
+
+/* Mode tout-petits : cibles tactiles larges, texte plus gros. */
+.toddler button, .toddler .button { min-height: 4.5rem; font-size: 1.5rem; padding: 0.6rem 1.8rem; }
+.toddler .card strong { font-size: 1.6rem; }
+.toddler .small { display: none; }

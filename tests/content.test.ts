@@ -4,7 +4,10 @@ import { checkPack, findCycle } from '../src/lib/content/check';
 import { locales } from '../src/lib/i18n';
 import { journey } from '../src/engine/journey';
 import { generate, validate, view } from '../src/modules';
-import { templates as implemented } from '../src/modules/math-geometry/templates';
+import { templates as geometry } from '../src/modules/math-geometry/templates';
+import { templates as toddler } from '../src/modules/toddler';
+
+const implemented = { ...geometry, ...toddler };
 
 describe('questions à choix', () => {
   it.each(templates.filter((t) => t.items))('$id : chaque tirage a exactement une bonne réponse', (config) => {

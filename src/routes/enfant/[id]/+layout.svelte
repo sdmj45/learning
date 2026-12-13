@@ -10,6 +10,7 @@
   import { bell } from '$lib/fun';
   import { speak } from '$lib/speech';
   import { petName } from '$lib/pet';
+  import { ageMode } from '../../../engine/ageMode';
 
   let { children } = $props();
   /** Chaque enfant n'ouvre que son propre profil, après avoir tapé son code. */
@@ -98,7 +99,10 @@
   {#if alert}
     <button class="warn noprint pop" onclick={() => (alert = undefined)} aria-live="assertive"><span aria-hidden="true">⏰</span> {alert}</button>
   {/if}
-  {#key page.url.pathname}
-    {@render children()}
-  {/key}
+  <!-- Mode tout-petits (selon l'année de naissance) : grands boutons, peu de texte, consigne lue à voix haute. -->
+  <div class:toddler={ageMode(child?.birthYear ?? 0) === 'toddler' && !!child}>
+    {#key page.url.pathname}
+      {@render children()}
+    {/key}
+  </div>
 {/if}
