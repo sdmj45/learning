@@ -11,6 +11,7 @@
   import NameTag from '$lib/components/NameTag.svelte';
   import { concepts, subjects } from '$lib/content';
   import { childJourney, forAge } from '$lib/levels';
+  import { logout } from '$lib/session';
   import { petName, petTitle } from '$lib/pet';
   import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
   import { childRewards } from '$lib/stars';
@@ -49,7 +50,11 @@
 
 <!-- Tout l'en-tête tient sur une ligne : la carte doit rester visible. -->
 <div class="row top">
-  <p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
+  {#if subject && child}
+    <p><a href="/enfant/{child.id}">← {tr('back')}</a></p>
+  {:else}
+    <button class="small-button" onclick={() => (logout(), goto('/'))}>🚪 {tr('login.switch')}</button>
+  {/if}
   {#if child}
     <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.1} /></a></h1>
     <span class="chip">⭐ {reward.stars}</span>

@@ -20,6 +20,8 @@ export interface Child {
   englishImmersion?: boolean;
   /** Choisit la mascotte : Pip pour un garçon, Pia pour une fille. */
   gender?: 'boy' | 'girl';
+  /** Code choisi par l'enfant pour ouvrir son profil ; un parent peut le relire. */
+  code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
   breakMin?: number;

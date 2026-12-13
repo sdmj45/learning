@@ -10,6 +10,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
+  import { setCode } from '$lib/session';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
   let family = $state.raw<Family>();
@@ -69,6 +70,12 @@
   }
 
   const current = $derived(children.find((c) => c.id === selected));
+
+  async function changeCode(input: HTMLInputElement) {
+    message = (await setCode(selected, input.value)) ? t('profile.saved') : t('login.taken');
+    children = await db.children.toArray();
+    input.value = children.find((c) => c.id === selected)?.code ?? '';
+  }
 
   async function change(values: Partial<Child>) {
     await db.children.update(selected, values);
@@ -150,6 +157,7 @@
 
   {#if current}
     <p class="row card">
+      <label>{t('p.code')} <input inputmode="numeric" maxlength="4" size="5" value={current.code ?? ''} placeholder="—" onchange={(e) => changeCode(e.currentTarget)} /></label>
       <label>{t('setup.gender')}
         <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
           <option value="boy">{t('setup.boy')}</option>

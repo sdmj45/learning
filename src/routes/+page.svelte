@@ -1,20 +1,21 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import Mascot from '$lib/components/Mascot.svelte';
+  import { goto } from '$app/navigation';
   import InstallButton from '$lib/components/InstallButton.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
-  import NameTag from '$lib/components/NameTag.svelte';
-  import { childAttempts, createFamily, db, type Child } from '$lib/db';
-  import { level } from '$lib/fun';
-  import { childRewards } from '$lib/stars';
+  import { createFamily, db, hashPin, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
-  import { petName } from '$lib/pet';
+  import { currentChild, login, setCode } from '$lib/session';
 
+  /** « login » : saisir son code ; « create » : en choisir un ; « forgot » : un parent le retrouve. */
+  let mode = $state<'login' | 'create' | 'forgot'>('login');
   let loaded = $state(false);
-  let stars = $state<Record<string, number>>({});
-  let score = $state<Record<string, number>>({});
-  let best = $state<Record<string, number>>({});
-  let children = $state<Child[]>([]);
+  let children = $state.raw<Child[]>([]);
+  let code = $state('');
+  let message = $state('');
+  let chosen = $state.raw<Child>();
+  let first = $state('');
+  let parentOk = $state(false);
   let pin = $state('');
   let problem = $state(false);
   const year = new Date().getFullYear();
@@ -22,16 +23,50 @@
     { displayName: '', birthYear: year - 10, schoolLevel: 'CM2', gender: 'boy' },
     { displayName: '', birthYear: year - 5, schoolLevel: 'GS', gender: 'girl' }
   ]);
+  const withoutCode = $derived(children.filter((c) => !c.code));
 
   onMount(async () => {
     children = await db.children.toArray();
-    for (const c of children) {
-      const reward = childRewards(await childAttempts(c.id));
-      stars[c.id] = reward.stars;
-      score[c.id] = reward.points;
-      best[c.id] = reward.best;
-    }
+    const id = currentChild();
+    if (id && children.some((c) => c.id === id)) return goto(`/enfant/${id}`, { replaceState: true });
     loaded = true;
+  });
+
+  function go(next: typeof mode) {
+    mode = next;
+    code = first = message = '';
+    chosen = undefined;
+    parentOk = false;
+  }
+
+  function enter(id: string) {
+    login(id);
+    goto(`/enfant/${id}`);
+  }
+
+  /** Le code est vérifié dès le quatrième chiffre : aucun bouton à chercher. */
+  async function typed(value: string) {
+    if (value.length < 4) return;
+    code = '';
+    if (mode === 'login') {
+      const found = children.find((c) => c.code === value);
+      if (found) return enter(found.id);
+      message = t('login.wrong');
+    } else if (mode === 'create' && chosen) {
+      if (!first) return void ((first = value), (message = ''));
+      if (first !== value) message = t('login.mismatch');
+      else if (await setCode(chosen.id, value)) return enter(chosen.id);
+      else message = t('login.taken');
+      first = '';
+    } else if (mode === 'forgot') {
+      const family = await db.family.get('family');
+      parentOk = !!family && (await hashPin(value, family.pinSalt)) === family.pinHash;
+      message = parentOk ? '' : t('p.badpin');
+    }
+  }
+
+  $effect(() => {
+    if (code.length === 4) void typed(code);
   });
 
   async function setup(event: SubmitEvent) {
@@ -41,6 +76,7 @@
     await createFamily(pin, forms.map((f) => ({ ...f, displayName: f.displayName.trim() })));
     navigator.storage?.persist?.();
     children = await db.children.toArray();
+    go('create');
   }
 </script>
 
@@ -72,18 +108,36 @@
     <button class="primary">{t('setup.start')}</button>
   </form>
 {:else if loaded}
-  <h2>{t('who')}</h2>
-  <div class="grid bounce">
-    {#each children as child (child.id)}
-      <a class="card tile" href="/enfant/{child.id}">
-        <Mascot level={level(best[child.id] ?? 0)} girl={child.gender === 'girl'} />
-        <h2><NameTag name={child.displayName} girl={child.gender === 'girl'} size={1.6} /></h2>
-        <span>{t('pet.level', { n: level(best[child.id] ?? 0), pet: petName(child) })} · ⭐ {stars[child.id] ?? 0} · 🏆 {score[child.id] ?? 0}</span>
-      </a>
-    {/each}
+  <div class="login">
+    {#if mode === 'login'}
+      <PinPad bind:value={code} label={t('login.title')} />
+    {:else if mode === 'create'}
+      {#if !chosen}
+        <h2>{t('login.who')}</h2>
+        {#each withoutCode as child (child.id)}<button class="primary" onclick={() => (chosen = child)}>{child.displayName}</button>{/each}
+      {:else}
+        <PinPad bind:value={code} label={t(first ? 'login.again' : 'login.choose', { name: chosen.displayName })} />
+      {/if}
+    {:else if !parentOk}
+      <PinPad bind:value={code} label={t('login.parentpin')} />
+    {:else}
+      <div class="card">
+        {#each children as child (child.id)}<p>{child.displayName} : <strong>{child.code ?? t('login.nocode')}</strong></p>{/each}
+      </div>
+    {/if}
+
+    {#if message}<p class="notice" role="status">{message}</p>{/if}
+
+    {#if mode === 'login'}
+      {#if withoutCode.length}<button onclick={() => go('create')}>✨ {t('login.create')}</button>{/if}
+      <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
+      <InstallButton />
+    {:else}
+      <button onclick={() => go('login')}>← {t('back')}</button>
+    {/if}
   </div>
 {/if}
 
-{#if loaded}
-  <div class="row" style="margin-top:1rem"><InstallButton /></div>
-{/if}
+<style>
+  .login { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+</style>

@@ -1,12 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import { currentChild } from '$lib/session';
   import BreakScreen from '$lib/components/BreakScreen.svelte';
   import { db, playRule, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
   import { tick } from '../../../engine/playtime';
 
   let { children } = $props();
+  /** Chaque enfant n'ouvre que son propre profil, après avoir tapé son code. */
+  const allowed = $derived(currentChild() === page.params.id);
+  $effect(() => {
+    if (!allowed) void goto('/', { replaceState: true });
+  });
   let child = $state.raw<Child>();
   let now = $state(Date.now());
   const locked = $derived(!!child && (child.lockedUntil ?? 0) > now);
@@ -21,6 +28,7 @@
 
   /** Ajoute le temps écoulé à l'écran ; la pause est enregistrée pour résister au rechargement. */
   async function count(elapsed: number) {
+    if (!allowed) return;
     const found = await db.children.get(page.params.id!);
     if (!found) return;
     now = Date.now();
@@ -48,7 +56,9 @@
   }
 </script>
 
-{#if locked && child}
+{#if !allowed}
+  <!-- redirection vers la saisie du code -->
+{:else if locked && child}
   <BreakScreen {child} seconds={Math.ceil((child.lockedUntil! - now) / 1000)} onrelease={release} />
 {:else}
   <!-- Recrée la page quand l'enfant ou l'activité change, pour ne pas garder l'état précédent. -->

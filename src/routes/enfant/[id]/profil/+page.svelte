@@ -11,6 +11,7 @@
   import { t } from '$lib/i18n';
   import { childJourney } from '$lib/levels';
   import { petName, petTitle } from '$lib/pet';
+  import { setCode } from '$lib/session';
   import { childRewards } from '$lib/stars';
   import type { Attempt } from '../../../../engine/types';
 
@@ -20,6 +21,20 @@
   let attempts = $state.raw<Attempt[]>([]);
   let form = $state({ displayName: '', age: 0, schoolLevel: '', gender: 'boy' as 'boy' | 'girl' });
   let message = $state('');
+  let changingCode = $state(false);
+  let newCode = $state('');
+  let codeMessage = $state('');
+
+  $effect(() => {
+    if (newCode.length === 4) void saveCode(newCode);
+  });
+
+  async function saveCode(value: string) {
+    newCode = '';
+    const ok = await setCode(childId, value);
+    codeMessage = t(ok ? 'profile.saved' : 'login.taken');
+    if (ok) changingCode = false;
+  }
   let pin = $state('');
   /** L'âge choisit la carte : seul un parent peut le changer. */
   const ageChanged = $derived(!!child && form.age !== year - child.birthYear);
@@ -90,6 +105,10 @@
     <h2>{t('profile.badges')}</h2>
     <p class="row">{#each reward.badges as badge (badge.id)}<span class="chip">🏅 {t(`reward.${badge.recognizes}`)}</span>{/each}</p>
   {/if}
+
+  <p><button onclick={() => ((changingCode = !changingCode), (codeMessage = ''))}>🔑 {t('profile.code')}</button></p>
+  {#if changingCode}<PinPad bind:value={newCode} label={t('profile.newcode')} />{/if}
+  {#if codeMessage}<p class="notice" role="status">{codeMessage}</p>{/if}
 
   <h2>{t('profile.edit')}</h2>
   <form class="card row" onsubmit={save}>

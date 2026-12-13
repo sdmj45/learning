@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { db, hashPin, type Child } from '$lib/db';
   import { holdMusic } from '$lib/music';
+  import { goto } from '$app/navigation';
+  import { logout } from '$lib/session';
   import PinPad from './PinPad.svelte';
   import { t } from '$lib/i18n';
   import { petName } from '$lib/pet';
@@ -32,6 +34,8 @@
   <h1>{t('break.title', { pet: petName(child) })}</h1>
   <p>{t('break.text')}</p>
   <p class="clock">⏳ {clock}</p>
+  <!-- Un autre enfant peut prendre la suite avec son propre code. -->
+  <p><button onclick={() => (logout(), goto('/'))}>🚪 {t('login.switch')}</button></p>
   <details>
     <summary>{t('break.parent')}</summary>
     <form onsubmit={unlock} class="row">
