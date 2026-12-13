@@ -24,7 +24,7 @@
     {
       "name": "Espace parents",
       "short_name": "Parents",
-      "url": "/famille",
+      "url": "/parent",
       "icons": [
         {
           "src": "/icon-192.png",

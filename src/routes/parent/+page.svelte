@@ -91,11 +91,26 @@
     await reload();
   }
 
-  async function changeCode(input: HTMLInputElement) {
-    message = (await setCode(selected, input.value)) ? t('profile.saved') : t('login.taken');
-    children = await db.children.toArray();
-    input.value = children.find((c) => c.id === selected)?.code ?? '';
+  /** Nouveau code tapé au clavier de la page ; `editing` porte l'enfant concerné. */
+  let editing = $state('');
+  let newCode = $state('');
+
+  function editCode(id: string) {
+    editing = id;
+    newCode = message = '';
   }
+
+  async function saveCode(id: string, value: string) {
+    newCode = '';
+    if (!(await setCode(id, value))) return void (message = t('login.taken'));
+    children = await db.children.toArray();
+    editing = '';
+    message = t('p.code.saved', { name: children.find((c) => c.id === id)!.displayName });
+  }
+
+  $effect(() => {
+    if (newCode.length === 4 && editing) void saveCode(editing, newCode);
+  });
 
   async function change(values: Partial<Child>) {
     await db.children.update(selected, values);
@@ -172,8 +187,18 @@
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
   {#if current}
+    <div class="card">
+      <p class="row">
+        🔑 {t('p.code')} : <strong>{current.code ?? t('login.nocode')}</strong>
+        {#if editing === current.id}
+          <button onclick={() => (editing = '')}>{t('p.code.cancel')}</button>
+        {:else}
+          <button class="primary" onclick={() => editCode(current.id)}>{t('p.code.change')}</button>
+        {/if}
+      </p>
+      {#if editing === current.id}<PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />{/if}
+    </div>
     <p class="row card">
-      <label>{t('p.code')} <input inputmode="numeric" maxlength="4" size="5" value={current.code ?? ''} placeholder="—" onchange={(e) => changeCode(e.currentTarget)} /></label>
       <label>{t('setup.gender')}
         <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
           <option value="boy">{t('setup.boy')}</option>

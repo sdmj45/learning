@@ -432,3 +432,7 @@ strings:
   path.calcul-eveil: "Je calcule avec des images"
   timer.soon.minutes: "Attention ! Plus que deux minutes avant la sieste de {pet}."
   timer.soon.seconds: "Encore trente secondes ! Termine ta question."
+  p.code.change: "Modifier le code"
+  p.code.cancel: "Annuler"
+  p.code.new: "Nouveau code de {name} (4 chiffres)"
+  p.code.saved: "Le code de {name} a été modifié."

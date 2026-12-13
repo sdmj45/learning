@@ -10,7 +10,7 @@
     possible = document.fullscreenEnabled && !matchMedia('(display-mode: standalone)').matches;
   });
 
-  /** Choix mémorisé : un rechargement (mise à jour) fait toujours sortir du plein écran. */
+  /** Plein écran par défaut ; seul l'appui sur le bouton pour en sortir le désactive. */
   const KEY = 'learnnest-fullscreen';
   let button = $state<HTMLButtonElement>();
 
@@ -18,17 +18,18 @@
 
   function toggle() {
     if (document.fullscreenElement) {
-      sessionStorage.removeItem(KEY);
+      localStorage.setItem(KEY, 'off');
       void document.exitFullscreen().catch(() => {});
     } else {
-      sessionStorage.setItem(KEY, 'on');
+      localStorage.removeItem(KEY);
       void enter();
     }
   }
 
-  // Le navigateur n'autorise le plein écran qu'après un geste : on le reprend au premier appui.
+  // Le navigateur n'autorise le plein écran qu'après un geste : on le prend au premier appui
+  // (à l'ouverture, ou après une mise à jour qui recharge la page).
   function restore(event: PointerEvent) {
-    if (possible && !document.fullscreenElement && sessionStorage.getItem(KEY) && !button?.contains(event.target as Node)) void enter();
+    if (possible && !document.fullscreenElement && localStorage.getItem(KEY) !== 'off' && !button?.contains(event.target as Node)) void enter();
   }
 </script>
 
