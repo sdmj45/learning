@@ -4,13 +4,13 @@ topics:
   - { id: hi-eveil, order: 1 }
   - { id: hi-cm, order: 2 }
 concepts:
-  - { id: hi.temps, topicId: hi-eveil, kind: comprehension }
-  - { id: hi.autrefois, topicId: hi-eveil, kind: comprehension }
-  - { id: hi.chateau, topicId: hi-eveil, kind: comprehension }
-  - { id: hi.prehistoire, topicId: hi-cm, kind: comprehension }
-  - { id: hi.antiquite, topicId: hi-cm, kind: comprehension }
-  - { id: hi.moyenage, topicId: hi-cm, kind: comprehension }
-  - { id: hi.moderne, topicId: hi-cm, kind: comprehension }
-  - { id: hi.contemporain, topicId: hi-cm, kind: comprehension }
+  - { id: hi.temps, topicId: hi-eveil, kind: comprehension, grade: CP }
+  - { id: hi.autrefois, topicId: hi-eveil, kind: comprehension, grade: CE1 }
+  - { id: hi.chateau, topicId: hi-eveil, kind: comprehension, grade: CE1 }
+  - { id: hi.prehistoire, topicId: hi-cm, kind: comprehension, grade: CM1 }
+  - { id: hi.antiquite, topicId: hi-cm, kind: comprehension, grade: CM1 }
+  - { id: hi.moyenage, topicId: hi-cm, kind: comprehension, grade: CM1 }
+  - { id: hi.moderne, topicId: hi-cm, kind: comprehension, grade: CM2 }
+  - { id: hi.contemporain, topicId: hi-cm, kind: comprehension, grade: CM2 }
 edges: []
 curriculumRefs: []

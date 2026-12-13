@@ -80,3 +80,50 @@ it('recommande la notion suivante sans bloquer', () => {
   const none = (id: string) => computeMastery(id, []);
   expect(recommend(list, edges, none, 0)?.activity.id).toBe('2');
 });
+
+it('backfill : une notion dont le prérequis est faible renvoie d’abord au prérequis', () => {
+  const list = [
+    { id: '1', conceptId: 'a' },
+    { id: '2', conceptId: 'b' },
+    { id: '3', conceptId: 'c' }
+  ];
+  const edges = [
+    { from: 'b', to: 'a', type: 'prerequisite' as const },
+    { from: 'c', to: 'b', type: 'prerequisite' as const }
+  ];
+  const none = (id: string) => computeMastery(id, []);
+  const r = recommend(list, edges, none, 0, ['a', 'b', 'c']);
+  expect(r).toMatchObject({ reason: 'backfill', activity: { id: '3' } });
+});
+
+it('l’ordre du programme fixe la priorité quand rien n’est faible', () => {
+  const list = [
+    { id: '1', conceptId: 'a' },
+    { id: '2', conceptId: 'b' }
+  ];
+  const none = (id: string) => computeMastery(id, []);
+  expect(recommend(list, [], none, 0, ['b', 'a'])?.activity.id).toBe('2');
+});
+
+describe('score de maîtrise et test d’entrée', () => {
+  it('score 0 sans essai, élevé quand maîtrisé', () => {
+    expect(computeMastery('c', []).score).toBe(0);
+    const now = 7 * 86_400_000;
+    expect(computeMastery('c', series(6), now).score).toBeGreaterThan(0.6);
+  });
+  it('une révision en retard fait baisser le score', () => {
+    const attempts = series(6);
+    const fresh = computeMastery('c', attempts, 0).score;
+    const late = computeMastery('c', attempts, 90 * 86_400_000).score;
+    expect(late).toBeLessThan(fresh);
+  });
+  it('notion acquise au test d’entrée : en cours, révision le lendemain ; jamais « maîtrisée » sans essais', () => {
+    const m = computeMastery('c', [], 0, { known: true, at: 1000 });
+    expect(m.state).toBe('practising');
+    expect(m.nextReviewAt).toBe(1000 + 86_400_000);
+    expect(computeMastery('c', [], 0, { known: false, at: 1000 }).state).toBe('none');
+  });
+  it('les vrais essais priment sur le test d’entrée', () => {
+    expect(computeMastery('c', series(1), 0, { known: true, at: 1000 }).evidenceCount).toBe(1);
+  });
+});
