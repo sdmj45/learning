@@ -9,10 +9,10 @@
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
   import { db } from '$lib/db';
-  import { chime, level, oops } from '$lib/fun';
+  import { chime, fanfare, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
-  import { setTrack } from '$lib/music';
+  import { quietFor, setTrack } from '$lib/music';
   import { petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
   import { BODY_PARTS } from '$lib/bodyParts';
@@ -215,6 +215,11 @@
   function next() {
     clearTimeout(advance);
     index++;
+    // Niveau réussi : la grande fête.
+    if (activity && index >= activity.count && good >= needed(activity.count)) {
+      quietFor(4000);
+      fanfare();
+    }
     feedback = null;
     load();
   }
@@ -250,7 +255,7 @@
       {#if activity && good < needed(activity.count)}<p class="notice">{tr('play.again', { n: needed(activity.count) })}</p>{/if}
       {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(best), pet })}</p>{/if}
     </div>
-    <Confetti />
+    <Confetti big={!!activity && good >= needed(activity.count)} />
     <a class="button primary" href={back}>{tr('play.next')}</a>
   {:else if exercise && v}
     <div class="row" style="justify-content:space-between">

@@ -45,6 +45,43 @@ export function oops() {
   }
 }
 
+/** Fanfare de victoire : une montée, un accord final et des applaudissements. */
+export function fanfare() {
+  try {
+    audio ??= new AudioContext();
+    void audio.resume();
+    const now = audio.currentTime;
+    const play = (frequency: number, at: number, length: number, volume: number, type: OscillatorType = 'triangle') => {
+      const gain = audio!.createGain();
+      const tone = audio!.createOscillator();
+      tone.type = type;
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.001, now + at);
+      gain.gain.linearRampToValueAtTime(volume, now + at + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + at + length);
+      tone.connect(gain).connect(audio!.destination);
+      tone.start(now + at);
+      tone.stop(now + at + length + 0.05);
+    };
+    [523, 523, 523, 659, 784, 659, 784].forEach((f, i) => play(f, i * 0.16, 0.22, 0.2, 'square'));
+    [523, 659, 784, 1047].forEach((f) => play(f, 1.2, 1.6, 0.14));
+    // Applaudissements : de brefs souffles de bruit, au hasard.
+    const noise = audio.createBuffer(1, Math.floor(audio.sampleRate * 0.03), audio.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    for (let i = 0; i < 70; i++) {
+      const clap = audio.createBufferSource();
+      const gain = audio.createGain();
+      clap.buffer = noise;
+      gain.gain.value = 0.05 + Math.random() * 0.08;
+      clap.connect(gain).connect(audio.destination);
+      clap.start(now + 1.2 + Math.random() * 2);
+    }
+  } catch {
+    // pas de son disponible : sans conséquence
+  }
+}
+
 export function chime() {
   try {
     audio ??= new AudioContext();
