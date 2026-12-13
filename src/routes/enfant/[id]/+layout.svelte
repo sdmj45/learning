@@ -53,7 +53,12 @@
 {:else}
   <!-- Recrée la page quand l'enfant ou l'activité change, pour ne pas garder l'état précédent. -->
   {#if child}
-    <p class="chip timer noprint" class:soon={left <= 120} aria-label={t('timer.label')}>🕒 {time} · ⏳ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p>
+    <!-- Toujours visible : l'enfant voit le temps de jeu diminuer avant la pause. -->
+    <div class="timer noprint" class:soon={left <= 120}>
+      <span class="small">🕒 {time}</span>
+      <strong>⏳ {t('timer.left')} {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
+      <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
+    </div>
   {/if}
   {#key page.url.pathname}
     {@render children()}

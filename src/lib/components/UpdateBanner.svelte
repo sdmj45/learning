@@ -5,7 +5,19 @@
 
   let waiting = $state<ServiceWorker | null>(null);
 
+  let busy = $state(false);
   let registration: ServiceWorkerRegistration | undefined;
+
+  /** La version repérée a pu être remplacée depuis : on redemande toujours celle qui attend. */
+  async function apply() {
+    busy = true;
+    const worker = (await navigator.serviceWorker.getRegistration())?.waiting;
+    if (!worker) return location.reload();
+    worker.addEventListener('statechange', () => worker.state === 'activated' && location.reload());
+    worker.postMessage('update');
+    // Filet de sécurité : le bouton ne doit jamais rester sans effet.
+    setTimeout(() => location.reload(), 8000);
+  }
   const check = () => document.visibilityState === 'visible' && registration?.update().catch(() => {});
   // Une application installée reste ouverte longtemps : on vérifie à chaque page et toutes les 15 minutes.
   afterNavigate(() => {
@@ -45,7 +57,7 @@
 <!-- Disponible sur toutes les pages, exercices compris : les réponses déjà données sont enregistrées. -->
 {#if waiting}
   <p class="update noprint" role="status">
-    <button class="primary" onclick={() => waiting?.postMessage('update')}>✨ {t('update.ready')} · {t('update.apply')}</button>
+    <button class="primary" disabled={busy} onclick={apply}>{busy ? `⏳ ${t('update.busy')}` : `✨ ${t('update.ready')} · ${t('update.apply')}`}</button>
   </p>
 {/if}
 

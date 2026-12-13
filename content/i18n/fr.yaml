@@ -354,3 +354,6 @@ strings:
   profile.stickers: "Autocollants"
   profile.subjects: "Mes progrès"
   profile.badges: "Mes médailles"
+  profile.pin: "Code parent (pour changer l'âge)"
+  update.busy: "Mise à jour en cours…"
+  timer.left: "Pause dans"
