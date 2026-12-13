@@ -107,10 +107,6 @@
     if (value >= 1 && value <= 240) void change({ [key]: value, playMs: 0, lockedUntil: 0 });
   }
 
-  async function setLimit(value: number) {
-    if (value >= 5 && value <= 240) await db.family.update('family', { dailyLimitMin: value });
-  }
-
   async function download() {
     await db.family.update('family', { lastBackupAt: Date.now() });
     const a = document.createElement('a');
@@ -259,7 +255,6 @@
   </ul>
 
   <h2>⚙️</h2>
-  <p><label>{t('p.limit')} <input type="number" min="5" max="240" value={family.dailyLimitMin} onchange={(e) => setLimit(e.currentTarget.valueAsNumber)} /></label></p>
   <p class="row">
     <button onclick={download}>{t('p.export')}</button>
     <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>

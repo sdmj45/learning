@@ -15,7 +15,6 @@ strings:
   play.correct: "Well done, that is right!"
   play.done: "Activity finished. Great work!"
   play.won: "You won {n} stars!"
-  play.limit: "That is enough for today. See you tomorrow!"
   play.new: "✨ New"
   play.finished: "Finished"
   play.ongoing: "In progress: {n} of {total}"

@@ -8,6 +8,7 @@ export interface Family {
   locale: string;
   pinSalt: string;
   pinHash: string;
+  /** Ancienne limite quotidienne, plus appliquée ; gardée pour les sauvegardes existantes. */
   dailyLimitMin: number;
   lastBackupAt: number | null;
 }

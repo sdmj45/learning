@@ -8,7 +8,7 @@
   import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
-  import { db, todayMs } from '$lib/db';
+  import { db } from '$lib/db';
   import { chime, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
@@ -51,7 +51,6 @@
   let feedback = $state<'correct' | ErrorType | null>(null);
   let byParent = $state(false);
   let saving = $state(false);
-  let limitReached = $state(false);
   let advance: ReturnType<typeof setTimeout> | undefined;
   /** Laisse le temps de voir (et d'entendre) la réussite avant la question suivante. */
   const ADVANCE_MS = 3500;
@@ -107,14 +106,11 @@
     let lastActive = Date.now();
     const touch = () => (lastActive = Date.now());
     (async () => {
-      const [child, family, used] = await Promise.all([db.children.get(childId), db.family.get('family'), todayMs(childId)]);
+      const [child, family] = await Promise.all([db.children.get(childId), db.family.get('family')]);
       if (gone) return;
       if (!activity || !child || !family) return goto('/');
-      const limit = family.dailyLimitMin * 60_000;
-      limitReached = used >= limit;
       immersion = child.englishImmersion !== false;
       ready = true;
-      if (limitReached) return;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
       if (!childJourney(child.birthYear, past).levels.some((l) => l.open && l.activity.id === activity?.id)) return goto(back);
@@ -134,8 +130,6 @@
         if (document.visibilityState !== 'visible' || Date.now() - lastActive > 120_000 || done) return;
         session.durationMs += 5000;
         db.sessions.put({ ...session });
-        // La limite s'applique entre deux questions, sans interrompre celle en cours.
-        if (used + session.durationMs >= limit) limitReached = true;
       }, 5000);
     })();
     return () => {
@@ -217,10 +211,8 @@
   function next() {
     clearTimeout(advance);
     index++;
-    // Sans ceci, le message de limite quotidienne resterait masqué.
     feedback = null;
-    if (limitReached) exercise = undefined;
-    else load();
+    load();
   }
 
   const hintText = (n: number) => tr(`hint.${exercise!.templateId}.${n}`, exercise!.params);
@@ -256,8 +248,6 @@
     </div>
     <Confetti />
     <a class="button primary" href={back}>{tr('play.next')}</a>
-  {:else if limitReached && (!exercise || feedback === null)}
-    <p class="notice">🌙 {tr('play.limit')}</p>
   {:else if exercise && v}
     <div class="row" style="justify-content:space-between">
       <div>

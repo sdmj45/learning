@@ -43,7 +43,6 @@ strings:
   play.unit: Unité
   play.correct: Bravo, c'est juste !
   play.done: Activité terminée. Bien travaillé !
-  play.limit: C'est assez pour aujourd'hui. À demain !
   error.confusion: Attention, le tour (périmètre) et la surface (aire) sont deux choses différentes.
   error.incomplete: Il manque une partie. As-tu compté tous les côtés ou toutes les étapes ?
   error.calculation: Ta méthode semble bonne. Vérifie ton calcul.
@@ -164,7 +163,6 @@ strings:
   p.none: Pas encore de données.
   p.override: Corriger à la main
   p.auto: Automatique
-  p.limit: Limite par jour (minutes)
   p.today: "Aujourd'hui : {n} min"
   p.badges: Badges
   p.export: Exporter une sauvegarde
