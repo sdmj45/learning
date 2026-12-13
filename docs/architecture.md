@@ -251,3 +251,10 @@
 | MVP | 仅裁剪 + 遮挡刷（无 AI、无 OCR） |
 | 接入 AI 诊断时 | 加本地 OCR 自动框选与上传前拦截 |
 | 面向公众时 | 服务端二次检测、付费无留存接口、隐私政策与一键删除 |
+
+### I.6 Gemini key 配置约定
+
+- MVP 不接 AI，不需要 key；到「接入 AI 诊断」阶段再配置。
+- key 只放本地 `.env`（已被 `.gitignore` 的 `.env*` 忽略）；不发到聊天、不提交、不写进代码或文档。
+- 仓库只提交不含真实值的 `.env.example`（如 `GEMINI_API_KEY=`）。注意 `.env*` 会连 `.env.example` 一起忽略，实施时需在 `.gitignore` 加一行 `!.env.example`（仅此一项）。
+- key 仅供 AI 适配层读取；缺失时 AI 功能自动关闭，应用其余部分照常工作。
