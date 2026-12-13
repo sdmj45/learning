@@ -80,7 +80,7 @@ button:active:not(:disabled), .button:active { box-shadow: 0 1px 0 #9fc3ee; }
 button.primary, .button.primary { background: linear-gradient(180deg, #4fe0a8, #17a673); border-color: #fff; box-shadow: 0 6px 0 #0d7a52, 0 9px 14px rgb(43 42 76 / 0.22); font-size: 1.3rem; text-shadow: 0 2px 0 rgb(0 0 0 / 0.2); }
 .bounce > button { border-radius: 1.6rem; border-width: 4px; }
 button.selected { border-color: #ff7a59; background: #fff1ea; }
-main > p > a:not(.button) { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.2rem; border-radius: 999px; background: linear-gradient(180deg, #ffe08a, #ffbd2e); border: 3px solid #fff; box-shadow: 0 5px 0 #d99200; color: var(--ink); font-weight: bold; text-decoration: none; }
+main > p > a:not(.button), .top p > a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.2rem; border-radius: 999px; background: linear-gradient(180deg, #ffe08a, #ffbd2e); border: 3px solid #fff; box-shadow: 0 5px 0 #d99200; color: var(--ink); font-weight: bold; text-decoration: none; }
 /* Titres lisibles sur le paysage. */
 h2 { width: fit-content; max-width: 100%; background: rgb(255 255 255 / 0.92); border-radius: 999px; padding: 0.15rem 1rem; }
 .card h2 { background: none; padding: 0; margin-inline: auto; }
@@ -88,3 +88,6 @@ h2 { width: fit-content; max-width: 100%; background: rgb(255 255 255 / 0.92); b
 .card { border-color: #fff; box-shadow: 0 7px 0 rgb(43 42 76 / 0.1), 0 12px 24px rgb(43 42 76 / 0.12); }
 a.card.recommended { border-color: var(--warm); }
 a.card.finished { border-color: var(--green); }
+.top p, .top h1 { margin: 0 0 0.4rem; }
+.timer { position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 10; margin: 0; font-variant-numeric: tabular-nums; }
+.timer.soon { background: #ffe1e6; animation: breathe 1s ease-in-out infinite; }

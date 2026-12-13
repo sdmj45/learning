@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import BreakScreen from '$lib/components/BreakScreen.svelte';
   import { db, playRule, type Child } from '$lib/db';
+  import { t } from '$lib/i18n';
   import { tick } from '../../../engine/playtime';
 
   let { children } = $props();
@@ -10,6 +11,13 @@
   let now = $state(Date.now());
   const locked = $derived(!!child && (child.lockedUntil ?? 0) > now);
   const STEP = 5000;
+  /** Temps de jeu restant avant la pause, affiché à la seconde entre deux relevés. */
+  const left = $derived.by(() => {
+    if (!child) return 0;
+    const since = Math.min(STEP, Math.max(0, now - (child.lastPlayAt ?? now)));
+    return Math.max(0, Math.ceil((playRule(child).playMin * 60_000 - (child.playMs ?? 0) - since) / 1000));
+  });
+  const time = $derived(new Date(now).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
 
   /** Ajoute le temps écoulé à l'écran ; la pause est enregistrée pour résister au rechargement. */
   async function count(elapsed: number) {
@@ -44,6 +52,9 @@
   <BreakScreen {child} seconds={Math.ceil((child.lockedUntil! - now) / 1000)} onrelease={release} />
 {:else}
   <!-- Recrée la page quand l'enfant ou l'activité change, pour ne pas garder l'état précédent. -->
+  {#if child}
+    <p class="chip timer noprint" class:soon={left <= 120} aria-label={t('timer.label')}>🕒 {time} · ⏳ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</p>
+  {/if}
   {#key page.url.pathname}
     {@render children()}
   {/key}

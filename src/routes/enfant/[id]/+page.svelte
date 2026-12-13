@@ -47,9 +47,11 @@
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
-<p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
+<div class="row top">
+  <p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
+  {#if child}<h1><NameTag name={child.displayName} {girl} size={1.6} /></h1>{/if}
+</div>
 {#if child}
-  <h1><NameTag name={child.displayName} {girl} /></h1>
   <p class="row">
     <span class="chip">⭐ {tr('stars', { n: reward.stars })}</span>
     {#each reward.badges as badge (badge.id)}<span class="card">🏅 {tr(`reward.${badge.recognizes}`)}</span>{/each}

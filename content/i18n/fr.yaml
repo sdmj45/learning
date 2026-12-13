@@ -339,3 +339,4 @@ strings:
   break.unlock: "Débloquer"
   path.locked: "Termine d'abord les niveaux d'avant"
   play.again: "Réussis {n} questions pour ouvrir le niveau suivant. Rejoue !"
+  timer.label: "Heure et temps restant avant la pause"
