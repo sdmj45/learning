@@ -4,18 +4,18 @@
   import { page } from '$app/state';
   import { computeMastery } from '../../../engine/mastery';
   import { progress } from '../../../engine/progress';
-  import { rewards } from '../../../engine/rewards';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
   import Mascot from '$lib/components/Mascot.svelte';
-  import { activities, concepts, rules, subjects } from '$lib/content';
-  import { STAGES, STARS_PER_STICKER, STICKERS, stage, stickerCount } from '$lib/fun';
+  import { activities, concepts, subjects } from '$lib/content';
+  import { STARS_PER_STICKER, STICKERS, level, levelStars, stickerCount } from '$lib/fun';
+  import { childRewards } from '$lib/stars';
   import { childAttempts, db, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
 
   let child = $state<Child>();
   /** Le cours d'anglais se déroule entièrement en anglais. */
-  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, subject === 'english' ? 'en' : 'fr');
+  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, subject === 'english' && child?.englishImmersion !== false ? 'en' : 'fr');
   let attempts = $state<Attempt[]>([]);
   let showAll = $state(false);
 
@@ -35,8 +35,9 @@
   const suggestion = $derived(
     recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
-  const reward = $derived(rewards(rules, attempts));
-  const nextStage = $derived(STAGES[stage(reward.stars) + 1]);
+  const reward = $derived(childRewards(attempts));
+  const petLevel = $derived(level(reward.stars));
+  const nextGoal = $derived(levelStars(petLevel + 1));
   const stickers = $derived(stickerCount(reward.stars));
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
@@ -51,10 +52,11 @@
 
   {#if !subject}
     <div class="row card">
-      <Mascot stage={stage(reward.stars)} size={140} />
+      <Mascot level={petLevel} size={150} />
       <div>
-        <p>{reward.stars === 0 ? tr('pet.hello') : nextStage ? tr('pet.grow', { n: nextStage - reward.stars }) : tr('pet.full')}</p>
-        {#if nextStage}<progress max={nextStage} value={reward.stars} style="width:14rem; height:1.2rem"></progress>{/if}
+        <h2 style="margin:0">{tr('pet.level', { n: petLevel })}</h2>
+        <p>{reward.stars === 0 ? tr('pet.hello') : tr('pet.grow', { n: nextGoal - reward.stars })}</p>
+        <progress max={nextGoal - levelStars(petLevel)} value={reward.stars - levelStars(petLevel)} style="width:14rem; height:1.2rem"></progress>
       </div>
     </div>
     <h2>{tr('subject.choose')}</h2>

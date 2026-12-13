@@ -46,3 +46,7 @@ strings:
   reward.courage: "I try hard things"
   reward.autonomy: "I think by myself"
   reward.regularity: "I come back often"
+  play.already: "Already done (no new star)"
+  play.nostar: "Good practice! Try a ✨ New activity to win stars."
+  play.levelup: "Pip reaches level {n}!"
+  pet.level: "Level {n}"

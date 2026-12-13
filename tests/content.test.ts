@@ -22,6 +22,16 @@ describe('questions à choix', () => {
   });
 });
 
+it("le cours d'anglais a chaque consigne dans les deux langues", () => {
+  const keys = activities
+    .filter((a) => a.subject === 'english')
+    .flatMap((a) => [`act.${a.id}`, ...a.templates.flatMap((t) => [`q.${t}`, `hint.${t}.1`, `hint.${t}.2`])]);
+  for (const key of keys) {
+    expect(locales.fr).toHaveProperty([key]);
+    expect(locales.en).toHaveProperty([key]);
+  }
+});
+
 it('chaque mission a tous ses textes', () => {
   for (const m of missions)
     for (const part of ['title', 'need', 1, 2, 3, 4, 5]) expect(locales.fr).toHaveProperty([`card.${m.id}.${part}`]);

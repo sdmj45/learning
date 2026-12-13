@@ -16,6 +16,8 @@ export interface Child {
   displayName: string;
   birthYear: number;
   schoolLevel: string;
+  /** Cours d'anglais entièrement en anglais (par défaut) ou avec consignes en français. */
+  englishImmersion?: boolean;
 }
 export interface Session {
   id: string;

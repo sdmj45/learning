@@ -67,6 +67,13 @@
     await show(selected);
   }
 
+  const current = $derived(children.find((c) => c.id === selected));
+
+  async function setImmersion(value: boolean) {
+    await db.children.update(selected, { englishImmersion: value });
+    children = await db.children.toArray();
+  }
+
   async function setLimit(value: number) {
     if (value >= 5 && value <= 240) await db.family.update('family', { dailyLimitMin: value });
   }
@@ -134,6 +141,18 @@
   </p>
   <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars}
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
+
+  {#if current}
+    <p>
+      <label>
+        {t('p.english')} ({current.displayName})
+        <select value={current.englishImmersion === false ? 'fr' : 'en'} onchange={(e) => setImmersion(e.currentTarget.value === 'en')}>
+          <option value="en">{t('p.english.en')}</option>
+          <option value="fr">{t('p.english.fr')}</option>
+        </select>
+      </label>
+    </p>
+  {/if}
 
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}

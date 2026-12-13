@@ -1,10 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Mascot from '$lib/components/Mascot.svelte';
-  import { rules } from '$lib/content';
   import { childAttempts, createFamily, db, type Child } from '$lib/db';
-  import { stage } from '$lib/fun';
-  import { rewards } from '../engine/rewards';
+  import { level } from '$lib/fun';
+  import { childRewards } from '$lib/stars';
   import { t } from '$lib/i18n';
 
   let loaded = $state(false);
@@ -20,7 +19,7 @@
 
   onMount(async () => {
     children = await db.children.toArray();
-    for (const c of children) stars[c.id] = rewards(rules, await childAttempts(c.id)).stars;
+    for (const c of children) stars[c.id] = childRewards(await childAttempts(c.id)).stars;
     loaded = true;
   });
 
@@ -56,9 +55,9 @@
   <div class="grid bounce">
     {#each children as child (child.id)}
       <a class="card tile" href="/enfant/{child.id}">
-        <Mascot stage={stage(stars[child.id] ?? 0)} />
+        <Mascot level={level(stars[child.id] ?? 0)} />
         <h2>{child.displayName}</h2>
-        <span>⭐ {stars[child.id] ?? 0}</span>
+        <span>{t('pet.level', { n: level(stars[child.id] ?? 0) })} · ⭐ {stars[child.id] ?? 0}</span>
       </a>
     {/each}
   </div>

@@ -30,6 +30,14 @@ templates:
       - { id: s8, pic: "🍀🌸🌸🍀🌸🌸🍀🌸❓", options: ["🌸", "🍀", "🍁"] }
       - { id: s9, pic: "🟦🔺🟦🔺🟦❓", options: ["🔺", "🟦", "⚫"] }
       - { id: s10, pic: "🍊🍓🍊🍓🍊❓", options: ["🍓", "🍊", "🍐"] }
+      - { id: s11, pic: "🟣⚪🟣⚪❓", options: ["🟣", "⚪", "⚫"] }
+      - { id: s12, pic: "🐟🐟🐸🐟🐟❓", options: ["🐸", "🐟", "🐢"] }
+      - { id: s13, pic: "🌞🌜🌞🌜🌞❓", options: ["🌜", "🌞", "⭐"] }
+      - { id: s14, pic: "🍒🍋🍉🍒🍋❓", options: ["🍉", "🍒", "🍋"] }
+      - { id: s15, pic: "❤️💙💙❤️💙❓", options: ["💙", "❤️", "💚"] }
+      - { id: s16, pic: "🚂🚌🚌🚂🚌❓", options: ["🚌", "🚂", "✈️"] }
+      - { id: s17, pic: "🦆🦆🐔🐔🦆🦆❓", options: ["🐔", "🦆", "🐣"] }
+      - { id: s18, pic: "🌲🌷🌲🌷🌲❓", options: ["🌷", "🌲", "🌵"] }
   - id: additions
     conceptId: eveil.addition
     hints: 2
@@ -44,3 +52,15 @@ templates:
       - { id: a51, pic: "🚗🚗🚗🚗🚗 + 🚗", options: ["6", "7", "5"] }
       - { id: a43, pic: "🐞🐞🐞🐞 + 🐞🐞🐞", options: ["7", "8", "6"] }
       - { id: a52, pic: "🍪🍪🍪🍪🍪 + 🍪🍪", options: ["7", "8", "6"] }
+      - { id: a12x, pic: "🍩 + 🍩🍩", options: ["3", "4", "2"] }
+      - { id: a23x, pic: "🐠🐠 + 🐠🐠🐠", options: ["5", "6", "4"] }
+      - { id: a31x, pic: "🧁🧁🧁 + 🧁", options: ["4", "5", "3"] }
+      - { id: a14x, pic: "🦋 + 🦋🦋🦋🦋", options: ["5", "6", "4"] }
+      - { id: a42x, pic: "🍐🍐🍐🍐 + 🍐🍐", options: ["6", "7", "5"] }
+      - { id: a34x, pic: "⚽⚽⚽ + ⚽⚽⚽⚽", options: ["7", "8", "6"] }
+      - { id: a24x, pic: "🐥🐥 + 🐥🐥🐥🐥", options: ["6", "7", "5"] }
+      - { id: a53x, pic: "🍭🍭🍭🍭🍭 + 🍭🍭🍭", options: ["8", "9", "7"] }
+      - { id: a44x, pic: "🌷🌷🌷🌷 + 🌷🌷🌷🌷", options: ["8", "9", "7"] }
+      - { id: a54x, pic: "🐌🐌🐌🐌🐌 + 🐌🐌🐌🐌", options: ["9", "10", "8"] }
+      - { id: a55x, pic: "🖐️🖐️🖐️🖐️🖐️ + 🖐️🖐️🖐️🖐️🖐️", options: ["10", "11", "9"] }
+      - { id: a62x, pic: "🍒🍒🍒🍒🍒🍒 + 🍒🍒", options: ["8", "9", "7"] }

@@ -1,14 +1,22 @@
 <script lang="ts">
-  /** Pip, l'oiseau du nid : il grandit avec les étoiles (0 = œuf … 4 = explorateur). */
-  let { stage, size = 120, happy = false }: { stage: number; size?: number; happy?: boolean } = $props();
+  /**
+   * Pip, l'oiseau du nid. Niveaux 0 à 4 : œuf → explorateur ; ensuite il gagne un accessoire
+   * par niveau, puis change de couleur sans limite.
+   */
+  let { level, size = 120, happy = false }: { level: number; size?: number; happy?: boolean } = $props();
+
+  const stage = $derived(Math.min(level, 4));
+  const PLUMAGE = ['#5ab4f0', '#b77cf0', '#46c28e', '#ff7a9c', '#ffb22e'];
+  const plumage = $derived(PLUMAGE[Math.max(0, level - 9) % PLUMAGE.length]);
 </script>
 
-<svg class="mascot" class:happy viewBox="0 0 120 120" width={size} height={size} aria-hidden="true">
+<svg class="mascot" class:happy viewBox="0 0 120 120" width={size * (1 + Math.min(level, 10) * 0.025)} height={size * (1 + Math.min(level, 10) * 0.025)} aria-hidden="true">
+  {#if level >= 7}<path d="M34 54 L12 100 Q60 88 108 100 L86 54 Z" fill="#e0455e" />{/if}
   {#if stage === 0}
     <ellipse cx="60" cy="62" rx="27" ry="34" fill="#fffaf0" stroke="#e0b96a" stroke-width="3" />
     <circle cx="50" cy="56" r="4" fill="#ffd36b" /><circle cx="68" cy="72" r="6" fill="#ffd36b" />
   {:else}
-    {@const body = stage >= 3 ? '#5ab4f0' : '#ffd23f'}
+    {@const body = stage >= 3 ? plumage : '#ffd23f'}
     <circle cx="60" cy={stage === 1 ? 62 : 58} r={stage === 1 ? 24 : 34} fill={body} />
     {#if stage >= 2}
       <ellipse cx="27" cy="66" rx="9" ry="17" fill={body} transform="rotate(30 27 66)" />
@@ -30,6 +38,19 @@
     {#if stage >= 4}
       <path d="M36 30 q24 -30 48 0 z" fill="#c8874a" /><rect x="28" y="28" width="64" height="7" rx="3.5" fill="#a86a33" />
     {/if}
+  {/if}
+  {#if level >= 5}<path d="M36 82 q24 12 48 0 l-3 10 q-21 9 -42 0z M74 88 l10 18 -10 2 -6 -18z" fill="#ff5a5f" />{/if}
+  {#if level >= 6}
+    <g fill="none" stroke="#2b2a4c" stroke-width="3">
+      <circle cx="49" cy="52" r="10" /><circle cx="71" cy="52" r="10" /><path d="M59 52h2" />
+    </g>
+  {/if}
+  {#if level >= 8}<path d="M42 24 L40 4 L50 14 L60 0 L70 14 L80 4 L78 24 Z" fill="#ffd23f" stroke="#e09b00" stroke-width="2.5" />{/if}
+  {#if level >= 9}
+    <path d="M94 66 Q104 46 104 34" fill="none" stroke="#2b2a4c" stroke-width="1.5" /><ellipse cx="104" cy="20" rx="12" ry="15" fill="#ff7a59" />
+  {/if}
+  {#if level >= 10}
+    <circle cx="60" cy="90" r="9" fill="#ffd23f" stroke="#e09b00" stroke-width="2" /><text x="60" y="94" text-anchor="middle" font-size="11" fill="#2b2a4c">{level}</text>
   {/if}
   <path d="M14 96 q46 26 92 0 q-6 20 -46 20 t-46 -20z" fill="#c99650" />
   <path d="M18 100 q42 16 84 -2 M24 108 q36 10 72 -4" fill="none" stroke="#9c6f32" stroke-width="2.5" stroke-linecap="round" />

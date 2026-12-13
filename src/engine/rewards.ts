@@ -9,7 +9,9 @@ export interface RewardRule {
   recognizes: string;
 }
 
-function measure(trigger: RewardRule['trigger'], attempts: Attempt[]): number {
+type KeyOf = (a: Attempt) => string;
+
+function measure(trigger: RewardRule['trigger'], attempts: Attempt[], keyOf: KeyOf): number {
   const solved = new Set(attempts.filter((a) => a.correct).map((a) => a.instanceId));
   switch (trigger) {
     case 'attemptsInDay': {
@@ -28,16 +30,17 @@ function measure(trigger: RewardRule['trigger'], attempts: Attempt[]): number {
     case 'activeDays':
       return new Set(attempts.map((a) => dayKey(a.at))).size;
     case 'solvedInstance':
-      return solved.size;
+      // Des questions différentes : refaire une question déjà réussie ne rapporte rien.
+      return new Set(attempts.filter((a) => a.correct).map(keyOf)).size;
   }
 }
 
 /** Vue dérivée : étoiles et badges se recalculent entièrement à partir des essais. */
-export function rewards(rules: RewardRule[], attempts: Attempt[]) {
+export function rewards(rules: RewardRule[], attempts: Attempt[], keyOf: KeyOf = (a) => a.instanceId) {
   let stars = 0;
   const badges: RewardRule[] = [];
   for (const rule of rules) {
-    const times = Math.floor(measure(rule.trigger, attempts) / rule.threshold);
+    const times = Math.floor(measure(rule.trigger, attempts, keyOf) / rule.threshold);
     if (rule.reward === 'star') stars += times;
     else if (times > 0) badges.push(rule);
   }

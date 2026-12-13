@@ -11,6 +11,7 @@ templates:
       - { id: purple, word: purple, options: ["🟣", "🟠", "🟡"] }
       - { id: black, word: black, options: ["⚫", "⚪", "🔴"] }
       - { id: white, word: white, options: ["⚪", "⚫", "🔵"] }
+      - { id: brown, word: "brown", options: ["🟤", "🟠", "⚫"] }
   - id: en-animals
     conceptId: en.animals
     hints: 2
@@ -23,6 +24,17 @@ templates:
       - { id: horse, word: horse, options: ["🐴", "🐷", "🐑"] }
       - { id: cow, word: cow, options: ["🐮", "🐶", "🐘"] }
       - { id: frog, word: frog, options: ["🐸", "🐢", "🐝"] }
+      - { id: pig, word: "pig", options: ["🐷", "🐘", "🦁"] }
+      - { id: sheep, word: "sheep", options: ["🐑", "🐒", "🐻"] }
+      - { id: duck, word: "duck", options: ["🦆", "🦁", "🐍"] }
+      - { id: elephant, word: "elephant", options: ["🐘", "🐻", "🐭"] }
+      - { id: monkey, word: "monkey", options: ["🐒", "🐍", "🐝"] }
+      - { id: lion, word: "lion", options: ["🦁", "🐭", "🐢"] }
+      - { id: bear, word: "bear", options: ["🐻", "🐝", "🐷"] }
+      - { id: snake, word: "snake", options: ["🐍", "🐢", "🐑"] }
+      - { id: mouse, word: "mouse", options: ["🐭", "🐷", "🦆"] }
+      - { id: bee, word: "bee", options: ["🐝", "🐑", "🐘"] }
+      - { id: turtle, word: "turtle", options: ["🐢", "🦆", "🐒"] }
   - id: en-numbers
     conceptId: en.numbers
     hints: 2
@@ -35,6 +47,11 @@ templates:
       - { id: six, word: six, options: ["6", "2", "10"] }
       - { id: seven, word: seven, options: ["7", "6", "1"] }
       - { id: ten, word: ten, options: ["10", "2", "6"] }
+      - { id: zero, word: "zero", options: ["0", "8", "1"] }
+      - { id: eight, word: "eight", options: ["8", "3", "6"] }
+      - { id: nine, word: "nine", options: ["9", "6", "5"] }
+      - { id: eleven, word: "eleven", options: ["11", "1", "7"] }
+      - { id: twelve, word: "twelve", options: ["12", "2", "10"] }
   - id: en-words
     conceptId: en.words
     hints: 2
@@ -47,6 +64,20 @@ templates:
       - { id: water, pic: "💧", options: [water, fire, wind, snow] }
       - { id: clock, pic: "🕒", options: [clock, watch, cloud, key] }
       - { id: bike, pic: "🚲", options: [bike, car, bus, train] }
+      - { id: dog, pic: "🐶", options: ["dog", "duck", "door", "doll"] }
+      - { id: car, pic: "🚗", options: ["car", "cat", "cart", "card"] }
+      - { id: tree, pic: "🌳", options: ["tree", "three", "train", "toy"] }
+      - { id: key, pic: "🔑", options: ["key", "king", "kite", "kid"] }
+      - { id: shoe, pic: "👟", options: ["shoe", "sheep", "ship", "shirt"] }
+      - { id: hat, pic: "🎩", options: ["hat", "hand", "ham", "hen"] }
+      - { id: cake, pic: "🎂", options: ["cake", "coat", "cup", "cow"] }
+      - { id: plane, pic: "✈️", options: ["plane", "plant", "plate", "play"] }
+      - { id: star, pic: "⭐", options: ["star", "stair", "stone", "storm"] }
+      - { id: boat, pic: "⛵", options: ["boat", "boot", "bone", "bowl"] }
+      - { id: bed, pic: "🛏️", options: ["bed", "bee", "bird", "bell"] }
+      - { id: phone, pic: "📱", options: ["phone", "photo", "piano", "paper"] }
+      - { id: milk, pic: "🥛", options: ["milk", "meat", "mill", "mint"] }
+      - { id: rain, pic: "🌧️", options: ["rain", "ring", "rock", "road"] }
   - id: en-be
     conceptId: en.be
     hints: 2
@@ -59,6 +90,16 @@ templates:
       - { id: you, word: "You ___ late.", options: [are, is, am] }
       - { id: it, word: "It ___ a big dog.", options: [is, are, am] }
       - { id: cats, word: "The cats ___ black.", options: [are, is, am] }
+      - { id: tom, word: "Tom ___ at school.", options: ["is", "am", "are"] }
+      - { id: parents, word: "My parents ___ at home.", options: ["are", "am", "is"] }
+      - { id: i2, word: "I ___ hungry.", options: ["am", "is", "are"] }
+      - { id: weather, word: "The weather ___ nice.", options: ["is", "am", "are"] }
+      - { id: books, word: "These books ___ new.", options: ["are", "am", "is"] }
+      - { id: sister, word: "My sister ___ seven.", options: ["is", "am", "are"] }
+      - { id: tim, word: "Tim and I ___ friends.", options: ["are", "am", "is"] }
+      - { id: i3, word: "I ___ not tired.", options: ["am", "is", "are"] }
+      - { id: dog2, word: "The dog ___ under the bed.", options: ["is", "am", "are"] }
+      - { id: shoes, word: "Your shoes ___ dirty.", options: ["are", "am", "is"] }
   - id: en-plural
     conceptId: en.plural
     hints: 2
@@ -71,6 +112,18 @@ templates:
       - { id: bus, word: "one bus, two ___", options: [buses, bus, busies] }
       - { id: man, word: "one man, two ___", options: [men, mans, mens] }
       - { id: dog, word: "one dog, two ___", options: [dogs, doges, dog] }
+      - { id: cat2, word: "one cat, two ___", options: ["cats", "cates", "cat"] }
+      - { id: glass2, word: "one glass, two ___", options: ["glasses", "glasss", "glassies"] }
+      - { id: city2, word: "one city, two ___", options: ["cities", "citys", "cityes"] }
+      - { id: woman2, word: "one woman, two ___", options: ["women", "womans", "womens"] }
+      - { id: tooth2, word: "one tooth, two ___", options: ["teeth", "tooths", "teeths"] }
+      - { id: fish2, word: "one fish, two ___", options: ["fish", "fishies", "fishys"] }
+      - { id: leaf2, word: "one leaf, two ___", options: ["leaves", "leafs", "leafes"] }
+      - { id: tomato2, word: "one tomato, two ___", options: ["tomatoes", "tomatos", "tomaties"] }
+      - { id: sheep2, word: "one sheep, two ___", options: ["sheep", "sheeps", "sheepes"] }
+      - { id: watch2, word: "one watch, two ___", options: ["watches", "watchs", "watchies"] }
+      - { id: boy2, word: "one boy, two ___", options: ["boys", "boies", "boyes"] }
+      - { id: person2, word: "one person, two ___", options: ["people", "persones", "peoples"] }
   - id: en-sentences
     conceptId: en.sentences
     hints: 2
@@ -81,6 +134,16 @@ templates:
       - { id: swim, word: "Can you swim? Choose the answer.", options: ["Yes, I can.", "Yes, I am.", "Yes, I do."] }
       - { id: rain, word: "It is raining today. What do you need?", options: ["an umbrella", "sunglasses", "a swimsuit"] }
       - { id: books, word: "There are three books on the bed. How many books are there?", options: ["three", "two", "five"] }
+      - { id: bag, word: "My pen is in my bag. Where is the pen?", options: ["in the bag", "on the bag", "under the bed"] }
+      - { id: age, word: "Lucy is nine. How old is Lucy?", options: ["nine", "five", "ten"] }
+      - { id: cold, word: "It is very cold. What do you wear?", options: ["a coat", "a swimsuit", "sandals"] }
+      - { id: hungry, word: "Ben is hungry. What does he want?", options: ["a sandwich", "a pillow", "a pencil"] }
+      - { id: like, word: "Do you like apples? Choose the answer.", options: ["Yes, I do.", "Yes, I am.", "Yes, I can."] }
+      - { id: name, word: "What is your name? Choose the answer.", options: ["My name is Sam.", "I am ten.", "I am fine."] }
+      - { id: night, word: "It is night. What can you see in the sky?", options: ["the moon", "a fish", "a chair"] }
+      - { id: dogs, word: "I have two dogs and one cat. How many dogs?", options: ["two", "one", "three"] }
+      - { id: school, word: "We go to school by bus. How do they go to school?", options: ["by bus", "by car", "on foot"] }
+      - { id: green, word: "The frog is green. What colour is the frog?", options: ["green", "yellow", "red"] }
   - id: en-fruits
     conceptId: en.fruits
     hints: 2
@@ -94,6 +157,16 @@ templates:
       - { id: watermelon, word: watermelon, options: ["🍉", "🥝", "🍌"] }
       - { id: pineapple, word: pineapple, options: ["🍍", "🍐", "🍇"] }
       - { id: cherry, word: cherry, options: ["🍒", "🍓", "🥕"] }
+      - { id: peach, word: "peach", options: ["🍑", "🍊", "🥥"] }
+      - { id: kiwi, word: "kiwi", options: ["🥝", "🍈", "🥕"] }
+      - { id: mango, word: "mango", options: ["🥭", "🥥", "🍞"] }
+      - { id: orange, word: "orange", options: ["🍊", "🥕", "🧀"] }
+      - { id: melon, word: "melon", options: ["🍈", "🍞", "🥚"] }
+      - { id: coconut, word: "coconut", options: ["🥥", "🧀", "🍑"] }
+      - { id: carrot, word: "carrot", options: ["🥕", "🥚", "🥝"] }
+      - { id: bread, word: "bread", options: ["🍞", "🍑", "🥭"] }
+      - { id: cheese, word: "cheese", options: ["🧀", "🥝", "🍊"] }
+      - { id: egg, word: "egg", options: ["🥚", "🥭", "🍈"] }
   - id: en-body
     conceptId: en.body
     hints: 2
@@ -106,3 +179,10 @@ templates:
       - { id: foot, word: foot, options: ["🦶", "✋", "👁️"] }
       - { id: tooth, word: tooth, options: ["🦷", "👅", "👂"] }
       - { id: tongue, word: tongue, options: ["👅", "🦷", "👃"] }
+      - { id: leg, word: "leg", options: ["🦵", "🦴", "👄"] }
+      - { id: arm, word: "arm", options: ["💪", "☝️", "❤️"] }
+      - { id: brain, word: "brain", options: ["🧠", "👄", "🦵"] }
+      - { id: bone, word: "bone", options: ["🦴", "❤️", "💪"] }
+      - { id: finger, word: "finger", options: ["☝️", "🦵", "🧠"] }
+      - { id: lips, word: "lips", options: ["👄", "💪", "🦴"] }
+      - { id: heart, word: "heart", options: ["❤️", "🧠", "☝️"] }

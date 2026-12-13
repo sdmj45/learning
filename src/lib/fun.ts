@@ -1,8 +1,18 @@
-/** Croissance de la mascotte et album : dérivés des étoiles, rien de plus à enregistrer. */
-export const STAGES = [0, 3, 10, 25, 50];
+/** Niveaux de la mascotte et album : dérivés des étoiles, rien de plus à enregistrer. */
+const FIRST_LEVELS = [0, 3, 8, 15, 25, 35, 50, 65, 80, 100];
+/** Au-delà, un niveau toutes les 25 étoiles, sans limite. */
+const LEVEL_STEP = 25;
 
-export function stage(stars: number): number {
-  return STAGES.filter((min) => stars >= min).length - 1;
+/** Étoiles nécessaires pour atteindre un niveau (le premier est le niveau 0 : l'œuf). */
+export function levelStars(level: number): number {
+  const last = FIRST_LEVELS.length - 1;
+  return level <= last ? FIRST_LEVELS[level] : FIRST_LEVELS[last] + (level - last) * LEVEL_STEP;
+}
+
+export function level(stars: number): number {
+  let n = 0;
+  while (stars >= levelStars(n + 1)) n++;
+  return n;
 }
 
 export const STICKERS = ['🦊', '🐼', '🦁', '🐙', '🦄', '🐳', '🦖', '🐝', '🦋', '🐧', '🦉', '🐢', '🚀', '🛸', '🌈', '🌋', '🏰', '🎈', '🎸', '⚽', '🍓', '🍉', '👑', '💎'];

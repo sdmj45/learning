@@ -9,24 +9,29 @@
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, templates } from '$lib/content';
   import { db, todayMs } from '$lib/db';
-  import { chime, stage } from '$lib/fun';
+  import { chime, level } from '$lib/fun';
+  import { childRewards } from '$lib/stars';
   import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
-  import { rules } from '$lib/content';
-  import { rewards } from '../../../../engine/rewards';
-  import { generate, parseNumber, validate, view } from '../../../../modules';
+  import { exerciseKey, generate, parseNumber, validate, view } from '../../../../modules';
 
   const activity = activities.find((a) => a.id === page.params.activity);
   const childId = page.params.id!;
-  /** Le cours d'anglais se déroule entièrement en anglais. */
-  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, activity?.subject === 'english' ? 'en' : 'fr');
+  /** Choix des parents pour le cours d'anglais : tout en anglais, ou consignes en français. */
+  let immersion = $state(true);
+  const english = activities.find((a) => a.id === page.params.activity)?.subject === 'english';
+  const lang = $derived<'en' | 'fr'>(english && immersion ? 'en' : 'fr');
+  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, lang);
   const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
 
   let ready = $state(false);
   let stars = $state(0);
   /** Étoiles gagnées pendant cette séance. */
   let won = $state(0);
+  /** Questions déjà réussies un jour : elles ne rapportent plus d'étoile. */
+  let solved = $state.raw(new Set<string>());
+  let levelAtStart = $state(0);
   let index = $state(0);
   let exercise = $state.raw<ExerciseInstance>();
   let instanceId = '';
@@ -48,8 +53,6 @@
   const prompt = $derived(v ? tr(v.promptKey, v.params) : '');
   const done = $derived(!!activity && index >= activity.count);
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
-  const english = activity?.subject === 'english';
-  const lang = english ? 'en' : 'fr';
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}?matiere=${activity?.subject ?? ''}`;
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
@@ -95,11 +98,14 @@
       if (!activity || !child || !family) return goto('/');
       const limit = family.dailyLimitMin * 60_000;
       limitReached = used >= limit;
+      immersion = child.englishImmersion !== false;
       ready = true;
       if (limitReached) return;
       const past = await db.attempts.where({ childId }).sortBy('at');
-      stars = rewards(rules, past).stars;
-      history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [view(a.exercise).key] : []));
+      stars = childRewards(past).stars;
+      levelAtStart = level(stars);
+      solved = new Set(past.filter((a) => a.correct).map((a) => exerciseKey(a.exercise)));
+      history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
       addEventListener('pointerdown', touch);
       addEventListener('keydown', touch);
@@ -149,9 +155,13 @@
     });
     feedback = verdict.correct ? 'correct' : verdict.errorType;
     if (verdict.correct) {
-      // Une étoile par exercice réussi, même après plusieurs essais.
-      won++;
-      stars++;
+      // Une étoile par question nouvelle ; refaire une question réussie n'en donne pas.
+      const key = exerciseKey(exercise);
+      if (!solved.has(key)) {
+        solved = new Set(solved).add(key);
+        won++;
+        stars++;
+      }
       chime();
     }
     if (!verdict.correct) wrongs++;
@@ -207,10 +217,11 @@
   <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
-      <Mascot stage={stage(stars)} size={180} happy />
+      <Mascot level={level(stars)} size={180} happy />
       <p>🎉 {tr('play.done')}</p>
       <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
-      <p>{tr('play.won', { n: won })}</p>
+      <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
+      {#if level(stars) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(stars) })}</p>{/if}
     </div>
     <Confetti />
     <a class="button primary" href={back}>{tr('play.next')}</a>
@@ -225,12 +236,13 @@
         </p>
       </div>
       {#key feedback === 'correct'}
-        <Mascot stage={stage(stars)} size={90} happy={feedback === 'correct'} />
+        <Mascot level={level(stars)} size={90} happy={feedback === 'correct'} />
       {/key}
     </div>
     {#if feedback === 'correct'}<Confetti />{/if}
     {#key exercise}
     <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
+      {#if solved.has(v.key) && feedback !== 'correct'}<div><span class="badge">✔️ {tr('play.already')}</span></div>{/if}
       <p><strong>{prompt}</strong></p>
       <button onclick={read}>🔊 {tr('play.listen')}</button>
       <!-- Les longues suites d'images restent sur une ou deux lignes. -->

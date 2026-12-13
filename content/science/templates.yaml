@@ -10,6 +10,14 @@ templates:
       - { id: grand, q: sc-animaux.grand, options: ["🐘", "🐭", "🐰"] }
       - { id: miel, q: sc-animaux.miel, options: ["🐝", "🐞", "🦋"] }
       - { id: carapace, q: sc-animaux.carapace, options: ["🐢", "🐰", "🦆"] }
+      - { id: trompe, q: sc-animaux.trompe, options: ["🐘", "🐷", "🐶"] }
+      - { id: cou, q: sc-animaux.cou, options: ["🦒", "🐭", "🐢"] }
+      - { id: rayures, q: sc-animaux.rayures, options: ["🦓", "🐘", "🐸"] }
+      - { id: plumes, q: sc-animaux.plumes, options: ["🐦", "🐟", "🐮"] }
+      - { id: ramper, q: sc-animaux.ramper, options: ["🐍", "🐶", "🐔"] }
+      - { id: toile, q: sc-animaux.toile, options: ["🕷️", "🐝", "🐌"] }
+      - { id: bosse, q: sc-animaux.bosse, options: ["🐫", "🐴", "🐑"] }
+      - { id: maison, q: sc-animaux.maison, options: ["🐌", "🐜", "🦋"] }
   - id: sc-sens
     conceptId: sc.sens
     hints: 2
@@ -20,6 +28,11 @@ templates:
       - { id: gouter, q: sc-sens.gouter, options: ["👅", "👃", "👀"] }
       - { id: toucher, q: sc-sens.toucher, options: ["✋", "👂", "👅"] }
       - { id: lire, q: sc-sens.lire, options: ["👀", "👃", "✋"] }
+      - { id: oiseau, q: sc-sens.oiseau, options: ["👂", "👀", "✋"] }
+      - { id: arc, q: sc-sens.arc, options: ["👀", "👅", "👂"] }
+      - { id: glace, q: sc-sens.glace, options: ["👅", "👂", "✋"] }
+      - { id: chaud, q: sc-sens.chaud, options: ["✋", "👂", "👀"] }
+      - { id: brule, q: sc-sens.brule, options: ["👃", "👀", "✋"] }
   - id: sc-saisons
     conceptId: sc.saisons
     hints: 2
@@ -30,6 +43,12 @@ templates:
       - { id: pluie, q: sc-saisons.pluie, options: ["☂️", "🕶️", "🏖️"] }
       - { id: automne, q: sc-saisons.automne, options: ["🍂", "🌸", "⛄"] }
       - { id: chaud, q: sc-saisons.chaud, options: ["🧣", "🩳", "🕶️"] }
+      - { id: fleurs, q: sc-saisons.fleurs, options: ["🌸", "🍂", "⛄"] }
+      - { id: plage, q: sc-saisons.plage, options: ["🏖️", "⛄", "🍂"] }
+      - { id: bottes, q: sc-saisons.bottes, options: ["👢", "🩴", "🧢"] }
+      - { id: soleil, q: sc-saisons.soleil, options: ["🧢", "🧣", "🧤"] }
+      - { id: froid, q: sc-saisons.froid, options: ["🧤", "🕶️", "🩴"] }
+      - { id: arc, q: sc-saisons.arc, options: ["🌈", "🌙", "⛄"] }
   - id: sc-matiere
     conceptId: sc.matiere
     hints: 2
@@ -41,6 +60,13 @@ templates:
       - { id: zero, q: sc-matiere.zero, options: ["sc-matiere.zero.0", "sc-matiere.zero.1", "sc-matiere.zero.2"] }
       - { id: cent, q: sc-matiere.cent, options: ["sc-matiere.cent.0", "sc-matiere.cent.1", "sc-matiere.cent.2"] }
       - { id: masse, q: sc-matiere.masse, options: ["sc-matiere.masse.0", "sc-matiere.masse.1", "sc-matiere.masse.2"] }
+      - { id: huile, q: sc-matiere.huile, options: ["sc-matiere.huile.0", "sc-matiere.huile.1", "sc-matiere.huile.2"] }
+      - { id: air, q: sc-matiere.air, options: ["sc-matiere.air.0", "sc-matiere.air.1", "sc-matiere.air.2"] }
+      - { id: pierre, q: sc-matiere.pierre, options: ["sc-matiere.pierre.0", "sc-matiere.pierre.1", "sc-matiere.pierre.2"] }
+      - { id: buee, q: sc-matiere.buee, options: ["sc-matiere.buee.0", "sc-matiere.buee.1", "sc-matiere.buee.2"] }
+      - { id: evap, q: sc-matiere.evap, options: ["sc-matiere.evap.0", "sc-matiere.evap.1", "sc-matiere.evap.2"] }
+      - { id: forme, q: sc-matiere.forme, options: ["sc-matiere.forme.0", "sc-matiere.forme.1", "sc-matiere.forme.2"] }
+      - { id: melange, q: sc-matiere.melange, options: ["sc-matiere.melange.0", "sc-matiere.melange.1", "sc-matiere.melange.2"] }
   - id: sc-solaire
     conceptId: sc.systeme-solaire
     hints: 2
@@ -52,6 +78,13 @@ templates:
       - { id: annee, q: sc-solaire.annee, options: ["sc-solaire.annee.0", "sc-solaire.annee.1", "sc-solaire.annee.2"] }
       - { id: rotation, q: sc-solaire.rotation, options: ["sc-solaire.rotation.0", "sc-solaire.rotation.1", "sc-solaire.rotation.2"] }
       - { id: rouge, q: sc-solaire.rouge, options: ["sc-solaire.rouge.0", "sc-solaire.rouge.1", "sc-solaire.rouge.2"] }
+      - { id: nombre, q: sc-solaire.nombre, options: ["sc-solaire.nombre.0", "sc-solaire.nombre.1", "sc-solaire.nombre.2"] }
+      - { id: anneaux, q: sc-solaire.anneaux, options: ["sc-solaire.anneaux.0", "sc-solaire.anneaux.1", "sc-solaire.anneaux.2"] }
+      - { id: loin, q: sc-solaire.loin, options: ["sc-solaire.loin.0", "sc-solaire.loin.1", "sc-solaire.loin.2"] }
+      - { id: troisieme, q: sc-solaire.troisieme, options: ["sc-solaire.troisieme.0", "sc-solaire.troisieme.1", "sc-solaire.troisieme.2"] }
+      - { id: nuit, q: sc-solaire.nuit, options: ["sc-solaire.nuit.0", "sc-solaire.nuit.1", "sc-solaire.nuit.2"] }
+      - { id: lumiere, q: sc-solaire.lumiere, options: ["sc-solaire.lumiere.0", "sc-solaire.lumiere.1", "sc-solaire.lumiere.2"] }
+      - { id: lune-temps, q: sc-solaire.lune-temps, options: ["sc-solaire.lune-temps.0", "sc-solaire.lune-temps.1", "sc-solaire.lune-temps.2"] }
   - id: sc-corps
     conceptId: sc.corps
     hints: 2
@@ -62,6 +95,14 @@ templates:
       - { id: estomac, q: sc-corps.estomac, options: ["sc-corps.estomac.0", "sc-corps.estomac.1", "sc-corps.estomac.2"] }
       - { id: os, q: sc-corps.os, options: ["sc-corps.os.0", "sc-corps.os.1", "sc-corps.os.2"] }
       - { id: mouvement, q: sc-corps.mouvement, options: ["sc-corps.mouvement.0", "sc-corps.mouvement.1", "sc-corps.mouvement.2"] }
+      - { id: dents, q: sc-corps.dents, options: ["sc-corps.dents.0", "sc-corps.dents.1", "sc-corps.dents.2"] }
+      - { id: peau, q: sc-corps.peau, options: ["sc-corps.peau.0", "sc-corps.peau.1", "sc-corps.peau.2"] }
+      - { id: crane, q: sc-corps.crane, options: ["sc-corps.crane.0", "sc-corps.crane.1", "sc-corps.crane.2"] }
+      - { id: cotes, q: sc-corps.cotes, options: ["sc-corps.cotes.0", "sc-corps.cotes.1", "sc-corps.cotes.2"] }
+      - { id: articulation, q: sc-corps.articulation, options: ["sc-corps.articulation.0", "sc-corps.articulation.1", "sc-corps.articulation.2"] }
+      - { id: oxygene, q: sc-corps.oxygene, options: ["sc-corps.oxygene.0", "sc-corps.oxygene.1", "sc-corps.oxygene.2"] }
+      - { id: sommeil, q: sc-corps.sommeil, options: ["sc-corps.sommeil.0", "sc-corps.sommeil.1", "sc-corps.sommeil.2"] }
+      - { id: pouls, q: sc-corps.pouls, options: ["sc-corps.pouls.0", "sc-corps.pouls.1", "sc-corps.pouls.2"] }
   - id: sc-chaines
     conceptId: sc.chaines
     hints: 2
@@ -72,6 +113,12 @@ templates:
       - { id: carnivore, q: sc-chaines.carnivore, options: ["sc-chaines.carnivore.0", "sc-chaines.carnivore.1", "sc-chaines.carnivore.2"] }
       - { id: omnivore, q: sc-chaines.omnivore, options: ["sc-chaines.omnivore.0", "sc-chaines.omnivore.1", "sc-chaines.omnivore.2"] }
       - { id: fleche, q: sc-chaines.fleche, options: ["sc-chaines.fleche.0", "sc-chaines.fleche.1", "sc-chaines.fleche.2"] }
+      - { id: producteur, q: sc-chaines.producteur, options: ["sc-chaines.producteur.0", "sc-chaines.producteur.1", "sc-chaines.producteur.2"] }
+      - { id: proie, q: sc-chaines.proie, options: ["sc-chaines.proie.0", "sc-chaines.proie.1", "sc-chaines.proie.2"] }
+      - { id: predateur, q: sc-chaines.predateur, options: ["sc-chaines.predateur.0", "sc-chaines.predateur.1", "sc-chaines.predateur.2"] }
+      - { id: lumiere, q: sc-chaines.lumiere, options: ["sc-chaines.lumiere.0", "sc-chaines.lumiere.1", "sc-chaines.lumiere.2"] }
+      - { id: decompose, q: sc-chaines.decompose, options: ["sc-chaines.decompose.0", "sc-chaines.decompose.1", "sc-chaines.decompose.2"] }
+      - { id: mer, q: sc-chaines.mer, options: ["sc-chaines.mer.0", "sc-chaines.mer.1", "sc-chaines.mer.2"] }
   - id: sc-cris
     conceptId: sc.cris
     hints: 2
@@ -84,6 +131,11 @@ templates:
       - { id: grenouille, q: sc-cris.grenouille, options: ["🐸", "🐍", "🐱"] }
       - { id: canard, q: sc-cris.canard, options: ["🦆", "🐔", "🐷"] }
       - { id: abeille, q: sc-cris.abeille, options: ["🐝", "🐞", "🐟"] }
+      - { id: cheval, q: sc-cris.cheval, options: ["🐴", "🐮", "🐑"] }
+      - { id: cochon, q: sc-cris.cochon, options: ["🐷", "🐶", "🐔"] }
+      - { id: lion, q: sc-cris.lion, options: ["🦁", "🐭", "🐟"] }
+      - { id: hibou, q: sc-cris.hibou, options: ["🦉", "🐔", "🐸"] }
+      - { id: serpent, q: sc-cris.serpent, options: ["🐍", "🐱", "🐘"] }
   - id: sc-aliments
     conceptId: sc.aliments
     hints: 2
@@ -97,3 +149,9 @@ templates:
       - { id: lait, q: sc-aliments.lait, options: ["🧀", "🍅", "🌽"] }
       - { id: mer, q: sc-aliments.mer, options: ["🐟", "🥚", "🍎"] }
       - { id: arbre, q: sc-aliments.arbre, options: ["🍎", "🥕", "🍞"] }
+      - { id: legume3, q: sc-aliments.legume3, options: ["🥬", "🍒", "🍩"] }
+      - { id: fruit3, q: sc-aliments.fruit3, options: ["🍓", "🥦", "🧀"] }
+      - { id: oeuf, q: sc-aliments.oeuf, options: ["🥚", "🧀", "🍯"] }
+      - { id: abeille, q: sc-aliments.abeille, options: ["🍯", "🥛", "🍞"] }
+      - { id: sucre, q: sc-aliments.sucre, options: ["🍭", "🥒", "🥬"] }
+      - { id: eau, q: sc-aliments.eau, options: ["💧", "🍟", "🍪"] }

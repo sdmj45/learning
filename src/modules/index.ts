@@ -36,9 +36,14 @@ export function view(exercise: ExerciseInstance) {
     pic: t.pic?.(p),
     foreign: t.foreign?.(p),
     units: t.units,
-    // Par défaut, les paramètres identifient l'exercice.
-    key: `${exercise.templateId}:${t.key?.(p) ?? JSON.stringify(p)}`
+    key: exerciseKey(exercise)
   };
+}
+
+/** Identité d'une question, indépendante de l'ordre d'affichage (sûre pour les anciens contenus). */
+export function exerciseKey(exercise: ExerciseInstance): string {
+  const { templateId, params } = exercise;
+  return `${templateId}:${templates[templateId]?.key?.(params) ?? JSON.stringify(params)}`;
 }
 
 export type Verdict = { correct: true; errorType: null } | { correct: false; errorType: ErrorType };

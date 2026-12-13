@@ -1,3 +1,4 @@
+import englishImmersion from '../../content/english/en.yaml';
 import english from '../../content/english/fr.yaml';
 import en from '../../content/i18n/en.yaml';
 import fr from '../../content/i18n/fr.yaml';
@@ -8,7 +9,7 @@ import { localeSchema } from './content/schema';
 export const locales = {
   // Chaque matière apporte ses propres chaînes.
   fr: Object.assign({}, ...[fr, english, science].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
-  en: localeSchema.parse(en).strings,
+  en: Object.assign({}, ...[en, englishImmersion].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
   zh: localeSchema.parse(zh).strings
 };
 export type Locale = keyof typeof locales;

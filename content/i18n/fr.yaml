@@ -250,7 +250,7 @@ strings:
   missions.button: "🧭 Missions à la maison"
   pet.name: Pip
   pet.hello: "Coucou ! Moi c'est Pip. On apprend ensemble ?"
-  pet.grow: "Encore {n} étoiles et je grandis !"
+  pet.grow: "Encore {n} étoiles pour le niveau suivant !"
   pet.full: "Grâce à toi, je suis un grand explorateur !"
   album.title: "Mon album ({n} sur {total})"
   album.next: "Un nouvel autocollant toutes les {n} étoiles."
@@ -273,3 +273,10 @@ strings:
   play.new: "✨ Nouveau"
   play.finished: Terminé
   play.ongoing: "En cours : {n} sur {total}"
+  p.english: "Cours d'anglais"
+  p.english.en: "Tout en anglais"
+  p.english.fr: "Consignes en français"
+  pet.level: "Niveau {n}"
+  play.already: "Déjà réussi (pas de nouvelle étoile)"
+  play.nostar: "Bien révisé ! Essaie une activité ✨ Nouveau pour gagner des étoiles."
+  play.levelup: "Pip passe au niveau {n} !"
