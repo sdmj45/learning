@@ -175,10 +175,13 @@
     speak(hintText(hints), undefined, young);
   }
 
+  /** Toucher une réponse suffit : elle est vérifiée aussitôt. */
   function choose(id: string) {
-    if (feedback === 'correct') return;
+    // Ignore le double appui sur la même réponse fausse et les appuis pendant l'enregistrement.
+    if (saving || feedback === 'correct' || (feedback && answer === id)) return;
     answer = id;
     feedback = null;
+    check();
   }
 </script>
 
@@ -263,7 +266,10 @@
       {#if feedback === 'correct'}
         <button class="primary" onclick={next}>{t('play.next')} →</button>
       {:else}
-        <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{t('play.check')}</button>
+        <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
+        {#if !v.choices}
+          <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{t('play.check')}</button>
+        {/if}
         <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}>💡 {t('play.hint')}</button>
         {#if wrongs >= 3}<button onclick={next}>{t('play.skip')}</button>{/if}
       {/if}
