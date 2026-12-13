@@ -1,6 +1,10 @@
 <script lang="ts">
   import '../app.css';
+  import UpdateBanner from '$lib/components/UpdateBanner.svelte';
   let { children } = $props();
 </script>
 
-<main>{@render children()}</main>
+<main>
+  <UpdateBanner />
+  {@render children()}
+</main>

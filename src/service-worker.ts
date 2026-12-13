@@ -13,6 +13,10 @@ sw.addEventListener('install', (event) => {
   // sinon ses fichiers disparaîtraient en cours d'utilisation.
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
 });
+// La mise à jour n'est appliquée que sur demande (bouton dans l'application).
+sw.addEventListener('message', (event) => {
+  if (event.data === 'update') sw.skipWaiting();
+});
 sw.addEventListener('activate', (event) => {
   event.waitUntil(
     caches

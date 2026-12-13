@@ -195,3 +195,5 @@ strings:
   subject.english: Anglais
   subject.science: Sciences
   subject.choose: Que veux-tu apprendre ?
+  update.ready: Une nouvelle version est prête.
+  update.apply: Mettre à jour
