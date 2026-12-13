@@ -13,6 +13,8 @@
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
   import { petName } from '$lib/pet';
+  import BodyPicture from '$lib/components/BodyPicture.svelte';
+  import { BODY_PARTS } from '$lib/bodyParts';
   import { needed } from '../../../../engine/journey';
   import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
@@ -203,7 +205,9 @@
     }
     // La page a pu être quittée pendant l'enregistrement.
     // Un peu plus long en anglais, le temps de réentendre la réponse.
-    const delay = english ? ADVANCE_MS + 1500 : ADVANCE_MS;
+    // Le temps de regarder le schéma quand la réponse en a un.
+    const picture = current.choices?.some((c) => c.label && BODY_PARTS[c.label]);
+    const delay = english ? ADVANCE_MS + 1500 : picture ? ADVANCE_MS + 2500 : ADVANCE_MS;
     if (verdict.correct && !left) advance = setTimeout(next, delay);
   }
 
@@ -315,6 +319,16 @@
       {/if}
     </div>
     {/key}
+
+    <!-- Les mots du corps en images : la bonne réponse une fois trouvée, tous les mots avec l'aide. -->
+    {@const words = (v.choices ?? []).filter((c) => c.label && BODY_PARTS[c.label] && (feedback === 'correct' ? c.id === answer : hints > 0))}
+    {#if words.length}
+      <div class="card row words pop">
+        {#each words as c (c.id)}
+          <figure><BodyPicture part={BODY_PARTS[c.label!]} /><figcaption>{tr(c.label!)}</figcaption></figure>
+        {/each}
+      </div>
+    {/if}
 
     {#if hints > 0}
       <div class="notice" style="margin-top:1rem">

@@ -3,8 +3,14 @@ let manifest: Promise<Record<string, string>> | null = null;
 /** Voix françaises fiables, par ordre de préférence. */
 const PREFERRED = ['Google français', 'Thomas', 'Marie', 'Amélie', 'Jacques'];
 const PREFERRED_EN = ['Google UK English Female', 'Google US English', 'Samantha', 'Daniel'];
-/** Ce qu'on fait réentendre après une bonne réponse : la phrase complétée, sinon le mot choisi. */
-export const echo = (word: string | undefined, answer: string) => word?.replace('___', answer) ?? answer;
+/**
+ * Ce qu'on fait réentendre après une bonne réponse : la phrase complétée, sinon la réponse
+ * choisie ; si la réponse n'est qu'une image ou un chiffre, le mot entendu.
+ */
+export function echo(word: string | undefined, answer: string): string {
+  if (word?.includes('___')) return word.replace('___', answer);
+  return /\p{L}/u.test(answer) ? answer : (word ?? answer);
+}
 
 /** Débit de lecture ; nettement plus lent pour les plus jeunes. */
 export const rate = (lang: 'fr' | 'en', slow: boolean) => (slow ? { fr: 0.7, en: 0.6 } : { fr: 0.95, en: 0.85 })[lang];
