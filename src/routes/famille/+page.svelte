@@ -7,7 +7,7 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, todayMs, type Child, type Family, type Override } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
   import { setCode } from '$lib/session';
@@ -70,6 +70,26 @@
   }
 
   const current = $derived(children.find((c) => c.id === selected));
+
+  let newName = $state('');
+  let newAge = $state(7);
+  let newGender = $state<'boy' | 'girl'>('boy');
+
+  async function createChild(event: SubmitEvent) {
+    event.preventDefault();
+    const displayName = newName.trim();
+    if (!displayName || !(newAge >= 3 && newAge <= 15)) return void (message = t('profile.invalid'));
+    await addChild({ displayName, birthYear: new Date().getFullYear() - newAge, schoolLevel: '', gender: newGender });
+    newName = '';
+    message = t('profile.saved');
+    await reload();
+  }
+
+  async function deleteProfile() {
+    if (!confirm(t('p.confirm'))) return;
+    await removeChild(selected);
+    await reload();
+  }
 
   async function changeCode(input: HTMLInputElement) {
     message = (await setCode(selected, input.value)) ? t('profile.saved') : t('login.taken');
@@ -178,6 +198,21 @@
     </p>
   {/if}
 
+  <details class="card">
+    <summary>➕ {t('setup.add')}</summary>
+    <form class="row" onsubmit={createChild}>
+      <label>{t('setup.name')} <input bind:value={newName} maxlength="30" /></label>
+      <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={newAge} /></label>
+      <label>{t('setup.gender')}
+        <select bind:value={newGender}>
+          <option value="boy">{t('setup.boy')}</option>
+          <option value="girl">{t('setup.girl')}</option>
+        </select>
+      </label>
+      <button class="primary">{t('profile.save')}</button>
+    </form>
+  </details>
+
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
     <div class="scroll">
@@ -231,6 +266,7 @@
   </p>
   <p class="row">
     <button onclick={wipeChild}>{t('p.deleteChild')}</button>
+    {#if children.length > 1}<button onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
     <button onclick={wipeAll}>{t('p.deleteAll')}</button>
   </p>
 {/if}

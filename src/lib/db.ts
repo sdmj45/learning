@@ -76,6 +76,16 @@ export async function createFamily(pin: string, children: Omit<Child, 'id'>[]) {
   });
 }
 
+export async function addChild(child: Omit<Child, 'id'>) {
+  await db.children.add({ ...child, id: crypto.randomUUID() });
+}
+
+/** Supprime le profil et tout son historique. */
+export async function removeChild(id: string) {
+  await deleteHistory(id);
+  await db.children.delete(id);
+}
+
 export const childAttempts = (childId: string) => db.attempts.where({ childId }).sortBy('at');
 
 export async function todayMs(childId: string, now = Date.now()): Promise<number> {

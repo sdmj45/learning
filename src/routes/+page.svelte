@@ -19,10 +19,9 @@
   let pin = $state('');
   let problem = $state(false);
   const year = new Date().getFullYear();
-  let forms = $state<Omit<Child, 'id'>[]>([
-    { displayName: '', birthYear: year - 10, schoolLevel: 'CM2', gender: 'boy' },
-    { displayName: '', birthYear: year - 5, schoolLevel: 'GS', gender: 'girl' }
-  ]);
+  const blank = (): Omit<Child, 'id'> => ({ displayName: '', birthYear: year - 7, schoolLevel: '', gender: 'boy' });
+  /** Une famille commence avec un enfant et en ajoute autant qu'il faut. */
+  let forms = $state([blank()]);
   const withoutCode = $derived(children.filter((c) => !c.code));
 
   onMount(async () => {
@@ -100,8 +99,10 @@
           </select>
         </label>
         <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
+        {#if forms.length > 1}<button type="button" onclick={() => forms.splice(i, 1)}>✖ {t('setup.remove')}</button>{/if}
       </fieldset>
     {/each}
+    <p><button type="button" onclick={() => forms.push(blank())}>➕ {t('setup.add')}</button></p>
     <PinPad bind:value={pin} label={t('setup.pin')} />
     {#if problem}<p class="notice">{t('setup.invalid')}</p>{/if}
     <button class="primary">{t('setup.start')}</button>

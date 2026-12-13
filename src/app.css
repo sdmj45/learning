@@ -104,3 +104,9 @@ a.card.finished { border-color: var(--green); }
 .couyaya { position: absolute; right: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
 .brand h1 { margin: 0.2rem 0; font-size: 2.8rem; }
 .brand p { margin: 0 0 0.8rem; }
+/* Sur téléphone, le logo et la musique ont leur propre bandeau au-dessus du contenu. */
+@media (max-width: 40rem) {
+  main { padding-top: 4.2rem; }
+  .couyaya { width: 4.5rem; }
+  h1 { font-size: 2rem; }
+}

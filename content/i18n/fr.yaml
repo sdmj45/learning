@@ -375,3 +375,6 @@ strings:
   profile.code: "Changer mon code"
   profile.newcode: "Mon nouveau code"
   p.code: "Code de l'enfant"
+  setup.add: "Ajouter un enfant"
+  setup.remove: "Retirer"
+  p.removeChild: "Supprimer ce profil enfant"
