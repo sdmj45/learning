@@ -3,12 +3,17 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
+  import Confetti from '$lib/components/Confetti.svelte';
   import Figure from '$lib/components/Figure.svelte';
+  import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, templates } from '$lib/content';
   import { db, todayMs } from '$lib/db';
+  import { chime, stage } from '$lib/fun';
   import { t } from '$lib/i18n';
   import { speak } from '$lib/speech';
+  import { rules } from '$lib/content';
+  import { rewards } from '../../../../engine/rewards';
   import { generate, parseNumber, validate, view } from '../../../../modules';
 
   const activity = activities.find((a) => a.id === page.params.activity);
@@ -16,6 +21,9 @@
   const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
 
   let ready = $state(false);
+  let stars = $state(0);
+  /** Étoiles gagnées pendant cette séance. */
+  let won = $state(0);
   let index = $state(0);
   let exercise = $state.raw<ExerciseInstance>();
   let instanceId = '';
@@ -85,6 +93,7 @@
       limitReached = used >= limit;
       ready = true;
       if (limitReached) return;
+      stars = rewards(rules, await db.attempts.where({ childId }).toArray()).stars;
       load();
       addEventListener('pointerdown', touch);
       addEventListener('keydown', touch);
@@ -133,9 +142,17 @@
       at: Date.now()
     });
     feedback = verdict.correct ? 'correct' : verdict.errorType;
+    if (verdict.correct) {
+      // Une étoile par exercice réussi, même après plusieurs essais.
+      won++;
+      stars++;
+      chime();
+    }
     if (!verdict.correct) wrongs++;
-    if (young) speak(verdict.correct ? t('play.correct') : t('error.other'));
     saving = false;
+    // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
+    if (!verdict.correct && hints < config.hints) hint();
+    else if (young) speak(verdict.correct ? t('play.correct') : t('error.other'));
     // La page a pu être quittée pendant l'enregistrement.
     if (verdict.correct && !left) advance = setTimeout(next, ADVANCE_MS);
   }
@@ -149,9 +166,11 @@
     else load();
   }
 
+  const hintText = (n: number) => t(`hint.${exercise!.templateId}.${n}`, exercise!.params);
+
   function hint() {
     hints++;
-    if (young) speak(t(`hint.${exercise!.templateId}.${hints}`));
+    speak(hintText(hints));
   }
 
   function choose(id: string) {
@@ -166,13 +185,31 @@
 {#if ready && activity}
   <h1>{t(`act.${activity.id}`)}</h1>
   {#if done}
-    <p class="card">🎉 {t('play.done')}</p>
+    <div class="card tile">
+      <Mascot stage={stage(stars)} size={180} happy />
+      <p>🎉 {t('play.done')}</p>
+      <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
+      <p>{t('play.won', { n: won })}</p>
+    </div>
+    <Confetti />
     <a class="button primary" href={back}>{t('play.next')}</a>
   {:else if limitReached && (!exercise || feedback === null)}
     <p class="notice">🌙 {t('play.limit')}</p>
   {:else if exercise && v}
-    <p class="small">{t('play.question', { n: index + 1, total: activity.count })} · {t(`diff.${activity.difficulty}`)}</p>
-    <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <p class="small">{t('play.question', { n: index + 1, total: activity.count })} · {t(`diff.${activity.difficulty}`)}</p>
+        <p aria-hidden="true">
+          {#each { length: activity.count } as _, i (i)}<span style="margin-right:0.3rem">{i < index || (i === index && feedback === 'correct') ? '🌟' : i === index ? '🔵' : '⚪'}</span>{/each}
+        </p>
+      </div>
+      {#key feedback === 'correct'}
+        <Mascot stage={stage(stars)} size={90} happy={feedback === 'correct'} />
+      {/key}
+    </div>
+    {#if feedback === 'correct'}<Confetti />{/if}
+    {#key exercise}
+    <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
       <p><strong>{prompt}</strong></p>
       <button onclick={read}>🔊 {t('play.listen')}</button>
       {#if v.pic}<p style="font-size:4rem; margin:0.5rem 0">{v.pic}</p>{/if}
@@ -181,10 +218,10 @@
         {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
       {/if}
       {#if v.figure}<div><Figure figure={v.figure} /></div>{/if}
-      {#if v.apples}<p style="font-size:3rem">{'🍎'.repeat(v.apples)}</p>{/if}
+      {#if v.apples}<p class="row bounce" style="font-size:3rem">{#each { length: v.apples } as _, i (i)}<span>🍎</span>{/each}</p>{/if}
 
       {#if v.choices}
-        <div class="row">
+        <div class="row bounce">
           {#each v.choices as c (c.id)}
             <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? t(c.label) : (c.shape ?? c.id)}>
               {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
@@ -210,9 +247,15 @@
         </p>
       {/if}
     </div>
+    {/key}
 
-    {#each { length: hints } as _, i (i)}<p class="notice">💡 {t(`hint.${exercise.templateId}.${i + 1}`)}</p>{/each}
-    <p role="status">{#if feedback}<strong>{feedback === 'correct' ? `✅ ${t('play.correct')}` : t(`error.${feedback}`)}</strong>{/if}</p>
+    {#if hints > 0}
+      <div class="notice" style="margin-top:1rem">
+        <strong>🐤 {t('help.title')}</strong>
+        {#each { length: hints } as _, i (i)}<p class="slide"><b>{t('help.step', { n: i + 1 })}</b> · {hintText(i + 1)}</p>{/each}
+      </div>
+    {/if}
+    <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${t('play.correct')}` : t(`error.${feedback}`)}</strong>{/if}</p>
 
     <p class="row">
       {#if feedback === 'correct'}

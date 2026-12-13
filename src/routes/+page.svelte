@@ -1,9 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { createFamily, db, type Child } from '$lib/db';
+  import Mascot from '$lib/components/Mascot.svelte';
+  import { rules } from '$lib/content';
+  import { childAttempts, createFamily, db, type Child } from '$lib/db';
+  import { stage } from '$lib/fun';
+  import { rewards } from '../engine/rewards';
   import { t } from '$lib/i18n';
 
   let loaded = $state(false);
+  let stars = $state<Record<string, number>>({});
   let children = $state<Child[]>([]);
   let pin = $state('');
   let problem = $state(false);
@@ -15,6 +20,7 @@
 
   onMount(async () => {
     children = await db.children.toArray();
+    for (const c of children) stars[c.id] = rewards(rules, await childAttempts(c.id)).stars;
     loaded = true;
   });
 
@@ -47,9 +53,13 @@
   </form>
 {:else if loaded}
   <h2>{t('who')}</h2>
-  <div class="grid">
+  <div class="grid bounce">
     {#each children as child (child.id)}
-      <a class="card" href="/enfant/{child.id}"><h2>{child.displayName}</h2><span class="small">{child.schoolLevel}</span></a>
+      <a class="card tile" href="/enfant/{child.id}">
+        <Mascot stage={stage(stars[child.id] ?? 0)} />
+        <h2>{child.displayName}</h2>
+        <span>⭐ {stars[child.id] ?? 0}</span>
+      </a>
     {/each}
   </div>
   <p><a href="/parent">{t('parent.space')}</a></p>

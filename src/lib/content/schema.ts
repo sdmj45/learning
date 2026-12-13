@@ -64,6 +64,10 @@ export const activitiesSchema = z.strictObject({
   )
 });
 
+export const missionsSchema = z.strictObject({
+  missions: z.array(z.strictObject({ id, emoji: z.string(), subject: z.string() }))
+});
+
 export const rewardsSchema = z.strictObject({
   rules: z.array(
     z.strictObject({

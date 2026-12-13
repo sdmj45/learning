@@ -4,11 +4,12 @@ import englishTemplates from '../../../content/english/templates.yaml';
 import mathActivities from '../../../content/math/activities.yaml';
 import mathConcepts from '../../../content/math/concepts.yaml';
 import mathTemplates from '../../../content/math/templates.yaml';
+import missionsYaml from '../../../content/missions.yaml';
 import rewardsYaml from '../../../content/rewards.yaml';
 import scienceActivities from '../../../content/science/activities.yaml';
 import scienceConcepts from '../../../content/science/concepts.yaml';
 import scienceTemplates from '../../../content/science/templates.yaml';
-import { activitiesSchema, conceptsSchema, rewardsSchema, templatesSchema } from './schema';
+import { activitiesSchema, conceptsSchema, missionsSchema, rewardsSchema, templatesSchema } from './schema';
 
 // Ajouter une matière : un dossier sous content/ et une ligne ici.
 const packs = [
@@ -21,6 +22,7 @@ const packs = [
   ...activitiesSchema.parse(a)
 }));
 
+export const { missions } = missionsSchema.parse(missionsYaml);
 export const subjects = packs.map((p) => p.subject.id);
 export const concepts = {
   concepts: packs.flatMap((p) => p.concepts),

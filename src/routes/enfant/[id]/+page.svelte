@@ -6,7 +6,9 @@
   import { rewards } from '../../../engine/rewards';
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
+  import Mascot from '$lib/components/Mascot.svelte';
   import { activities, concepts, rules, subjects } from '$lib/content';
+  import { STAGES, STARS_PER_STICKER, STICKERS, stage, stickerCount } from '$lib/fun';
   import { childAttempts, db, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
 
@@ -31,6 +33,8 @@
     recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
   const reward = $derived(rewards(rules, attempts));
+  const nextStage = $derived(STAGES[stage(reward.stars) + 1]);
+  const stickers = $derived(stickerCount(reward.stars));
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
@@ -43,12 +47,29 @@
   </p>
 
   {#if !subject}
+    <div class="row card">
+      <Mascot stage={stage(reward.stars)} size={140} />
+      <div>
+        <p>{reward.stars === 0 ? t('pet.hello') : nextStage ? t('pet.grow', { n: nextStage - reward.stars }) : t('pet.full')}</p>
+        {#if nextStage}<progress max={nextStage} value={reward.stars} style="width:14rem; height:1.2rem"></progress>{/if}
+      </div>
+    </div>
     <h2>{t('subject.choose')}</h2>
-    <div class="grid">
+    <div class="grid bounce">
       {#each subjects as s (s)}
-        <a class="card" href="/enfant/{child.id}?matiere={s}">
-          <h2>{{ math: '📐', english: '🇬🇧', science: '🔬' }[s]} {t(`subject.${s}`)}</h2>
+        <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
+          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬' }[s]}</span>
+          <h2>{t(`subject.${s}`)}</h2>
         </a>
+      {/each}
+    </div>
+    <p><a class="button" href="/fiche">{t('missions.button')}</a></p>
+
+    <h2>{t('album.title', { n: stickers, total: STICKERS.length })}</h2>
+    <p class="small">{t('album.next', { n: STARS_PER_STICKER })}</p>
+    <div class="row card">
+      {#each STICKERS as sticker, i (sticker)}
+        <span style="font-size:2rem; width:2.6rem; text-align:center">{i < stickers ? sticker : '❔'}</span>
       {/each}
     </div>
   {:else}
@@ -57,10 +78,10 @@
 
   {#each domains as domain (domain)}
     <h2>{t(`path.${domain}`)}</h2>
-    <div class="grid">
+    <div class="grid bounce">
       {#each shown.filter((a) => a.domain === domain).sort((a, b) => a.step - b.step) as a (a.id)}
         {@const picked = suggestion?.activity.id === a.id}
-        <a class="card" class:recommended={picked} href="/enfant/{child.id}/{a.id}">
+        <a class="card {subject}" class:recommended={picked} href="/enfant/{child.id}/{a.id}">
           {#if picked}<div>👉 {t(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
           <strong>{a.step}. {t(`act.${a.id}`)}</strong>
           <div class="small">{t(`mode.${a.mode}`)} · {t(`diff.${a.difficulty}`)} · {t(`band.${a.band}`)}</div>
@@ -71,6 +92,6 @@
 
   <p class="row" hidden={!subject}>
     <button onclick={() => (showAll = !showAll)} aria-pressed={showAll}>{t('path.all')}</button>
-    {#if subject === 'math'}<a class="button" href="/fiche">{t('offline.card')}</a>{/if}
+    <a class="button" href="/fiche">{t('missions.button')}</a>
   </p>
 {/if}

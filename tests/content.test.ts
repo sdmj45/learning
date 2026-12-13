@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activities, concepts, objectives, templates } from '../src/lib/content';
+import { activities, concepts, missions, objectives, templates } from '../src/lib/content';
 import { checkPack, findCycle } from '../src/lib/content/check';
 import { locales } from '../src/lib/i18n';
 import { generate, validate, view } from '../src/modules';
@@ -20,6 +20,11 @@ describe('questions à choix', () => {
       if (items) expect(items.length).toBeGreaterThanOrEqual(a.count);
     }
   });
+});
+
+it('chaque mission a tous ses textes', () => {
+  for (const m of missions)
+    for (const part of ['title', 'need', 1, 2, 3, 4, 5]) expect(locales.fr).toHaveProperty([`card.${m.id}.${part}`]);
 });
 
 describe('paquet de cours', () => {

@@ -1,0 +1,10 @@
+# Projets à faire à la maison (textes dans i18n : card.<id>.*)
+missions:
+  - { id: perimetres, emoji: "📏", subject: math }
+  - { id: cuisine, emoji: "🥣", subject: math }
+  - { id: magasin, emoji: "🛒", subject: math }
+  - { id: graine, emoji: "🌱", subject: science }
+  - { id: glacon, emoji: "🧊", subject: science }
+  - { id: ombre, emoji: "🌞", subject: science }
+  - { id: tresor, emoji: "🗺️", subject: english }
+  - { id: menu, emoji: "🍽️", subject: english }

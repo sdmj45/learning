@@ -83,28 +83,28 @@ strings:
   q.odd-color: Touche la couleur qui n'est pas comme les autres.
   hint.grid-perimeter.1: Le périmètre, c'est la longueur du tour. Suis le bord avec ton doigt.
   hint.grid-perimeter.2: Compte les petits côtés un par un, sans compter l'intérieur.
-  hint.grid-perimeter.3: Compte le haut, puis la droite, puis le bas, puis la gauche, et additionne.
+  hint.grid-perimeter.3: "Le haut mesure {w} cm et le côté {h} cm. Calcule {w} + {h}, puis pense qu'il y a deux côtés de chaque."
   hint.polygon-perimeter.1: Que parcourt une fourmi qui fait tout le tour ?
   hint.polygon-perimeter.2: Il y a trois côtés. Les as-tu tous ?
-  hint.polygon-perimeter.3: Additionne les trois longueurs, deux d'abord puis la troisième.
+  hint.polygon-perimeter.3: "Calcule d'abord {a} + {b}, puis ajoute {c}."
   hint.rect-perimeter.1: Dessine le rectangle. Combien a-t-il de côtés ?
   hint.rect-perimeter.2: Les côtés opposés ont la même longueur.
-  hint.rect-perimeter.3: Additionne une longueur et une largeur, puis pense qu'il y en a deux de chaque.
+  hint.rect-perimeter.3: "Calcule d'abord {w} + {h}. Ensuite, double ce résultat."
   hint.grid-area.1: L'aire, c'est la place à l'intérieur. On compte les carreaux.
   hint.grid-area.2: Compte les carreaux d'une rangée.
-  hint.grid-area.3: Combien de rangées ? Chaque rangée a le même nombre de carreaux.
+  hint.grid-area.3: "Il y a {h} rangées de {w} carreaux. Combien font {h} fois {w} ?"
   hint.rect-area.1: Imagine le rectangle couvert de carreaux de 1 sur 1.
   hint.rect-area.2: Combien de carreaux dans une rangée ? Combien de rangées ?
-  hint.rect-area.3: Multiplie le nombre de carreaux par rangée par le nombre de rangées.
+  hint.rect-area.3: "Il y a {h} rangées de {w} carreaux. Calcule {w} × {h}."
   hint.reverse-perimeter.1: Dessine le rectangle et note ce que tu connais.
   hint.reverse-perimeter.2: La moitié du périmètre, c'est une longueur plus une largeur.
-  hint.reverse-perimeter.3: Prends la moitié du périmètre, puis enlève le côté connu.
+  hint.reverse-perimeter.3: "La moitié de {p} donne les deux côtés ensemble. Enlève ensuite {w}."
   hint.reverse-area.1: L'aire, c'est des rangées de carreaux.
   hint.reverse-area.2: Un côté te dit combien de carreaux il y a dans une rangée.
-  hint.reverse-area.3: Combien de fois ce nombre entre-t-il dans l'aire ?
+  hint.reverse-area.3: "Cherche : {w} fois combien donne {a} ?"
   hint.composite-area.1: Peux-tu découper la figure en rectangles ?
   hint.composite-area.2: Ou bien partir du grand rectangle. Qu'est-ce qui a été retiré ?
-  hint.composite-area.3: Calcule l'aire du grand rectangle, puis enlève celle du coin.
+  hint.composite-area.3: "Calcule {w} × {h}, puis {cutW} × {cutH}, et enlève le deuxième du premier."
   hint.compare-area.1: Le même tour ne veut pas dire la même surface.
   hint.compare-area.2: Calcule l'aire de chaque rectangle.
   hint.compare-area.3: Compare les deux nombres de carreaux.
@@ -142,13 +142,13 @@ strings:
   concept.eveil.comparer: Comparer des quantités
   concept.eveil.trier-formes: Trier par forme
   concept.eveil.trier-couleurs: Trier par couleur
-  card.title: La chasse aux périmètres
-  card.need: "Matériel : une ficelle, une règle, un crayon."
-  card.1: Choisis trois objets rectangulaires (livre, table, coussin).
-  card.2: Devine lequel a le plus grand tour.
-  card.3: Entoure chaque objet avec la ficelle, puis mesure la ficelle.
-  card.4: Vérifie en mesurant les côtés et en calculant.
-  card.5: Explique à un parent pourquoi tu avais deviné juste ou non.
+  card.perimetres.title: La chasse aux périmètres
+  card.perimetres.need: "Matériel : une ficelle, une règle, un crayon."
+  card.perimetres.1: Choisis trois objets rectangulaires (livre, table, coussin).
+  card.perimetres.2: Devine lequel a le plus grand tour.
+  card.perimetres.3: Entoure chaque objet avec la ficelle, puis mesure la ficelle.
+  card.perimetres.4: Vérifie en mesurant les côtés et en calculant.
+  card.perimetres.5: Explique à un parent pourquoi tu avais deviné juste ou non.
   card.print: Imprimer
   p.title: Tableau de bord parents
   p.pin: Entrez le code parent
@@ -197,3 +197,63 @@ strings:
   subject.choose: Que veux-tu apprendre ?
   update.ready: Une nouvelle version est prête.
   update.apply: Mettre à jour
+  card.cuisine.title: "Le petit chef"
+  card.cuisine.need: "Matériel : un verre, une cuillère, de la farine, de l'eau, un adulte."
+  card.cuisine.1: "Choisis une recette simple avec un parent."
+  card.cuisine.2: "Devine combien de cuillères remplissent le verre."
+  card.cuisine.3: "Remplis et compte pour vérifier."
+  card.cuisine.4: "Que faut-il pour deux fois plus de personnes ?"
+  card.cuisine.5: "Goûtez et racontez ce que tu as calculé."
+  card.magasin.title: "Le marchand"
+  card.magasin.need: "Matériel : des jouets, des étiquettes, des pièces pour jouer."
+  card.magasin.1: "Installe ton magasin avec cinq objets."
+  card.magasin.2: "Écris un prix sur chaque étiquette."
+  card.magasin.3: "Un parent fait ses courses : calcule le total."
+  card.magasin.4: "Rends la monnaie."
+  card.magasin.5: "Échangez les rôles."
+  card.graine.title: "Une graine qui pousse"
+  card.graine.need: "Matériel : des lentilles, du coton, un pot, de l'eau."
+  card.graine.1: "Pose le coton dans le pot et mouille-le."
+  card.graine.2: "Dépose quelques lentilles."
+  card.graine.3: "Devine : où la plante poussera-t-elle le mieux ?"
+  card.graine.4: "Mets un pot à la lumière et un autre dans le noir."
+  card.graine.5: "Dessine ce que tu vois chaque jour pendant une semaine."
+  card.glacon.title: "La course des glaçons"
+  card.glacon.need: "Matériel : trois glaçons, trois assiettes, une horloge."
+  card.glacon.1: "Place les glaçons à trois endroits différents."
+  card.glacon.2: "Devine lequel fondra en premier."
+  card.glacon.3: "Observe toutes les cinq minutes."
+  card.glacon.4: "Note l'ordre d'arrivée."
+  card.glacon.5: "Explique pourquoi à un parent."
+  card.ombre.title: "Le chasseur d'ombres"
+  card.ombre.need: "Matériel : une craie, un objet debout, une journée de soleil. Ne regarde jamais le Soleil."
+  card.ombre.1: "Pose l'objet dehors le matin."
+  card.ombre.2: "Trace son ombre à la craie."
+  card.ombre.3: "Reviens à midi et trace encore."
+  card.ombre.4: "Reviens l'après-midi."
+  card.ombre.5: "Qu'est-ce qui a changé ? Pourquoi ?"
+  card.tresor.title: "English treasure hunt"
+  card.tresor.need: "Matériel : des petits papiers, un crayon."
+  card.tresor.1: "Écris des mots anglais : chair, door, bed, table…"
+  card.tresor.2: "Un parent cache les papiers."
+  card.tresor.3: "Trouve chaque papier et lis-le à voix haute."
+  card.tresor.4: "Colle-le sur le bon objet."
+  card.tresor.5: "Retrouve les objets quand on dit leur nom."
+  card.menu.title: "My restaurant"
+  card.menu.need: "Matériel : une feuille, des crayons de couleur."
+  card.menu.1: "Dessine un menu avec trois plats et une boisson."
+  card.menu.2: "Écris leurs noms en anglais."
+  card.menu.3: "Un parent commande en anglais."
+  card.menu.4: "Sers en disant « Here you are! »."
+  card.menu.5: "Remerciez-vous : « Thank you! »."
+  missions.title: Missions à la maison
+  missions.button: "🧭 Missions à la maison"
+  pet.name: Pip
+  pet.hello: "Coucou ! Moi c'est Pip. On apprend ensemble ?"
+  pet.grow: "Encore {n} étoiles et je grandis !"
+  pet.full: "Grâce à toi, je suis un grand explorateur !"
+  album.title: "Mon album ({n} sur {total})"
+  album.next: "Un nouvel autocollant toutes les {n} étoiles."
+  play.won: "Tu as gagné {n} étoiles !"
+  help.title: "Pip t'aide, étape par étape"
+  help.step: "Étape {n}"
