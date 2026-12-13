@@ -28,7 +28,7 @@ a.card.finished { border-color: var(--green); border-width: 5px; }
 .badge { display: inline-block; background: var(--green); color: #fff; border-radius: 1rem; padding: 0.1rem 0.8rem; margin-bottom: 0.3rem; }
 a.card.recommended { border-color: var(--warm); border-width: 5px; }
 .tile { text-align: center; }
-.tile .big { font-size: 3.5rem; line-height: 1.2; display: block; }
+.tile .big { font-size: 5rem; line-height: 1.2; display: block; }
 .math { background: var(--math); }
 .english { background: var(--english); }
 .science { background: var(--science); }
@@ -43,6 +43,8 @@ td, th { border-bottom: 1px solid var(--line); padding: 0.35rem; text-align: lef
 @media print { .noprint { display: none !important; } body { background: #fff; } }
 
 /* Animations douces, coupées par « prefers-reduced-motion » ci-dessus. */
+.picture { margin: 0.5rem 0; line-height: 1.25; }
+.figure svg { width: min(100%, 34rem); height: auto; max-height: 60vh; }
 .slide { animation: slide 0.4s ease-out; }
 .bounce > * { animation: pop 0.45s ease-out backwards; }
 .bounce > :nth-child(2) { animation-delay: 0.08s; }

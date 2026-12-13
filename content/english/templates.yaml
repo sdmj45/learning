@@ -75,12 +75,12 @@ templates:
     conceptId: en.sentences
     hints: 2
     items:
-      - { id: cat, word: "The cat is under the table.", options: [en.s.cat.a, en.s.cat.b, en.s.cat.c] }
-      - { id: milk, word: "I don't like milk.", options: [en.s.milk.a, en.s.milk.b, en.s.milk.c] }
-      - { id: sister, word: "My sister has a red bike.", options: [en.s.sister.a, en.s.sister.b, en.s.sister.c] }
-      - { id: swim, word: "Can you swim?", options: [en.s.swim.a, en.s.swim.b, en.s.swim.c] }
-      - { id: rain, word: "It is raining today.", options: [en.s.rain.a, en.s.rain.b, en.s.rain.c] }
-      - { id: books, word: "There are three books on the bed.", options: [en.s.books.a, en.s.books.b, en.s.books.c] }
+      - { id: cat, word: "The cat is under the table. Where is the cat?", options: ["under the table", "on the table", "in the box"] }
+      - { id: milk, word: "Tom does not like milk. What does Tom not like?", options: ["milk", "water", "bread"] }
+      - { id: sister, word: "My sister has a red bike. What colour is the bike?", options: ["red", "blue", "green"] }
+      - { id: swim, word: "Can you swim? Choose the answer.", options: ["Yes, I can.", "Yes, I am.", "Yes, I do."] }
+      - { id: rain, word: "It is raining today. What do you need?", options: ["an umbrella", "sunglasses", "a swimsuit"] }
+      - { id: books, word: "There are three books on the bed. How many books are there?", options: ["three", "two", "five"] }
   - id: en-fruits
     conceptId: en.fruits
     hints: 2

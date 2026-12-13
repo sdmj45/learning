@@ -19,6 +19,8 @@
 
   const activity = activities.find((a) => a.id === page.params.activity);
   const childId = page.params.id!;
+  /** Le cours d'anglais se déroule entièrement en anglais. */
+  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, activity?.subject === 'english' ? 'en' : 'fr');
   const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
 
   let ready = $state(false);
@@ -43,9 +45,11 @@
 
   const config = $derived(templates.find((c) => c.id === exercise?.templateId));
   const v = $derived(exercise && view(exercise));
-  const prompt = $derived(v ? t(v.promptKey, v.params) : '');
+  const prompt = $derived(v ? tr(v.promptKey, v.params) : '');
   const done = $derived(!!activity && index >= activity.count);
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
+  const english = activity?.subject === 'english';
+  const lang = english ? 'en' : 'fr';
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}?matiere=${activity?.subject ?? ''}`;
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
@@ -53,7 +57,7 @@
 
   function read() {
     const current = view(exercise!);
-    speak(t(current.promptKey, current.params), current.foreign, young);
+    speak(tr(current.promptKey, current.params), current.foreign, young, lang);
   }
 
   function load() {
@@ -153,21 +157,20 @@
     if (!verdict.correct) wrongs++;
     saving = false;
     const current = view(exercise);
-    const english = activity.subject === 'english';
     if (verdict.correct) {
       // En anglais, on réentend la bonne réponse pour la mémoriser.
       const chosen = current.choices?.find((c) => c.id === answer)?.label;
-      if (english && chosen) speak(t('play.correct'), echo(current.foreign, t(chosen)), young);
-      else if (young) speak(t('play.correct'), undefined, true);
+      if (english && chosen) speak(tr('play.correct'), echo(current.foreign, tr(chosen)), young, lang);
+      else if (young) speak(tr('play.correct'), undefined, true, lang);
     } else if (hints < config.hints) {
       // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
       hint();
     } else if (young || english) {
-      speak(t('error.other'), current.foreign, young);
+      speak(tr('error.other'), current.foreign, young, lang);
     }
     // La page a pu être quittée pendant l'enregistrement.
     // Un peu plus long en anglais, le temps de réentendre la réponse.
-    const delay = activity.subject === 'english' ? ADVANCE_MS + 1500 : ADVANCE_MS;
+    const delay = english ? ADVANCE_MS + 1500 : ADVANCE_MS;
     if (verdict.correct && !left) advance = setTimeout(next, delay);
   }
 
@@ -180,12 +183,12 @@
     else load();
   }
 
-  const hintText = (n: number) => t(`hint.${exercise!.templateId}.${n}`, exercise!.params);
+  const hintText = (n: number) => tr(`hint.${exercise!.templateId}.${n}`, exercise!.params);
 
   function hint() {
     hints++;
     // L'anglais est rejoué après l'aide, sans dévoiler la réponse.
-    speak(hintText(hints), activity?.subject === 'english' ? view(exercise!).foreign : undefined, young);
+    speak(hintText(hints), english ? view(exercise!).foreign : undefined, young, lang);
   }
 
   /** Toucher une réponse suffit : elle est vérifiée aussitôt. */
@@ -198,25 +201,25 @@
   }
 </script>
 
-<p><a href={back}>← {t('back')}</a></p>
+<p><a href={back}>← {tr('back')}</a></p>
 
 {#if ready && activity}
-  <h1>{t(`act.${activity.id}`)}</h1>
+  <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
       <Mascot stage={stage(stars)} size={180} happy />
-      <p>🎉 {t('play.done')}</p>
+      <p>🎉 {tr('play.done')}</p>
       <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
-      <p>{t('play.won', { n: won })}</p>
+      <p>{tr('play.won', { n: won })}</p>
     </div>
     <Confetti />
-    <a class="button primary" href={back}>{t('play.next')}</a>
+    <a class="button primary" href={back}>{tr('play.next')}</a>
   {:else if limitReached && (!exercise || feedback === null)}
-    <p class="notice">🌙 {t('play.limit')}</p>
+    <p class="notice">🌙 {tr('play.limit')}</p>
   {:else if exercise && v}
     <div class="row" style="justify-content:space-between">
       <div>
-        <p class="small">{t('play.question', { n: index + 1, total: activity.count })} · {t(`diff.${activity.difficulty}`)}</p>
+        <p class="small">{tr('play.question', { n: index + 1, total: activity.count })} · {tr(`diff.${activity.difficulty}`)}</p>
         <p aria-hidden="true">
           {#each { length: activity.count } as _, i (i)}<span style="margin-right:0.3rem">{i < index || (i === index && feedback === 'correct') ? '🌟' : i === index ? '🔵' : '⚪'}</span>{/each}
         </p>
@@ -229,28 +232,29 @@
     {#key exercise}
     <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
       <p><strong>{prompt}</strong></p>
-      <button onclick={read}>🔊 {t('play.listen')}</button>
-      {#if v.pic}<p style="font-size:4rem; margin:0.5rem 0">{v.pic}</p>{/if}
+      <button onclick={read}>🔊 {tr('play.listen')}</button>
+      <!-- Les longues suites d'images restent sur une ou deux lignes. -->
+      {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '4rem' : '7rem'}>{v.pic}</p>{/if}
       {#if v.foreign}
         <!-- Pour les plus jeunes le mot n'est qu'entendu : c'est l'écoute qu'on travaille. -->
         {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
       {/if}
-      {#if v.figure}<div><Figure figure={v.figure} /></div>{/if}
-      {#if v.apples}<p class="row bounce" style="font-size:3rem">{#each { length: v.apples } as _, i (i)}<span>🍎</span>{/each}</p>{/if}
+      {#if v.figure}<div class="figure"><Figure figure={v.figure} /></div>{/if}
+      {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span>🍎</span>{/each}</p>{/if}
 
       {#if v.choices}
         <div class="row bounce">
           {#each v.choices as c (c.id)}
-            <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? t(c.label) : (c.shape ?? c.id)}>
+            <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? tr(c.label) : (c.shape ?? c.id)}>
               {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
-              {:else if c.apples}<span style="font-size:2rem; max-width:9rem">{'🍎'.repeat(c.apples)}</span>
+              {:else if c.apples}<span style="font-size:3.2rem; max-width:14rem">{'🍎'.repeat(c.apples)}</span>
               {:else if c.rect}<span>
-                  <svg width={c.rect.w * 14} height={c.rect.h * 14} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
+                  <svg width={c.rect.w * 22} height={c.rect.h * 22} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
                   <br />{c.label}
                 </span>
               {:else}
-                {@const label = t(c.label!)}
-                <span style:font-size={[...label].length > 3 ? '1.2rem' : '2.5rem'}>{label}</span>
+                {@const label = tr(c.label!)}
+                <span style:font-size={[...label].length > 3 ? '1.5rem' : '4.5rem'}>{label}</span>
               {/if}
             </button>
           {/each}
@@ -258,7 +262,7 @@
       {:else}
         <p class="row">
           <input inputmode="decimal" bind:value={answer} oninput={() => (feedback = null)} disabled={feedback === 'correct'} size="6" aria-label="Réponse" />
-          <span>{t('play.unit')}</span>
+          <span>{tr('play.unit')}</span>
           {#each v.units! as u (u)}
             <button class:selected={unit === u} disabled={feedback === 'correct'} onclick={() => ((unit = u), (feedback = null))}>{u}</button>
           {/each}
@@ -269,24 +273,24 @@
 
     {#if hints > 0}
       <div class="notice" style="margin-top:1rem">
-        <strong>🐤 {t('help.title')}</strong>
-        {#each { length: hints } as _, i (i)}<p class="slide"><b>{t('help.step', { n: i + 1 })}</b> · {hintText(i + 1)}</p>{/each}
+        <strong>🐤 {tr('help.title')}</strong>
+        {#each { length: hints } as _, i (i)}<p class="slide"><b>{tr('help.step', { n: i + 1 })}</b> · {hintText(i + 1)}</p>{/each}
       </div>
     {/if}
-    <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${t('play.correct')}` : t(`error.${feedback}`)}</strong>{/if}</p>
+    <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 
     <p class="row">
       {#if feedback === 'correct'}
-        <button class="primary" onclick={next}>{t('play.next')} →</button>
+        <button class="primary" onclick={next}>{tr('play.next')} →</button>
       {:else}
         <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
         {#if !v.choices}
-          <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{t('play.check')}</button>
+          <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
-        <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}>💡 {t('play.hint')}</button>
-        {#if wrongs >= 3}<button onclick={next}>{t('play.skip')}</button>{/if}
+        <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}>💡 {tr('play.hint')}</button>
+        {#if wrongs >= 3}<button onclick={next}>{tr('play.skip')}</button>{/if}
       {/if}
     </p>
-    {#if young}<label class="small"><input type="checkbox" bind:checked={byParent} style="min-height:auto" /> {t('play.parent')}</label>{/if}
+    {#if young}<label class="small"><input type="checkbox" bind:checked={byParent} style="min-height:auto" /> {tr('play.parent')}</label>{/if}
   {/if}
 {/if}

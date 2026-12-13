@@ -1,7 +1,5 @@
 status: draft
 strings:
-  path.en-eveil: Mes premiers mots en anglais
-  path.en-cm: L'anglais au CM2
   concept.en.colours: Les couleurs en anglais
   concept.en.animals: Les animaux en anglais
   concept.en.numbers: Les nombres en anglais
@@ -9,59 +7,43 @@ strings:
   concept.en.be: Le verbe « be »
   concept.en.plural: Le pluriel anglais
   concept.en.sentences: Comprendre une phrase
-  act.en1-colours: Les couleurs
-  act.en2-animals: Les animaux
-  act.en3-numbers: Les nombres
-  act.en4-words: Les mots de tous les jours
-  act.en5-be: am, is ou are ?
-  act.en6-plural: Un, deux… le pluriel
-  act.en7-sentences: Qu'est-ce que ça veut dire ?
-  q.en-colours: Écoute le mot anglais et touche la bonne couleur.
-  q.en-animals: Écoute le mot anglais et touche le bon animal.
-  q.en-numbers: Écoute le mot anglais et touche le bon nombre.
-  q.en-words: Comment dit-on cela en anglais ?
-  q.en-be: Complète la phrase.
-  q.en-plural: Choisis le bon pluriel.
-  q.en-sentences: Que veut dire cette phrase ?
-  hint.en-colours.1: Réécoute le mot avec le bouton.
-  hint.en-colours.2: Répète le mot à voix haute, puis choisis.
-  hint.en-animals.1: Réécoute le mot avec le bouton.
-  hint.en-animals.2: Répète le mot et imite le cri de l'animal.
-  hint.en-numbers.1: Compte en anglais sur tes doigts.
-  hint.en-numbers.2: "one, two, three… jusqu'à entendre le mot."
-  hint.en-words.1: Dis le mot français, puis cherche dans ta mémoire.
-  hint.en-words.2: Élimine les mots que tu connais déjà et qui ne conviennent pas.
-  hint.en-be.1: Regarde qui fait l'action, au début de la phrase.
-  hint.en-be.2: "« I » a sa propre forme ; une seule personne et plusieurs n'ont pas la même."
-  hint.en-plural.1: La plupart des mots ajoutent un s, mais pas tous.
-  hint.en-plural.2: Certains mots ajoutent « es », d'autres changent complètement.
-  hint.en-sentences.1: Repère les mots que tu connais.
-  hint.en-sentences.2: Qui fait quoi, et où ?
-  en.s.cat.a: Le chat est sous la table.
-  en.s.cat.b: Le chat est sur la table.
-  en.s.cat.c: Le chien est sous la table.
-  en.s.milk.a: Je n'aime pas le lait.
-  en.s.milk.b: J'aime le lait.
-  en.s.milk.c: Je n'ai pas de lait.
-  en.s.sister.a: Ma sœur a un vélo rouge.
-  en.s.sister.b: Mon frère a un vélo rouge.
-  en.s.sister.c: Ma sœur veut un vélo bleu.
-  en.s.swim.a: Sais-tu nager ?
-  en.s.swim.b: Veux-tu chanter ?
-  en.s.swim.c: Où est la piscine ?
-  en.s.rain.a: Il pleut aujourd'hui.
-  en.s.rain.b: Il neige aujourd'hui.
-  en.s.rain.c: Il pleuvait hier.
-  en.s.books.a: Il y a trois livres sur le lit.
-  en.s.books.b: Il y a trois livres sous le lit.
-  en.s.books.c: Il y a deux livres sur le lit.
-  q.en-fruits: "Écoute le mot anglais et touche le bon fruit."
   concept.en.fruits: "Les fruits en anglais"
-  act.en-fruits: "Les fruits"
-  hint.en-fruits.1: "Réécoute le mot avec le bouton."
-  hint.en-fruits.2: "Répète le mot, puis cherche l'image."
-  q.en-body: "Écoute le mot anglais et touche la bonne image."
   concept.en.body: "Le corps en anglais"
-  act.en-body: "Mon corps"
-  hint.en-body.1: "Réécoute le mot avec le bouton."
-  hint.en-body.2: "Montre cette partie sur ton corps en répétant le mot."
+  path.en-eveil: "My first English words"
+  path.en-cm: "English for CM2"
+  act.en1-colours: "Colours"
+  act.en2-animals: "Animals"
+  act.en3-numbers: "Numbers"
+  act.en4-words: "Everyday words"
+  act.en5-be: "am, is or are?"
+  act.en6-plural: "One, two… plurals"
+  act.en7-sentences: "Read and answer"
+  act.en-fruits: "Fruit"
+  act.en-body: "My body"
+  q.en-colours: "Listen and touch the right colour."
+  q.en-animals: "Listen and touch the right animal."
+  q.en-numbers: "Listen and touch the right number."
+  q.en-words: "What is this?"
+  q.en-be: "Complete the sentence."
+  q.en-plural: "Choose the right plural."
+  q.en-fruits: "Listen and touch the right fruit."
+  q.en-body: "Listen and touch the right picture."
+  hint.en-colours.1: "Press the button and listen again."
+  hint.en-colours.2: "Say the word out loud, then choose."
+  hint.en-animals.1: "Press the button and listen again."
+  hint.en-animals.2: "Say the word and make the animal sound."
+  hint.en-numbers.1: "Count on your fingers."
+  hint.en-numbers.2: "One, two, three… until you hear the word."
+  hint.en-words.1: "Look at the picture carefully."
+  hint.en-words.2: "Cross out the words you know are wrong."
+  hint.en-be.1: "Look at who is at the start of the sentence."
+  hint.en-be.2: "I am. He is. They are."
+  hint.en-plural.1: "Most words add an s, but not all of them."
+  hint.en-plural.2: "Some words add es, others change completely."
+  hint.en-sentences.1: "Read the sentence again, slowly."
+  hint.en-sentences.2: "Find the word that answers the question."
+  hint.en-fruits.1: "Press the button and listen again."
+  hint.en-fruits.2: "Say the word, then look for the picture."
+  hint.en-body.1: "Press the button and listen again."
+  hint.en-body.2: "Point to this part of your body."
+  q.en-sentences: "Read and answer the question."

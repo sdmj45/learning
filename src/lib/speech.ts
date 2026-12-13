@@ -54,10 +54,10 @@ function utterance(text: string, lang: 'fr' | 'en', slow: boolean) {
 }
 
 /**
- * Lit la consigne en français puis, s'il y en a un, le mot ou la phrase en anglais.
+ * Lit la consigne (en français, ou en anglais pendant le cours d'anglais) puis, s'il y en a un, le mot ou la phrase en anglais.
  * Audio pré-généré s'il existe (npm run audio), sinon synthèse vocale du navigateur.
  */
-export async function speak(text: string, english?: string, slow = false) {
+export async function speak(text: string, english?: string, slow = false, lang: 'fr' | 'en' = 'fr') {
   manifest ??= fetch('/audio/manifest.json')
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
@@ -65,7 +65,7 @@ export async function speak(text: string, english?: string, slow = false) {
   const synth = 'speechSynthesis' in window;
   if (synth) speechSynthesis.cancel();
   let played = false;
-  if (file && !english) {
+  if (file && !english && lang === 'fr') {
     try {
       await new Audio(`/audio/${file}`).play();
       played = true;
@@ -74,6 +74,6 @@ export async function speak(text: string, english?: string, slow = false) {
     }
   }
   if (!synth || played) return;
-  speechSynthesis.speak(utterance(spoken(text), 'fr', slow));
+  speechSynthesis.speak(utterance(lang === 'fr' ? spoken(text) : text, lang, slow));
   if (english) speechSynthesis.speak(utterance(english.replace('___', '...'), 'en', slow));
 }

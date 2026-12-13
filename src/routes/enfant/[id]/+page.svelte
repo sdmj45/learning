@@ -14,6 +14,8 @@
   import { t } from '$lib/i18n';
 
   let child = $state<Child>();
+  /** Le cours d'anglais se déroule entièrement en anglais. */
+  const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, subject === 'english' ? 'en' : 'fr');
   let attempts = $state<Attempt[]>([]);
   let showAll = $state(false);
 
@@ -39,68 +41,68 @@
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
-<p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {t('back')}</a></p>
+<p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
 {#if child}
   <h1>{child.displayName}</h1>
   <p class="row">
-    <span>⭐ {t('stars', { n: reward.stars })}</span>
-    {#each reward.badges as badge (badge.id)}<span class="card">🏅 {t(`reward.${badge.recognizes}`)}</span>{/each}
+    <span>⭐ {tr('stars', { n: reward.stars })}</span>
+    {#each reward.badges as badge (badge.id)}<span class="card">🏅 {tr(`reward.${badge.recognizes}`)}</span>{/each}
   </p>
 
   {#if !subject}
     <div class="row card">
       <Mascot stage={stage(reward.stars)} size={140} />
       <div>
-        <p>{reward.stars === 0 ? t('pet.hello') : nextStage ? t('pet.grow', { n: nextStage - reward.stars }) : t('pet.full')}</p>
+        <p>{reward.stars === 0 ? tr('pet.hello') : nextStage ? tr('pet.grow', { n: nextStage - reward.stars }) : tr('pet.full')}</p>
         {#if nextStage}<progress max={nextStage} value={reward.stars} style="width:14rem; height:1.2rem"></progress>{/if}
       </div>
     </div>
-    <h2>{t('subject.choose')}</h2>
+    <h2>{tr('subject.choose')}</h2>
     <div class="grid bounce">
       {#each subjects as s (s)}
         <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
           <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬' }[s]}</span>
-          <h2>{t(`subject.${s}`)}</h2>
+          <h2>{tr(`subject.${s}`)}</h2>
         </a>
       {/each}
     </div>
-    <p><a class="button" href="/fiche">{t('missions.button')}</a></p>
+    <p><a class="button" href="/fiche">{tr('missions.button')}</a></p>
 
-    <h2>{t('album.title', { n: stickers, total: STICKERS.length })}</h2>
-    <p class="small">{t('album.next', { n: STARS_PER_STICKER })}</p>
+    <h2>{tr('album.title', { n: stickers, total: STICKERS.length })}</h2>
+    <p class="small">{tr('album.next', { n: STARS_PER_STICKER })}</p>
     <div class="row card">
       {#each STICKERS as sticker, i (sticker)}
         <span style="font-size:2rem; width:2.6rem; text-align:center">{i < stickers ? sticker : '❔'}</span>
       {/each}
     </div>
   {:else}
-    <h2>{t(`subject.${subject}`)}</h2>
+    <h2>{tr(`subject.${subject}`)}</h2>
   {/if}
 
   {#each domains as domain (domain)}
-    <h2>{t(`path.${domain}`)}</h2>
+    <h2>{tr(`path.${domain}`)}</h2>
     <div class="grid bounce">
       {#each shown.filter((a) => a.domain === domain).sort((a, b) => a.step - b.step) as a (a.id)}
         {@const picked = suggestion?.activity.id === a.id}
         {@const done = progress(a.id, a.count, attempts)}
         <a class="card {subject}" class:recommended={picked} class:finished={done.rounds > 0} href="/enfant/{child.id}/{a.id}">
-          {#if picked}<div>👉 {t(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
+          {#if picked}<div>👉 {tr(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
           {#if done.rounds > 0}
-            <div><span class="badge">✅ {t('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
+            <div><span class="badge">✅ {tr('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
           {:else if done.seen > 0}
-            <div class="small">⏳ {t('play.ongoing', { n: done.current, total: a.count })}</div>
+            <div class="small">⏳ {tr('play.ongoing', { n: done.current, total: a.count })}</div>
           {:else}
-            <div class="small">{t('play.new')}</div>
+            <div class="small">{tr('play.new')}</div>
           {/if}
-          <strong>{a.step}. {t(`act.${a.id}`)}</strong>
-          <div class="small">{t(`mode.${a.mode}`)} · {t(`diff.${a.difficulty}`)} · {t(`band.${a.band}`)}</div>
+          <strong>{a.step}. {tr(`act.${a.id}`)}</strong>
+          <div class="small">{tr(`mode.${a.mode}`)} · {tr(`diff.${a.difficulty}`)} · {tr(`band.${a.band}`)}</div>
         </a>
       {/each}
     </div>
   {/each}
 
   <p class="row" hidden={!subject}>
-    <button onclick={() => (showAll = !showAll)} aria-pressed={showAll}>{t('path.all')}</button>
-    <a class="button" href="/fiche">{t('missions.button')}</a>
+    <button onclick={() => (showAll = !showAll)} aria-pressed={showAll}>{tr('path.all')}</button>
+    <a class="button" href="/fiche">{tr('missions.button')}</a>
   </p>
 {/if}
