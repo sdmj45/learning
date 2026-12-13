@@ -75,6 +75,4 @@
   .gift { font-size: 2.6rem; animation: shake-gift 1.4s ease-in-out infinite; }
   @keyframes call { 50% { transform: scale(1.08); } }
   @keyframes shake-gift { 10%, 30% { transform: rotate(-18deg); } 20%, 40% { transform: rotate(18deg); } 50% { transform: rotate(0); } }
-  /* Sur téléphone, au-dessus du compte à rebours. */
-  @media (max-width: 40rem) { .update { bottom: 7rem; } }
 </style>

@@ -66,7 +66,7 @@
     <!-- Toujours visible : l'enfant voit le temps de jeu diminuer avant la pause. -->
     <div class="timer noprint" class:soon={left <= 120}>
       <span class="small">🕒 {time}</span>
-      <strong>⏳ {t('timer.left')} {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
+      <strong>⏳ <span class="word">{t('timer.left')}</span> {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
       <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
     </div>
   {/if}

@@ -8,7 +8,7 @@ body {
   background: linear-gradient(180deg, #8fd3ff 0%, #cdeeff 50%, #fff7e6 100%) fixed;
   font: 1.2rem/1.5 'Chalkboard SE', 'Comic Neue', casual, 'Arial Rounded MT Bold', 'Nunito', 'Varela Round', system-ui, sans-serif;
 }
-main { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 7rem; }
+main { max-width: 56rem; margin: 0 auto; padding: 4.5rem 1rem 2rem; }
 h1 { font-size: 2.3rem; margin: 0.5rem 0 1rem; color: #e8548a; text-shadow: 0 3px 0 #fff; }
 h2 { font-size: 1.4rem; margin: 1.5rem 0 0.5rem; }
 a { color: #3457c9; }
@@ -41,7 +41,7 @@ td, th { border-bottom: 1px solid var(--line); padding: 0.35rem; text-align: lef
 .pop { animation: pop 0.45s ease-out; }
 @keyframes pop { 0% { transform: scale(0.6); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-@media print { .noprint { display: none !important; } body { background: #fff; } }
+@media print { .noprint { display: none !important; } body { background: #fff; } body::before { display: none; } }
 
 /* Animations douces, coupées par « prefers-reduced-motion » ci-dessus. */
 .score { font-size: 2rem; font-weight: bold; position: relative; }
@@ -49,7 +49,7 @@ td, th { border-bottom: 1px solid var(--line); padding: 0.35rem; text-align: lef
 .delta.minus { color: #e0455e; }
 .next-pet { text-align: center; opacity: 0.55; filter: grayscale(1); }
 .picture { margin: 0.5rem 0; line-height: 1.25; }
-.figure svg { width: min(100%, 34rem); height: auto; max-height: 60vh; }
+.figure svg { width: min(100%, 34rem); height: auto; max-height: 42vh; }
 .slide { animation: slide 0.4s ease-out; }
 .bounce > * { animation: pop 0.45s ease-out backwards; }
 .bounce > :nth-child(2) { animation-delay: 0.08s; }
@@ -89,10 +89,15 @@ h2 { width: fit-content; max-width: 100%; background: rgb(255 255 255 / 0.92); b
 a.card.recommended { border-color: var(--warm); }
 a.card.finished { border-color: var(--green); }
 .top p, .top h1 { margin: 0 0 0.4rem; }
-.timer { position: fixed; left: 0.5rem; bottom: 0.5rem; z-index: 10; display: flex; flex-direction: column; align-items: center; line-height: 1.3; padding: 0.4rem 0.9rem; background: #fff; border: 4px solid var(--green); border-radius: 1.2rem; box-shadow: 0 6px 14px rgb(43 42 76 / 0.2); font-variant-numeric: tabular-nums; }
-.timer strong { font-size: 1.35rem; }
-.timer progress { width: 100%; height: 0.8rem; }
+/* Bandeau du haut : logo, temps de jeu et boutons, sans jamais cacher les réponses. */
+body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 4.4rem; background: linear-gradient(180deg, #8fd3ff 75%, rgb(143 211 255 / 0)); z-index: 9; pointer-events: none; }
+.timer { position: fixed; left: 0; right: 0; top: 0.4rem; width: fit-content; margin: 0 auto; z-index: 10; display: grid; grid-template-columns: auto auto; column-gap: 0.7rem; align-items: center; line-height: 1.25; padding: 0.2rem 1rem 0.3rem; background: #fff; border: 4px solid var(--green); border-radius: 1.2rem; box-shadow: 0 6px 14px rgb(43 42 76 / 0.2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timer strong { font-size: 1.25rem; }
+.timer progress { grid-column: 1 / -1; width: 100%; height: 0.55rem; border-width: 2px; }
 .timer.soon { background: #ffe1e6; border-color: #ff5a8a; animation: breathe 1s ease-in-out infinite; }
+/* « Valider » et l'aide restent à portée de doigt, sans avoir à faire défiler. */
+.actions { position: sticky; bottom: 0.5rem; z-index: 8; justify-content: center; margin: 0.75rem 0; }
+main:has(.update) .actions { bottom: 7.5rem; }
 .name-link { text-decoration: none; }
 .top { gap: 0.5rem; }
 .top .chip, .small-button { font-size: 0.95rem; text-decoration: none; color: var(--ink); }
@@ -101,12 +106,13 @@ a.card.finished { border-color: var(--green); }
 .words { justify-content: center; align-items: flex-end; margin-top: 1rem; }
 .words figure { margin: 0; text-align: center; font-weight: bold; }
 .brand { text-align: center; }
-.couyaya { position: absolute; left: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
+.couyaya { position: fixed; z-index: 35; left: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
 .brand h1 { margin: 0.2rem 0; font-size: 2.8rem; }
 .brand p { margin: 0 0 0.8rem; }
-/* Sur téléphone, le logo et la musique ont leur propre bandeau au-dessus du contenu. */
+/* Sur téléphone, le bandeau est plus étroit : seul le compte à rebours reste. */
 @media (max-width: 40rem) {
-  main { padding-top: 4.2rem; }
-  .couyaya { width: 4.5rem; }
+  .couyaya { width: 4.2rem; }
+  .timer { padding: 0.2rem 0.6rem 0.3rem; grid-template-columns: auto; }
+  .timer .small, .timer .word { display: none; }
   h1 { font-size: 2rem; }
 }

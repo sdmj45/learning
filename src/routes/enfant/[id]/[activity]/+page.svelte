@@ -242,10 +242,13 @@
   }
 </script>
 
-<p><a href={back}>← {tr('back')}</a></p>
+<!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
+<div class="row head">
+  <a class="button" href={back}>← {tr('back')}</a>
+  {#if ready && activity}<h1>{tr(`act.${activity.id}`)}</h1>{/if}
+</div>
 
 {#if ready && activity}
-  <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
       <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy {girl} /></div>
@@ -272,7 +275,7 @@
         {/key}
       </div>
       {#key feedback === 'correct'}
-        <Mascot {girl} level={level(best)} size={90} happy={feedback === 'correct'} />
+        <Mascot {girl} level={level(best)} size={64} happy={feedback === 'correct'} />
       {/key}
     </div>
     {#if feedback === 'correct'}
@@ -285,7 +288,7 @@
       <p><strong>{prompt}</strong></p>
       <button onclick={read}>🔊 {tr('play.listen')}</button>
       <!-- Les longues suites d'images restent sur une ou deux lignes. -->
-      {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '4rem' : '7rem'}>{v.pic}</p>{/if}
+      {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '3.5rem' : '5.5rem'}>{v.pic}</p>{/if}
       {#if v.foreign}
         <!-- Pour les plus jeunes le mot n'est qu'entendu : c'est l'écoute qu'on travaille. -->
         {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
@@ -312,7 +315,7 @@
         </div>
       {:else}
         <p class="row">
-          <input inputmode="decimal" bind:value={answer} oninput={() => (feedback = null)} disabled={feedback === 'correct'} size="6" aria-label="Réponse" />
+          <input inputmode="decimal" enterkeyhint="done" onkeydown={(e) => e.key === 'Enter' && canCheck && !saving && feedback === null && check()} bind:value={answer} oninput={() => (feedback = null)} disabled={feedback === 'correct'} size="6" aria-label="Réponse" />
           <span>{tr('play.unit')}</span>
           {#each v.units! as u (u)}
             <button class:selected={unit === u} disabled={feedback === 'correct'} onclick={() => ((unit = u), (feedback = null))}>{u}</button>
@@ -340,7 +343,7 @@
     {/if}
     <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 
-    <p class="row">
+    <p class="row foot" class:actions={!v.choices || feedback === 'correct'}>
       {#if feedback === 'correct'}
         <button class="primary" onclick={next}>{tr('play.next')} →</button>
       {:else}
@@ -355,3 +358,11 @@
     {#if young}<label class="small"><input type="checkbox" bind:checked={byParent} style="min-height:auto" /> {tr('play.parent')}</label>{/if}
   {/if}
 {/if}
+
+<style>
+  .head { margin-bottom: 0.25rem; }
+  .head h1 { margin: 0; font-size: 1.7rem; }
+  .card p, .card + p, p.small, p[aria-hidden] { margin-block: 0.35rem; }
+  .card { padding-block: 0.6rem; }
+  .foot { justify-content: center; margin-block: 0.6rem; }
+</style>

@@ -47,7 +47,7 @@
 </div>
 
 <style>
-  .lock { position: fixed; inset: 0; z-index: 30; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; padding: 1rem; background: linear-gradient(180deg, #2d2b63, #6b5fb5); color: #fff; }
+  .lock { position: fixed; inset: 0; z-index: 30; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; padding: 4.5rem 1rem 1rem; background: linear-gradient(180deg, #2d2b63, #6b5fb5); color: #fff; }
   .lock h1 { color: #fff; text-shadow: none; }
   .moon { font-size: 4rem; margin: 0; }
   .clock { font-size: 3.5rem; margin: 0.5rem 0; }
