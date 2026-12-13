@@ -92,3 +92,7 @@ a.card.finished { border-color: var(--green); }
 .timer { position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 10; margin: 0; font-variant-numeric: tabular-nums; }
 .timer.soon { background: #ffe1e6; animation: breathe 1s ease-in-out infinite; }
 .name-link { text-decoration: none; }
+.top { gap: 0.5rem; }
+.top .chip, .small-button { font-size: 0.95rem; text-decoration: none; color: var(--ink); }
+.top p > a, .top .small-button { min-height: 2.4rem; padding: 0.15rem 0.9rem; }
+.top .tag { border-width: 3px; box-shadow: 0 3px 0 #e9a800; }

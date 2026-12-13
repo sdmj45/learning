@@ -47,19 +47,19 @@
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
+<!-- Tout l'en-tête tient sur une ligne : la carte doit rester visible. -->
 <div class="row top">
   <p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
   {#if child}
-    <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.6} /></a></h1>
-    <a class="button" href="/enfant/{child.id}/profil">👤 {tr('profile.title')}</a>
+    <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.1} /></a></h1>
+    <span class="chip">⭐ {reward.stars}</span>
+    {#if reward.badges.length}
+      <a class="chip" href="/enfant/{child.id}/profil" aria-label={reward.badges.map((b) => tr(`reward.${b.recognizes}`)).join(', ')}>🏅 {reward.badges.length}</a>
+    {/if}
+    <a class="button small-button" href="/enfant/{child.id}/profil">👤 {tr('profile.title')}</a>
   {/if}
 </div>
 {#if child}
-  <p class="row">
-    <span class="chip">⭐ {tr('stars', { n: reward.stars })}</span>
-    {#each reward.badges as badge (badge.id)}<span class="card">🏅 {tr(`reward.${badge.recognizes}`)}</span>{/each}
-  </p>
-
   {#if !subject}
     <LevelMap activities={path} {attempts} childId={child.id} {petLevel} {girl} />
     <div class="row card" style="margin-top:1rem">
