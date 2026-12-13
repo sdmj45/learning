@@ -18,7 +18,17 @@ export interface Child {
   schoolLevel: string;
   /** Cours d'anglais entièrement en anglais (par défaut) ou avec consignes en français. */
   englishImmersion?: boolean;
+  /** Choisit la mascotte : Pip pour un garçon, Pia pour une fille. */
+  gender?: 'boy' | 'girl';
+  /** Minutes de jeu avant la pause, puis durée de la pause. */
+  playMin?: number;
+  breakMin?: number;
+  playMs?: number;
+  lastPlayAt?: number;
+  lockedUntil?: number;
 }
+
+export const playRule = (child: Child) => ({ playMin: child.playMin ?? 20, breakMin: child.breakMin ?? 10 });
 export interface Session {
   id: string;
   childId: string;

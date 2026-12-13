@@ -6,7 +6,7 @@
   import { t } from '$lib/i18n';
   import Mascot from './Mascot.svelte';
 
-  let { activities, attempts, childId, petLevel }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number } = $props();
+  let { activities, attempts, childId, petLevel, girl }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean } = $props();
 
   const WORLDS = [
     { icon: '🌳', color: '#d6f5c4' },
@@ -58,7 +58,7 @@
               href={level.open ? `/enfant/${childId}/${level.activity.id}` : undefined}
               aria-label="{t('map.level', { n: n + 1 })} : {t(`act.${level.activity.id}`)}"
             >
-              {#if n === map.current}<span class="pip"><Mascot level={petLevel} size={64} /></span>{/if}
+              {#if n === map.current}<span class="pip"><Mascot level={petLevel} size={64} {girl} /></span>{/if}
               <span class="dot">{level.open ? icon[level.activity.subject] : '🔒'}</span>
               <b>{n + 1}</b>
               {#if level.done}<span class="stars">⭐⭐⭐</span>{/if}

@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Mascot from '$lib/components/Mascot.svelte';
+  import NameTag from '$lib/components/NameTag.svelte';
   import { childAttempts, createFamily, db, type Child } from '$lib/db';
   import { level } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { t } from '$lib/i18n';
+  import { petName } from '$lib/pet';
 
   let loaded = $state(false);
   let stars = $state<Record<string, number>>({});
@@ -14,9 +16,9 @@
   let pin = $state('');
   let problem = $state(false);
   const year = new Date().getFullYear();
-  let forms = $state([
-    { displayName: '', birthYear: year - 10, schoolLevel: 'CM2' },
-    { displayName: '', birthYear: year - 5, schoolLevel: 'GS' }
+  let forms = $state<Omit<Child, 'id'>[]>([
+    { displayName: '', birthYear: year - 10, schoolLevel: 'CM2', gender: 'boy' },
+    { displayName: '', birthYear: year - 5, schoolLevel: 'GS', gender: 'girl' }
   ]);
 
   onMount(async () => {
@@ -50,6 +52,12 @@
         <legend>{t('setup.child', { n: i + 1 })}</legend>
         <label>{t('setup.name')} <input bind:value={form.displayName} maxlength="30" /></label>
         <label>{t('setup.year')} <input type="number" bind:value={form.birthYear} min={year - 15} max={year - 3} /></label>
+        <label>{t('setup.gender')}
+          <select bind:value={form.gender}>
+            <option value="boy">{t('setup.boy')}</option>
+            <option value="girl">{t('setup.girl')}</option>
+          </select>
+        </label>
         <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
       </fieldset>
     {/each}
@@ -62,9 +70,9 @@
   <div class="grid bounce">
     {#each children as child (child.id)}
       <a class="card tile" href="/enfant/{child.id}">
-        <Mascot level={level(best[child.id] ?? 0)} />
-        <h2>{child.displayName}</h2>
-        <span>{t('pet.level', { n: level(best[child.id] ?? 0) })} · ⭐ {stars[child.id] ?? 0} · 🏆 {score[child.id] ?? 0}</span>
+        <Mascot level={level(best[child.id] ?? 0)} girl={child.gender === 'girl'} />
+        <h2><NameTag name={child.displayName} girl={child.gender === 'girl'} size={1.6} /></h2>
+        <span>{t('pet.level', { n: level(best[child.id] ?? 0), pet: petName(child) })} · ⭐ {stars[child.id] ?? 0} · 🏆 {score[child.id] ?? 0}</span>
       </a>
     {/each}
   </div>

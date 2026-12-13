@@ -6,6 +6,7 @@
   import { chime, level, levelPoints } from '$lib/fun';
   import { t } from '$lib/i18n';
   import { speak } from '$lib/speech';
+  import { petName, petTitle } from '$lib/pet';
   import { childRewards } from '$lib/stars';
 
   const childId = page.params.id!;
@@ -15,6 +16,8 @@
   let best = $state(0);
   let taps = $state(0);
   const petLevel = $derived(level(best));
+  const pet = $derived(petName(child));
+  const girl = $derived(child?.gender === 'girl');
 
   onMount(async () => {
     child = await db.children.get(childId);
@@ -25,17 +28,17 @@
   function play() {
     taps++;
     chime();
-    speak(t(`pet.say.${taps % 4}`), undefined, !!child && new Date().getFullYear() - child.birthYear < 7);
+    speak(t(`pet.say.${taps % 4}`, { pet }), undefined, !!child && new Date().getFullYear() - child.birthYear < 7);
   }
 </script>
 
 <p><a href="/enfant/{childId}">← {t('back')}</a></p>
 
 {#if child}
-  <h1>{t('pet.house', { name: child.displayName })}</h1>
+  <h1>{t('pet.house', { name: child.displayName, pet })}</h1>
   <div class="house">
-    <button class="pet" onclick={play} aria-label={t('pet.touch')}>
-      {#key taps}<Mascot level={petLevel} size={240} happy={taps > 0} />{/key}
+    <button class="pet" onclick={play} aria-label={t('pet.touch', { pet })}>
+      {#key taps}<Mascot level={petLevel} size={240} happy={taps > 0} {girl} />{/key}
     </button>
     {#key taps}
       {#if taps > 0}
@@ -43,15 +46,15 @@
       {/if}
     {/key}
   </div>
-  <p class="tile"><strong>{t('pet.touch')}</strong></p>
+  <p class="tile"><strong>{t('pet.touch', { pet })}</strong></p>
   <p class="tile score">🏆 {t('points', { n: score })}</p>
 
-  <h2>{t('pet.evolutions')}</h2>
+  <h2>{t('pet.evolutions', { pet })}</h2>
   <div class="grid bounce">
     {#each { length: Math.max(11, petLevel + 2) } as _, n (n)}
       <div class="card tile" class:locked={n > petLevel} class:recommended={n === petLevel}>
-        <Mascot level={n} size={90} />
-        <p><strong>{t(`pet.title.${Math.min(n, 10)}`)}</strong></p>
+        <Mascot level={n} size={90} {girl} />
+        <p><strong>{t(petTitle(child, n), { pet })}</strong></p>
         <p class="small">{n > petLevel ? '🔒 ' : '✅ '}{levelPoints(n)} 🏆</p>
       </div>
     {/each}

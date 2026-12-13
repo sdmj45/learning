@@ -3,10 +3,10 @@
    * Pip, l'oiseau du nid. Niveaux 0 à 4 : œuf → explorateur ; ensuite il gagne un accessoire
    * par niveau, puis change de couleur sans limite.
    */
-  let { level, size = 120, happy = false }: { level: number; size?: number; happy?: boolean } = $props();
+  let { level, size = 120, happy = false, girl = false }: { level: number; size?: number; happy?: boolean; girl?: boolean } = $props();
 
   const stage = $derived(Math.min(level, 4));
-  const PLUMAGE = ['#5ab4f0', '#b77cf0', '#46c28e', '#ff7a9c', '#ffb22e'];
+  const PLUMAGE = $derived(girl ? ['#ff8fbd', '#b77cf0', '#ff7a9c', '#46c28e', '#ffb22e'] : ['#5ab4f0', '#b77cf0', '#46c28e', '#ff7a9c', '#ffb22e']);
   const plumage = $derived(PLUMAGE[Math.max(0, level - 9) % PLUMAGE.length]);
 </script>
 
@@ -38,6 +38,15 @@
     {#if stage >= 4}
       <path d="M36 30 q24 -30 48 0 z" fill="#c8874a" /><rect x="28" y="28" width="64" height="7" rx="3.5" fill="#a86a33" />
     {/if}
+  {/if}
+  {#if girl && stage >= 1}
+    <path d="M44 48 l-5 -4 M49 45 l-1 -6 M76 48 l5 -4 M71 45 l1 -6" stroke="#2b2a4c" stroke-width="2.5" stroke-linecap="round" />
+  {/if}
+  {#if girl}
+    <!-- Le nœud se pose sur la tête (ou sur l'œuf) sans cacher les accessoires. -->
+    <g transform="translate(86 34) rotate(20)" fill="#ff5fa2" stroke="#d13f80" stroke-width="1.5">
+      <path d="M0 0 L-15 -9 L-15 9 Z M0 0 L15 -9 L15 9 Z" /><circle r="4.5" />
+    </g>
   {/if}
   {#if level >= 5}<path d="M36 82 q24 12 48 0 l-3 10 q-21 9 -42 0z M74 88 l10 18 -10 2 -6 -18z" fill="#ff5a5f" />{/if}
   {#if level >= 6}

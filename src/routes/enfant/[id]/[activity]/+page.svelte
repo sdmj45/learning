@@ -11,6 +11,9 @@
   import { db, todayMs } from '$lib/db';
   import { chime, level } from '$lib/fun';
   import { childRewards } from '$lib/stars';
+  import { childJourney } from '$lib/levels';
+  import { petName } from '$lib/pet';
+  import { needed } from '../../../../engine/journey';
   import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
@@ -57,7 +60,12 @@
   const done = $derived(!!activity && index >= activity.count);
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
   const young = !!activity && activity.ageRange[1] <= 7;
-  const back = `/enfant/${childId}?matiere=${activity?.subject ?? ''}`;
+  const back = `/enfant/${childId}`;
+  let girl = $state(false);
+  let pet = $state('Pip');
+  /** Questions réussies dans cette activité, pour savoir si le niveau est passé. */
+  let good = $state(0);
+  let correctIds = new Set<string>();
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
   let history: string[] = [];
 
@@ -106,8 +114,14 @@
       ready = true;
       if (limitReached) return;
       const past = await db.attempts.where({ childId }).sortBy('at');
+      // Un niveau fermé ne s'ouvre pas non plus par son adresse.
+      if (!childJourney(child.birthYear, past).levels.some((l) => l.open && l.activity.id === activity?.id)) return goto(back);
+      girl = child.gender === 'girl';
+      pet = petName(child);
       ({ points: score, best } = childRewards(past));
       levelAtStart = level(best);
+      correctIds = new Set(past.filter((a) => a.activityId === activity.id && a.correct).map((a) => a.instanceId));
+      good = correctIds.size;
       solved = new Set(past.filter((a) => a.correct).map((a) => exerciseKey(a.exercise)));
       history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
@@ -164,6 +178,7 @@
     change = score - before;
     best = Math.max(best, score);
     if (verdict.correct) {
+      good = correctIds.add(instanceId).size;
       // Une étoile par question nouvelle ; refaire une question réussie n'en donne pas.
       const key = exerciseKey(exercise);
       if (!solved.has(key)) {
@@ -225,11 +240,12 @@
   <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
-      <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy /></div>
+      <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy {girl} /></div>
       <p>🎉 {tr('play.done')}</p>
       <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
       <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
-      {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(best) })}</p>{/if}
+      {#if activity && good < needed(activity.count)}<p class="notice">{tr('play.again', { n: needed(activity.count) })}</p>{/if}
+      {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(best), pet })}</p>{/if}
     </div>
     <Confetti />
     <a class="button primary" href={back}>{tr('play.next')}</a>
@@ -250,7 +266,7 @@
         {/key}
       </div>
       {#key feedback === 'correct'}
-        <Mascot level={level(best)} size={90} happy={feedback === 'correct'} />
+        <Mascot {girl} level={level(best)} size={90} happy={feedback === 'correct'} />
       {/key}
     </div>
     {#if feedback === 'correct'}
@@ -302,7 +318,7 @@
 
     {#if hints > 0}
       <div class="notice" style="margin-top:1rem">
-        <strong>🐤 {tr('help.title')}</strong>
+        <strong>🐤 {tr('help.title', { pet })}</strong>
         {#each { length: hints } as _, i (i)}<p class="slide"><b>{tr('help.step', { n: i + 1 })}</b> · {hintText(i + 1)}</p>{/each}
       </div>
     {/if}

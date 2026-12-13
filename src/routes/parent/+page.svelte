@@ -7,7 +7,7 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, todayMs, type Child, type Family, type Override } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
@@ -69,9 +69,14 @@
 
   const current = $derived(children.find((c) => c.id === selected));
 
-  async function setImmersion(value: boolean) {
-    await db.children.update(selected, { englishImmersion: value });
+  async function change(values: Partial<Child>) {
+    await db.children.update(selected, values);
     children = await db.children.toArray();
+  }
+
+  function setMinutes(key: 'playMin' | 'breakMin', value: number) {
+    // Un nouveau réglage repart de zéro et lève la pause en cours.
+    if (value >= 1 && value <= 240) void change({ [key]: value, playMs: 0, lockedUntil: 0 });
   }
 
   async function setLimit(value: number) {
@@ -143,10 +148,20 @@
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
   {#if current}
+    <p class="row card">
+      <label>{t('setup.gender')}
+        <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
+          <option value="boy">{t('setup.boy')}</option>
+          <option value="girl">{t('setup.girl')}</option>
+        </select>
+      </label>
+      <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
+      <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
+    </p>
     <p>
       <label>
         {t('p.english')} ({current.displayName})
-        <select value={current.englishImmersion === false ? 'fr' : 'en'} onchange={(e) => setImmersion(e.currentTarget.value === 'en')}>
+        <select value={current.englishImmersion === false ? 'fr' : 'en'} onchange={(e) => change({ englishImmersion: e.currentTarget.value === 'en' })}>
           <option value="en">{t('p.english.en')}</option>
           <option value="fr">{t('p.english.fr')}</option>
         </select>

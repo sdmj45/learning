@@ -8,7 +8,10 @@
   import type { Attempt } from '../../../engine/types';
   import LevelMap from '$lib/components/LevelMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
-  import { activities, concepts, subjects } from '$lib/content';
+  import NameTag from '$lib/components/NameTag.svelte';
+  import { concepts, subjects } from '$lib/content';
+  import { childJourney, forAge } from '$lib/levels';
+  import { petName, petTitle } from '$lib/pet';
   import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childAttempts, db, type Child } from '$lib/db';
@@ -18,7 +21,6 @@
   /** Le cours d'anglais se déroule entièrement en anglais. */
   const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, subject === 'english' && child?.englishImmersion !== false ? 'en' : 'fr');
   let attempts = $state<Attempt[]>([]);
-  let showAll = $state(false);
 
   onMount(async () => {
     const found = await db.children.get(page.params.id!);
@@ -27,51 +29,49 @@
     child = found;
   });
 
-  const age = $derived(child ? new Date().getFullYear() - child.birthYear : 0);
   const subject = $derived(subjects.find((s) => s === page.url.searchParams.get('matiere')));
-  const inSubject = $derived(activities.filter((a) => a.subject === subject));
-  // L'âge ne fait que filtrer l'affichage : toutes les activités restent accessibles.
-  const suited = $derived(inSubject.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]));
-  const shown = $derived(showAll || suited.length === 0 ? inSubject : suited);
+  const path = $derived(forAge(child?.birthYear ?? 0));
+  const shown = $derived(path.filter((a) => a.subject === subject));
+  const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts).levels.filter((l) => l.open).map((l) => l.activity.id)));
   const suggestion = $derived(
-    recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
+    recommend(shown, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
-  /** Le parcours en niveaux couvre toutes les matières adaptées à l'âge. */
-  const forAge = $derived(activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]));
   const reward = $derived(childRewards(attempts));
+  const pet = $derived(petName(child));
+  const girl = $derived(child?.gender === 'girl');
   const petLevel = $derived(level(reward.best));
   const floor = $derived(levelPoints(petLevel));
   const nextGoal = $derived(levelPoints(petLevel + 1));
-  const title = $derived(tr(`pet.title.${Math.min(petLevel, 10)}`));
+  const title = $derived(tr(petTitle(child, petLevel), { pet }));
   const stickers = $derived(stickerCount(reward.stars));
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
 <p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
 {#if child}
-  <h1>{child.displayName}</h1>
+  <h1><NameTag name={child.displayName} {girl} /></h1>
   <p class="row">
-    <span>⭐ {tr('stars', { n: reward.stars })}</span>
+    <span class="chip">⭐ {tr('stars', { n: reward.stars })}</span>
     {#each reward.badges as badge (badge.id)}<span class="card">🏅 {tr(`reward.${badge.recognizes}`)}</span>{/each}
   </p>
 
   {#if !subject}
-    <LevelMap activities={forAge.length ? forAge : activities} {attempts} childId={child.id} {petLevel} />
+    <LevelMap activities={path} {attempts} childId={child.id} {petLevel} {girl} />
     <div class="row card" style="margin-top:1rem">
       <a class="pet-link" href="/enfant/{child.id}/pip">
-        <Mascot level={petLevel} size={150} />
-        <span class="button">🏠 {tr('pet.visit')}</span>
+        <Mascot level={petLevel} size={150} {girl} />
+        <span class="button">🏠 {tr('pet.visit', { pet })}</span>
       </a>
       <div>
         <p class="score">🏆 {tr('points', { n: reward.points })}</p>
-        <h2 style="margin:0">{tr('pet.level', { n: petLevel })} · {title}</h2>
+        <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
         <p aria-hidden="true">{'💪'.repeat(Math.min(petLevel, 10))}</p>
-        <p>{reward.best === 0 ? tr('pet.hello') : tr('pet.grow', { n: nextGoal - reward.points })}</p>
+        <p>{reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { n: nextGoal - reward.points, pet })}</p>
         <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:14rem; height:1.2rem"></progress>
       </div>
       <!-- La prochaine évolution, en ombre, pour donner envie. -->
       <div class="next-pet" aria-hidden="true">
-        <Mascot level={petLevel + 1} size={70} />
+        <Mascot level={petLevel + 1} size={70} {girl} />
         <p class="small">{levelPoints(petLevel + 1)} 🏆</p>
       </div>
     </div>
@@ -101,9 +101,17 @@
     <h2>{tr(`path.${domain}`)}</h2>
     <div class="grid bounce">
       {#each shown.filter((a) => a.domain === domain).sort((a, b) => a.step - b.step) as a (a.id)}
-        {@const picked = suggestion?.activity.id === a.id}
+        {@const picked = suggestion?.activity.id === a.id && open.has(a.id)}
         {@const done = progress(a.id, a.count, attempts)}
-        <a class="card {subject}" class:recommended={picked} class:finished={done.rounds > 0} href="/enfant/{child.id}/{a.id}">
+        <svelte:element
+          this={open.has(a.id) ? 'a' : 'div'}
+          class="card {subject}"
+          class:locked={!open.has(a.id)}
+          class:recommended={picked}
+          class:finished={done.rounds > 0}
+          href={open.has(a.id) ? `/enfant/${child.id}/${a.id}` : undefined}
+        >
+          {#if !open.has(a.id)}<div>🔒 {tr('path.locked')}</div>{/if}
           {#if picked}<div>👉 {tr(suggestion?.reason === 'review' ? 'path.review' : 'path.recommended')}</div>{/if}
           {#if done.rounds > 0}
             <div><span class="badge">✅ {tr('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
@@ -114,13 +122,12 @@
           {/if}
           <strong>{a.step}. {tr(`act.${a.id}`)}</strong>
           <div class="small">{tr(`mode.${a.mode}`)} · {tr(`diff.${a.difficulty}`)} · {tr(`band.${a.band}`)}</div>
-        </a>
+        </svelte:element>
       {/each}
     </div>
   {/each}
 
   <p class="row" hidden={!subject}>
-    <button onclick={() => (showAll = !showAll)} aria-pressed={showAll}>{tr('path.all')}</button>
     <a class="button" href="/fiche">{tr('missions.button')}</a>
   </p>
 {/if}

@@ -1,0 +1,43 @@
+<script lang="ts">
+  import { db, hashPin, type Child } from '$lib/db';
+  import { t } from '$lib/i18n';
+  import { petName } from '$lib/pet';
+  import Mascot from './Mascot.svelte';
+
+  let { child, seconds, onrelease }: { child: Child; seconds: number; onrelease: () => void } = $props();
+  let pin = $state('');
+  let wrong = $state(false);
+  const clock = $derived(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
+
+  async function unlock(event: SubmitEvent) {
+    event.preventDefault();
+    const family = await db.family.get('family');
+    wrong = !family || (await hashPin(pin, family.pinSalt)) !== family.pinHash;
+    pin = '';
+    if (!wrong) onrelease();
+  }
+</script>
+
+<div class="lock" role="dialog" aria-modal="true">
+  <p class="moon">🌙 💤</p>
+  <Mascot level={1} size={180} girl={child.gender === 'girl'} />
+  <h1>{t('break.title', { pet: petName(child) })}</h1>
+  <p>{t('break.text')}</p>
+  <p class="clock">⏳ {clock}</p>
+  <details>
+    <summary>{t('break.parent')}</summary>
+    <form onsubmit={unlock} class="row">
+      <label>{t('p.pin')} <input type="password" inputmode="numeric" maxlength="4" bind:value={pin} /></label>
+      <button>{t('break.unlock')}</button>
+    </form>
+    {#if wrong}<p class="notice">{t('p.badpin')}</p>{/if}
+  </details>
+</div>
+
+<style>
+  .lock { position: fixed; inset: 0; z-index: 30; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; padding: 1rem; background: linear-gradient(180deg, #2d2b63, #6b5fb5); color: #fff; }
+  .lock h1 { color: #fff; text-shadow: none; }
+  .moon { font-size: 4rem; margin: 0; }
+  .clock { font-size: 3.5rem; margin: 0.5rem 0; }
+  form { justify-content: center; margin-top: 0.75rem; }
+</style>
