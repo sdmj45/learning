@@ -155,3 +155,83 @@ templates:
       - { id: abeille, q: sc-aliments.abeille, options: ["🍯", "🥛", "🍞"] }
       - { id: sucre, q: sc-aliments.sucre, options: ["🍭", "🥒", "🥬"] }
       - { id: eau, q: sc-aliments.eau, options: ["💧", "🍟", "🍪"] }
+  - id: sc-hygiene
+    conceptId: sc.hygiene
+    hints: 2
+    items:
+      - { id: n1, q: sc-hygiene.n1, options: ["🪥", "🥄", "✏️"] }
+      - { id: n2, q: sc-hygiene.n2, options: ["🧼", "🧃", "🖍️"] }
+      - { id: n3, q: sc-hygiene.n3, options: ["🧖", "🧤", "🎩"] }
+      - { id: n4, q: sc-hygiene.n4, options: ["🛁", "🛏️", "🚗"] }
+      - { id: n5, q: sc-hygiene.n5, options: ["🥕", "🍭", "🍟"] }
+      - { id: n6, q: sc-hygiene.n6, options: ["💧", "🧴", "🕯️"] }
+      - { id: n7, q: sc-hygiene.n7, options: ["😴", "⚽", "🚴"] }
+      - { id: n8, q: sc-hygiene.n8, options: ["🧑‍⚕️", "🧑‍🍳", "🧑‍🚒"] }
+      - { id: n9, q: sc-hygiene.n9, options: ["🤧", "🍎", "🔑"] }
+      - { id: n10, q: sc-hygiene.n10, options: ["🏃", "🛋️", "📺"] }
+      - { id: n11, q: sc-hygiene.n11, options: ["🪮", "🍴", "🔨"] }
+      - { id: n12, q: sc-hygiene.n12, options: ["🍬 le papier", "🧸 le doudou", "📕 le livre"] }
+  - id: sc-vehicules
+    conceptId: sc.vehicules
+    hints: 2
+    items:
+      - { id: n1, q: sc-vehicules.n1, options: ["✈️", "🚗", "🚲"] }
+      - { id: n2, q: sc-vehicules.n2, options: ["⛵", "🚜", "🚌"] }
+      - { id: n3, q: sc-vehicules.n3, options: ["🚂", "🚁", "⛵"] }
+      - { id: n4, q: sc-vehicules.n4, options: ["🚲", "🚌", "🚗"] }
+      - { id: n5, q: sc-vehicules.n5, options: ["🚒", "🚕", "🚜"] }
+      - { id: n6, q: sc-vehicules.n6, options: ["🚑", "🚚", "🛵"] }
+      - { id: n7, q: sc-vehicules.n7, options: ["🚜", "🏎️", "🚁"] }
+      - { id: n8, q: sc-vehicules.n8, options: ["🚀", "🚠", "🚢"] }
+      - { id: n9, q: sc-vehicules.n9, options: ["🚌", "🛴", "🏍️"] }
+      - { id: n10, q: sc-vehicules.n10, options: ["🚁", "🚂", "🚚"] }
+      - { id: n11, q: sc-vehicules.n11, options: ["✋", "🏃", "💃"] }
+      - { id: n12, q: sc-vehicules.n12, options: ["⛑️", "👑", "🎀"] }
+  - id: sc-nature
+    conceptId: sc.nature
+    hints: 2
+    items:
+      - { id: n1, q: sc-nature.n1, options: ["💧", "🍭", "🧦"] }
+      - { id: n2, q: sc-nature.n2, options: ["🌱", "🪨", "🔩"] }
+      - { id: n3, q: sc-nature.n3, options: ["🌳", "🌊", "🏠"] }
+      - { id: n4, q: sc-nature.n4, options: ["☀️", "❄️", "🌙"] }
+      - { id: n5, q: sc-nature.n5, options: ["🌊", "🌵", "🏔️"] }
+      - { id: n6, q: sc-nature.n6, options: ["🏜️", "🌊", "❄️"] }
+      - { id: n7, q: sc-nature.n7, options: ["🧊", "🏜️", "🌴"] }
+      - { id: n8, q: sc-nature.n8, options: ["🦋", "🐝", "🐞"] }
+      - { id: n9, q: sc-nature.n9, options: ["🐸", "🐟", "🐍"] }
+      - { id: n10, q: sc-nature.n10, options: ["🐣", "🐶", "🐱"] }
+      - { id: n11, q: sc-nature.n11, options: ["🌧️", "🪨", "🍃"] }
+      - { id: n12, q: sc-nature.n12, options: ["🪹", "📦", "👟"] }
+  - id: sc-planete
+    conceptId: sc.planete
+    hints: 2
+    items:
+      - { id: n1, q: sc-planete.n1, options: ["Fermer le robinet en se brossant les dents", "Laisser couler l'eau", "Prendre un bain chaque fois"] }
+      - { id: n2, q: sc-planete.n2, options: ["On la recycle", "On la jette dans la nature", "On l'enterre"] }
+      - { id: n3, q: sc-planete.n3, options: ["Le vent", "Le pétrole", "Le charbon"] }
+      - { id: n4, q: sc-planete.n4, options: ["Le dioxyde de carbone", "L'hélium", "Le butane"] }
+      - { id: n5, q: sc-planete.n5, options: ["L'oxygène", "La fumée", "Le méthane"] }
+      - { id: n6, q: sc-planete.n6, options: ["Le vélo", "La voiture", "L'avion"] }
+      - { id: n7, q: sc-planete.n7, options: ["De l'engrais", "Du plastique", "Du métal"] }
+      - { id: n8, q: sc-planete.n8, options: ["Une bouteille en plastique", "Une peau de banane", "Une feuille d'arbre"] }
+      - { id: n9, q: sc-planete.n9, options: ["Les gaz à effet de serre", "Les arbres", "La pluie"] }
+      - { id: n10, q: sc-planete.n10, options: ["La déforestation", "La germination", "La condensation"] }
+      - { id: n11, q: sc-planete.n11, options: ["De l'électricité", "De l'essence", "De l'eau"] }
+      - { id: n12, q: sc-planete.n12, options: ["Dans une station d'épuration", "Directement au robinet", "Dans les nuages"] }
+  - id: sc-energie
+    conceptId: sc.energie
+    hints: 2
+    items:
+      - { id: n1, q: sc-energie.n1, options: ["Un aimant", "Une éponge", "Un verre"] }
+      - { id: n2, q: sc-energie.n2, options: ["À cause de la gravité", "À cause du bruit", "À cause de la lumière"] }
+      - { id: n3, q: sc-energie.n3, options: ["Un circuit fermé", "Un circuit coupé", "De l'eau"] }
+      - { id: n4, q: sc-energie.n4, options: ["Le cuivre", "Le bois sec", "Le plastique"] }
+      - { id: n5, q: sc-energie.n5, options: ["Par des vibrations", "Par des couleurs", "Par des odeurs"] }
+      - { id: n6, q: sc-energie.n6, options: ["Dans le vide", "Dans l'eau", "Dans l'air"] }
+      - { id: n7, q: sc-energie.n7, options: ["La lumière", "Le son", "Un avion"] }
+      - { id: n8, q: sc-energie.n8, options: ["Un objet qui arrête la lumière", "Un courant d'air", "Un bruit fort"] }
+      - { id: n9, q: sc-energie.n9, options: ["Le frottement", "La poussée du vent", "Le magnétisme"] }
+      - { id: n10, q: sc-energie.n10, options: ["Un thermomètre", "Une balance", "Une règle"] }
+      - { id: n11, q: sc-energie.n11, options: ["Une balance", "Un thermomètre", "Une boussole"] }
+      - { id: n12, q: sc-energie.n12, options: ["Le nord", "L'heure", "La météo"] }

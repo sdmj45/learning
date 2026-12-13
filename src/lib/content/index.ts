@@ -1,6 +1,9 @@
 import englishActivities from '../../../content/english/activities.yaml';
 import englishConcepts from '../../../content/english/concepts.yaml';
 import englishTemplates from '../../../content/english/templates.yaml';
+import historyActivities from '../../../content/history/activities.yaml';
+import historyConcepts from '../../../content/history/concepts.yaml';
+import historyTemplates from '../../../content/history/templates.yaml';
 import mathActivities from '../../../content/math/activities.yaml';
 import mathConcepts from '../../../content/math/concepts.yaml';
 import mathTemplates from '../../../content/math/templates.yaml';
@@ -15,7 +18,8 @@ import { activitiesSchema, conceptsSchema, missionsSchema, rewardsSchema, templa
 const packs = [
   [mathConcepts, mathTemplates, mathActivities],
   [englishConcepts, englishTemplates, englishActivities],
-  [scienceConcepts, scienceTemplates, scienceActivities]
+  [scienceConcepts, scienceTemplates, scienceActivities],
+  [historyConcepts, historyTemplates, historyActivities]
 ].map(([c, t, a]) => ({
   ...conceptsSchema.parse(c),
   templates: templatesSchema.parse(t).templates,

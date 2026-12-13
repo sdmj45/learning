@@ -54,6 +54,8 @@ export const activitiesSchema = z.strictObject({
     z.strictObject({
       id,
       step: z.number().int(),
+      /** Vague d'ajout : les nouveaux niveaux viennent après les anciens. */
+      wave: z.number().int().min(1).default(1),
       objectiveId: id,
       mode: z.enum(['training', 'mission', 'challenge', 'project']),
       stage: z.enum(['discover', 'practise', 'apply', 'reverse', 'challenge']),

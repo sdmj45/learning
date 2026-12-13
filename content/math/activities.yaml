@@ -16,6 +16,11 @@ objectives:
   - { id: o.suites, conceptId: eveil.suites, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.additions, conceptId: eveil.addition, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.addition10, conceptId: eveil.addition-10, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.calc-moins, conceptId: calc.moins, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.calc-nombres, conceptId: calc.nombres, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.calc-tables, conceptId: calc.tables, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.calc-division, conceptId: calc.division, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.calc-fractions, conceptId: calc.fractions, band: core, ageRange: [8, 12], minutes: 6 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -36,3 +41,8 @@ activities:
   - { id: additions, step: 7, objectiveId: o.additions, mode: mission, stage: practise, difficulty: 2, templates: [additions], count: 5 }
   - { id: e8-add-images, step: 8, objectiveId: o.addition10, mode: training, stage: practise, difficulty: 2, templates: [add-pictures], count: 6 }
   - { id: e9-add-chiffres, step: 9, objectiveId: o.addition10, mode: challenge, stage: challenge, difficulty: 3, templates: [add-numbers], count: 6 }
+  - { id: calc-moins, step: 1, wave: 2, objectiveId: o.calc-moins, mode: mission, stage: practise, difficulty: 1, templates: [calc-moins], count: 6 }
+  - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres], count: 6 }
+  - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables], count: 6 }
+  - { id: calc-division, step: 4, wave: 2, objectiveId: o.calc-division, mode: mission, stage: practise, difficulty: 3, templates: [calc-division], count: 6 }
+  - { id: calc-fractions, step: 5, wave: 2, objectiveId: o.calc-fractions, mode: mission, stage: practise, difficulty: 4, templates: [calc-fractions], count: 6 }

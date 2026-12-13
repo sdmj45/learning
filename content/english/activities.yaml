@@ -8,6 +8,12 @@ objectives:
   - { id: o.en-sentences, conceptId: en.sentences, band: extension, ageRange: [8, 12], minutes: 8 }
   - { id: o.en-fruits, conceptId: en.fruits, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.en-body, conceptId: en.body, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.en-clothes, conceptId: en.clothes, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.en-family, conceptId: en.family, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.en-weather, conceptId: en.weather, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.en-days, conceptId: en.days, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.en-opposites, conceptId: en.opposites, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.en-verbs, conceptId: en.verbs, band: core, ageRange: [8, 12], minutes: 6 }
 activities:
   - { id: en1-colours, step: 1, objectiveId: o.en-colours, mode: training, stage: discover, difficulty: 1, templates: [en-colours], count: 5 }
   - { id: en2-animals, step: 2, objectiveId: o.en-animals, mode: mission, stage: practise, difficulty: 1, templates: [en-animals], count: 5 }
@@ -18,3 +24,9 @@ activities:
   - { id: en7-sentences, step: 4, objectiveId: o.en-sentences, mode: challenge, stage: challenge, difficulty: 4, templates: [en-sentences], count: 5 }
   - { id: en-fruits, step: 4, objectiveId: o.en-fruits, mode: mission, stage: practise, difficulty: 1, templates: [en-fruits], count: 5 }
   - { id: en-body, step: 5, objectiveId: o.en-body, mode: mission, stage: practise, difficulty: 2, templates: [en-body], count: 5 }
+  - { id: en-clothes, step: 1, wave: 2, objectiveId: o.en-clothes, mode: mission, stage: practise, difficulty: 2, templates: [en-clothes], count: 6 }
+  - { id: en-family, step: 2, wave: 2, objectiveId: o.en-family, mode: mission, stage: practise, difficulty: 3, templates: [en-family], count: 6 }
+  - { id: en-weather, step: 3, wave: 2, objectiveId: o.en-weather, mode: mission, stage: practise, difficulty: 3, templates: [en-weather], count: 6 }
+  - { id: en-days, step: 4, wave: 2, objectiveId: o.en-days, mode: mission, stage: practise, difficulty: 2, templates: [en-days], count: 6 }
+  - { id: en-opposites, step: 5, wave: 2, objectiveId: o.en-opposites, mode: mission, stage: practise, difficulty: 3, templates: [en-opposites], count: 6 }
+  - { id: en-verbs, step: 6, wave: 2, objectiveId: o.en-verbs, mode: mission, stage: practise, difficulty: 4, templates: [en-verbs], count: 6 }

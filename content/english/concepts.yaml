@@ -13,6 +13,12 @@ concepts:
   - { id: en.sentences, topicId: en-cm, kind: comprehension }
   - { id: en.fruits, topicId: en-eveil, kind: skill }
   - { id: en.body, topicId: en-eveil, kind: skill }
+  - { id: en.clothes, topicId: en-eveil, kind: skill }
+  - { id: en.family, topicId: en-eveil, kind: skill }
+  - { id: en.weather, topicId: en-eveil, kind: skill }
+  - { id: en.days, topicId: en-cm, kind: skill }
+  - { id: en.opposites, topicId: en-cm, kind: skill }
+  - { id: en.verbs, topicId: en-cm, kind: skill }
 edges:
   - { from: en.words, to: en.sentences, type: prerequisite }
   - { from: en.be, to: en.sentences, type: prerequisite }

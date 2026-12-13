@@ -5,6 +5,8 @@ topics:
   - { id: perimetre-aire, parentId: geometrie, order: 1 }
   - { id: eveil, order: 2 }
   - { id: formes-nombres, parentId: eveil, order: 1 }
+  - { id: calcul, order: 3 }
+  - { id: calcul-eveil, order: 4 }
 concepts:
   - { id: geo.contour, topicId: perimetre-aire, kind: comprehension }
   - { id: geo.unite-longueur, topicId: perimetre-aire, kind: comprehension }
@@ -26,6 +28,11 @@ concepts:
   - { id: eveil.suites, topicId: formes-nombres, kind: skill }
   - { id: eveil.addition, topicId: formes-nombres, kind: skill }
   - { id: eveil.addition-10, topicId: formes-nombres, kind: skill }
+  - { id: calc.moins, topicId: calcul-eveil, kind: skill }
+  - { id: calc.nombres, topicId: calcul-eveil, kind: skill }
+  - { id: calc.tables, topicId: calcul, kind: skill }
+  - { id: calc.division, topicId: calcul, kind: skill }
+  - { id: calc.fractions, topicId: calcul, kind: skill }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

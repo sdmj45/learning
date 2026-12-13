@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { activities, concepts, missions, objectives, templates } from '../src/lib/content';
 import { checkPack, findCycle } from '../src/lib/content/check';
 import { locales } from '../src/lib/i18n';
+import { journey } from '../src/engine/journey';
 import { generate, validate, view } from '../src/modules';
 import { templates as implemented } from '../src/modules/math-geometry/templates';
 
@@ -55,4 +56,13 @@ describe('paquet de cours', () => {
     expect(findCycle([e('a', 'b'), e('b', 'c'), e('c', 'a')])).toEqual(['a', 'b', 'c', 'a']);
     expect(findCycle([e('a', 'b'), e('a', 'c'), e('b', 'c')])).toBeNull();
   });
+});
+
+it('les niveaux ajoutés viennent après les anciens, pour les deux âges', () => {
+  for (const age of [7, 10]) {
+    const suited = activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]);
+    const waves = journey(suited, []).levels.map((l) => l.activity.wave);
+    expect(waves).toEqual([...waves].sort());
+    expect(suited.some((a) => a.subject === 'history')).toBe(true);
+  }
 });

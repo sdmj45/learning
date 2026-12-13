@@ -8,6 +8,11 @@ objectives:
   - { id: o.sc-chaines, conceptId: sc.chaines, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.sc-cris, conceptId: sc.cris, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.sc-aliments, conceptId: sc.aliments, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-hygiene, conceptId: sc.hygiene, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-vehicules, conceptId: sc.vehicules, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-nature, conceptId: sc.nature, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.sc-planete, conceptId: sc.planete, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.sc-energie, conceptId: sc.energie, band: core, ageRange: [8, 12], minutes: 6 }
 activities:
   - { id: sc-animaux, step: 1, objectiveId: o.sc-animaux, mode: training, stage: discover, difficulty: 1, templates: [sc-animaux], count: 5 }
   - { id: sc-sens, step: 2, objectiveId: o.sc-sens, mode: training, stage: practise, difficulty: 1, templates: [sc-sens], count: 5 }
@@ -18,3 +23,8 @@ activities:
   - { id: sc-chaines, step: 4, objectiveId: o.sc-chaines, mode: training, stage: challenge, difficulty: 2, templates: [sc-chaines], count: 5 }
   - { id: sc-cris, step: 4, objectiveId: o.sc-cris, mode: mission, stage: practise, difficulty: 1, templates: [sc-cris], count: 5 }
   - { id: sc-aliments, step: 5, objectiveId: o.sc-aliments, mode: mission, stage: practise, difficulty: 2, templates: [sc-aliments], count: 5 }
+  - { id: sc-hygiene, step: 1, wave: 2, objectiveId: o.sc-hygiene, mode: mission, stage: practise, difficulty: 1, templates: [sc-hygiene], count: 6 }
+  - { id: sc-vehicules, step: 2, wave: 2, objectiveId: o.sc-vehicules, mode: mission, stage: practise, difficulty: 2, templates: [sc-vehicules], count: 6 }
+  - { id: sc-nature, step: 3, wave: 2, objectiveId: o.sc-nature, mode: mission, stage: practise, difficulty: 3, templates: [sc-nature], count: 6 }
+  - { id: sc-planete, step: 4, wave: 2, objectiveId: o.sc-planete, mode: mission, stage: practise, difficulty: 2, templates: [sc-planete], count: 6 }
+  - { id: sc-energie, step: 5, wave: 2, objectiveId: o.sc-energie, mode: mission, stage: practise, difficulty: 3, templates: [sc-energie], count: 6 }

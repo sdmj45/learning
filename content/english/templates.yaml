@@ -186,3 +186,99 @@ templates:
       - { id: finger, word: "finger", options: ["☝️", "🦵", "🧠"] }
       - { id: lips, word: "lips", options: ["👄", "💪", "🦴"] }
       - { id: heart, word: "heart", options: ["❤️", "🧠", "☝️"] }
+  - id: en-clothes
+    conceptId: en.clothes
+    hints: 2
+    items:
+      - { id: w1, word: "hat", options: ["🎩", "👟", "🧤"] }
+      - { id: w2, word: "shoe", options: ["👟", "👕", "🧢"] }
+      - { id: w3, word: "T-shirt", options: ["👕", "👖", "👗"] }
+      - { id: w4, word: "trousers", options: ["👖", "👗", "🧦"] }
+      - { id: w5, word: "dress", options: ["👗", "👕", "🧣"] }
+      - { id: w6, word: "socks", options: ["🧦", "🧤", "👟"] }
+      - { id: w7, word: "gloves", options: ["🧤", "🧦", "🎩"] }
+      - { id: w8, word: "scarf", options: ["🧣", "👖", "👕"] }
+      - { id: w9, word: "cap", options: ["🧢", "👟", "👗"] }
+      - { id: w10, word: "boots", options: ["👢", "🩴", "🧢"] }
+      - { id: w11, word: "coat", options: ["🧥", "🩳", "🧦"] }
+      - { id: w12, word: "glasses", options: ["👓", "🎩", "🧤"] }
+  - id: en-family
+    conceptId: en.family
+    hints: 2
+    items:
+      - { id: w1, word: "baby", options: ["👶", "👴", "🐶"] }
+      - { id: w2, word: "girl", options: ["👧", "👦", "👴"] }
+      - { id: w3, word: "boy", options: ["👦", "👧", "👵"] }
+      - { id: w4, word: "grandfather", options: ["👴", "👶", "👧"] }
+      - { id: w5, word: "grandmother", options: ["👵", "👦", "👶"] }
+      - { id: w6, word: "house", options: ["🏠", "🚗", "🌳"] }
+      - { id: w7, word: "bed", options: ["🛏️", "🪑", "🚪"] }
+      - { id: w8, word: "chair", options: ["🪑", "🛏️", "🛁"] }
+      - { id: w9, word: "door", options: ["🚪", "🪟", "🪑"] }
+      - { id: w10, word: "window", options: ["🪟", "🚪", "🛏️"] }
+      - { id: w11, word: "bath", options: ["🛁", "🚽", "🛋️"] }
+      - { id: w12, word: "sofa", options: ["🛋️", "🛁", "🚪"] }
+  - id: en-weather
+    conceptId: en.weather
+    hints: 2
+    items:
+      - { id: w1, word: "sun", options: ["☀️", "🌙", "⭐"] }
+      - { id: w2, word: "moon", options: ["🌙", "☀️", "☁️"] }
+      - { id: w3, word: "rain", options: ["🌧️", "❄️", "☀️"] }
+      - { id: w4, word: "snow", options: ["❄️", "🌧️", "🌈"] }
+      - { id: w5, word: "cloud", options: ["☁️", "⭐", "🌙"] }
+      - { id: w6, word: "rainbow", options: ["🌈", "🌧️", "☀️"] }
+      - { id: w7, word: "car", options: ["🚗", "🚲", "✈️"] }
+      - { id: w8, word: "bike", options: ["🚲", "🚗", "🚂"] }
+      - { id: w9, word: "train", options: ["🚂", "🚌", "⛵"] }
+      - { id: w10, word: "boat", options: ["⛵", "✈️", "🚗"] }
+      - { id: w11, word: "plane", options: ["✈️", "⛵", "🚲"] }
+      - { id: w12, word: "bus", options: ["🚌", "🚂", "🚁"] }
+  - id: en-days
+    conceptId: en.days
+    hints: 2
+    items:
+      - { id: w1, word: "After Monday comes ___", options: ["Tuesday", "Thursday", "Sunday"] }
+      - { id: w2, word: "After Tuesday comes ___", options: ["Wednesday", "Monday", "Friday"] }
+      - { id: w3, word: "After Thursday comes ___", options: ["Friday", "Tuesday", "Saturday"] }
+      - { id: w4, word: "After Saturday comes ___", options: ["Sunday", "Monday", "Friday"] }
+      - { id: w5, word: "Before Friday comes ___", options: ["Thursday", "Saturday", "Tuesday"] }
+      - { id: w6, word: "The first month is ___", options: ["January", "June", "April"] }
+      - { id: w7, word: "After March comes ___", options: ["April", "May", "February"] }
+      - { id: w8, word: "Christmas is in ___", options: ["December", "October", "August"] }
+      - { id: w9, word: "The last month is ___", options: ["December", "November", "January"] }
+      - { id: w10, word: "A week has ___ days.", options: ["seven", "five", "ten"] }
+      - { id: w11, word: "A year has ___ months.", options: ["twelve", "ten", "eleven"] }
+      - { id: w12, word: "It is very hot in ___", options: ["summer", "winter", "January"] }
+  - id: en-opposites
+    conceptId: en.opposites
+    hints: 2
+    items:
+      - { id: w1, word: "The opposite of big is ___", options: ["small", "tall", "old"] }
+      - { id: w2, word: "The opposite of hot is ___", options: ["cold", "warm", "wet"] }
+      - { id: w3, word: "The opposite of up is ___", options: ["down", "in", "left"] }
+      - { id: w4, word: "The opposite of fast is ___", options: ["slow", "quick", "late"] }
+      - { id: w5, word: "The opposite of happy is ___", options: ["sad", "angry", "funny"] }
+      - { id: w6, word: "The opposite of open is ___", options: ["closed", "empty", "broken"] }
+      - { id: w7, word: "The opposite of long is ___", options: ["short", "thin", "low"] }
+      - { id: w8, word: "The opposite of new is ___", options: ["old", "young", "clean"] }
+      - { id: w9, word: "The opposite of day is ___", options: ["night", "morning", "week"] }
+      - { id: w10, word: "The opposite of full is ___", options: ["empty", "heavy", "poor"] }
+      - { id: w11, word: "The opposite of easy is ___", options: ["difficult", "simple", "soft"] }
+      - { id: w12, word: "The opposite of early is ___", options: ["late", "soon", "slow"] }
+  - id: en-verbs
+    conceptId: en.verbs
+    hints: 2
+    items:
+      - { id: w1, word: "She ___ to school every day.", options: ["goes", "go", "going"] }
+      - { id: w2, word: "I ___ football on Sunday.", options: ["play", "plays", "playing"] }
+      - { id: w3, word: "He ___ an apple.", options: ["eats", "eat", "eating"] }
+      - { id: w4, word: "They ___ in Paris.", options: ["live", "lives", "living"] }
+      - { id: w5, word: "My dog ___ very fast.", options: ["runs", "run", "running"] }
+      - { id: w6, word: "We ___ English at school.", options: ["learn", "learns", "learning"] }
+      - { id: w7, word: "Tom ___ not like fish.", options: ["does", "do", "is"] }
+      - { id: w8, word: "___ you like music?", options: ["Do", "Does", "Are"] }
+      - { id: w9, word: "Look! The baby is ___", options: ["sleeping", "sleep", "sleeps"] }
+      - { id: w10, word: "I can ___ a bike.", options: ["ride", "rides", "riding"] }
+      - { id: w11, word: "She is ___ a book now.", options: ["reading", "reads", "read"] }
+      - { id: w12, word: "The sun ___ in the east.", options: ["rises", "rise", "rising"] }

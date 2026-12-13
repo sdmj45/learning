@@ -1,0 +1,18 @@
+objectives:
+  - { id: o.hi-temps, conceptId: hi.temps, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.hi-autrefois, conceptId: hi.autrefois, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.hi-chateau, conceptId: hi.chateau, band: core, ageRange: [4, 7], minutes: 6 }
+  - { id: o.hi-prehistoire, conceptId: hi.prehistoire, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.hi-antiquite, conceptId: hi.antiquite, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.hi-moyenage, conceptId: hi.moyenage, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.hi-moderne, conceptId: hi.moderne, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.hi-contemporain, conceptId: hi.contemporain, band: core, ageRange: [8, 12], minutes: 6 }
+activities:
+  - { id: hi-temps, step: 1, wave: 2, objectiveId: o.hi-temps, mode: mission, stage: practise, difficulty: 1, templates: [hi-temps], count: 6 }
+  - { id: hi-autrefois, step: 2, wave: 2, objectiveId: o.hi-autrefois, mode: mission, stage: practise, difficulty: 2, templates: [hi-autrefois], count: 6 }
+  - { id: hi-chateau, step: 3, wave: 2, objectiveId: o.hi-chateau, mode: mission, stage: practise, difficulty: 3, templates: [hi-chateau], count: 6 }
+  - { id: hi-prehistoire, step: 4, wave: 2, objectiveId: o.hi-prehistoire, mode: mission, stage: practise, difficulty: 1, templates: [hi-prehistoire], count: 6 }
+  - { id: hi-antiquite, step: 5, wave: 2, objectiveId: o.hi-antiquite, mode: mission, stage: practise, difficulty: 2, templates: [hi-antiquite], count: 6 }
+  - { id: hi-moyenage, step: 6, wave: 2, objectiveId: o.hi-moyenage, mode: mission, stage: practise, difficulty: 3, templates: [hi-moyenage], count: 6 }
+  - { id: hi-moderne, step: 7, wave: 2, objectiveId: o.hi-moderne, mode: mission, stage: practise, difficulty: 4, templates: [hi-moderne], count: 6 }
+  - { id: hi-contemporain, step: 8, wave: 2, objectiveId: o.hi-contemporain, mode: mission, stage: practise, difficulty: 5, templates: [hi-contemporain], count: 6 }

@@ -1,0 +1,129 @@
+templates:
+  - id: hi-temps
+    conceptId: hi.temps
+    hints: 2
+    items:
+      - { id: n1, q: hi-temps.n1, options: ["👴", "👶", "👦"] }
+      - { id: n2, q: hi-temps.n2, options: ["👶", "👵", "👨"] }
+      - { id: n3, q: hi-temps.n3, options: ["🥚", "🍗", "🪶"] }
+      - { id: n4, q: hi-temps.n4, options: ["⏰", "😴", "🌙"] }
+      - { id: n5, q: hi-temps.n5, options: ["🌅", "🌃", "🌆"] }
+      - { id: n6, q: hi-temps.n6, options: ["🌱", "🪨", "🥄"] }
+      - { id: n7, q: hi-temps.n7, options: ["🦋", "🥚", "🐛"] }
+      - { id: n8, q: hi-temps.n8, options: ["🕰️", "🧸", "🍎"] }
+      - { id: n9, q: hi-temps.n9, options: ["📅", "🎈", "🔑"] }
+      - { id: n10, q: hi-temps.n10, options: ["🎂", "🍕", "🥗"] }
+      - { id: n11, q: hi-temps.n11, options: ["🌙", "☀️", "🌈"] }
+      - { id: n12, q: hi-temps.n12, options: ["🌳", "🌱", "🌿"] }
+  - id: hi-autrefois
+    conceptId: hi.autrefois
+    hints: 2
+    items:
+      - { id: n1, q: hi-autrefois.n1, options: ["🪶", "💻", "📱"] }
+      - { id: n2, q: hi-autrefois.n2, options: ["🕯️", "💡", "📺"] }
+      - { id: n3, q: hi-autrefois.n3, options: ["✉️", "📱", "💻"] }
+      - { id: n4, q: hi-autrefois.n4, options: ["🐎", "🚗", "✈️"] }
+      - { id: n5, q: hi-autrefois.n5, options: ["☎️", "📱", "⌚"] }
+      - { id: n6, q: hi-autrefois.n6, options: ["🔥", "❄️", "🔌"] }
+      - { id: n7, q: hi-autrefois.n7, options: ["⛵", "🚢", "🛥️"] }
+      - { id: n8, q: hi-autrefois.n8, options: ["🤖", "🪑", "🥖"] }
+      - { id: n9, q: hi-autrefois.n9, options: ["🗺️", "📱", "🛰️"] }
+      - { id: n10, q: hi-autrefois.n10, options: ["⏳", "⌚", "📱"] }
+      - { id: n11, q: hi-autrefois.n11, options: ["🪨", "🚀", "📺"] }
+      - { id: n12, q: hi-autrefois.n12, options: ["🪣", "🚰", "🥤"] }
+  - id: hi-chateau
+    conceptId: hi.chateau
+    hints: 2
+    items:
+      - { id: n1, q: hi-chateau.n1, options: ["🤴", "🧑‍🍳", "🧑‍🚒"] }
+      - { id: n2, q: hi-chateau.n2, options: ["🏰", "⛺", "🏢"] }
+      - { id: n3, q: hi-chateau.n3, options: ["🦕", "🐶", "🐮"] }
+      - { id: n4, q: hi-chateau.n4, options: ["🔥", "📺", "🚗"] }
+      - { id: n5, q: hi-chateau.n5, options: ["🕳️ la grotte", "🏢 l'immeuble", "🏨 l'hôtel"] }
+      - { id: n6, q: hi-chateau.n6, options: ["🐎", "🚲", "🛴"] }
+      - { id: n7, q: hi-chateau.n7, options: ["🛡️", "☂️", "🎈"] }
+      - { id: n8, q: hi-chateau.n8, options: ["🐫 les Égyptiens", "🐧 les pingouins", "🤖 les robots"] }
+      - { id: n9, q: hi-chateau.n9, options: ["🔺 des pyramides", "🧊 des igloos", "🌋 des volcans"] }
+      - { id: n10, q: hi-chateau.n10, options: ["🏺", "🍭", "🎮"] }
+      - { id: n11, q: hi-chateau.n11, options: ["🦴", "🥚 au plat", "📷 des photos"] }
+      - { id: n12, q: hi-chateau.n12, options: ["🦬 des animaux", "🚗 des voitures", "✈️ des avions"] }
+  - id: hi-prehistoire
+    conceptId: hi.prehistoire
+    hints: 2
+    items:
+      - { id: n1, q: hi-prehistoire.n1, options: ["L'écriture", "La roue du vélo", "L'électricité"] }
+      - { id: n2, q: hi-prehistoire.n2, options: ["La chasse et la cueillette", "Les supermarchés", "Les usines"] }
+      - { id: n3, q: hi-prehistoire.n3, options: ["En pierre", "En plastique", "En acier"] }
+      - { id: n4, q: hi-prehistoire.n4, options: ["Lascaux", "Versailles", "Le Louvre"] }
+      - { id: n5, q: hi-prehistoire.n5, options: ["Le mammouth", "Le tyrannosaure", "Le diplodocus"] }
+      - { id: n6, q: hi-prehistoire.n6, options: ["Se chauffer et cuire", "Faire de la glace", "Regarder la télévision"] }
+      - { id: n7, q: hi-prehistoire.n7, options: ["Des nomades", "Des sédentaires", "Des citadins"] }
+      - { id: n8, q: hi-prehistoire.n8, options: ["cultiver la terre", "conduire", "imprimer des livres"] }
+      - { id: n9, q: hi-prehistoire.n9, options: ["Une grande pierre dressée", "Un animal disparu", "Un bateau"] }
+      - { id: n10, q: hi-prehistoire.n10, options: ["L'archéologue", "L'astronaute", "Le pâtissier"] }
+      - { id: n11, q: hi-prehistoire.n11, options: ["Le cuivre", "L'aluminium", "Le titane"] }
+      - { id: n12, q: hi-prehistoire.n12, options: ["construisent des villages", "vivent en bateau", "arrêtent de manger"] }
+  - id: hi-antiquite
+    conceptId: hi.antiquite
+    hints: 2
+    items:
+      - { id: n1, q: hi-antiquite.n1, options: ["Les pharaons", "Les empereurs", "Les présidents"] }
+      - { id: n2, q: hi-antiquite.n2, options: ["Le Nil", "La Seine", "L'Amazone"] }
+      - { id: n3, q: hi-antiquite.n3, options: ["Les hiéroglyphes", "L'alphabet latin", "Le braille"] }
+      - { id: n4, q: hi-antiquite.n4, options: ["En Grèce", "En Chine", "Au Canada"] }
+      - { id: n5, q: hi-antiquite.n5, options: ["Athènes", "Rome", "Paris"] }
+      - { id: n6, q: hi-antiquite.n6, options: ["Vercingétorix", "Clovis", "Napoléon"] }
+      - { id: n7, q: hi-antiquite.n7, options: ["La Gaule", "La Perse", "La Germanie"] }
+      - { id: n8, q: hi-antiquite.n8, options: ["Le Colisée", "La tour Eiffel", "Les pyramides"] }
+      - { id: n9, q: hi-antiquite.n9, options: ["Le latin", "L'anglais", "L'arabe"] }
+      - { id: n10, q: hi-antiquite.n10, options: ["Rome", "Londres", "Le Caire"] }
+      - { id: n11, q: hi-antiquite.n11, options: ["L'aqueduc", "Le donjon", "Le moulin"] }
+      - { id: n12, q: hi-antiquite.n12, options: ["52 avant J.-C.", "1492", "1789"] }
+  - id: hi-moyenage
+    conceptId: hi.moyenage
+    hints: 2
+    items:
+      - { id: n1, q: hi-moyenage.n1, options: ["Clovis", "César", "Louis XIV"] }
+      - { id: n2, q: hi-moyenage.n2, options: ["800", "1515", "1914"] }
+      - { id: n3, q: hi-moyenage.n3, options: ["Le donjon", "Le clocher", "Le phare"] }
+      - { id: n4, q: hi-moyenage.n4, options: ["Pour le défendre", "Pour nager", "Pour cultiver"] }
+      - { id: n5, q: hi-moyenage.n5, options: ["Les paysans", "Les astronautes", "Les ingénieurs"] }
+      - { id: n6, q: hi-moyenage.n6, options: ["Jeanne d'Arc", "Marie Curie", "Cléopâtre"] }
+      - { id: n7, q: hi-moyenage.n7, options: ["Les cathédrales", "Les gratte-ciel", "Les arènes"] }
+      - { id: n8, q: hi-moyenage.n8, options: ["La guerre de Cent Ans", "La guerre froide", "La guerre de Troie"] }
+      - { id: n9, q: hi-moyenage.n9, options: ["Les moines", "Les imprimantes", "Les soldats"] }
+      - { id: n10, q: hi-moyenage.n10, options: ["L'adoubement", "Le baccalauréat", "La médaille olympique"] }
+      - { id: n11, q: hi-moyenage.n11, options: ["La peste noire", "La grippe de 1918", "La carie"] }
+      - { id: n12, q: hi-moyenage.n12, options: ["Le seigneur", "Le facteur", "Le maire élu"] }
+  - id: hi-moderne
+    conceptId: hi.moderne
+    hints: 2
+    items:
+      - { id: n1, q: hi-moderne.n1, options: ["1492", "1789", "800"] }
+      - { id: n2, q: hi-moderne.n2, options: ["Gutenberg", "Pasteur", "Eiffel"] }
+      - { id: n3, q: hi-moderne.n3, options: ["Léonard de Vinci", "Picasso", "Monet"] }
+      - { id: n4, q: hi-moderne.n4, options: ["Louis XIV", "Louis XVI", "Henri IV"] }
+      - { id: n5, q: hi-moderne.n5, options: ["Versailles", "Chambord", "Carcassonne"] }
+      - { id: n6, q: hi-moderne.n6, options: ["1789", "1515", "1945"] }
+      - { id: n7, q: hi-moderne.n7, options: ["La Bastille", "La Conciergerie", "Alcatraz"] }
+      - { id: n8, q: hi-moderne.n8, options: ["Liberté, Égalité, Fraternité", "Paix et Travail", "Un pour tous"] }
+      - { id: n9, q: hi-moderne.n9, options: ["Napoléon Bonaparte", "La Fayette", "De Gaulle"] }
+      - { id: n10, q: hi-moderne.n10, options: ["Marie-Antoinette", "Aliénor d'Aquitaine", "Cléopâtre"] }
+      - { id: n11, q: hi-moderne.n11, options: ["Henri IV", "Clovis", "Louis XVI"] }
+      - { id: n12, q: hi-moderne.n12, options: ["Les droits de l'homme et du citoyen", "L'indépendance des États-Unis", "La paix de 1918"] }
+  - id: hi-contemporain
+    conceptId: hi.contemporain
+    hints: 2
+    items:
+      - { id: n1, q: hi-contemporain.n1, options: ["1914", "1789", "1969"] }
+      - { id: n2, q: hi-contemporain.n2, options: ["1945", "1918", "2000"] }
+      - { id: n3, q: hi-contemporain.n3, options: ["L'armistice de 1918", "La prise de la Bastille", "La fête du Travail"] }
+      - { id: n4, q: hi-contemporain.n4, options: ["Neil Armstrong", "Youri Gagarine", "Christophe Colomb"] }
+      - { id: n5, q: hi-contemporain.n5, options: ["Marie Curie", "Jeanne d'Arc", "Marie-Antoinette"] }
+      - { id: n6, q: hi-contemporain.n6, options: ["Louis Pasteur", "Gustave Eiffel", "Victor Hugo"] }
+      - { id: n7, q: hi-contemporain.n7, options: ["Jules Ferry", "Napoléon III", "Charlemagne"] }
+      - { id: n8, q: hi-contemporain.n8, options: ["1944", "1848", "1981"] }
+      - { id: n9, q: hi-contemporain.n9, options: ["Le général de Gaulle", "Napoléon", "Jean Moulin"] }
+      - { id: n10, q: hi-contemporain.n10, options: ["La machine à vapeur", "Le micro-ordinateur", "Le drone"] }
+      - { id: n11, q: hi-contemporain.n11, options: ["La tour Eiffel", "Notre-Dame", "L'Arc de Triomphe"] }
+      - { id: n12, q: hi-contemporain.n12, options: ["L'Union européenne", "L'Empire romain", "Le royaume des Francs"] }

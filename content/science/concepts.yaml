@@ -13,5 +13,10 @@ concepts:
   - { id: sc.chaines, topicId: sc-cm, kind: skill }
   - { id: sc.cris, topicId: sc-eveil, kind: skill }
   - { id: sc.aliments, topicId: sc-eveil, kind: skill }
+  - { id: sc.hygiene, topicId: sc-eveil, kind: skill }
+  - { id: sc.vehicules, topicId: sc-eveil, kind: skill }
+  - { id: sc.nature, topicId: sc-eveil, kind: skill }
+  - { id: sc.planete, topicId: sc-cm, kind: skill }
+  - { id: sc.energie, topicId: sc-cm, kind: skill }
 edges: []
 curriculumRefs: []

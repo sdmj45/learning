@@ -5,6 +5,7 @@ export interface Stop {
   count: number;
   difficulty: number;
   step: number;
+  wave?: number;
 }
 
 /** Part des questions à réussir pour passer un niveau. */
@@ -22,7 +23,7 @@ export function successes(activityId: string, attempts: Attempt[]): number {
  * Un niveau ne s'ouvre que lorsque tous les précédents sont réussis.
  */
 export function journey<T extends Stop>(activities: T[], attempts: Attempt[]) {
-  const ordered = [...activities].sort((a, b) => a.difficulty - b.difficulty || a.step - b.step);
+  const ordered = [...activities].sort((a, b) => (a.wave ?? 1) - (b.wave ?? 1) || a.difficulty - b.difficulty || a.step - b.step);
   const done = ordered.map((a) => successes(a.id, attempts) >= needed(a.count));
   const first = done.indexOf(false);
   /** Indice du niveau à jouer ; égal à la longueur quand tout est terminé. */

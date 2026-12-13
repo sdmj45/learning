@@ -60,6 +60,12 @@
   const v = $derived(exercise && view(exercise));
   const prompt = $derived(v ? tr(v.promptKey, v.params) : '');
   const done = $derived(!!activity && index >= activity.count);
+  // Niveau réussi : après la fête, « Suivant » s'actionne tout seul.
+  $effect(() => {
+    if (!done || !activity || good < needed(activity.count)) return;
+    const timer = setTimeout(() => goto(back), 6000);
+    return () => clearTimeout(timer);
+  });
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}`;
