@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { pickVoice, spoken } from '../src/lib/speech';
+import { pickVoice, rate, spoken } from '../src/lib/speech';
 
 const voice = (name: string, lang = 'fr-FR', localService = true) => ({ name, lang, localService });
 
@@ -23,4 +23,8 @@ it('lit les unités en toutes lettres', () => {
     'Une aire de 24 centimètres carrés. Des carreaux de 1 centimètre carré.'
   );
   expect(spoken('Il y a 3 maisons.')).toBe('Il y a 3 maisons.');
+});
+
+it('parle plus lentement aux plus jeunes', () => {
+  for (const lang of ['fr', 'en'] as const) expect(rate(lang, true)).toBeLessThan(rate(lang, false));
 });

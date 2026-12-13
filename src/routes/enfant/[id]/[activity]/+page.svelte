@@ -52,7 +52,7 @@
 
   function read() {
     const current = view(exercise!);
-    speak(t(current.promptKey, current.params), current.foreign);
+    speak(t(current.promptKey, current.params), current.foreign, young);
   }
 
   function load() {
@@ -152,7 +152,7 @@
     saving = false;
     // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
     if (!verdict.correct && hints < config.hints) hint();
-    else if (young) speak(verdict.correct ? t('play.correct') : t('error.other'));
+    else if (young) speak(verdict.correct ? t('play.correct') : t('error.other'), undefined, true);
     // La page a pu être quittée pendant l'enregistrement.
     if (verdict.correct && !left) advance = setTimeout(next, ADVANCE_MS);
   }
@@ -170,7 +170,7 @@
 
   function hint() {
     hints++;
-    speak(hintText(hints));
+    speak(hintText(hints), undefined, young);
   }
 
   function choose(id: string) {

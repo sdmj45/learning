@@ -3,6 +3,9 @@ let manifest: Promise<Record<string, string>> | null = null;
 /** Voix françaises fiables, par ordre de préférence. */
 const PREFERRED = ['Google français', 'Thomas', 'Marie', 'Amélie', 'Jacques'];
 const PREFERRED_EN = ['Google UK English Female', 'Google US English', 'Samantha', 'Daniel'];
+/** Débit de lecture ; nettement plus lent pour les plus jeunes. */
+export const rate = (lang: 'fr' | 'en', slow: boolean) => (slow ? { fr: 0.7, en: 0.6 } : { fr: 0.95, en: 0.85 })[lang];
+
 /** Voix haute qualité téléchargées sur l'appareil, les plus naturelles. */
 const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure/i;
 
@@ -38,12 +41,12 @@ export function spoken(text: string): string {
 // Chrome charge la liste des voix en différé : on la demande dès l'ouverture.
 globalThis.speechSynthesis?.getVoices();
 
-function utterance(text: string, lang: 'fr' | 'en') {
+function utterance(text: string, lang: 'fr' | 'en', slow: boolean) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
   const voice = pickVoice(speechSynthesis.getVoices(), navigator.onLine, lang);
   if (voice) u.voice = voice;
-  u.rate = lang === 'fr' ? 0.95 : 0.85;
+  u.rate = rate(lang, slow);
   return u;
 }
 
@@ -51,7 +54,7 @@ function utterance(text: string, lang: 'fr' | 'en') {
  * Lit la consigne en français puis, s'il y en a un, le mot ou la phrase en anglais.
  * Audio pré-généré s'il existe (npm run audio), sinon synthèse vocale du navigateur.
  */
-export async function speak(text: string, english?: string) {
+export async function speak(text: string, english?: string, slow = false) {
   manifest ??= fetch('/audio/manifest.json')
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
@@ -68,6 +71,6 @@ export async function speak(text: string, english?: string) {
     }
   }
   if (!synth || played) return;
-  speechSynthesis.speak(utterance(spoken(text), 'fr'));
-  if (english) speechSynthesis.speak(utterance(english.replace('___', '...'), 'en'));
+  speechSynthesis.speak(utterance(spoken(text), 'fr', slow));
+  if (english) speechSynthesis.speak(utterance(english.replace('___', '...'), 'en', slow));
 }
