@@ -8,6 +8,8 @@
 
   let loaded = $state(false);
   let stars = $state<Record<string, number>>({});
+  let score = $state<Record<string, number>>({});
+  let best = $state<Record<string, number>>({});
   let children = $state<Child[]>([]);
   let pin = $state('');
   let problem = $state(false);
@@ -19,7 +21,12 @@
 
   onMount(async () => {
     children = await db.children.toArray();
-    for (const c of children) stars[c.id] = childRewards(await childAttempts(c.id)).stars;
+    for (const c of children) {
+      const reward = childRewards(await childAttempts(c.id));
+      stars[c.id] = reward.stars;
+      score[c.id] = reward.points;
+      best[c.id] = reward.best;
+    }
     loaded = true;
   });
 
@@ -55,9 +62,9 @@
   <div class="grid bounce">
     {#each children as child (child.id)}
       <a class="card tile" href="/enfant/{child.id}">
-        <Mascot level={level(stars[child.id] ?? 0)} />
+        <Mascot level={level(best[child.id] ?? 0)} />
         <h2>{child.displayName}</h2>
-        <span>{t('pet.level', { n: level(stars[child.id] ?? 0) })} · ⭐ {stars[child.id] ?? 0}</span>
+        <span>{t('pet.level', { n: level(best[child.id] ?? 0) })} · ⭐ {stars[child.id] ?? 0} · 🏆 {score[child.id] ?? 0}</span>
       </a>
     {/each}
   </div>

@@ -43,6 +43,10 @@ td, th { border-bottom: 1px solid var(--line); padding: 0.35rem; text-align: lef
 @media print { .noprint { display: none !important; } body { background: #fff; } }
 
 /* Animations douces, coupées par « prefers-reduced-motion » ci-dessus. */
+.score { font-size: 2rem; font-weight: bold; position: relative; }
+.delta { position: absolute; left: 100%; top: -0.6rem; margin-left: 0.4rem; color: var(--green); animation: pop 0.45s ease-out; }
+.delta.minus { color: #e0455e; }
+.next-pet { text-align: center; opacity: 0.55; filter: grayscale(1); }
 .picture { margin: 0.5rem 0; line-height: 1.25; }
 .figure svg { width: min(100%, 34rem); height: auto; max-height: 60vh; }
 .slide { animation: slide 0.4s ease-out; }

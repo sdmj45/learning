@@ -29,7 +29,7 @@ export const concepts = {
   edges: packs.flatMap((p) => p.edges)
 };
 export const templates = packs.flatMap((p) => p.templates.map((t) => ({ ...t, version: p.version })));
-export const { rules } = rewardsSchema.parse(rewardsYaml);
+export const { rules, points: pointRule } = rewardsSchema.parse(rewardsYaml);
 
 export const objectives = packs.flatMap((p) => p.objectives);
 export const activities = packs.flatMap((pack) =>

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { rewards } from '../src/engine/rewards';
 import { rules } from '../src/lib/content';
-import { level, levelStars } from '../src/lib/fun';
+import { level, levelPoints } from '../src/lib/fun';
 import { childRewards } from '../src/lib/stars';
 import { attempt } from './helpers';
 
@@ -14,6 +14,6 @@ it('ne donne pas de nouvelle étoile pour une question déjà réussie', () => {
 });
 
 it('monte de niveau sans limite', () => {
-  expect([level(0), level(3), level(99), level(100), level(125)]).toEqual([0, 1, 8, 9, 10]);
-  for (let n = 1; n < 40; n++) expect(levelStars(n)).toBeGreaterThan(levelStars(n - 1));
+  expect([level(0), level(30), level(999), level(1000), level(1250)]).toEqual([0, 1, 8, 9, 10]);
+  for (let n = 1; n < 40; n++) expect(levelPoints(n)).toBeGreaterThan(levelPoints(n - 1));
 });

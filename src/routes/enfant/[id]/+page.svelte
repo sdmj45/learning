@@ -8,7 +8,7 @@
   import type { Attempt } from '../../../engine/types';
   import Mascot from '$lib/components/Mascot.svelte';
   import { activities, concepts, subjects } from '$lib/content';
-  import { STARS_PER_STICKER, STICKERS, level, levelStars, stickerCount } from '$lib/fun';
+  import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childAttempts, db, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
@@ -36,8 +36,10 @@
     recommend(suited.length ? suited : inSubject, concepts.edges, (id) => computeMastery(id, attempts), Date.now())
   );
   const reward = $derived(childRewards(attempts));
-  const petLevel = $derived(level(reward.stars));
-  const nextGoal = $derived(levelStars(petLevel + 1));
+  const petLevel = $derived(level(reward.best));
+  const floor = $derived(levelPoints(petLevel));
+  const nextGoal = $derived(levelPoints(petLevel + 1));
+  const title = $derived(tr(`pet.title.${Math.min(petLevel, 10)}`));
   const stickers = $derived(stickerCount(reward.stars));
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
@@ -54,9 +56,16 @@
     <div class="row card">
       <Mascot level={petLevel} size={150} />
       <div>
-        <h2 style="margin:0">{tr('pet.level', { n: petLevel })}</h2>
-        <p>{reward.stars === 0 ? tr('pet.hello') : tr('pet.grow', { n: nextGoal - reward.stars })}</p>
-        <progress max={nextGoal - levelStars(petLevel)} value={reward.stars - levelStars(petLevel)} style="width:14rem; height:1.2rem"></progress>
+        <p class="score">🏆 {tr('points', { n: reward.points })}</p>
+        <h2 style="margin:0">{tr('pet.level', { n: petLevel })} · {title}</h2>
+        <p aria-hidden="true">{'💪'.repeat(Math.min(petLevel, 10))}</p>
+        <p>{reward.best === 0 ? tr('pet.hello') : tr('pet.grow', { n: nextGoal - reward.points })}</p>
+        <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:14rem; height:1.2rem"></progress>
+      </div>
+      <!-- La prochaine évolution, en ombre, pour donner envie. -->
+      <div class="next-pet" aria-hidden="true">
+        <Mascot level={petLevel + 1} size={70} />
+        <p class="small">{levelPoints(petLevel + 1)} 🏆</p>
       </div>
     </div>
     <h2>{tr('subject.choose')}</h2>

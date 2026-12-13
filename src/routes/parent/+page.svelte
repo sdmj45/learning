@@ -3,10 +3,10 @@
   import { goto } from '$app/navigation';
   import { errorPatterns } from '../../engine/errors';
   import { computeMastery } from '../../engine/mastery';
-  import { rewards } from '../../engine/rewards';
+  import { childRewards } from '$lib/stars';
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
-  import { concepts, rules } from '$lib/content';
+  import { concepts } from '$lib/content';
   import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
 
@@ -57,7 +57,7 @@
   );
   const errors = $derived(errorPatterns(attempts).filter((e) => e.count >= 2));
   const recent = $derived(attempts.slice(-10).reverse());
-  const reward = $derived(rewards(rules, attempts));
+  const reward = $derived(childRewards(attempts));
   const backupDue = $derived(!!family && attempts.length > 0 && Date.now() - (family.lastBackupAt ?? 0) > 7 * 86_400_000);
 
   async function override(conceptId: string, state: string) {
@@ -139,7 +139,7 @@
       <button class:selected={selected === c.id} onclick={() => show(c.id)}>{c.displayName}</button>
     {/each}
   </p>
-  <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars}
+  <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars} · 🏆 {reward.points}
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
   {#if current}

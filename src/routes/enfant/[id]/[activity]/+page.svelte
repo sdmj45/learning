@@ -7,7 +7,7 @@
   import Figure from '$lib/components/Figure.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
-  import { activities, concepts, templates } from '$lib/content';
+  import { activities, concepts, pointRule, templates } from '$lib/content';
   import { db, todayMs } from '$lib/db';
   import { chime, level } from '$lib/fun';
   import { childRewards } from '$lib/stars';
@@ -26,7 +26,10 @@
   const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
 
   let ready = $state(false);
-  let stars = $state(0);
+  let score = $state(0);
+  let best = $state(0);
+  /** Dernière variation du score, affichée un instant. */
+  let change = $state(0);
   /** Étoiles gagnées pendant cette séance. */
   let won = $state(0);
   /** Questions déjà réussies un jour : elles ne rapportent plus d'étoile. */
@@ -81,6 +84,7 @@
     hints = 0;
     wrongs = 0;
     feedback = null;
+    change = 0;
     // La consigne est lue dès l'arrivée de chaque question.
     read();
   }
@@ -102,8 +106,8 @@
       ready = true;
       if (limitReached) return;
       const past = await db.attempts.where({ childId }).sortBy('at');
-      stars = childRewards(past).stars;
-      levelAtStart = level(stars);
+      ({ points: score, best } = childRewards(past));
+      levelAtStart = level(best);
       solved = new Set(past.filter((a) => a.correct).map((a) => exerciseKey(a.exercise)));
       history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
@@ -154,13 +158,17 @@
       at: Date.now()
     });
     feedback = verdict.correct ? 'correct' : verdict.errorType;
+    const before = score;
+    if (!verdict.correct) score = Math.max(0, score - pointRule.wrong);
+    else if (!solved.has(exerciseKey(exercise))) score += pointRule.correct;
+    change = score - before;
+    best = Math.max(best, score);
     if (verdict.correct) {
       // Une étoile par question nouvelle ; refaire une question réussie n'en donne pas.
       const key = exerciseKey(exercise);
       if (!solved.has(key)) {
         solved = new Set(solved).add(key);
         won++;
-        stars++;
       }
       chime();
     }
@@ -217,11 +225,11 @@
   <h1>{tr(`act.${activity.id}`)}</h1>
   {#if done}
     <div class="card tile">
-      <Mascot level={level(stars)} size={180} happy />
+      <Mascot level={level(best)} size={180} happy />
       <p>🎉 {tr('play.done')}</p>
       <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
       <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
-      {#if level(stars) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(stars) })}</p>{/if}
+      {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(best) })}</p>{/if}
     </div>
     <Confetti />
     <a class="button primary" href={back}>{tr('play.next')}</a>
@@ -235,8 +243,14 @@
           {#each { length: activity.count } as _, i (i)}<span style="margin-right:0.3rem">{i < index || (i === index && feedback === 'correct') ? '🌟' : i === index ? '🔵' : '⚪'}</span>{/each}
         </p>
       </div>
+      <div class="score">
+        🏆 {score}
+        {#key `${score}`}
+          {#if change}<span class="delta" class:minus={change < 0}>{change > 0 ? '+' : '−'}{Math.abs(change)}</span>{/if}
+        {/key}
+      </div>
       {#key feedback === 'correct'}
-        <Mascot level={level(stars)} size={90} happy={feedback === 'correct'} />
+        <Mascot level={level(best)} size={90} happy={feedback === 'correct'} />
       {/key}
     </div>
     {#if feedback === 'correct'}<Confetti />{/if}

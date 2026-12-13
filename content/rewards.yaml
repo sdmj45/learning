@@ -6,3 +6,5 @@ rules:
   - { id: autonomie, trigger: correctWithoutHint, threshold: 10, reward: badge, recognizes: autonomy }
   - { id: regularite, trigger: activeDays, threshold: 3, reward: badge, recognizes: regularity }
   - { id: star, trigger: solvedInstance, threshold: 1, reward: star, recognizes: effort }
+# Score affiché à l'enfant (les étoiles, elles, ne se perdent jamais).
+points: { correct: 10, wrong: 5 }
