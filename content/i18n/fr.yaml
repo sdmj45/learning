@@ -378,3 +378,5 @@ strings:
   setup.add: "Ajouter un enfant"
   setup.remove: "Retirer"
   p.removeChild: "Supprimer ce profil enfant"
+  profile.petname: "Nom de mon compagnon"
+  pet.rename: "Changer le nom de {pet}"

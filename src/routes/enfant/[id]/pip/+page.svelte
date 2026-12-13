@@ -47,6 +47,7 @@
     {/key}
   </div>
   <p class="tile"><strong>{t('pet.touch', { pet })}</strong></p>
+  <p class="tile"><a class="button" href="/enfant/{childId}/profil">✏️ {t('pet.rename', { pet })}</a></p>
   <p class="tile score">🏆 {t('points', { n: score })}</p>
 
   <h2>{t('pet.evolutions', { pet })}</h2>

@@ -19,7 +19,7 @@
   const year = new Date().getFullYear();
   let child = $state.raw<Child>();
   let attempts = $state.raw<Attempt[]>([]);
-  let form = $state({ displayName: '', age: 0, schoolLevel: '', gender: 'boy' as 'boy' | 'girl' });
+  let form = $state({ displayName: '', petName: '', age: 0, schoolLevel: '', gender: 'boy' as 'boy' | 'girl' });
   let message = $state('');
   let changingCode = $state(false);
   let newCode = $state('');
@@ -44,7 +44,7 @@
     if (!found) return goto('/');
     attempts = await childAttempts(childId);
     child = found;
-    form = { displayName: found.displayName, age: year - found.birthYear, schoolLevel: found.schoolLevel, gender: found.gender ?? 'boy' };
+    form = { displayName: found.displayName, petName: petName(found), age: year - found.birthYear, schoolLevel: found.schoolLevel, gender: found.gender ?? 'boy' };
   });
 
   async function save(event: SubmitEvent) {
@@ -57,9 +57,13 @@
       pin = '';
       if (!ok) return void (message = t('p.badpin'));
     }
-    const values = { displayName, birthYear: year - form.age, schoolLevel: form.schoolLevel.trim(), gender: form.gender };
+    // Vide ou nom d'origine : la mascotte suit le choix garçon ou fille.
+    const typed = form.petName.trim();
+    const custom = typed === 'Pip' || typed === 'Pia' ? '' : typed;
+    const values = { displayName, petName: custom, birthYear: year - form.age, schoolLevel: form.schoolLevel.trim(), gender: form.gender };
     await db.children.update(childId, values);
     child = { ...child!, ...values };
+    form.petName = petName(child);
     message = t('profile.saved');
   }
 
@@ -113,6 +117,7 @@
   <h2>{t('profile.edit')}</h2>
   <form class="card row" onsubmit={save}>
     <label>{t('setup.name')} <input bind:value={form.displayName} maxlength="30" /></label>
+    <label>🐤 {t('profile.petname')} <input bind:value={form.petName} maxlength="12" /></label>
     <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={form.age} /></label>
     {#if ageChanged}
       <PinPad bind:value={pin} label={t('profile.pin')} />
