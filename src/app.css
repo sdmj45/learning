@@ -91,3 +91,4 @@ a.card.finished { border-color: var(--green); }
 .top p, .top h1 { margin: 0 0 0.4rem; }
 .timer { position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 10; margin: 0; font-variant-numeric: tabular-nums; }
 .timer.soon { background: #ffe1e6; animation: breathe 1s ease-in-out infinite; }
+.name-link { text-decoration: none; }

@@ -49,7 +49,10 @@
 
 <div class="row top">
   <p><a href={subject && child ? `/enfant/${child.id}` : '/'}>← {tr('back')}</a></p>
-  {#if child}<h1><NameTag name={child.displayName} {girl} size={1.6} /></h1>{/if}
+  {#if child}
+    <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.6} /></a></h1>
+    <a class="button" href="/enfant/{child.id}/profil">👤 {tr('profile.title')}</a>
+  {/if}
 </div>
 {#if child}
   <p class="row">
