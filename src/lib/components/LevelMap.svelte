@@ -3,6 +3,7 @@
   import type { Attempt } from '../../engine/types';
   import type { Activity } from '$lib/content';
   import { t } from '$lib/i18n';
+  import { setTrack } from '$lib/music';
   import Mascot from './Mascot.svelte';
 
   let { activities, attempts, childId, petLevel, girl }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean } = $props();
@@ -20,6 +21,8 @@
     Array.from({ length: Math.ceil(map.levels.length / PER_WORLD) }, (_, w) => map.levels.slice(w * PER_WORLD, (w + 1) * PER_WORLD))
   );
   const next = $derived(map.levels[map.current]);
+  // La carte joue l'air du niveau à atteindre.
+  $effect(() => setTrack(map.current));
   const icon = { math: '📐', english: '🇬🇧', science: '🔬' } as Record<string, string>;
 </script>
 

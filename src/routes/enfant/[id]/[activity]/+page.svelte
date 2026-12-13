@@ -12,6 +12,7 @@
   import { chime, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
+  import { setTrack } from '$lib/music';
   import { petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
   import { BODY_PARTS } from '$lib/bodyParts';
@@ -113,7 +114,10 @@
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
-      if (!childJourney(child.birthYear, past).levels.some((l) => l.open && l.activity.id === activity?.id)) return goto(back);
+      const levels = childJourney(child.birthYear, past).levels;
+      const position = levels.findIndex((l) => l.activity.id === activity.id);
+      if (!levels[position]?.open) return goto(back);
+      setTrack(position);
       girl = child.gender === 'girl';
       pet = petName(child);
       ({ points: score, best } = childRewards(past));
