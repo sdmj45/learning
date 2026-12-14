@@ -30,6 +30,8 @@ export interface Child {
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
   breakMin?: number;
+  /** Objectif de jeu du jour (min) : un repère, jamais un blocage. */
+  dailyGoalMin?: number;
   playMs?: number;
   lastPlayAt?: number;
   lockedUntil?: number;
@@ -40,6 +42,7 @@ export interface Child {
 }
 
 export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
+export const goalMin = (child: Child) => child.dailyGoalMin ?? 20;
 export interface Session {
   id: string;
   childId: string;

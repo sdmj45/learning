@@ -4,9 +4,10 @@
   import { page } from '$app/state';
   import { currentChild } from '$lib/session';
   import BreakScreen from '$lib/components/BreakScreen.svelte';
-  import { db, playRule, type Child } from '$lib/db';
+  import { db, goalMin, playRule, todayMs, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
   import { tick, warning } from '../../../engine/playtime';
+  import { dailyGoal } from '../../../engine/report';
   import { bell } from '$lib/fun';
   import { speak } from '$lib/speech';
   import { petName } from '$lib/pet';
@@ -20,6 +21,8 @@
   });
   let child = $state.raw<Child>();
   let now = $state(Date.now());
+  /** Temps joué aujourd'hui, relu à chaque relevé. */
+  let played = $state(0);
   const locked = $derived(!!child && (child.lockedUntil ?? 0) > now);
   const STEP = 5000;
   /** Temps de jeu restant avant la pause, affiché à la seconde entre deux relevés. */
@@ -52,6 +55,22 @@
     setTimeout(() => void speak(message, undefined, true), 1500);
   });
 
+  const goal = $derived(child ? dailyGoal(played, goalMin(child)) : undefined);
+  /** Félicite une seule fois, quand l'objectif passe de non atteint à atteint (pas à l'ouverture). */
+  let wasReached: boolean | undefined;
+  $effect(() => {
+    if (!goal || !child) return;
+    if (wasReached === false && goal.reached) {
+      const message = t('goal.reached', { pet: petName(child) });
+      alert = message;
+      bell();
+      clearTimeout(hide);
+      hide = setTimeout(() => (alert = undefined), 9000);
+      setTimeout(() => void speak(message, undefined, true), 1500);
+    }
+    wasReached = goal.reached;
+  });
+
   /** Ajoute le temps écoulé à l'écran ; la pause est enregistrée pour résister au rechargement. */
   async function count(elapsed: number) {
     if (!allowed) return;
@@ -62,6 +81,7 @@
     const next = tick(state, playRule(found), now, elapsed);
     if (next !== state) await db.children.update(found.id, { ...next });
     child = { ...found, ...next };
+    played = await todayMs(found.id, now);
   }
 
   onMount(() => {
@@ -94,6 +114,7 @@
       <span class="small">🕒 {time}</span>
       <strong>⏳ <span class="word">{t('timer.left')}</span> {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
       <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
+      {#if goal}<span class="small" class:done={goal.reached}>🎯 {goal.reached ? '✅ ' : ''}{t('goal.progress', { n: goal.minutes, goal: goal.goal })}</span>{/if}
     </div>
   {/if}
   {#if alert}
