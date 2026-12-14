@@ -8,7 +8,7 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
   import PinPad from '$lib/components/PinPad.svelte';
@@ -27,6 +27,12 @@
   let unlocked = $state(false);
   let pin = $state('');
   let asr = $state(asrMode());
+  let forgot = $state<'' | 'code' | 'new'>('');
+  let recCode = $state('');
+  let recNew = $state('');
+  let shownRecovery = $state('');
+  let changing = $state(false);
+  let newPin = $state('');
   let asrNote = $state('');
   let message = $state('');
   let children = $state.raw<Child[]>([]);
@@ -50,6 +56,41 @@
     if (!family) return goto('/');
     persisted = (await navigator.storage?.persist?.()) ?? false;
   });
+
+  async function checkRecovery(event: SubmitEvent) {
+    event.preventDefault();
+    if (await checkRecoveryCode(recCode)) {
+      message = '';
+      forgot = 'new';
+    } else message = t('p.rec.bad');
+  }
+  $effect(() => {
+    if (forgot === 'new' && recNew.length === 4) {
+      const pinValue = recNew;
+      recNew = '';
+      void setParentPin(pinValue).then(async () => {
+        family = await db.family.get('family');
+        forgot = '';
+        recCode = '';
+        message = t('p.rec.done');
+      });
+    }
+  });
+  $effect(() => {
+    if (changing && newPin.length === 4) {
+      const pinValue = newPin;
+      newPin = '';
+      changing = false;
+      void setParentPin(pinValue).then(async () => {
+        family = await db.family.get('family');
+        message = t('p.pin.changed');
+      });
+    }
+  });
+  async function makeRecovery() {
+    shownRecovery = await createRecoveryCode();
+    family = await db.family.get('family');
+  }
 
   async function unlock(event: SubmitEvent) {
     event.preventDefault();
@@ -278,11 +319,32 @@
 {#if message}<p class="notice" role="status">{message}</p>{/if}
 
 {#if !unlocked && family}
+  {#if forgot === ''}
   <form onsubmit={unlock} class="row">
     <PinPad bind:value={pin} label={t('p.pin')} />
     <button class="primary">{t('p.enter')}</button>
   </form>
+    <p><button onclick={() => (forgot = 'code')}>{t('p.forgot')}</button></p>
+  {:else if forgot === 'code'}
+    <p><button onclick={() => { forgot = ''; message = ''; }}>← {t('back')}</button></p>
+    {#if family.recoveryHash}
+      <form onsubmit={checkRecovery} class="row card">
+        <label>{t('p.rec.label')} <input bind:value={recCode} autocomplete="off" autocapitalize="characters" maxlength="9" /></label>
+        <button class="primary">{t('p.rec.check')}</button>
+      </form>
+    {:else}
+      <p class="notice">{t('p.rec.none')}</p>
+    {/if}
+  {:else}
+    <PinPad bind:value={recNew} label={t('p.rec.new')} />
+  {/if}
 {:else if unlocked && family}
+  {#if !family.recoveryHash && !shownRecovery}
+    <div class="notice"><p>{t('p.rec.cta')}</p><button onclick={makeRecovery}>{t('p.rec.make')}</button></div>
+  {/if}
+  {#if shownRecovery}
+    <div class="notice"><p>{t('p.rec.show')}</p><p><strong style="font-size:1.6rem;letter-spacing:0.15rem">{shownRecovery}</strong></p><button onclick={() => (shownRecovery = '')}>OK</button></div>
+  {/if}
   {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
   {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
 
@@ -388,6 +450,8 @@
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
     </p>
     <div class="card">
+        <p class="row"><button onclick={() => (changing = !changing)}>{t('p.pin.change')}</button><button onclick={makeRecovery}>{t('p.rec.remake')}</button></p>
+        {#if changing}<PinPad bind:value={newPin} label={t('p.rec.new')} />{/if}
         <h3>🎙️ {t('p.asr')}</h3>
         <p>{asr === 'local' || activeMode() === 'local' ? t('p.asr.local') : t('p.asr.web')}</p>
         <p class="row">

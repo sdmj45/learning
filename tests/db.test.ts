@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, expect, it } from 'vitest';
-import { childAttempts, createFamily, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData } from '../src/lib/db';
+import { childAttempts, createFamily, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, createRecoveryCode, checkRecoveryCode, setParentPin } from '../src/lib/db';
 import { attempt } from './helpers';
 
 beforeEach(async () => {
@@ -52,4 +52,17 @@ it('exporte un profil et le réimporte sans doublon ni effet sur les autres', as
   const back = (await db.children.get(a.id))!;
   expect([back.avatar, back.code]).toEqual(['🦊', undefined]);
   await expect(importChild(await exportData())).rejects.toThrow();
+});
+
+it('code de récupération : vérifie sans le stocker en clair, puis permet de changer le code parent', async () => {
+  const code = await createRecoveryCode();
+  expect(code).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  expect(await checkRecoveryCode(code.toLowerCase().replace('-', ' '))).toBe(true);
+  expect(await checkRecoveryCode('AAAA-AAAA')).toBe(false);
+  expect(JSON.stringify(await db.family.get('family'))).not.toContain(code.replace('-', ''));
+  await setParentPin('4321');
+  const f = (await db.family.get('family'))!;
+  expect(f.pinHash).toBe(await hashPin('4321', f.pinSalt));
+  expect(await db.children.count()).toBe(2);
+  await expect(setParentPin('12')).rejects.toThrow();
 });
