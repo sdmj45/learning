@@ -3,6 +3,7 @@ build/
 .svelte-kit/
 coverage/
 .env*
+!.env.example
 .dev.vars
 *.log
 .DS_Store
