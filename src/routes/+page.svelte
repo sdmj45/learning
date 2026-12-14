@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import InstallButton from '$lib/components/InstallButton.svelte';
@@ -114,7 +115,7 @@
       <h2>{t('login.who')}</h2>
       <div class="row who bounce">
         {#each children as child (child.id)}
-          <button onclick={() => pick(child)}><span aria-hidden="true">{avatarOf(child)}</span>{child.displayName}</button>
+          <button onclick={() => pick(child)}><span aria-hidden="true"><E t={avatarOf(child)} /></span>{child.displayName}</button>
         {/each}
       </div>
     {:else if mode === 'login' && chosen}
@@ -130,7 +131,7 @@
     {#if message}<p class="notice" role="status">{message}</p>{/if}
 
     {#if mode === 'login' && !chosen}
-      <a class="button" href="/parent">🔒 {t('login.parents')}</a>
+      <a class="button" href="/parent"><E t="🔒" /> {t('login.parents')}</a>
       <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
       <InstallButton />
     {:else}

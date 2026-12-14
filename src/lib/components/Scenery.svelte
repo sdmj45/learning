@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from './E.svelte';
   const FLOWERS = ['#ff6f91', '#ffd23f', '#fff', '#b77cf0', '#ff9f1c'];
   const TREES = [
     { x: 80, y: 250, s: 1.1 },
@@ -40,13 +41,17 @@
       </g>
     {/each}
   </svg>
-  <span class="sun">🌞</span>
-  <span class="drift" style="top:6%">☁️</span>
-  <span class="drift" style="top:30%; animation-delay:-22s; font-size:3rem">☁️</span>
-  <span class="drift" style="top:55%; animation-delay:-9s; font-size:2.6rem; animation-duration:34s">🦋</span>
-  <span class="drift" style="top:18%; animation-delay:-3s; font-size:2rem; animation-duration:26s">🐝</span>
-  <span class="balloon" style="left:4%">🎈</span>
-  <span class="balloon" style="left:92%; animation-delay:-13s">🎈</span>
+  <i class="halo h1"></i>
+  <i class="halo h2"></i>
+  <span class="sun"><E t="🌞" /></span>
+  <span class="drift far" style="top:12%; animation-delay:-40s"><E t="☁️" /></span>
+  <span class="drift far" style="top:42%; animation-delay:-75s"><E t="☁️" /></span>
+  <span class="drift" style="top:6%"><E t="☁️" /></span>
+  <span class="drift" style="top:30%; animation-delay:-22s; font-size:3rem"><E t="☁️" /></span>
+  <span class="drift" style="top:55%; animation-delay:-9s; font-size:2.6rem; animation-duration:34s"><E t="🦋" /></span>
+  <span class="drift" style="top:18%; animation-delay:-3s; font-size:2rem; animation-duration:26s"><E t="🐝" /></span>
+  <span class="balloon" style="left:4%"><E t="🎈" /></span>
+  <span class="balloon" style="left:92%; animation-delay:-13s"><E t="🎈" /></span>
 </div>
 
 <style>
@@ -59,5 +64,10 @@
   @keyframes drift { to { transform: translateX(125vw); } }
   @keyframes rise { 50% { margin-left: 2rem; } to { transform: translateY(-125vh); } }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .far { font-size: 7rem; opacity: 0.45; animation-duration: 120s; }
+  .halo { position: absolute; border-radius: 50%; pointer-events: none; }
+  .h1 { right: -8rem; top: -4rem; width: 28rem; height: 28rem; background: radial-gradient(circle, rgb(255 240 160 / 0.8), rgb(255 240 160 / 0) 65%); }
+  .h2 { left: -10rem; top: 30%; width: 30rem; height: 30rem; background: radial-gradient(circle, rgb(255 190 230 / 0.45), rgb(255 190 230 / 0) 65%); }
+  @media (prefers-reduced-motion: reduce) { .sky span { animation: none !important; } .drift { left: 70%; } }
   @media print { .sky { display: none; } }
 </style>

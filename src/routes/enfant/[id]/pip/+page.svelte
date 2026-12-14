@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import Mascot from '$lib/components/Mascot.svelte';
@@ -48,7 +49,7 @@
   </div>
   <p class="tile"><strong>{t('pet.touch', { pet })}</strong></p>
   <p class="tile"><a class="button" href="/enfant/{childId}/profil">✏️ {t('pet.rename', { pet })}</a></p>
-  <p class="tile score">🏆 {t('points', { n: score })}</p>
+  <p class="tile score"><E t="🏆" /> {t('points', { n: score })}</p>
 
   <h2>{t('pet.evolutions', { pet })}</h2>
   <div class="grid bounce">
@@ -56,7 +57,7 @@
       <div class="card tile" class:locked={n > petLevel} class:recommended={n === petLevel}>
         <Mascot level={n} size={90} {girl} />
         <p><strong>{t(petTitle(child, n), { pet })}</strong></p>
-        <p class="small">{n > petLevel ? '🔒 ' : '✅ '}{levelPoints(n)} 🏆</p>
+        <p class="small"><E t={n > petLevel ? '🔒 ' : '✅ '} />{levelPoints(n)} <E t="🏆" /></p>
       </div>
     {/each}
   </div>

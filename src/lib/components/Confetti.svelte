@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from './E.svelte';
   /** Quelques confettis pour une bonne réponse ; une vraie pluie quand le niveau est réussi. */
   let { big = false }: { big?: boolean } = $props();
 
@@ -17,7 +18,7 @@
 
 <div class="confetti" aria-hidden="true">
   {#if big}
-    {#each ['🎆', '🎉', '🏆', '🎊', '🎆'] as burst, i (i)}<b style="left:{8 + i * 20}%; animation-delay:{i * 0.35}s">{burst}</b>{/each}
+    {#each ['🎆', '🎉', '🏆', '🎊', '🎆'] as burst, i (i)}<b style="left:{8 + i * 20}%; animation-delay:{i * 0.35}s"><E t={burst} /></b>{/each}
   {/if}
   {#each pieces as p, i (i)}
     <i

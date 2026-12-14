@@ -1,15 +1,16 @@
 <script lang="ts">
+  import E from './E.svelte';
   /** Le prénom en lettres colorées qui sautillent, sur un ruban. */
   let { name, girl = false, size = 2.4 }: { name: string; girl?: boolean; size?: number } = $props();
   const COLOURS = ['#ff5a8a', '#ff9f1c', '#1fb58f', '#3f8cff', '#9b5de5'];
 </script>
 
 <span class="tag" style="font-size:{size}rem" aria-label={name}>
-  <span aria-hidden="true">{girl ? '🌸' : '🚀'}</span>
+  <span aria-hidden="true"><E t={girl ? '🌸' : '🚀'} /></span>
   <span class="letters" aria-hidden="true">
     {#each [...name] as letter, i (i)}<b style="color:{COLOURS[i % COLOURS.length]}; animation-delay:{i * 0.12}s">{letter === ' ' ? ' ' : letter}</b>{/each}
   </span>
-  <span aria-hidden="true">⭐</span>
+  <span aria-hidden="true"><E t="⭐" /></span>
 </span>
 
 <style>

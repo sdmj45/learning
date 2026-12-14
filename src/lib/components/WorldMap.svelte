@@ -7,10 +7,12 @@
   import { subjects } from '$lib/content';
   import { t } from '$lib/i18n';
   import Mascot from './Mascot.svelte';
+  import E from './E.svelte';
+  import type { Placed } from '$lib/scene3d';
 
   let { activities, attempts, childId, petLevel, girl, prefs, still = false }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean } = $props();
 
-  const ICON: Record<string, string> = { math: '📐', french: '📖', geography: '🌍', emc: '⚖️', english: '🇬🇧', science: '🔬', history: '🏰' };
+  const ICON: Record<string, string> = { math: '📐', french: '📖', geography: '🌍', emc: '⚖️', english: '👑', science: '🔬', history: '🏰' };
   const TREES = ['🌳', '🌲', '🌴', '🌷', '🍄'];
   /** Position (%) des îles sur la carte, de la première matière à la dernière ; le chemin les relie dans l'ordre. */
   const SPOTS = [
@@ -45,10 +47,73 @@
     }
   });
   const reduced = $derived(still || (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches));
+
+  /** Vraie scène 3D ; sinon (animations réduites, appareil trop lent ou sans WebGL) la carte dessinée reste. */
+  const SLOW = 'learnnest-3d-off';
+  let canvas = $state<HTMLCanvasElement>();
+  let solid = $state(false);
+  let placed = $state.raw<Record<string, Placed>>({});
+  let world: { turn(delta: number): void; dispose(): void } | undefined;
+  const stop = () => {
+    world?.dispose();
+    world = undefined;
+    solid = false;
+    placed = {};
+  };
+
+  $effect(() => {
+    const target = canvas;
+    if (!target || reduced || have.bg || sessionStorage.getItem(SLOW)) return;
+    const spots = islands.map((i) => ({ id: i.id, x: i.spot.x / 100, y: i.spot.y / 100, locked: i.locked, complete: i.complete }));
+    let gone = false;
+    void import('$lib/scene3d')
+      .then(({ createWorld }) => {
+        if (gone) return;
+        world = createWorld(
+          target,
+          spots,
+          (list) => {
+            placed = Object.fromEntries(list.map((p) => [p.id, p]));
+            solid = true;
+          },
+          () => {
+            sessionStorage.setItem(SLOW, '1');
+            stop();
+          }
+        );
+      })
+      .catch(stop);
+    return () => {
+      gone = true;
+      stop();
+    };
+  });
+
+  /** Glisser le doigt tourne la vue ; après un glissement, l'appui n'ouvre pas l'île. */
+  let from: number | undefined;
+  let moved = 0;
+  const down = (e: PointerEvent) => ((from = e.clientX), (moved = 0));
+  function move(e: PointerEvent) {
+    if (from === undefined || !world) return;
+    moved += Math.abs(e.clientX - from);
+    world.turn((e.clientX - from) * 0.004);
+    from = e.clientX;
+  }
+  const up = () => (from = undefined);
+  const guard = (e: MouseEvent) => {
+    if (moved > 12) e.preventDefault();
+    moved = 0;
+  };
+  const at = (id: string, spot: { x: number; y: number }) => {
+    const p = placed[id];
+    return p ? `left:${p.x * 100}%; top:${p.y * 100}%` : `left:${spot.x}%; top:${spot.y}%`;
+  };
 </script>
 
-<section class="world" class:still={reduced} class:photo={have.bg} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
+<section class="world" class:solid onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onpointerleave={up} onclickcapture={guard} class:still={reduced} class:photo={have.bg} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
   <i class="sun" aria-hidden="true"></i>
+  <canvas bind:this={canvas} aria-hidden="true"></canvas>
   <i class="cloud c1" aria-hidden="true"></i>
   <i class="cloud c2" aria-hidden="true"></i>
   <i class="cloud c3" aria-hidden="true"></i>
@@ -66,7 +131,8 @@
       class="island"
       class:locked={isl.locked}
       class:complete={isl.complete}
-      style="left:{isl.spot.x}%; top:{isl.spot.y}%; --d:{(n % 4) * 0.7}s"
+      style="{at(isl.id, isl.spot)}; --d:{(n % 4) * 0.7}s"
+      draggable="false"
       href={isl.locked ? undefined : `/enfant/${childId}?matiere=${isl.id}`}
       aria-label={t(`subject.${isl.id}`)}
       aria-disabled={isl.locked}
@@ -74,7 +140,7 @@
       {#if have[`island-${isl.id}`]}
         <img class="art" src="/world/island-{isl.id}.webp" alt="" />
       {:else}
-        <span class="icon" aria-hidden="true">{ICON[isl.id] ?? '⭐'}</span>
+        <span class="icon" aria-hidden="true"><E t={ICON[isl.id] ?? '⭐'} /></span>
         <span class="land" aria-hidden="true">
           <span class="grass"></span>
           <span class="trees">{TREES[n % TREES.length]}{TREES[(n + 2) % TREES.length]}</span>
@@ -82,13 +148,13 @@
         </span>
       {/if}
       <span class="label">
-        <strong>{isl.locked ? '🔒 ' : ''}{t(`subject.${isl.id}`)}</strong>
+        <strong><E t={isl.locked ? '🔒 ' : ''} />{t(`subject.${isl.id}`)}</strong>
         {#if !isl.locked}
-          <span class="stars" aria-label={t('world.stars', { n: isl.stars })}>{'⭐'.repeat(isl.stars)}{'☆'.repeat(3 - isl.stars)}</span>
+          <span class="stars" aria-label={t('world.stars', { n: isl.stars })}><E t={'⭐'.repeat(isl.stars) + '☆'.repeat(3 - isl.stars)} /></span>
           <small>{isl.done}/{isl.total}</small>
         {/if}
       </span>
-      {#if isl.complete}<span class="sparkle" aria-hidden="true">✨🏆✨</span>{/if}
+      {#if isl.complete}<span class="sparkle" aria-hidden="true"><E t="✨🏆✨" /></span>{/if}
     </svelte:element>
   {/each}
 
@@ -97,7 +163,7 @@
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
     {:else}
-      <strong class="chip">🏆 {t('map.all')}</strong>
+      <strong class="chip"><E t="🏆" /> {t('map.all')}</strong>
     {/if}
   </div>
 </section>
@@ -136,6 +202,16 @@
   .hero { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.3rem; z-index: 3; }
   .mascot { animation: float 3.6s ease-in-out infinite; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.25)); }
   .go { font-size: clamp(1rem, 2.6vw, 1.5rem); box-shadow: 0 6px 14px rgba(0, 90, 40, 0.35); }
+
+  /* Scène 3D : le dessin laisse la place au canevas, les liens restent par-dessus. */
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+  .solid canvas { opacity: 1; }
+  .solid { touch-action: pan-y; cursor: grab; user-select: none; }
+  .solid .land { visibility: hidden; }
+  .solid .paths, .solid .cloud { display: none; }
+  .solid .island { animation: none; -webkit-user-drag: none; }
+  .solid .locked { filter: none; }
+  .solid .locked .icon, .solid .locked .label { filter: grayscale(1); }
 
   /* Animations coupées : réglage du parent ou préférence du système. */
   .still .cloud, .still .island, .still .icon, .still .sparkle, .still .mascot { animation: none; }
