@@ -130,6 +130,7 @@
     {#if message}<p class="notice" role="status">{message}</p>{/if}
 
     {#if mode === 'login' && !chosen}
+      <a class="button" href="/parent">🔒 {t('login.parents')}</a>
       <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
       <InstallButton />
     {:else}
