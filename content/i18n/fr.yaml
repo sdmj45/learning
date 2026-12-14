@@ -419,6 +419,7 @@ strings:
   ai.level.strong: "solide"
   ai.level.weak: "fragile"
   ai.level.unclear: "incertain"
+  login.parents: "Espace parents"
   help.step: "Étape {n}"
   q.suites: "Qu'est-ce qui vient ensuite ?"
   concept.eveil.suites: "Continuer une suite"
