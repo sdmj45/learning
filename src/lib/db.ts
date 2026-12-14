@@ -73,6 +73,14 @@ export interface BaselineRow {
   at: number;
 }
 
+/** Copie complète locale (même format que l'export), gardée dans l'appareil pour pouvoir revenir en arrière. */
+export interface Snapshot {
+  id: string;
+  at: number;
+  label: 'auto' | 'manual' | 'before-restore' | 'before-merge';
+  json: string;
+}
+
 export const db = new Dexie('learnnest') as Dexie & {
   family: EntityTable<Family, 'id'>;
   children: EntityTable<Child, 'id'>;
@@ -80,6 +88,7 @@ export const db = new Dexie('learnnest') as Dexie & {
   sessions: EntityTable<Session, 'id'>;
   overrides: EntityTable<Override, 'id'>;
   baselines: EntityTable<BaselineRow, 'id'>;
+  snapshots: EntityTable<Snapshot, 'id'>;
 };
 db.version(1).stores({
   family: 'id',
@@ -89,6 +98,7 @@ db.version(1).stores({
   overrides: 'id, childId'
 });
 db.version(2).stores({ baselines: 'id, childId' });
+db.version(3).stores({ snapshots: 'id, at' });
 
 export async function hashPin(pin: string, salt: string): Promise<string> {
   const data = new TextEncoder().encode(`${salt}:${pin}`);
@@ -122,8 +132,10 @@ export async function todayMs(childId: string, now = Date.now()): Promise<number
   return sessions.filter((s) => dayKey(s.startedAt) === dayKey(now)).reduce((sum, s) => sum + s.durationMs, 0);
 }
 
+/** Les copies locales contiennent l'ancien historique : une suppression les efface aussi. */
 export async function deleteHistory(childId: string) {
-  await db.transaction('rw', db.attempts, db.sessions, db.overrides, db.baselines, async () => {
+  await db.transaction('rw', db.attempts, db.sessions, db.overrides, db.baselines, db.snapshots, async () => {
+    await db.snapshots.clear();
     await db.attempts.where({ childId }).delete();
     await db.sessions.where({ childId }).delete();
     await db.overrides.where({ childId }).delete();
@@ -207,6 +219,40 @@ export async function importChild(json: string): Promise<string> {
   return child.id;
 }
 
+/**
+ * Fusionne la sauvegarde d'un autre appareil sans rien effacer (synchronisation manuelle, sans serveur).
+ * Les essais sont des événements immuables à identifiant unique : l'union est sûre et répétable.
+ * Réglages locaux conservés ; temps de jeu : le plus long ; corrections et tests d'entrée : le plus récent.
+ */
+export async function mergeData(json: string): Promise<{ attempts: number; children: number }> {
+  const data = backupSchema.parse(migrateBackup(JSON.parse(json)));
+  let added = { attempts: 0, children: 0 };
+  await db.transaction('rw', tables(), async () => {
+    const children = await db.children.toArray();
+    const known = new Set(children.map((c) => c.id));
+    const codes = new Set(children.map((c) => c.code).filter(Boolean));
+    for (const c of data.children as unknown as Child[]) {
+      if (known.has(c.id)) continue;
+      if (c.code && codes.has(c.code)) delete c.code;
+      await db.children.add(c);
+      added.children++;
+    }
+    const have = new Set(await db.attempts.toCollection().primaryKeys());
+    const fresh = (data.attempts as unknown as Attempt[]).filter((a) => !have.has(a.id));
+    await db.attempts.bulkAdd(fresh);
+    added.attempts = fresh.length;
+    const localSessions = new Map((await db.sessions.toArray()).map((x) => [x.id, x]));
+    await db.sessions.bulkPut((data.sessions as unknown as Session[]).filter((x) => x.durationMs > (localSessions.get(x.id)?.durationMs ?? -1)));
+    const newer = <T extends { id: string; at: number }>(local: T[], remote: T[]) => {
+      const mine = new Map(local.map((x) => [x.id, x]));
+      return remote.filter((x) => x.at > (mine.get(x.id)?.at ?? -1));
+    };
+    await db.overrides.bulkPut(newer(await db.overrides.toArray(), data.overrides as unknown as Override[]));
+    await db.baselines.bulkPut(newer(await db.baselines.toArray(), data.baselines as unknown as BaselineRow[]));
+  });
+  return added;
+}
+
 /** Valide tout le fichier avant de toucher aux données, puis remplace en une transaction. */
 export async function importData(json: string) {
   const data = backupSchema.parse(migrateBackup(JSON.parse(json)));
@@ -222,7 +268,8 @@ export async function importData(json: string) {
 }
 
 export async function deleteAll() {
-  await db.transaction('rw', tables(), async () => {
+  await db.transaction('rw', [...tables(), db.snapshots], async () => {
+    await db.snapshots.clear();
     for (const table of tables()) await table.clear();
   });
 }
