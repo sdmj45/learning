@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ageMode } from '../src/engine/ageMode';
 import { activities, templates } from '../src/lib/content';
-import { forAge } from '../src/lib/levels';
+import { childJourney, forAge } from '../src/lib/levels';
 import { generate, validate, view } from '../src/modules';
 
 const config = (id: string) => templates.find((t) => t.id === id)!;
@@ -15,6 +15,15 @@ describe('mode selon l’âge', () => {
     const ids = (year: number) => forAge(year).map((a) => a.id);
     expect(ids(new Date().getFullYear() - 5)).toContain('e12-toddler-associer');
     expect(ids(new Date().getFullYear() - 11)).not.toContain('e12-toddler-associer');
+  });
+});
+
+describe('entrée directe des tout-petits', () => {
+  it('les niveaux tout-petits ouvrent le parcours d’un enfant de 5 ans, pas celui d’un plus grand', () => {
+    const year = new Date().getFullYear();
+    const first = (birth: number) => childJourney(birth, []).levels.find((l) => l.open)!.activity;
+    expect(first(year - 5).templates[0]).toMatch(/^toddler-/);
+    expect(first(year - 8).templates[0]).not.toMatch(/^toddler-/);
   });
 });
 

@@ -23,6 +23,8 @@ export const templatesSchema = z.strictObject({
       id,
       conceptId: id,
       hints: z.number().int().min(1),
+      /** Étapes de la solution rédigée (clés `solution.<id>.<n>`), pour les élèves lecteurs. */
+      steps: z.number().int().min(1).optional(),
       // Modèles paramétrés (générateur en code) :
       range: z.tuple([z.number(), z.number()]).default([0, 0]),
       grow: z.number().default(0),
