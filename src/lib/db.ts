@@ -25,7 +25,9 @@ export interface Child {
   gender?: 'boy' | 'girl';
   /** Nom donné à la mascotte ; sinon Pip ou Pia. */
   petName?: string;
-  /** Code choisi par l'enfant pour ouvrir son profil ; un parent peut le relire. */
+  /** Image choisie pour entrer dans son profil (voir avatar.ts). */
+  avatar?: string;
+  /** Code à 4 chiffres facultatif, posé par un parent : sans code, toucher son image suffit. */
   code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
@@ -149,6 +151,22 @@ const backupSchema = z.object({
   baselines: z.array(childRow).default([])
 });
 
+/** Fichiers d'une version plus ancienne remis au format courant (v1 est le format actuel). */
+export function migrateBackup(raw: unknown): unknown {
+  return raw;
+}
+
+const childBundle = z.object({
+  app: z.literal('learnnest'),
+  version: z.literal(1),
+  kind: z.literal('child'),
+  child: z.looseObject({ id: z.string(), displayName: z.string(), birthYear: z.number() }),
+  attempts: backupSchema.shape.attempts,
+  sessions: z.array(childRow),
+  overrides: z.array(row),
+  baselines: z.array(childRow).default([])
+});
+
 const tables = () => [db.family, db.children, db.attempts, db.sessions, db.overrides, db.baselines];
 
 export async function exportData(): Promise<string> {
@@ -156,9 +174,38 @@ export async function exportData(): Promise<string> {
   return JSON.stringify({ app: 'learnnest', version: 1, family, children, attempts, sessions, overrides, baselines });
 }
 
+/** Profil d'un seul enfant, pour le passer à un autre appareil sans toucher aux autres enfants. */
+export async function exportChild(childId: string): Promise<string> {
+  const child = await db.children.get(childId);
+  if (!child) throw new Error('profil introuvable');
+  const [attempts, sessions, overrides, baselines] = await Promise.all(
+    [db.attempts, db.sessions, db.overrides, db.baselines].map((t) => (t as typeof db.attempts).where({ childId }).toArray())
+  );
+  return JSON.stringify({ app: 'learnnest', version: 1, kind: 'child', child, attempts, sessions, overrides, baselines });
+}
+
+/**
+ * Ajoute (ou met à jour) un profil exporté. Les événements ont des identifiants uniques : les fusionner est sans risque.
+ * Un code déjà pris par un autre enfant n'est pas repris.
+ */
+export async function importChild(json: string): Promise<string> {
+  const data = childBundle.parse(migrateBackup(JSON.parse(json)));
+  const child = data.child as unknown as Child;
+  await db.transaction('rw', tables(), async () => {
+    const others = await db.children.toArray();
+    if (child.code && others.some((c) => c.id !== child.id && c.code === child.code)) delete child.code;
+    await db.children.put(child);
+    await db.attempts.bulkPut(data.attempts as unknown as Attempt[]);
+    await db.sessions.bulkPut(data.sessions as unknown as Session[]);
+    await db.overrides.bulkPut(data.overrides as unknown as Override[]);
+    await db.baselines.bulkPut(data.baselines as unknown as BaselineRow[]);
+  });
+  return child.id;
+}
+
 /** Valide tout le fichier avant de toucher aux données, puis remplace en une transaction. */
 export async function importData(json: string) {
-  const data = backupSchema.parse(JSON.parse(json));
+  const data = backupSchema.parse(migrateBackup(JSON.parse(json)));
   await db.transaction('rw', tables(), async () => {
     for (const table of tables()) await table.clear();
     await db.family.bulkAdd(data.family as unknown as Family[]);
