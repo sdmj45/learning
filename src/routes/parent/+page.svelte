@@ -8,13 +8,14 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, mergeData, type Snapshot, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
   import WeeklyReport from '$lib/components/WeeklyReport.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
   import UploadMask from '$lib/components/UploadMask.svelte';
   import { AVATARS, avatarOf } from '$lib/avatar';
+  import { autoSnapshot, listSnapshots, restoreSnapshot, takeSnapshot } from '$lib/snapshots';
   import { setCode } from '$lib/session';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
@@ -27,6 +28,7 @@
   let attempts = $state.raw<Attempt[]>([]);
   let overrides = $state.raw<Override[]>([]);
   let minutes = $state(0);
+  let snapshots = $state.raw<Snapshot[]>([]);
   let sessions = $state.raw<Session[]>([]);
   let persisted = $state(true);
   let masked = $state<string>();
@@ -46,10 +48,12 @@
     if ((await hashPin(pin, family!.pinSalt)) !== family!.pinHash) return void (message = t('p.badpin'));
     pin = message = '';
     unlocked = true;
+    await autoSnapshot();
     await reload();
   }
 
   async function reload() {
+    snapshots = await listSnapshots();
     family = await db.family.get('family');
     children = await db.children.toArray();
     if (selected) await show(selected);
@@ -164,6 +168,39 @@
     family = await db.family.get('family');
   }
 
+  async function snap() {
+    await takeSnapshot('manual');
+    message = t('p.snap.saved');
+    await reload();
+  }
+
+  async function restore(id: string) {
+    if (!confirm(t('p.snap.confirm'))) return;
+    await restoreSnapshot(id);
+    family = await db.family.get('family');
+    unlocked = false;
+    message = t('p.snap.restored');
+  }
+
+  async function merge(event: Event & { currentTarget: HTMLInputElement }) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (file) {
+      try {
+        const json = await file.text();
+        await takeSnapshot('before-merge');
+        const r = await mergeData(json);
+        message = t('p.merged', { n: r.attempts, c: r.children });
+        await reload();
+      } catch {
+        message = t('p.importBad');
+      }
+    }
+    input.value = '';
+  }
+
+  const stamp = (at: number) => new Date(at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+
   async function downloadChild() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([await exportChild(selected)], { type: 'application/json' }));
@@ -192,7 +229,9 @@
     const file = input.files?.[0];
     if (file && confirm(t('p.importConfirm'))) {
       try {
-        await importData(await file.text());
+        const json = await file.text();
+        await takeSnapshot('before-restore');
+        await importData(json);
         // Le code parent importé peut différer : on le redemande.
         family = await db.family.get('family');
         unlocked = false;
@@ -378,10 +417,22 @@
   <h2>⚙️</h2>
   <p class="row">
     <button onclick={download}>{t('p.export')}</button>
+    <label class="button">{t('p.merge')} <input type="file" accept="application/json,.json" onchange={merge} hidden /></label>
     <label class="button">{t('p.childImport')} <input type="file" accept="application/json,.json" onchange={uploadChild} hidden /></label>
     <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
     <button onclick={wipeAll}>{t('p.deleteAll')}</button>
   </p>
+
+  <h2>{t('p.snap.title')}</h2>
+  <div class="card">
+    <p class="small">{t('p.snap.hint')}</p>
+    <button onclick={snap}>{t('p.snap.make')}</button>
+    <ul>
+      {#each snapshots as s (s.id)}
+        <li class="row">{stamp(s.at)} · {t(`p.snap.${s.label}`)} <button onclick={() => restore(s.id)}>{t('p.snap.restore')}</button></li>
+      {/each}
+    </ul>
+  </div>
   {/if}
 {/if}
 
