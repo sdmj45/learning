@@ -6,6 +6,7 @@
   import type { Activity } from '$lib/content';
   import { subjects } from '$lib/content';
   import { t } from '$lib/i18n';
+  import { goto } from '$app/navigation';
   import Mascot from './Mascot.svelte';
   import E from './E.svelte';
   import type { Placed } from '$lib/scene3d';
@@ -53,7 +54,7 @@
   let canvas = $state<HTMLCanvasElement>();
   let solid = $state(false);
   let placed = $state.raw<Record<string, Placed>>({});
-  let world: { turn(delta: number): void; dispose(): void } | undefined;
+  let world: { turn(delta: number): void; fly(id: string): void; dispose(): void } | undefined;
   const stop = () => {
     world?.dispose();
     world = undefined;
@@ -100,9 +101,20 @@
     from = e.clientX;
   }
   const up = () => (from = undefined);
+  /** Vrai pendant le passage vers une île. */
+  let leaving = $state(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onMount(() => () => clearTimeout(timer));
   const guard = (e: MouseEvent) => {
-    if (moved > 12) e.preventDefault();
+    const dragged = moved > 12;
     moved = 0;
+    if (dragged || leaving) return e.preventDefault();
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a.island');
+    if (!link || !world || !solid) return;
+    e.preventDefault();
+    leaving = true;
+    world.fly(link.dataset.id!);
+    timer = setTimeout(() => void goto(link.getAttribute('href')!), 650);
   };
   const at = (id: string, spot: { x: number; y: number }) => {
     const p = placed[id];
@@ -111,7 +123,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
-<section class="world" class:solid onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onpointerleave={up} onclickcapture={guard} class:still={reduced} class:photo={have.bg} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
+<section class="world" class:solid class:leaving onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onpointerleave={up} onclickcapture={guard} class:still={reduced} class:photo={have.bg} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
   <i class="sun" aria-hidden="true"></i>
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
   <i class="cloud c1" aria-hidden="true"></i>
@@ -133,6 +145,7 @@
       class:complete={isl.complete}
       style="{at(isl.id, isl.spot)}; --d:{(n % 4) * 0.7}s"
       draggable="false"
+      data-id={isl.id}
       href={isl.locked ? undefined : `/enfant/${childId}?matiere=${isl.id}`}
       aria-label={t(`subject.${isl.id}`)}
       aria-disabled={isl.locked}
@@ -212,6 +225,9 @@
   .solid .island { animation: none; -webkit-user-drag: none; }
   .solid .locked { filter: none; }
   .solid .locked .icon, .solid .locked .label { filter: grayscale(1); }
+
+  /* Pendant le passage, seuls la scène 3D et le guide restent. */
+  .leaving .island, .leaving .hero { opacity: 0; transition: opacity 0.3s; }
 
   /* Animations coupées : réglage du parent ou préférence du système. */
   .still .cloud, .still .island, .still .icon, .still .sparkle, .still .mascot { animation: none; }

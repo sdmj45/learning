@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { duckModel } from './duckModel';
 
 /** Île à placer : position voulue sur la carte, en fraction de la largeur et de la hauteur. */
 export interface Spot {
@@ -154,6 +155,28 @@ export function createWorld(canvas: HTMLCanvasElement, spots: Spot[], onPlace: (
     return c;
   });
 
+  /** Le guide vole d'île en île ; un appui sur une île l'y envoie. */
+  const guide = duckModel();
+  root.add(guide.duck);
+  const open = islands.filter((i) => !i.spot.locked && i.spot.id !== 'chest');
+  let from = islands[islands.length - 1];
+  let to = from;
+  let left = 0;
+  let flight = 1.2;
+  const send = (target: (typeof islands)[number], now: number) => {
+    from = to;
+    to = target;
+    left = now;
+  };
+  const perch = (it: (typeof islands)[number], out: THREE.Vector3) =>
+    out.copy(it.group.position).add(new THREE.Vector3(0.62, 0.42, 0.55).multiplyScalar(it.group.scale.x));
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  /** Passage d'une île : la vue s'approche avant d'ouvrir la matière. */
+  let zoomFrom = 0;
+  let zoomed: (typeof islands)[number] | undefined;
+  const home = new THREE.Vector3(0, 7, 18);
+
   let width = 1;
   let height = 1;
   const ray = new THREE.Raycaster();
@@ -208,10 +231,24 @@ export function createWorld(canvas: HTMLCanvasElement, spots: Spot[], onPlace: (
     // La vue revient doucement de face.
     wanted *= 0.98;
     angle += (wanted - angle) * 0.15;
-    root.rotation.y = angle + Math.sin(s * 0.25) * 0.04;
+    root.rotation.y = zoomed ? angle : angle + Math.sin(s * 0.25) * 0.04;
     for (const it of islands) {
       it.group.position.y = it.base + (it.spot.locked ? 0 : Math.sin(s * 1.3 + it.phase) * 0.14);
       it.group.rotation.y = Math.sin(s * 0.4 + it.phase) * 0.12;
+    }
+    if (!zoomed && open.length && s - left > 5) send(open[(open.indexOf(to) + 1) % open.length], s);
+    const k = Math.min(1, (s - left) / flight);
+    const ease = k * k * (3 - 2 * k);
+    guide.duck.position.lerpVectors(perch(from, a), perch(to, b), ease);
+    guide.duck.position.y += Math.sin(k * Math.PI) * 1.6 + Math.sin(s * 3) * 0.05;
+    guide.duck.scale.setScalar(to.group.scale.x * 0.34);
+    guide.duck.rotation.y = k < 1 ? Math.sign(b.x - a.x) * 0.8 : -0.35 + Math.sin(s) * 0.25;
+    guide.live(k < 1 ? s * 3 : s);
+    if (zoomed) {
+      const z = Math.min(1, (s - zoomFrom) / 0.6);
+      zoomed.group.getWorldPosition(point);
+      camera.position.lerpVectors(home, point.clone().add(new THREE.Vector3(0, 2.4, 7)), z * z);
+      zoomed.group.position.y += Math.sin(z * Math.PI * 2) * 0.25 * (1 - z);
     }
     clouds.forEach((c, i) => {
       c.position.x += 0.006 + i * 0.0015;
@@ -234,6 +271,16 @@ export function createWorld(canvas: HTMLCanvasElement, spots: Spot[], onPlace: (
   frame = requestAnimationFrame(draw);
 
   return {
+    /** Envoie le guide sur l'île et avance la caméra vers elle. */
+    fly(id: string) {
+      const target = islands.find((i) => i.spot.id === id);
+      if (!target) return;
+      const now = performance.now() / 1000;
+      flight = 0.55;
+      send(target, now);
+      zoomed = target;
+      zoomFrom = now;
+    },
     /** Tourne la vue, sans jamais passer derrière les îles. */
     turn(delta: number) {
       wanted = Math.max(-0.3, Math.min(0.3, wanted + delta));
@@ -245,6 +292,7 @@ export function createWorld(canvas: HTMLCanvasElement, spots: Spot[], onPlace: (
       scene.traverse((o) => o instanceof THREE.Mesh && o.geometry.dispose());
       materials.forEach((m) => m.dispose());
       materials.clear();
+      guide.dispose();
       renderer.dispose();
     }
   };
