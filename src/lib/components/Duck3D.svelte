@@ -35,5 +35,5 @@
 {/if}
 
 <style>
-  canvas { display: block; width: 100%; height: clamp(11rem, 30vh, 18rem); cursor: pointer; }
+  canvas { display: block; width: 100%; height: clamp(16rem, 38vh, 23rem); cursor: pointer; }
 </style>

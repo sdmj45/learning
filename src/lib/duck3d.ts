@@ -11,8 +11,8 @@ export function createDuck(canvas: HTMLCanvasElement, onSlow: () => void) {
   sun.position.set(3, 6, 5);
   scene.add(sun);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 2.2, 11.5);
-  camera.lookAt(0, 0.45, 0);
+  camera.position.set(0, 1.9, 10.4);
+  camera.lookAt(0, 0.2, 0);
 
   const paints = new Map<number, THREE.MeshPhongMaterial>();
   const paint = (color: number) => {
