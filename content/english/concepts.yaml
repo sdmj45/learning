@@ -10,6 +10,7 @@ concepts:
   - { id: en.words, topicId: en-cm, kind: skill, grade: CM1 }
   - { id: en.be, topicId: en-cm, kind: method, grade: CM1 }
   - { id: en.plural, topicId: en-cm, kind: method, grade: CM1 }
+  - { id: en.repeat, topicId: en-eveil, kind: skill, grade: CE1 }
   - { id: en.sentences, topicId: en-cm, kind: comprehension, grade: CM1 }
   - { id: en.fruits, topicId: en-eveil, kind: skill, grade: CP }
   - { id: en.body, topicId: en-eveil, kind: skill, grade: CP }

@@ -1,0 +1,133 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { gradeOf } from '../../../../engine/curriculum';
+  import { scoreReading, type Reading } from '../../../../engine/readAloud';
+  import Confetti from '$lib/components/Confetti.svelte';
+  import { db, type Child } from '$lib/db';
+  import { sentencesFor } from '$lib/content/repeat';
+  import { chime } from '$lib/fun';
+  import { t as tt } from '$lib/i18n';
+  import { canRecognize, listen } from '$lib/recognition';
+  import { speak } from '$lib/speech';
+
+  const t = (key: string, vars?: Record<string, string | number>) => tt(key, vars, 'en');
+  const childId = page.params.id!;
+  let child = $state<Child>();
+  let list = $state<ReturnType<typeof sentencesFor>>([]);
+  let index = $state(0);
+  let reading = $state<Reading>();
+  let recording = $state(false);
+  let error = $state('');
+  let stop: (() => void) | undefined;
+  const supported = canRecognize();
+  const sentence = $derived(list[index]);
+  const young = $derived(!!child && new Date().getFullYear() - child.birthYear < 7);
+
+  onMount(async () => {
+    child = await db.children.get(childId);
+    if (child) list = sentencesFor(gradeOf(child)).slice(0, 6);
+  });
+
+  const hear = (text = sentence.text) => speak(text, undefined, young, 'en');
+
+  async function start() {
+    if (!sentence || recording) return;
+    globalThis.speechSynthesis?.cancel();
+    error = '';
+    reading = undefined;
+    recording = true;
+    const session = listen('en-GB');
+    stop = session.stop;
+    const { text, error: err } = await session.result;
+    recording = false;
+    if (err && err !== 'no-speech' && err !== 'aborted') {
+      error = err === 'not-allowed' ? t('repeat.denied') : t('repeat.offline');
+      return;
+    }
+    const result = scoreReading(sentence.text, text);
+    if (result.stars === 0) {
+      error = t('repeat.nothing');
+      return;
+    }
+    reading = result;
+    if (result.stars === 3) chime();
+    await db.attempts.add({
+      id: crypto.randomUUID(),
+      childId,
+      conceptId: 'en.repeat',
+      activityId: 'en-repeat',
+      instanceId: `${sentence.id}-${Date.now()}`,
+      exercise: { templateId: 'repeat', seed: 0, params: { sentence: sentence.id }, contentVersion: '1' },
+      mode: 'training',
+      stage: 'practise',
+      difficulty: 2,
+      answer: text,
+      inputMethod: 'voice',
+      correct: result.stars >= 2,
+      hintsUsed: 0,
+      timeMs: 0,
+      errorType: null,
+      explanationScore: null,
+      at: Date.now()
+    });
+  }
+
+  const release = () => stop?.();
+  function next() {
+    reading = undefined;
+    error = '';
+    index = (index + 1) % Math.max(list.length, 1);
+    if (list[index]) hear(list[index].text);
+  }
+</script>
+
+<p><a href="/enfant/{childId}?matiere=english">← {t('back')}</a></p>
+<h1>🎤 {t('repeat.title')}</h1>
+
+{#if !supported}
+  <p class="card notice">{t('repeat.unsupported')}</p>
+{/if}
+
+{#if sentence}
+  <div class="card say">
+    <p class="sentence">
+      {#if reading}
+        {#each reading.words as w, i (i)}
+          <button class="word" class:ok={w.ok} class:bad={!w.ok} onclick={() => hear(w.word)} aria-label={w.word}>{w.word}</button>
+        {/each}
+      {:else}
+        {sentence.text}
+      {/if}
+    </p>
+    {#if reading}
+      <p class="stars" aria-label={t('repeat.stars', { n: reading.stars })}>{'⭐'.repeat(reading.stars)}{'☆'.repeat(3 - reading.stars)}</p>
+      <p>{t(`repeat.say.${reading.stars}`)}</p>
+      {#if reading.stars < 3}<p class="small">{t('repeat.tap-red')}</p>{/if}
+      {#if reading.stars === 3}<Confetti />{/if}
+    {/if}
+    {#if error}<p class="notice">{error}</p>{/if}
+    <p class="row">
+      <button onclick={() => hear()}>🔊 {t('repeat.listen')}</button>
+      <button
+        class="primary"
+        disabled={!supported}
+        onpointerdown={start}
+        onpointerup={release}
+        onpointerleave={release}
+        onpointercancel={release}
+        onkeydown={(e) => e.key === ' ' && !e.repeat && start()}
+        onkeyup={(e) => e.key === ' ' && release()}
+      >{recording ? `🎙️ ${t('repeat.recording')}` : `🎤 ${t('repeat.hold')}`}</button>
+      <button onclick={next}>{t('repeat.next')} ➡️</button>
+    </p>
+  </div>
+{/if}
+
+<style>
+  .sentence { font-size: 2rem; }
+  .word { font-size: 2rem; border: 0; background: none; padding: 0 0.2em; border-radius: 0.3em; cursor: pointer; }
+  .ok { color: #1f9d55; }
+  .bad { color: #d6336c; text-decoration: underline wavy; }
+  .stars { font-size: 2.5rem; }
+</style>

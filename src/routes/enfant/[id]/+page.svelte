@@ -109,6 +109,7 @@
       {/each}
     </div>
     <p><a class="button" href="/fiche">{tr('missions.button')}</a></p>
+    <p><a class="button" href="/enfant/{child.id}/repeter">🎤 {t('repeat.button', {}, 'en')}</a></p>
     <p><a class="button" href="/enfant/{child.id}/erreurs">📒 {tr('mistakes.title')}</a></p>
     {#if baselines.length === 0}
       <p class="card"><a class="button" href="/enfant/{child.id}/diagnostic">🧭 {tr('diag.start')}</a></p>

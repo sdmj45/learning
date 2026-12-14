@@ -72,6 +72,8 @@
   </ul>
 </div>
 
+<p class="small">🎤 {t('repeat.privacy')}</p>
+
 <h2>{t('plan.title')}</h2>
 <div class="card">
   <p class="row">
