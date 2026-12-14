@@ -8,9 +8,10 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
+  import WeeklyReport from '$lib/components/WeeklyReport.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
   import UploadMask from '$lib/components/UploadMask.svelte';
   import { setCode } from '$lib/session';
@@ -25,6 +26,7 @@
   let attempts = $state.raw<Attempt[]>([]);
   let overrides = $state.raw<Override[]>([]);
   let minutes = $state(0);
+  let sessions = $state.raw<Session[]>([]);
   let persisted = $state(true);
   let masked = $state<string>();
   const keepMasked = (blob: Blob) => {
@@ -73,6 +75,7 @@
     selected = id;
     attempts = await childAttempts(id);
     overrides = await db.overrides.where({ childId: id }).toArray();
+    sessions = await db.sessions.where({ childId: id }).toArray();
     minutes = Math.round((await todayMs(id)) / 60_000);
   }
 
@@ -240,6 +243,7 @@
         </select>
       </label>
       <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
+      <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
     </p>
     <p>
@@ -251,6 +255,8 @@
         </select>
       </label>
     </p>
+
+  <WeeklyReport {attempts} {sessions} goal={goalMin(current)} />
 
   <PlanPanel child={current} save={change} />
 
