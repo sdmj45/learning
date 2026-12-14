@@ -8,7 +8,7 @@ android {
     namespace 'com.couyaya.piou'
     compileSdk 35
     // minSdk bas : le code est produit au format dex 035, lisible par Android 8.
-    defaultConfig { applicationId 'com.couyaya.piou'; minSdk 21; targetSdk 35; versionCode 1; versionName '1.0' }
+    defaultConfig { applicationId 'com.couyaya.piou'; minSdk 21; targetSdk 35; versionCode 2; versionName '1.1' }
     signingConfigs {
         release {
             storeFile new File(keys, 'piou-piou.jks')

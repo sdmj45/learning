@@ -15,7 +15,7 @@
 {#if install.installed || old === undefined}
   <!-- rien à proposer -->
 {:else if old}
-  <a class="button primary" href="/download/piou-piou.apk" download>📲 {t('install.apk')}</a>
+  <a class="button primary" href="/download/couyaya.apk" download>📲 {t('install.apk')}</a>
   <ol class="notice">
     <li>{t('install.apk.step1')}</li>
     <li>{t('install.apk.step2')}</li>

@@ -556,7 +556,7 @@ strings:
   install.apk: "Télécharger l'application (Android)"
   install.apk.step1: "Touche le bouton pour télécharger le fichier (demande à un parent)."
   install.apk.step2: "Ouvre le fichier téléchargé et autorise Chrome à installer des applications inconnues."
-  install.apk.step3: "Touche « Installer », puis ouvre Piou-Piou. Il faut que Chrome soit sur l'appareil."
+  install.apk.step3: "Touche « Installer », puis ouvre Couyaya. Il faut que Chrome soit sur l'appareil."
   music.label: "Musique"
   login.title: "Tape ton code secret"
   login.wrong: "Code inconnu. Essaie encore."

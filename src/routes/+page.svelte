@@ -75,7 +75,7 @@
 </script>
 
 <header class="brand">
-  <h1>🐤 Piou-Piou</h1>
+  <h1>Couyaya</h1>
   <p class="chip">{t('app.tagline')}</p>
 </header>
 
