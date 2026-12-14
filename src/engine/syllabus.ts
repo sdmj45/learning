@@ -14,7 +14,11 @@ export interface CycleSubjects {
 }
 export interface SyllabusItem {
   id: string;
-  grade: Grade;
+  /** Niveau précis ; absent = attendu valable pour tout le cycle. */
+  grade?: Grade;
+  cycle?: Cycle;
+  /** true = repris de mémoire ou d'une source secondaire, à recouper avec le texte officiel. */
+  unverified?: boolean;
   domain: string;
   label: string;
   ref: string;
@@ -30,7 +34,11 @@ export const subjectsForGrade = (cycles: CycleSubjects[], grade: Grade) => cycle
 
 /** Attendus du niveau ; avec `upTo`, aussi ceux des niveaux précédents (parcours cumulé). */
 export function itemsFor(pack: SyllabusPack, grade: Grade, upTo = false): SyllabusItem[] {
-  return pack.items.filter((i) => (upTo ? gradeRank(i.grade) <= gradeRank(grade) : i.grade === grade));
+  const cycle = cycleOf(grade);
+  return pack.items.filter((i) => {
+    if (!i.grade) return !!i.cycle && (upTo ? i.cycle <= cycle : i.cycle === cycle);
+    return upTo ? gradeRank(i.grade) <= gradeRank(grade) : i.grade === grade;
+  });
 }
 
 export const coverage = (items: SyllabusItem[]) => ({ total: items.length, covered: items.filter((i) => i.concept).length });

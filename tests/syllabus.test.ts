@@ -16,12 +16,21 @@ describe('programme officiel', () => {
       if (i.concept) {
         const c = concepts.concepts.find((x) => x.id === i.concept);
         expect(c, i.concept).toBeTruthy();
-        expect(c!.grade, i.concept).toBe(i.grade);
+        if (i.grade) expect(c!.grade, i.concept).toBe(i.grade);
       }
     }
   });
+  it('chaque matière de la liste officielle qui a un fichier est reconnue', () => {
+    const ids = new Set(cycleSubjects.flatMap((c) => c.subjects.map((s) => s.id)));
+    for (const p of syllabus) expect(ids.has(p.subject), p.subject).toBe(true);
+  });
+  it('les attendus de cycle sans niveau comptent pour tout le cycle', () => {
+    const sciences = syllabus.find((p) => p.subject === 'sciences')!;
+    expect(itemsFor(sciences, 'CM2').length).toBeGreaterThan(0);
+    expect(itemsFor(sciences, 'CE1').length).toBe(0);
+  });
   it('calcule la couverture', () => {
-    const math = syllabus[0];
+    const math = syllabus.find((p) => p.subject === 'maths')!;
     const c = coverage(itemsFor(math, 'CM2', true));
     expect(c.covered).toBeGreaterThan(0);
     expect(c.total).toBeGreaterThan(c.covered);

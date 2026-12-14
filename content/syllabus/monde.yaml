@@ -1,0 +1,13 @@
+# Questionner le monde, cycle 2. Source : texte du programme, partiellement mal extrait ; les niveaux par thème ne sont donnés que pour espace et temps.
+subject: monde
+sources:
+  c2: https://prim50.ac-normandie.fr/IMG/pdf/cycle_2_-_questionner_le_monde.pdf
+items:
+  - { id: c2.vivant, cycle: 2, unverified: true, domain: vivant, ref: c2, label: "Le vivant : diversité, cycles de vie, alimentation des animaux, besoins des plantes, chaînes alimentaires, santé" }
+  - { id: c2.matiere, cycle: 2, unverified: true, domain: matiere, ref: c2, label: "La matière : solide, liquide, gaz, températures, changements d'état, phénomènes météo" }
+  - { id: c2.objets, cycle: 2, unverified: true, domain: objets, ref: c2, label: "Objets techniques : fonction, fonctionnement, circuits électriques simples, règles de sécurité" }
+  - { id: cp.espace, grade: CP, unverified: true, domain: espace, ref: c2, label: "Se repérer dans l'environnement proche, lire plans simples" }
+  - { id: ce1.espace, grade: CE1, unverified: true, domain: espace, ref: c2, label: "Représenter des espaces : échelle, orientation, légende" }
+  - { id: ce2.espace, grade: CE2, unverified: true, domain: espace, ref: c2, label: "Situer lieux sur cartes et globe, continents et océans, la Terre dans le système solaire" }
+  - { id: c2.temps, cycle: 2, unverified: true, domain: temps, ref: c2, label: "Le temps : jours, semaines, mois, saisons, horloge et calendrier, frises chronologiques" }
+  - { id: ce2.temps, grade: CE2, unverified: true, domain: temps, ref: c2, label: "Grandes périodes historiques et personnages marquants" }

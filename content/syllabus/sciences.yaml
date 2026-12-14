@@ -1,0 +1,9 @@
+# Sciences et technologie, cycle 3. Seuls les trois domaines généraux figurent dans la partie du texte lue ; les quatre thèmes viennent du programme tel que je le connais : à recouper.
+subject: sciences
+sources:
+  c3: https://www.education.gouv.fr/bo/15/Special11/MENE1526483Aannexe2.htm
+items:
+  - { id: c3.matiere, cycle: 3, unverified: true, domain: matiere, ref: c3, label: "Matière, mouvement, énergie, information" }
+  - { id: c3.vivant, cycle: 3, unverified: true, domain: vivant, ref: c3, label: "Le vivant, sa diversité et les fonctions qui le caractérisent" }
+  - { id: c3.objets, cycle: 3, unverified: true, domain: objets, ref: c3, label: "Matériaux et objets techniques" }
+  - { id: c3.terre, cycle: 3, unverified: true, domain: terre, ref: c3, label: "La planète Terre, les êtres vivants dans leur environnement" }

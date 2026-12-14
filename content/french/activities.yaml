@@ -1,0 +1,44 @@
+objectives:
+  - { id: o.fr-phrase, conceptId: fr.phrase, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.fr-nature-mots, conceptId: fr.nature-mots, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.fr-etre-avoir, conceptId: fr.etre-avoir, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.fr-syn-ant, conceptId: fr.syn-ant, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.fr-types-phrases, conceptId: fr.types-phrases, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.fr-accord-gn, conceptId: fr.accord-gn, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.fr-sujet-verbe, conceptId: fr.sujet-verbe, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.fr-present-1er, conceptId: fr.present-1er, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.fr-passe-compose, conceptId: fr.passe-compose, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.fr-futur-imparfait, conceptId: fr.futur-imparfait, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.fr-pluriels, conceptId: fr.pluriels, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.fr-infinitif, conceptId: fr.infinitif, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.fr-prefixes, conceptId: fr.prefixes, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.fr-cod-coi, conceptId: fr.cod-coi, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.fr-accord-sv, conceptId: fr.accord-sv, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.fr-participe-etre, conceptId: fr.participe-etre, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.fr-compl-circ, conceptId: fr.compl-circ, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.fr-participe-avoir, conceptId: fr.participe-avoir, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.fr-passe-simple, conceptId: fr.passe-simple, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.fr-proposition, conceptId: fr.proposition, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.fr-imperatif-cond, conceptId: fr.imperatif-cond, band: core, ageRange: [11, 13], minutes: 6 }
+activities:
+  - { id: fr-phrase, step: 1, objectiveId: o.fr-phrase, mode: mission, stage: practise, difficulty: 1, templates: [fr-phrase], count: 6 }
+  - { id: fr-nature-mots, step: 2, objectiveId: o.fr-nature-mots, mode: mission, stage: practise, difficulty: 1, templates: [fr-nature-mots], count: 6 }
+  - { id: fr-etre-avoir, step: 3, objectiveId: o.fr-etre-avoir, mode: mission, stage: practise, difficulty: 1, templates: [fr-etre-avoir], count: 6 }
+  - { id: fr-syn-ant, step: 4, objectiveId: o.fr-syn-ant, mode: mission, stage: practise, difficulty: 1, templates: [fr-syn-ant], count: 6 }
+  - { id: fr-types-phrases, step: 5, objectiveId: o.fr-types-phrases, mode: mission, stage: practise, difficulty: 2, templates: [fr-types-phrases], count: 6 }
+  - { id: fr-accord-gn, step: 6, objectiveId: o.fr-accord-gn, mode: mission, stage: practise, difficulty: 2, templates: [fr-accord-gn], count: 6 }
+  - { id: fr-sujet-verbe, step: 7, objectiveId: o.fr-sujet-verbe, mode: mission, stage: practise, difficulty: 2, templates: [fr-sujet-verbe], count: 6 }
+  - { id: fr-present-1er, step: 8, objectiveId: o.fr-present-1er, mode: mission, stage: practise, difficulty: 2, templates: [fr-present-1er], count: 6 }
+  - { id: fr-passe-compose, step: 9, objectiveId: o.fr-passe-compose, mode: mission, stage: practise, difficulty: 2, templates: [fr-passe-compose], count: 6 }
+  - { id: fr-futur-imparfait, step: 10, objectiveId: o.fr-futur-imparfait, mode: mission, stage: practise, difficulty: 2, templates: [fr-futur-imparfait], count: 6 }
+  - { id: fr-pluriels, step: 11, objectiveId: o.fr-pluriels, mode: mission, stage: practise, difficulty: 2, templates: [fr-pluriels], count: 6 }
+  - { id: fr-infinitif, step: 12, objectiveId: o.fr-infinitif, mode: mission, stage: practise, difficulty: 2, templates: [fr-infinitif], count: 6 }
+  - { id: fr-prefixes, step: 13, objectiveId: o.fr-prefixes, mode: mission, stage: practise, difficulty: 2, templates: [fr-prefixes], count: 6 }
+  - { id: fr-cod-coi, step: 14, objectiveId: o.fr-cod-coi, mode: mission, stage: practise, difficulty: 3, templates: [fr-cod-coi], count: 6 }
+  - { id: fr-accord-sv, step: 15, objectiveId: o.fr-accord-sv, mode: mission, stage: practise, difficulty: 3, templates: [fr-accord-sv], count: 6 }
+  - { id: fr-participe-etre, step: 16, objectiveId: o.fr-participe-etre, mode: mission, stage: practise, difficulty: 3, templates: [fr-participe-etre], count: 6 }
+  - { id: fr-compl-circ, step: 17, objectiveId: o.fr-compl-circ, mode: mission, stage: practise, difficulty: 3, templates: [fr-compl-circ], count: 6 }
+  - { id: fr-participe-avoir, step: 18, objectiveId: o.fr-participe-avoir, mode: mission, stage: practise, difficulty: 3, templates: [fr-participe-avoir], count: 6 }
+  - { id: fr-passe-simple, step: 19, objectiveId: o.fr-passe-simple, mode: mission, stage: practise, difficulty: 3, templates: [fr-passe-simple], count: 6 }
+  - { id: fr-proposition, step: 20, objectiveId: o.fr-proposition, mode: mission, stage: practise, difficulty: 4, templates: [fr-proposition], count: 6 }
+  - { id: fr-imperatif-cond, step: 21, objectiveId: o.fr-imperatif-cond, mode: mission, stage: practise, difficulty: 4, templates: [fr-imperatif-cond], count: 6 }

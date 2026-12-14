@@ -24,7 +24,8 @@ strings:
   syllabus.hint: "Matières obligatoires du cycle {cycle} (Éducation nationale)."
   syllabus.source: Source
   syllabus.soon: "bientôt"
-  syllabus.math: "Mathématiques : {n}/{total} attendus avec exercices"
+  syllabus.count: "{n}/{total} attendus avec exercices"
+  syllabus.unverified: "à vérifier"
   plan.mode: Mode
   plan.standard: Standard (programme officiel)
   plan.custom: Personnalisé
@@ -257,6 +258,7 @@ strings:
   subject.english: Anglais
   subject.science: Sciences
   subject.history: Histoire
+  subject.french: Français
   subject.choose: Que veux-tu apprendre ?
   update.ready: Une nouvelle version est prête.
   update.apply: Mettre à jour

@@ -1,0 +1,6 @@
+# Langue vivante, cycle 3 : niveau visé A1 du CECRL dans les cinq activités langagières (A2 pour beaucoup d'élèves).
+subject: lv
+sources:
+  c3: https://evreux3.circonscription.ac-normandie.fr/IMG/pdf/cycle_3_programme_consolide_1038202.pdf
+items:
+  - { id: c3.a1, cycle: 3, domain: langue, ref: c3, label: "Atteindre le niveau A1 dans les cinq activités langagières", concept: en.words }

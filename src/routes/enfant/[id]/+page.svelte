@@ -103,7 +103,7 @@
     <div class="grid bounce">
       {#each subjects as s (s)}
         <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
-          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰' }[s]}</span>
+          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖' }[s]}</span>
           <h2>{tr(`subject.${s}`)}</h2>
         </a>
       {/each}

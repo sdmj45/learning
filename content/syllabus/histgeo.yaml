@@ -1,0 +1,14 @@
+# Histoire cycle 3 : thèmes lus dans le programme. Géographie : non lue, pas encore listée.
+subject: histgeo
+sources:
+  c3: https://www.herodote.net/Textes/programmes-histoire-cycle3.pdf
+items:
+  - { id: cm1.h1, grade: CM1, domain: histoire, ref: c3, label: "Et avant la France ?" }
+  - { id: cm1.h2, grade: CM1, domain: histoire, ref: c3, label: "Le temps des rois" }
+  - { id: cm1.h3, grade: CM1, domain: histoire, ref: c3, label: "Le temps de la Révolution et de l'Empire" }
+  - { id: cm2.h1, grade: CM2, domain: histoire, ref: c3, label: "Le temps de la République" }
+  - { id: cm2.h2, grade: CM2, domain: histoire, ref: c3, label: "L'âge industriel en France" }
+  - { id: cm2.h3, grade: CM2, domain: histoire, ref: c3, label: "La France, des guerres mondiales à l'Union européenne" }
+  - { id: 6e.h1, grade: 6e, domain: histoire, ref: c3, label: "La longue histoire de l'humanité et des migrations", concept: hi.prehistoire }
+  - { id: 6e.h2, grade: 6e, domain: histoire, ref: c3, label: "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique" }
+  - { id: 6e.h3, grade: 6e, domain: histoire, ref: c3, label: "L'empire romain dans le monde antique", concept: hi.antiquite }

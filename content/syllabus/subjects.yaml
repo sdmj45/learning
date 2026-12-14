@@ -13,7 +13,7 @@ cycles:
   - cycle: 2
     source: https://www.education.gouv.fr/de-nouveaux-programmes-de-francais-et-de-mathematiques-pour-les-eleves-de-la-maternelle-au-ce2-462321
     subjects:
-      - { id: francais, label: Français }
+      - { id: francais, label: Français, appSubject: french }
       - { id: maths, label: Mathématiques, appSubject: math }
       - { id: lv, label: Langue vivante étrangère, appSubject: english }
       - { id: monde, label: Questionner le monde, appSubject: science }
@@ -24,7 +24,7 @@ cycles:
   - cycle: 3
     source: https://eduscol.education.fr/4356/enseigner-au-cycle-3
     subjects:
-      - { id: francais, label: Français }
+      - { id: francais, label: Français, appSubject: french }
       - { id: maths, label: Mathématiques, appSubject: math }
       - { id: lv, label: Langue vivante étrangère, appSubject: english }
       - { id: sciences, label: Sciences et technologie, appSubject: science }
@@ -36,7 +36,7 @@ cycles:
   - cycle: 4
     source: https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A
     subjects:
-      - { id: francais, label: Français }
+      - { id: francais, label: Français, appSubject: french }
       - { id: maths, label: Mathématiques, appSubject: math }
       - { id: lv1, label: Langue vivante 1, appSubject: english }
       - { id: lv2, label: Langue vivante 2 }
