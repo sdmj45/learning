@@ -11,6 +11,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, mergeData, type Snapshot, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
+  import AiDiagnose from '$lib/components/AiDiagnose.svelte';
   import WeeklyReport from '$lib/components/WeeklyReport.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
   import UploadMask from '$lib/components/UploadMask.svelte';
@@ -32,7 +33,9 @@
   let sessions = $state.raw<Session[]>([]);
   let persisted = $state(true);
   let masked = $state<string>();
+  let maskedBlob = $state.raw<Blob>();
   const keepMasked = (blob: Blob) => {
+    maskedBlob = blob;
     if (masked) URL.revokeObjectURL(masked);
     masked = URL.createObjectURL(blob);
   };
@@ -334,6 +337,11 @@
   {#if masked}
     <p class="card">✅ {t('mask.done')}<br /><img src={masked} alt="" style="max-width:20rem" /><br /><a class="button" href={masked} download="document-masque.png">{t('mask.download')}</a></p>
   {/if}
+
+  <AiDiagnose image={maskedBlob} child={current} {children} extraWords={family?.sensitiveWords ?? []} save={change} />
+  <p class="card">
+    <label>{t('ai.words')} <input value={(family?.sensitiveWords ?? []).join(', ')} onchange={async (e) => { await db.family.update('family', { sensitiveWords: e.currentTarget.value.split(',').map((w) => w.trim()).filter(Boolean) }); family = await db.family.get('family'); }} /></label>
+  </p>
 
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}

@@ -13,6 +13,8 @@ export interface Family {
   /** Ancienne limite quotidienne, plus appliquée ; gardée pour les sauvegardes existantes. */
   dailyLimitMin: number;
   lastBackupAt: number | null;
+  /** Mots à ne jamais laisser lisibles dans une image envoyée (école, classe, ville…), en plus des prénoms. */
+  sensitiveWords?: string[];
 }
 export type Interest = 'football' | 'animals' | 'space';
 export const INTERESTS: Interest[] = ['football', 'animals', 'space'];
