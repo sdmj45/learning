@@ -97,6 +97,7 @@
     if ((await hashPin(pin, family!.pinSalt)) !== family!.pinHash) return void (message = t('p.badpin'));
     pin = message = '';
     unlocked = true;
+    sessionStorage.setItem('couyaya.parent', '1');
     await autoSnapshot();
     await reload();
   }
@@ -452,6 +453,7 @@
     <div class="card">
         <p class="row"><button onclick={() => (changing = !changing)}>{t('p.pin.change')}</button><button onclick={makeRecovery}>{t('p.rec.remake')}</button></p>
         {#if changing}<PinPad bind:value={newPin} label={t('p.rec.new')} />{/if}
+        <p><a href="/parent/questions">🔎 {t('p.questions.link')}</a></p>
         <h3>🎙️ {t('p.asr')}</h3>
         <p>{asr === 'local' || activeMode() === 'local' ? t('p.asr.local') : t('p.asr.web')}</p>
         <p class="row">
