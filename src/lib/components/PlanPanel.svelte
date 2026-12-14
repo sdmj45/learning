@@ -7,10 +7,16 @@
   import type { Attempt } from '../../engine/types';
   import { concepts } from '$lib/content';
   import { t } from '$lib/i18n';
+  import { cycleSubjects, syllabus } from '$lib/content/syllabus';
+  import { coverage, itemsFor, subjectsForGrade } from '../../engine/syllabus';
 
   let { child, save, attempts = [] }: { child: Child; save: (values: Partial<Child>) => void; attempts?: Attempt[] } = $props();
   const plan = $derived(planOf(child));
   const grade = $derived(gradeOf(child));
+  const officialSubjects = $derived(subjectsForGrade(cycleSubjects, grade));
+  const officialCycle = $derived(cycleSubjects.find((c) => c.cycle === cycleOf(grade)));
+  const mathItems = $derived(itemsFor(syllabus[0], grade));
+  const mathCoverage = $derived(coverage(mathItems));
   const update = (next: Plan) => save({ plan: next });
 
   /** Bilan toutes les ~3 semaines : tout changement reste soumis à la confirmation du parent. */
@@ -51,6 +57,20 @@
   <button class:selected={!child.interest} onclick={() => save({ interest: undefined })}>{t('interest.none')}</button>
   {#each INTERESTS as i (i)}<button class:selected={child.interest === i} onclick={() => save({ interest: i })}>{t(`interest.${i}`)}</button>{/each}
 </p>
+
+<h2>{t('syllabus.title', { grade })}</h2>
+<div class="card">
+  <p class="small">{t('syllabus.hint', { cycle: cycleOf(grade) })} <a href={officialCycle?.source} target="_blank" rel="noopener">{t('syllabus.source')}</a></p>
+  <ul>
+    {#each officialSubjects as s (s.id)}
+      <li>{s.label} <span class="small">{s.appSubject ? '✅' : t('syllabus.soon')}</span></li>
+    {/each}
+  </ul>
+  <h3>{t('syllabus.math', { n: mathCoverage.covered, total: mathCoverage.total })}</h3>
+  <ul class="small">
+    {#each mathItems as i (i.id)}<li>{i.concept ? '✅' : '▫️'} {i.label}</li>{/each}
+  </ul>
+</div>
 
 <h2>{t('plan.title')}</h2>
 <div class="card">

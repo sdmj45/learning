@@ -1,0 +1,52 @@
+# Attendus de mathématiques par niveau. Sources lues : cycle 2 (nombres, calcul, grandeurs CP–CE1), cycle 3 (annexe 2), pas encore lus : géométrie et données du cycle 2, grandeurs CE2, cycle 4, maternelle.
+# concept = notion de l'appli qui couvre l'attendu (absent = pas encore d'exercices).
+subject: maths
+sources:
+  c2: https://education.gouv.fr/media/194205/download
+  c3: https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf
+items:
+  - { id: cp.nombres-100, grade: CP, domain: nombres, ref: c2, label: "Nombres entiers jusqu'à 100" }
+  - { id: cp.ordinaux, grade: CP, domain: nombres, ref: c2, label: "Nombres ordinaux jusqu'à vingtième" }
+  - { id: cp.tables-add, grade: CP, domain: calcul, ref: c2, label: "Tables d'addition, doubles et moitiés", concept: eveil.addition-10 }
+  - { id: cp.moitie-quart, grade: CP, domain: nombres, ref: c2, label: "Moitié, demi et quart" }
+  - { id: cp.longueurs, grade: CP, domain: grandeurs, ref: c2, label: "Comparer et mesurer des longueurs (cm, m)" }
+  - { id: cp.monnaie, grade: CP, domain: grandeurs, ref: c2, label: "Monnaie (euros entiers jusqu'à 100)" }
+  - { id: cp.heures, grade: CP, domain: grandeurs, ref: c2, label: "Lire les heures entières" }
+  - { id: ce1.nombres-1000, grade: CE1, domain: nombres, ref: c2, label: "Nombres entiers jusqu'à 1 000" }
+  - { id: ce1.tables-mult, grade: CE1, domain: calcul, ref: c2, label: "Tables de multiplication, multiplier par 10", concept: calc.tables }
+  - { id: ce1.soustraction, grade: CE1, domain: calcul, ref: c2, label: "Soustraction posée" }
+  - { id: ce1.fractions, grade: CE1, domain: nombres, ref: c2, label: "Fractions simples (1/2, 1/3, 1/4…), comparer et additionner" }
+  - { id: ce1.longueurs, grade: CE1, domain: grandeurs, ref: c2, label: "Longueurs km, m, cm" }
+  - { id: ce1.masses, grade: CE1, domain: grandeurs, ref: c2, label: "Masses g et kg" }
+  - { id: ce1.monnaie, grade: CE1, domain: grandeurs, ref: c2, label: "Monnaie avec centimes" }
+  - { id: ce1.durees, grade: CE1, domain: grandeurs, ref: c2, label: "Heures, demi-heures, quarts d'heure, durées" }
+  - { id: ce2.nombres-10000, grade: CE2, domain: nombres, ref: c2, label: "Nombres entiers jusqu'à 10 000" }
+  - { id: ce2.mult-posee, grade: CE2, domain: calcul, ref: c2, label: "Multiplication posée" }
+  - { id: ce2.division, grade: CE2, domain: calcul, ref: c2, label: "Introduction de la division", concept: calc.division }
+  - { id: ce2.fractions, grade: CE2, domain: nombres, ref: c2, label: "Fractions de dénominateur ≤ 12, égalités, addition et soustraction" }
+  - { id: cm1.entiers, grade: CM1, domain: nombres, ref: c3, label: "Entiers jusqu'à 999 999" }
+  - { id: cm1.fractions, grade: CM1, domain: nombres, ref: c3, label: "Fractions (dénominateur ≤ 20), comparer, additionner, fraction d'une quantité", concept: calc.fractions }
+  - { id: cm1.decimaux, grade: CM1, domain: nombres, ref: c3, label: "Décimaux jusqu'aux centièmes, écriture à virgule" }
+  - { id: cm1.operations, grade: CM1, domain: calcul, ref: c3, label: "Addition et soustraction de décimaux, multiplications, division euclidienne" }
+  - { id: cm1.problemes, grade: CM1, domain: calcul, ref: c3, label: "Problèmes additifs, multiplicatifs et mixtes" }
+  - { id: cm1.perimetre, grade: CM1, domain: grandeurs, ref: c3, label: "Périmètre de figures", concept: geo.perimetre-polygone }
+  - { id: cm1.aire-quadrillage, grade: CM1, domain: grandeurs, ref: c3, label: "Comparer et mesurer des aires (quadrillage, cm²)", concept: geo.unite-aire }
+  - { id: cm1.unites, grade: CM1, domain: grandeurs, ref: c3, label: "Unités de longueur, masse, contenance" }
+  - { id: cm1.angles, grade: CM1, domain: grandeurs, ref: c3, label: "Comparer des angles" }
+  - { id: cm1.figures, grade: CM1, domain: geometrie, ref: c3, label: "Cercle, perpendiculaires, parallèles, figures usuelles, constructions" }
+  - { id: cm1.symetrie, grade: CM1, domain: geometrie, ref: c3, label: "Symétrie axiale (axe horizontal ou vertical)" }
+  - { id: cm1.solides, grade: CM1, domain: geometrie, ref: c3, label: "Solides usuels, patron du cube" }
+  - { id: cm2.entiers, grade: CM2, domain: nombres, ref: c3, label: "Entiers jusqu'à 999 999 999" }
+  - { id: cm2.fractions, grade: CM2, domain: nombres, ref: c3, label: "Fractions (dénominateur ≤ 60), entier × fraction" }
+  - { id: cm2.decimaux, grade: CM2, domain: nombres, ref: c3, label: "Décimaux jusqu'aux millièmes" }
+  - { id: cm2.divisions, grade: CM2, domain: calcul, ref: c3, label: "Multiplication décimale × entier, divisions décimales" }
+  - { id: cm2.aire, grade: CM2, domain: grandeurs, ref: c3, label: "Aire du carré et du rectangle, conversions cm², dm², m²", concept: geo.aire-rectangle }
+  - { id: cm2.angles, grade: CM2, domain: grandeurs, ref: c3, label: "Angle en degrés, angle droit" }
+  - { id: cm2.figures, grade: CM2, domain: geometrie, ref: c3, label: "Trapèze, polygones, programmes de construction" }
+  - { id: cm2.pave, grade: CM2, domain: geometrie, ref: c3, label: "Pavé droit et son patron" }
+  - { id: 6e.fractions, grade: 6e, domain: nombres, ref: c3, label: "Fraction quotient, égalités de fractions, pourcentages" }
+  - { id: 6e.decimaux, grade: 6e, domain: nombres, ref: c3, label: "Arrondis, multiplication et division de décimaux" }
+  - { id: 6e.division, grade: 6e, domain: calcul, ref: c3, label: "Division euclidienne (diviseur < 100)" }
+  - { id: 6e.perim-aire, grade: 6e, domain: grandeurs, ref: c3, label: "Périmètre du disque, formules d'aire, conversions" }
+  - { id: 6e.volumes, grade: 6e, domain: grandeurs, ref: c3, label: "Volumes (cm³)" }
+  - { id: 6e.configurations, grade: 6e, domain: geometrie, ref: c3, label: "Milieu, médiatrice, bissectrice, triangles, somme des angles" }

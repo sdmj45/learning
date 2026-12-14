@@ -1,0 +1,50 @@
+# Matières obligatoires par cycle (Éducation nationale). appSubject = matière de l'appli qui propose des exercices (absent = pas encore).
+# verified: false = liste reprise des programmes 2015/2020, à recouper avec le texte en vigueur.
+cycles:
+  - cycle: 1
+    source: https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A
+    note: "Maternelle : domaines d'apprentissage ; les premiers outils mathématiques sont un domaine à part depuis la rentrée 2025."
+    subjects:
+      - { id: langage, label: Langage oral et écrit }
+      - { id: maths, label: Premiers outils mathématiques, appSubject: math }
+      - { id: explorer, label: Explorer le monde, appSubject: science }
+      - { id: arts, label: Activités artistiques }
+      - { id: eps, label: Activités physiques }
+  - cycle: 2
+    source: https://www.education.gouv.fr/de-nouveaux-programmes-de-francais-et-de-mathematiques-pour-les-eleves-de-la-maternelle-au-ce2-462321
+    subjects:
+      - { id: francais, label: Français }
+      - { id: maths, label: Mathématiques, appSubject: math }
+      - { id: lv, label: Langue vivante étrangère, appSubject: english }
+      - { id: monde, label: Questionner le monde, appSubject: science }
+      - { id: arts, label: Arts plastiques }
+      - { id: musique, label: Éducation musicale }
+      - { id: eps, label: Éducation physique et sportive }
+      - { id: emc, label: Enseignement moral et civique }
+  - cycle: 3
+    source: https://eduscol.education.fr/4356/enseigner-au-cycle-3
+    subjects:
+      - { id: francais, label: Français }
+      - { id: maths, label: Mathématiques, appSubject: math }
+      - { id: lv, label: Langue vivante étrangère, appSubject: english }
+      - { id: sciences, label: Sciences et technologie, appSubject: science }
+      - { id: histgeo, label: Histoire et géographie, appSubject: history }
+      - { id: arts, label: Arts plastiques }
+      - { id: musique, label: Éducation musicale }
+      - { id: eps, label: Éducation physique et sportive }
+      - { id: emc, label: Enseignement moral et civique }
+  - cycle: 4
+    source: https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A
+    subjects:
+      - { id: francais, label: Français }
+      - { id: maths, label: Mathématiques, appSubject: math }
+      - { id: lv1, label: Langue vivante 1, appSubject: english }
+      - { id: lv2, label: Langue vivante 2 }
+      - { id: physchimie, label: Physique-chimie }
+      - { id: svt, label: Sciences de la vie et de la Terre }
+      - { id: techno, label: Technologie }
+      - { id: histgeo, label: Histoire et géographie, appSubject: history }
+      - { id: arts, label: Arts plastiques }
+      - { id: musique, label: Éducation musicale }
+      - { id: eps, label: Éducation physique et sportive }
+      - { id: emc, label: Enseignement moral et civique }
