@@ -529,6 +529,7 @@ strings:
   timer.left: "Pause dans"
   install.button: "Installer l'application"
   install.help: "Dans Chrome, ouvre le menu ⋮ puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+  install.old: "Sur cette version d'Android, l'application installée ne s'ouvre pas. Dans Chrome, menu ⋮ : ajoute un raccourci à l'écran d'accueil (sans « Installer ») ou mets la page en favori."
   music.label: "Musique"
   login.title: "Tape ton code secret"
   login.wrong: "Code inconnu. Essaie encore."
