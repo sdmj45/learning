@@ -3,16 +3,49 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 import { build, files, version } from '$service-worker';
+import { isWrongAsset } from './lib/assets';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `learnnest-${version}`;
 // Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
 const ASSETS = ['/', ...build, ...files.filter((f) => !f.endsWith('.apk'))];
 
+const wrong = (path: string, res: Response) => isWrongAsset(path, res.headers.get('content-type'));
+
+/** Tout ou rien, sans passer par le cache du navigateur : au moindre fichier faux, l'ancienne version reste. */
+async function fill() {
+  const cache = await caches.open(CACHE);
+  try {
+    await Promise.all(
+      ASSETS.map(async (path) => {
+        const res = await fetch(path, { cache: 'reload' });
+        if (!res.ok || wrong(path, res)) throw new Error(`Fichier indisponible : ${path}`);
+        await cache.put(path, res);
+      })
+    );
+  } catch (error) {
+    await caches.delete(CACHE);
+    throw error;
+  }
+}
+
+/** Une ancienne version a-t-elle gardé des pages à la place de ses fichiers ? */
+async function damaged() {
+  for (const key of await caches.keys()) {
+    if (key === CACHE) continue;
+    const cache = await caches.open(key);
+    for (const request of await cache.keys()) {
+      const res = await cache.match(request);
+      if (res && wrong(new URL(request.url).pathname, res)) return true;
+    }
+  }
+  return false;
+}
+
 sw.addEventListener('install', (event) => {
-  // Pas de skipWaiting : une page ouverte garde sa version jusqu'à la fermeture de l'application,
-  // sinon ses fichiers disparaîtraient en cours d'utilisation.
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  // Pas de skipWaiting en temps normal : une page ouverte garde sa version jusqu'à la fermeture de
+  // l'application. Seule exception : la version en place est abîmée et ne peut plus s'afficher.
+  event.waitUntil(fill().then(async () => void ((await damaged()) && (await sw.skipWaiting()))));
 });
 // La mise à jour n'est appliquée que sur demande (bouton dans l'application).
 sw.addEventListener('message', (event) => {
@@ -37,7 +70,8 @@ sw.addEventListener('fetch', (event) => {
     caches.open(CACHE).then(async (cache) => {
       // Toute navigation est servie par la coquille de l'application.
       const cached = await cache.match(event.request.mode === 'navigate' ? '/' : url.pathname);
-      return cached ?? fetch(event.request);
+      if (cached && (event.request.mode === 'navigate' || !wrong(url.pathname, cached))) return cached;
+      return fetch(event.request, cached ? { cache: 'reload' } : undefined);
     })
   );
 });
