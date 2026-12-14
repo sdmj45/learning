@@ -2,15 +2,55 @@
   import type { Grade } from '../../engine/curriculum';
   import { GRADES, cycleOf, gradeOf } from '../../engine/curriculum';
   import { confirm, planOf, reject, setMode, setTier, toggleConcept, toggleSchoolConcept, type Plan, type Tier } from '../../engine/plan';
-  import type { Child } from '$lib/db';
+  import { applySuggestion, markReviewed, planReview, reviewDue, type PlanSuggestion } from '../../engine/planReview';
+  import { INTERESTS, type Child } from '$lib/db';
+  import type { Attempt } from '../../engine/types';
   import { concepts } from '$lib/content';
   import { t } from '$lib/i18n';
 
-  let { child, save }: { child: Child; save: (values: Partial<Child>) => void } = $props();
+  let { child, save, attempts = [] }: { child: Child; save: (values: Partial<Child>) => void; attempts?: Attempt[] } = $props();
   const plan = $derived(planOf(child));
   const grade = $derived(gradeOf(child));
   const update = (next: Plan) => save({ plan: next });
+
+  /** Bilan toutes les ~3 semaines : tout changement reste soumis à la confirmation du parent. */
+  const due = $derived(reviewDue(plan, attempts, Date.now()));
+  let reviewing = $state(false);
+  let ignored = $state<string[]>([]);
+  const suggestions = $derived(planReview(plan, attempts, concepts.edges, Date.now()).filter((s) => !ignored.includes(`${s.kind}:${s.conceptId}`)));
+  const ignore = (s: PlanSuggestion) => (ignored = [...ignored, `${s.kind}:${s.conceptId}`]);
+  const finish = () => {
+    update(markReviewed(plan, Date.now()));
+    reviewing = false;
+    ignored = [];
+  };
 </script>
+
+<h2>{t('review.title')}</h2>
+<div class="card">
+  {#if due && !reviewing}<p class="notice">{t('review.due', { name: child.displayName })}</p>{/if}
+  {#if !reviewing}
+    <button onclick={() => (reviewing = true)}>{t('review.start')}</button>
+  {:else}
+    {#if suggestions.length === 0}<p>{t('review.empty')}</p>{/if}
+    <ul>
+      {#each suggestions as s (s.kind + s.conceptId)}
+        <li class="row">
+          {t(`review.${s.kind}`, { name: t(`concept.${s.conceptId}`), from: s.from ? t(`concept.${s.from}`) : '' })}
+          {#if s.kind !== 'reinforce'}<button onclick={() => update(applySuggestion(plan, s))}>✅ {t('review.accept')}</button>{/if}
+          <button onclick={() => ignore(s)}>✖ {t('review.ignore')}</button>
+        </li>
+      {/each}
+    </ul>
+    <button class="primary" onclick={finish}>{t('review.done')}</button>
+  {/if}
+</div>
+
+<h2>{t('interest.title')}</h2>
+<p class="row card">
+  <button class:selected={!child.interest} onclick={() => save({ interest: undefined })}>{t('interest.none')}</button>
+  {#each INTERESTS as i (i)}<button class:selected={child.interest === i} onclick={() => save({ interest: i })}>{t(`interest.${i}`)}</button>{/each}
+</p>
 
 <h2>{t('plan.title')}</h2>
 <div class="card">

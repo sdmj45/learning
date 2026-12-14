@@ -26,6 +26,8 @@ export interface Plan {
   pending: Proposal[];
   /** Progression de l'école ; absente = on suit le parcours standard. */
   school?: School;
+  /** Date du dernier bilan de plan confirmé par un parent. */
+  reviewedAt?: number;
 }
 
 /** Démarrage à froid : parcours standard, rien de personnalisé. */
@@ -57,6 +59,7 @@ export function propose(plan: Plan, conceptId: string, at: number): Plan {
 export function confirm(plan: Plan, conceptId: string): Plan {
   if (!plan.pending.some((p) => p.conceptId === conceptId)) return plan;
   return {
+    ...plan,
     mode: 'custom',
     concepts: plan.concepts.includes(conceptId) ? plan.concepts : [...plan.concepts, conceptId],
     pending: plan.pending.filter((p) => p.conceptId !== conceptId)

@@ -23,3 +23,8 @@ export function format(text: string, vars: Record<string, string | number> = {})
 export function t(key: string, vars?: Record<string, string | number>, locale: Locale = 'fr'): string {
   return format(locales[locale][key] ?? locales.fr[key] ?? key, vars);
 }
+
+/** Énoncé habillé selon l'intérêt de l'enfant (`q.x.football`) ; sans variante, l'énoncé neutre. */
+export function themedKey(key: string, interest: string | undefined, locale: Locale = 'fr'): string {
+  return interest && `${key}.${interest}` in locales[locale] ? `${key}.${interest}` : key;
+}

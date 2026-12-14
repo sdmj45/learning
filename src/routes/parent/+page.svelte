@@ -288,7 +288,7 @@
 
   <WeeklyReport {attempts} {sessions} goal={goalMin(current)} />
 
-  <PlanPanel child={current} save={change} />
+  <PlanPanel child={current} save={change} {attempts} />
 
   <h2>{t('mask.title')}</h2>
   <UploadMask onexport={keepMasked} />

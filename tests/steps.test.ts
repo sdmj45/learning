@@ -25,3 +25,16 @@ describe('solution pas à pas', () => {
     expect(solutionVars(ex)).toMatchObject({ big: 30, cut: 2, ans: '28 cm²' });
   });
 });
+
+describe('énoncés thématiques', () => {
+  it('chaque variante de thème a ses variables et les mêmes que l’énoncé neutre', async () => {
+    const { locales, themedKey } = await import('../src/lib/i18n');
+    const vars = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
+    const themed = Object.keys(locales.fr).filter((k) => /^q\..+\.(football|animals|space)$/.test(k));
+    expect(themed.length).toBeGreaterThanOrEqual(12);
+    for (const key of themed) expect(vars(locales.fr[key])).toBe(vars(locales.fr[key.replace(/\.\w+$/, '')]));
+    expect(themedKey('q.rect-area', 'space')).toBe('q.rect-area.space');
+    expect(themedKey('q.grid-area', 'space')).toBe('q.grid-area');
+    expect(themedKey('q.rect-area', undefined)).toBe('q.rect-area');
+  });
+});

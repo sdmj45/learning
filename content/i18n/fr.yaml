@@ -363,6 +363,33 @@ strings:
   p.childExport: "Exporter ce profil"
   p.childImport: "Importer un profil"
   p.childImported: "Profil importé (les données existantes sont conservées, les doublons ignorés)."
+  q.rect-perimeter.football: Un terrain d'entraînement mesure {w} {u} de long et {h} {u} de large. Quel est le périmètre du terrain, c'est-à-dire la longueur des lignes tout autour ?
+  q.rect-perimeter.animals: L'enclos d'un animal mesure {w} {u} de long et {h} {u} de large. Quelle est la longueur de la clôture autour de l'enclos ?
+  q.rect-perimeter.space: Un panneau solaire de la station spatiale mesure {w} {u} de long et {h} {u} de large. Quel est son périmètre ?
+  q.rect-area.football: Un terrain d'entraînement mesure {w} {u} de long et {h} {u} de large. Quelle est l'aire du terrain, c'est-à-dire la surface d'herbe ?
+  q.rect-area.animals: L'enclos d'un animal mesure {w} {u} de long et {h} {u} de large. Quelle est l'aire de l'enclos, c'est-à-dire la surface où il peut courir ?
+  q.rect-area.space: Un panneau solaire de la station spatiale mesure {w} {u} de long et {h} {u} de large. Quelle est son aire ?
+  q.reverse-perimeter.football: Un terrain a un périmètre de {p} cm sur le plan. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-perimeter.animals: Un enclos est entouré de {p} cm de clôture sur le plan. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-perimeter.space: Un panneau solaire a un périmètre de {p} cm sur la maquette. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-area.football: Un terrain a une aire de {a} cm² sur le plan. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-area.animals: Un enclos a une aire de {a} cm² sur le plan. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  q.reverse-area.space: Un panneau solaire a une aire de {a} cm² sur la maquette. Un côté mesure {w} cm. Combien mesure l'autre côté ?
+  interest.title: "Thème des énoncés"
+  interest.none: "Neutre"
+  interest.football: "⚽ Football"
+  interest.animals: "🐾 Animaux"
+  interest.space: "🚀 Espace"
+  review.title: "Bilan du plan"
+  review.due: "Cela fait plus de 3 semaines : faites le point sur le plan de {name}."
+  review.start: "Faire le bilan maintenant"
+  review.empty: "Rien à changer pour le moment : le plan est adapté."
+  review.add: "« {name} » devient accessible (« {from} » est maîtrisée)."
+  review.drop: "« {name} » est maîtrisée : la retirer du plan."
+  review.reinforce: "« {name} » reste difficile malgré plusieurs essais : à reprendre avec le cahier d'erreurs (conseil, ne change pas le plan)."
+  review.accept: "Appliquer"
+  review.ignore: "Ignorer"
+  review.done: "Terminer le bilan"
   help.step: "Étape {n}"
   q.suites: "Qu'est-ce qui vient ensuite ?"
   concept.eveil.suites: "Continuer une suite"
