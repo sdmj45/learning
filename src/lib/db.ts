@@ -37,6 +37,8 @@ export interface Child {
   code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
+  /** Part des questions (en %) faites à la voix seule, écran au repos ; 20 par défaut. */
+  voiceShare?: number;
   breakMin?: number;
   /** Objectif de jeu du jour (min) : un repère, jamais un blocage. */
   dailyGoalMin?: number;
@@ -50,6 +52,7 @@ export interface Child {
 }
 
 export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
+export const voiceShare = (child: Child) => Math.min(60, Math.max(0, child.voiceShare ?? 20));
 export const goalMin = (child: Child) => child.dailyGoalMin ?? 20;
 export interface Session {
   id: string;
