@@ -1,0 +1,141 @@
+templates:
+  - id: emc-emotions
+    conceptId: emc.emotions
+    hints: 2
+    items:
+      - { id: q1, q: emc-emotions.q1, options: ["triste", "joyeux", "fier"] }
+      - { id: q2, q: emc-emotions.q2, options: ["content", "fâché", "triste"] }
+      - { id: q3, q: emc-emotions.q3, options: ["de la colère", "de la joie", "de la fatigue"] }
+      - { id: q4, q: emc-emotions.q4, options: ["peur", "faim", "chaud"] }
+      - { id: q5, q: emc-emotions.q5, options: ["respirer et le dire avec des mots", "frapper", "casser un objet"] }
+      - { id: q6, q: emc-emotions.q6, options: ["je lui demande ce qui ne va pas", "je me moque de lui", "je pars en courant"] }
+      - { id: q7, q: emc-emotions.q7, options: ["exprimer une émotion", "faire une bêtise", "mentir"] }
+      - { id: q8, q: emc-emotions.q8, options: ["le respecte", "me moque de lui", "l'ignore"] }
+      - { id: q9, q: emc-emotions.q9, options: ["un adulte de confiance", "personne", "un inconnu"] }
+      - { id: q10, q: emc-emotions.q10, options: ["écoute les autres", "crie très fort", "prend les affaires"] }
+  - id: emc-regles
+    conceptId: emc.regles
+    hints: 2
+    items:
+      - { id: q1, q: emc-regles.q1, options: ["pour bien vivre ensemble", "pour embêter les élèves", "pour faire du bruit"] }
+      - { id: q2, q: emc-regles.q2, options: ["lever la main pour parler", "parler tous en même temps", "courir dans la classe"] }
+      - { id: q3, q: emc-regles.q3, options: ["ne pas se battre", "pousser les autres", "jeter des papiers par terre"] }
+      - { id: q4, q: emc-regles.q4, options: ["on assume et on répare", "on cache la vérité", "on accuse un copain"] }
+      - { id: q5, q: emc-regles.q5, options: ["comprendre et réparer", "humilier", "faire peur"] }
+      - { id: q6, q: emc-regles.q6, options: ["aller à l'école", "travailler à 6 ans", "être puni sans raison"] }
+      - { id: q7, q: emc-regles.q7, options: ["respecter les autres", "arriver quand on veut", "prendre le goûter des autres"] }
+      - { id: q8, q: emc-regles.q8, options: ["attend son tour", "double tout le monde", "pousse"] }
+      - { id: q9, q: emc-regles.q9, options: ["tous les élèves", "seulement aux petits", "seulement aux grands"] }
+      - { id: q10, q: emc-regles.q10, options: ["le rendre en bon état", "le garder", "le déchirer"] }
+  - id: emc-symboles
+    conceptId: emc.symboles
+    hints: 2
+    items:
+      - { id: q1, q: emc-symboles.q1, options: ["bleu, blanc, rouge", "vert, blanc, rouge", "jaune, bleu, rouge"] }
+      - { id: q2, q: emc-symboles.q2, options: ["La Marseillaise", "Frère Jacques", "Au clair de la lune"] }
+      - { id: q3, q: emc-symboles.q3, options: ["Liberté, Égalité, Fraternité", "Travail, Famille, Patrie", "Paix, Amour, Joie"] }
+      - { id: q4, q: emc-symboles.q4, options: ["un symbole de la République", "une reine du Moyen Âge", "une chanteuse"] }
+      - { id: q5, q: emc-symboles.q5, options: ["le 14 juillet", "le 1er janvier", "le 25 décembre"] }
+      - { id: q6, q: emc-symboles.q6, options: ["blanche", "bleue", "rouge"] }
+      - { id: q7, q: emc-symboles.q7, options: ["les mêmes droits pour tous", "tout le monde est pareil", "personne n'a de droits"] }
+      - { id: q8, q: emc-symboles.q8, options: ["la mairie", "la piscine", "le cinéma"] }
+      - { id: q9, q: emc-symboles.q9, options: ["lors de cérémonies", "seulement à Noël", "uniquement le matin"] }
+      - { id: q10, q: emc-symboles.q10, options: ["s'entraider comme des frères et sœurs", "se disputer", "se cacher"] }
+  - id: emc-droits-enfant
+    conceptId: emc.droits-enfant
+    hints: 2
+    items:
+      - { id: q1, q: emc-droits-enfant.q1, options: ["avoir un nom et une nationalité", "travailler dans une usine", "ne jamais aller chez le médecin"] }
+      - { id: q2, q: emc-droits-enfant.q2, options: ["à l'école", "au travail", "à la guerre"] }
+      - { id: q3, q: emc-droits-enfant.q3, options: ["se faire soigner", "se coucher tard", "manger des bonbons"] }
+      - { id: q4, q: emc-droits-enfant.q4, options: ["le 20 novembre", "le 14 juillet", "le 8 mai"] }
+      - { id: q5, q: emc-droits-enfant.q5, options: ["la violence", "les devoirs", "la pluie"] }
+      - { id: q6, q: emc-droits-enfant.q6, options: ["tout le monde", "seulement les enfants", "seulement les élèves"] }
+      - { id: q7, q: emc-droits-enfant.q7, options: ["oui", "non", "seulement le dimanche"] }
+      - { id: q8, q: emc-droits-enfant.q8, options: ["la liberté d'expression", "le droit de voter à 7 ans", "le droit de conduire"] }
+      - { id: q9, q: emc-droits-enfant.q9, options: ["oui, ils sont égaux", "non, les garçons ont plus de droits", "non, les filles ont plus de droits"] }
+      - { id: q10, q: emc-droits-enfant.q10, options: ["en parler à un adulte de confiance", "se taire", "fuguer seul"] }
+  - id: emc-egalite
+    conceptId: emc.egalite
+    hints: 2
+    items:
+      - { id: q1, q: emc-egalite.q1, options: ["les mêmes droits", "des droits différents", "aucun droit"] }
+      - { id: q2, q: emc-egalite.q2, options: ["une idée toute faite sur un groupe", "une preuve scientifique", "un jeu de société"] }
+      - { id: q3, q: emc-egalite.q3, options: ["stéréotype", "droit", "fait scientifique"] }
+      - { id: q4, q: emc-egalite.q4, options: ["croire ou de ne pas croire", "imposer sa croyance", "se moquer des croyances"] }
+      - { id: q5, q: emc-egalite.q5, options: ["laïque", "réservée à une religion", "payante pour tous"] }
+      - { id: q6, q: emc-egalite.q6, options: ["laisser jouer tout le monde", "exclure les filles du foot", "exclure les garçons de la danse"] }
+      - { id: q7, q: emc-egalite.q7, options: ["un jugement avant de connaître", "une loi", "une récompense"] }
+      - { id: q8, q: emc-egalite.q8, options: ["les croyances de chacun", "une seule croyance", "aucune personne"] }
+      - { id: q9, q: emc-egalite.q9, options: ["aux filles et aux garçons", "seulement aux garçons", "seulement aux filles"] }
+      - { id: q10, q: emc-egalite.q10, options: ["interdit par le respect", "un droit", "une règle de jeu"] }
+  - id: emc-debat
+    conceptId: emc.debat
+    hints: 2
+    items:
+      - { id: q1, q: emc-debat.q1, options: ["écoute avant de répondre", "coupe la parole", "crie plus fort"] }
+      - { id: q2, q: emc-debat.q2, options: ["une raison pour défendre une idée", "une insulte", "une punition"] }
+      - { id: q3, q: emc-debat.q3, options: ["j'explique pourquoi", "je me moque", "je pars"] }
+      - { id: q4, q: emc-debat.q4, options: ["ce qui est bon pour tous", "ce qui m'arrange seul", "ce qui est à la mode"] }
+      - { id: q5, q: emc-debat.q5, options: ["pour que chacun puisse s'exprimer", "pour faire un signe", "pour montrer sa force"] }
+      - { id: q6, q: emc-debat.q6, options: ["« Parce que c'est plus juste pour tous »", "« Parce que je suis le plus fort »", "« Parce que je veux »"] }
+      - { id: q7, q: emc-debat.q7, options: ["les idées des autres", "seulement la sienne", "personne"] }
+      - { id: q8, q: emc-debat.q8, options: ["non, on peut avoir des avis différents", "oui, toujours", "seulement avec ses amis"] }
+      - { id: q9, q: emc-debat.q9, options: ["ce que l'on pense", "une loi", "une preuve"] }
+      - { id: q10, q: emc-debat.q10, options: ["l'intérêt général", "son intérêt personnel", "sa chance"] }
+  - id: emc-harcelement
+    conceptId: emc.harcelement
+    hints: 2
+    items:
+      - { id: q1, q: emc-harcelement.q1, options: ["des moqueries ou violences répétées", "une dispute unique entre amis", "un jeu"] }
+      - { id: q2, q: emc-harcelement.q2, options: ["prévenir un adulte", "rire avec les autres", "filmer pour s'amuser"] }
+      - { id: q3, q: emc-harcelement.q3, options: ["le 3018", "le 15", "le 114"] }
+      - { id: q4, q: emc-harcelement.q4, options: ["sur Internet et les réseaux", "seulement dans la cour", "uniquement à la cantine"] }
+      - { id: q5, q: emc-harcelement.q5, options: ["non", "oui", "parfois, c'est de sa faute"] }
+      - { id: q6, q: emc-harcelement.q6, options: ["il soutient la victime et alerte", "il se tait", "il encourage l'agresseur"] }
+      - { id: q7, q: emc-harcelement.q7, options: ["très mal", "du bien", "rire la victime"] }
+      - { id: q8, q: emc-harcelement.q8, options: ["un geste qui nous gêne", "tout, même les règles", "aucun adulte"] }
+      - { id: q9, q: emc-harcelement.q9, options: ["un enseignant ou une infirmière", "un inconnu", "aucune personne"] }
+      - { id: q10, q: emc-harcelement.q10, options: ["accepter les différences", "imposer ses goûts", "se moquer des autres"] }
+  - id: emc-republique
+    conceptId: emc.republique
+    hints: 2
+    items:
+      - { id: q1, q: emc-republique.q1, options: ["le Parlement", "le maire seul", "les élèves"] }
+      - { id: q2, q: emc-republique.q2, options: ["le Président de la République", "le maire", "le directeur d'école"] }
+      - { id: q3, q: emc-republique.q3, options: ["le maire", "le Président", "le ministre de l'Éducation"] }
+      - { id: q4, q: emc-republique.q4, options: ["18 ans", "12 ans", "16 ans"] }
+      - { id: q5, q: emc-republique.q5, options: ["le pouvoir appartient au peuple", "le pouvoir est à un roi", "le pouvoir est à l'armée"] }
+      - { id: q6, q: emc-republique.q6, options: ["par un vote", "au hasard", "en choisissant le plus fort"] }
+      - { id: q7, q: emc-republique.q7, options: ["la Déclaration des droits de l'homme et du citoyen", "la Marseillaise", "la loi sur les écoles"] }
+      - { id: q8, q: emc-republique.q8, options: ["l'Assemblée nationale et le Sénat", "la mairie et la préfecture", "le Conseil et l'Académie"] }
+      - { id: q9, q: emc-republique.q9, options: ["secret", "public obligatoirement", "réservé aux riches"] }
+      - { id: q10, q: emc-republique.q10, options: ["à tous les citoyens", "seulement au maire", "seulement aux adultes riches"] }
+  - id: emc-securite
+    conceptId: emc.securite
+    hints: 2
+    items:
+      - { id: q1, q: emc-securite.q1, options: ["le 18", "le 17", "le 114"] }
+      - { id: q2, q: emc-securite.q2, options: ["le 17", "le 18", "le 15"] }
+      - { id: q3, q: emc-securite.q3, options: ["le 15", "le 17", "le 18"] }
+      - { id: q4, q: emc-securite.q4, options: ["le 112", "le 100", "le 3018"] }
+      - { id: q5, q: emc-securite.q5, options: ["les gestes de premiers secours", "trois sports", "trois matières"] }
+      - { id: q6, q: emc-securite.q6, options: ["un casque", "des lunettes de soleil seulement", "un bonnet de bain"] }
+      - { id: q7, q: emc-securite.q7, options: ["le passage piéton", "n'importe où", "les rails"] }
+      - { id: q8, q: emc-securite.q8, options: ["je protège et j'alerte", "je cours loin sans rien dire", "je prends une photo"] }
+      - { id: q9, q: emc-securite.q9, options: ["où l'on est et ce qui s'est passé", "son plat préféré", "une blague"] }
+      - { id: q10, q: emc-securite.q10, options: ["attend", "traverse en courant", "traverse quand même"] }
+  - id: emc-medias
+    conceptId: emc.medias
+    hints: 2
+    items:
+      - { id: q1, q: emc-medias.q1, options: ["vérifie la source", "la partage vite", "la modifie"] }
+      - { id: q2, q: emc-medias.q2, options: ["une information non vérifiée", "une loi", "une preuve sûre"] }
+      - { id: q3, q: emc-medias.q3, options: ["un journal sérieux ou un site officiel", "un message anonyme", "une publicité"] }
+      - { id: q4, q: emc-medias.q4, options: ["une infox (fake news)", "un reportage", "un documentaire"] }
+      - { id: q5, q: emc-medias.q5, options: ["oui", "jamais", "seulement en noir et blanc"] }
+      - { id: q6, q: emc-medias.q6, options: ["demander son accord avant de la publier", "la publier sans le dire", "la vendre"] }
+      - { id: q7, q: emc-medias.q7, options: ["vendre un produit", "dire toute la vérité", "enseigner l'histoire"] }
+      - { id: q8, q: emc-medias.q8, options: ["pour vérifier si l'information est vraie", "pour perdre du temps", "pour copier"] }
+      - { id: q9, q: emc-medias.q9, options: ["quelqu'un qui informe après avoir vérifié", "quelqu'un qui invente", "quelqu'un qui vend"] }
+      - { id: q10, q: emc-medias.q10, options: ["pas pour insulter ou harceler", "sans aucune limite", "seulement à l'école"] }

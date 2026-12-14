@@ -13,6 +13,14 @@ objectives:
   - { id: o.sc-nature, conceptId: sc.nature, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.sc-planete, conceptId: sc.planete, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.sc-energie, conceptId: sc.energie, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.sc-vivant-besoins, conceptId: sc.vivant-besoins, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.sc-eau, conceptId: sc.eau, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.sc-circuits, conceptId: sc.circuits, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.sc-classification, conceptId: sc.classification, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.sc-jour-nuit, conceptId: sc.jour-nuit, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.sc-materiaux, conceptId: sc.materiaux, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.sc-lune, conceptId: sc.lune, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.sc-ecosysteme, conceptId: sc.ecosysteme, band: core, ageRange: [11, 13], minutes: 6 }
 activities:
   - { id: sc-animaux, step: 1, objectiveId: o.sc-animaux, mode: training, stage: discover, difficulty: 1, templates: [sc-animaux], count: 5 }
   - { id: sc-sens, step: 2, objectiveId: o.sc-sens, mode: training, stage: practise, difficulty: 1, templates: [sc-sens], count: 5 }
@@ -28,3 +36,11 @@ activities:
   - { id: sc-nature, step: 3, wave: 2, objectiveId: o.sc-nature, mode: mission, stage: practise, difficulty: 3, templates: [sc-nature], count: 6 }
   - { id: sc-planete, step: 4, wave: 2, objectiveId: o.sc-planete, mode: mission, stage: practise, difficulty: 2, templates: [sc-planete], count: 6 }
   - { id: sc-energie, step: 5, wave: 2, objectiveId: o.sc-energie, mode: mission, stage: practise, difficulty: 3, templates: [sc-energie], count: 6 }
+  - { id: sc-vivant-besoins, step: 20, wave: 3, objectiveId: o.sc-vivant-besoins, mode: mission, stage: practise, difficulty: 2, templates: [sc-vivant-besoins], count: 6 }
+  - { id: sc-eau, step: 21, wave: 3, objectiveId: o.sc-eau, mode: mission, stage: practise, difficulty: 2, templates: [sc-eau], count: 6 }
+  - { id: sc-circuits, step: 22, wave: 3, objectiveId: o.sc-circuits, mode: mission, stage: practise, difficulty: 2, templates: [sc-circuits], count: 6 }
+  - { id: sc-classification, step: 23, wave: 3, objectiveId: o.sc-classification, mode: mission, stage: practise, difficulty: 3, templates: [sc-classification], count: 6 }
+  - { id: sc-jour-nuit, step: 24, wave: 3, objectiveId: o.sc-jour-nuit, mode: mission, stage: practise, difficulty: 3, templates: [sc-jour-nuit], count: 6 }
+  - { id: sc-materiaux, step: 25, wave: 3, objectiveId: o.sc-materiaux, mode: mission, stage: practise, difficulty: 3, templates: [sc-materiaux], count: 6 }
+  - { id: sc-lune, step: 26, wave: 3, objectiveId: o.sc-lune, mode: mission, stage: practise, difficulty: 3, templates: [sc-lune], count: 6 }
+  - { id: sc-ecosysteme, step: 27, wave: 3, objectiveId: o.sc-ecosysteme, mode: mission, stage: practise, difficulty: 4, templates: [sc-ecosysteme], count: 6 }

@@ -4,6 +4,12 @@ import englishTemplates from '../../../content/english/templates.yaml';
 import frenchActivities from '../../../content/french/activities.yaml';
 import frenchConcepts from '../../../content/french/concepts.yaml';
 import frenchTemplates from '../../../content/french/templates.yaml';
+import emcActivities from '../../../content/emc/activities.yaml';
+import emcConcepts from '../../../content/emc/concepts.yaml';
+import emcTemplates from '../../../content/emc/templates.yaml';
+import geographyActivities from '../../../content/geography/activities.yaml';
+import geographyConcepts from '../../../content/geography/concepts.yaml';
+import geographyTemplates from '../../../content/geography/templates.yaml';
 import historyActivities from '../../../content/history/activities.yaml';
 import historyConcepts from '../../../content/history/concepts.yaml';
 import historyTemplates from '../../../content/history/templates.yaml';
@@ -21,6 +27,8 @@ import { activitiesSchema, conceptsSchema, missionsSchema, rewardsSchema, templa
 const packs = [
   [mathConcepts, mathTemplates, mathActivities],
   [frenchConcepts, frenchTemplates, frenchActivities],
+  [geographyConcepts, geographyTemplates, geographyActivities],
+  [emcConcepts, emcTemplates, emcActivities],
   [englishConcepts, englishTemplates, englishActivities],
   [scienceConcepts, scienceTemplates, scienceActivities],
   [historyConcepts, historyTemplates, historyActivities]

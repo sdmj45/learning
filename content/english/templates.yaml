@@ -282,3 +282,129 @@ templates:
       - { id: w10, word: "I can ___ a bike.", options: ["ride", "rides", "riding"] }
       - { id: w11, word: "She is ___ a book now.", options: ["reading", "reads", "read"] }
       - { id: w12, word: "The sun ___ in the east.", options: ["rises", "rise", "rising"] }
+  - id: en-greetings
+    conceptId: en.greetings
+    hints: 2
+    items:
+      - { id: w1, word: "In the morning I say ___", options: ["Good morning", "Good night", "Goodbye"] }
+      - { id: w2, word: "When I meet a friend I say ___", options: ["Hello", "Sorry", "Please"] }
+      - { id: w3, word: "When I leave I say ___", options: ["Goodbye", "Hello", "Good morning"] }
+      - { id: w4, word: "Before bed I say ___", options: ["Good night", "Good morning", "Hello"] }
+      - { id: w5, word: "When someone gives me a gift I say ___", options: ["Thank you", "Sorry", "Hello"] }
+      - { id: w6, word: "When I ask for something I say ___", options: ["Please", "Goodbye", "Good night"] }
+      - { id: w7, word: "When I make a mistake I say ___", options: ["Sorry", "Hello", "Good night"] }
+      - { id: w8, word: "What is your name? My ___ is Tom.", options: ["name", "age", "book"] }
+      - { id: w9, word: "How are you? I am ___", options: ["fine", "Tuesday", "blue"] }
+      - { id: w10, word: "Nice to ___ you!", options: ["meet", "eat", "run"] }
+  - id: en-school
+    conceptId: en.school
+    hints: 2
+    items:
+      - { id: w1, word: "I write with a ___", options: ["pen", "chair", "door"] }
+      - { id: w2, word: "I read a ___", options: ["book", "window", "bag"] }
+      - { id: w3, word: "I sit on a ___", options: ["chair", "pencil", "ruler"] }
+      - { id: w4, word: "I draw a line with a ___", options: ["ruler", "clock", "table"] }
+      - { id: w5, word: "The teacher writes on the ___", options: ["board", "bed", "shoe"] }
+      - { id: w6, word: "I carry my books in my ___", options: ["bag", "cup", "tree"] }
+      - { id: w7, word: "I rub out with a ___", options: ["rubber", "scissors", "glue"] }
+      - { id: w8, word: "I cut paper with ___", options: ["scissors", "a rubber", "a pen"] }
+      - { id: w9, word: "The ___ tells the time.", options: ["clock", "pencil", "book"] }
+      - { id: w10, word: "I open the ___ to go out.", options: ["door", "pen", "glue"] }
+  - id: en-food
+    conceptId: en.food
+    hints: 2
+    items:
+      - { id: w1, word: "I drink ___", options: ["milk", "bread", "cheese"] }
+      - { id: w2, word: "I eat ___", options: ["bread", "water", "juice"] }
+      - { id: w3, word: "A hot drink for breakfast is ___", options: ["tea", "ice cream", "salad"] }
+      - { id: w4, word: "I put butter on my ___", options: ["bread", "water", "juice"] }
+      - { id: w5, word: "A cold sweet dessert is ___ cream.", options: ["ice", "hot", "big"] }
+      - { id: w6, word: "Chips are made from ___", options: ["potatoes", "milk", "fish"] }
+      - { id: w7, word: "I eat lunch at ___", options: ["noon", "midnight", "dawn"] }
+      - { id: w8, word: "An egg comes from a ___", options: ["hen", "cow", "fish"] }
+      - { id: w9, word: "Pizza has tomato and ___", options: ["cheese", "soap", "paper"] }
+      - { id: w10, word: "I am thirsty. I want some ___", options: ["water", "bread", "chips"] }
+  - id: en-house
+    conceptId: en.house
+    hints: 2
+    items:
+      - { id: w1, word: "I sleep in the ___", options: ["bedroom", "kitchen", "garden"] }
+      - { id: w2, word: "We cook in the ___", options: ["kitchen", "bathroom", "garage"] }
+      - { id: w3, word: "I take a shower in the ___", options: ["bathroom", "kitchen", "garden"] }
+      - { id: w4, word: "We watch TV in the ___", options: ["living room", "bathroom", "garage"] }
+      - { id: w5, word: "The car is in the ___", options: ["garage", "bedroom", "kitchen"] }
+      - { id: w6, word: "Flowers grow in the ___", options: ["garden", "kitchen", "bathroom"] }
+      - { id: w7, word: "I wash my hands at the ___", options: ["sink", "bed", "sofa"] }
+      - { id: w8, word: "I sit on the ___ to relax.", options: ["sofa", "fridge", "oven"] }
+      - { id: w9, word: "The food is cold in the ___", options: ["fridge", "oven", "bed"] }
+      - { id: w10, word: "I go up the ___ to the bedroom.", options: ["stairs", "sink", "fridge"] }
+  - id: en-months
+    conceptId: en.months
+    hints: 2
+    items:
+      - { id: w1, word: "The first month is ___", options: ["January", "March", "December"] }
+      - { id: w2, word: "The month after January is ___", options: ["February", "April", "June"] }
+      - { id: w3, word: "The last month is ___", options: ["December", "November", "October"] }
+      - { id: w4, word: "Christmas is in ___", options: ["December", "June", "March"] }
+      - { id: w5, word: "The season after winter is ___", options: ["spring", "summer", "autumn"] }
+      - { id: w6, word: "The season with leaves falling is ___", options: ["autumn", "spring", "winter"] }
+      - { id: w7, word: "The hottest season is ___", options: ["summer", "winter", "spring"] }
+      - { id: w8, word: "The coldest season is ___", options: ["winter", "summer", "autumn"] }
+      - { id: w9, word: "There are ___ months in a year.", options: ["twelve", "ten", "seven"] }
+      - { id: w10, word: "My birthday is in ___ (the month before May)", options: ["April", "June", "July"] }
+  - id: en-have-got
+    conceptId: en.have-got
+    hints: 2
+    items:
+      - { id: w1, word: "I ___ got a dog.", options: ["have", "has", "am"] }
+      - { id: w2, word: "She ___ got a red bike.", options: ["has", "have", "is"] }
+      - { id: w3, word: "They ___ got two cats.", options: ["have", "has", "are"] }
+      - { id: w4, word: "He ___ got blue eyes.", options: ["has", "have", "is"] }
+      - { id: w5, word: "We ___ got a big house.", options: ["have", "has", "are"] }
+      - { id: w6, word: "It ___ got four legs.", options: ["has", "have", "is"] }
+      - { id: w7, word: "You ___ got a nice bag.", options: ["have", "has", "are"] }
+      - { id: w8, word: "My sister ___ got a new phone.", options: ["has", "have", "is"] }
+      - { id: w9, word: "The children ___ got books.", options: ["have", "has", "is"] }
+      - { id: w10, word: "Tom ___ not got a pen.", options: ["has", "have", "are"] }
+  - id: en-can
+    conceptId: en.can
+    hints: 2
+    items:
+      - { id: w1, word: "A bird ___ fly.", options: ["can", "can't", "cans"] }
+      - { id: w2, word: "A fish ___ walk.", options: ["can't", "can", "does"] }
+      - { id: w3, word: "I ___ swim. I love the pool!", options: ["can", "can't", "cans"] }
+      - { id: w4, word: "A dog ___ read a book.", options: ["can't", "can", "is"] }
+      - { id: w5, word: "Can you ___ a bike?", options: ["ride", "rides", "riding"] }
+      - { id: w6, word: "She can ___ the piano.", options: ["play", "plays", "playing"] }
+      - { id: w7, word: "He ___ speak French. He is French.", options: ["can", "can't", "cans"] }
+      - { id: w8, word: "Penguins can't ___", options: ["fly", "swim", "walk"] }
+      - { id: w9, word: "___ you help me, please?", options: ["Can", "Does", "Is"] }
+      - { id: w10, word: "Cats can ___ trees.", options: ["climb", "climbs", "climbing"] }
+  - id: en-questions
+    conceptId: en.questions
+    hints: 2
+    items:
+      - { id: w1, word: "___ is your teacher? Mrs Smith.", options: ["Who", "Where", "When"] }
+      - { id: w2, word: "___ do you live? In Paris.", options: ["Where", "Who", "What"] }
+      - { id: w3, word: "___ is your birthday? In May.", options: ["When", "Where", "Who"] }
+      - { id: w4, word: "___ is your name? My name is Ana.", options: ["What", "Where", "How old"] }
+      - { id: w5, word: "___ old are you? I am nine.", options: ["How", "What", "Where"] }
+      - { id: w6, word: "___ is your favourite colour? Blue.", options: ["What", "Who", "Where"] }
+      - { id: w7, word: "___ is that boy? He is my brother.", options: ["Who", "Where", "When"] }
+      - { id: w8, word: "___ is the cat? It is under the table.", options: ["Where", "Who", "What"] }
+      - { id: w9, word: "___ do you like? I like apples.", options: ["What", "Where", "Who"] }
+      - { id: w10, word: "___ much is this? Two euros.", options: ["How", "Who", "When"] }
+  - id: en-prepositions
+    conceptId: en.prepositions
+    hints: 2
+    items:
+      - { id: w1, word: "The cat is ___ the box. (inside)", options: ["in", "on", "under"] }
+      - { id: w2, word: "The book is ___ the table. (on top)", options: ["on", "in", "under"] }
+      - { id: w3, word: "The ball is ___ the chair. (below)", options: ["under", "on", "in"] }
+      - { id: w4, word: "The school is ___ to the park. (beside)", options: ["next", "in", "on"] }
+      - { id: w5, word: "The picture is ___ the wall.", options: ["on", "under", "at"] }
+      - { id: w6, word: "The fish is ___ the water.", options: ["in", "on", "next"] }
+      - { id: w7, word: "I am ___ school at 8 o'clock.", options: ["at", "on", "in"] }
+      - { id: w8, word: "She is ___ the bus stop.", options: ["at", "on", "under"] }
+      - { id: w9, word: "The shop is ___ the bank and the school. (in the middle)", options: ["between", "under", "in"] }
+      - { id: w10, word: "The bird is ___ the tree. (above)", options: ["above", "under", "in"] }

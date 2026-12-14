@@ -7,6 +7,15 @@ objectives:
   - { id: o.hi-moyenage, conceptId: hi.moyenage, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.hi-moderne, conceptId: hi.moderne, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.hi-contemporain, conceptId: hi.contemporain, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.hi-gaulois, conceptId: hi.gaulois, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.hi-rois, conceptId: hi.rois, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.hi-revolution, conceptId: hi.revolution, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.hi-republique, conceptId: hi.republique, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.hi-industriel, conceptId: hi.industriel, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.hi-guerres, conceptId: hi.guerres, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.hi-migrations, conceptId: hi.migrations, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.hi-mediterranee, conceptId: hi.mediterranee, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.hi-rome, conceptId: hi.rome, band: core, ageRange: [11, 13], minutes: 6 }
 activities:
   - { id: hi-temps, step: 1, wave: 2, objectiveId: o.hi-temps, mode: mission, stage: practise, difficulty: 1, templates: [hi-temps], count: 6 }
   - { id: hi-autrefois, step: 2, wave: 2, objectiveId: o.hi-autrefois, mode: mission, stage: practise, difficulty: 2, templates: [hi-autrefois], count: 6 }
@@ -16,3 +25,12 @@ activities:
   - { id: hi-moyenage, step: 6, wave: 2, objectiveId: o.hi-moyenage, mode: mission, stage: practise, difficulty: 3, templates: [hi-moyenage], count: 6 }
   - { id: hi-moderne, step: 7, wave: 2, objectiveId: o.hi-moderne, mode: mission, stage: practise, difficulty: 4, templates: [hi-moderne], count: 6 }
   - { id: hi-contemporain, step: 8, wave: 2, objectiveId: o.hi-contemporain, mode: mission, stage: practise, difficulty: 5, templates: [hi-contemporain], count: 6 }
+  - { id: hi-gaulois, step: 20, wave: 3, objectiveId: o.hi-gaulois, mode: mission, stage: practise, difficulty: 3, templates: [hi-gaulois], count: 6 }
+  - { id: hi-rois, step: 21, wave: 3, objectiveId: o.hi-rois, mode: mission, stage: practise, difficulty: 3, templates: [hi-rois], count: 6 }
+  - { id: hi-revolution, step: 22, wave: 3, objectiveId: o.hi-revolution, mode: mission, stage: practise, difficulty: 3, templates: [hi-revolution], count: 6 }
+  - { id: hi-republique, step: 23, wave: 3, objectiveId: o.hi-republique, mode: mission, stage: practise, difficulty: 3, templates: [hi-republique], count: 6 }
+  - { id: hi-industriel, step: 24, wave: 3, objectiveId: o.hi-industriel, mode: mission, stage: practise, difficulty: 3, templates: [hi-industriel], count: 6 }
+  - { id: hi-guerres, step: 25, wave: 3, objectiveId: o.hi-guerres, mode: mission, stage: practise, difficulty: 3, templates: [hi-guerres], count: 6 }
+  - { id: hi-migrations, step: 26, wave: 3, objectiveId: o.hi-migrations, mode: mission, stage: practise, difficulty: 4, templates: [hi-migrations], count: 6 }
+  - { id: hi-mediterranee, step: 27, wave: 3, objectiveId: o.hi-mediterranee, mode: mission, stage: practise, difficulty: 4, templates: [hi-mediterranee], count: 6 }
+  - { id: hi-rome, step: 28, wave: 3, objectiveId: o.hi-rome, mode: mission, stage: practise, difficulty: 4, templates: [hi-rome], count: 6 }

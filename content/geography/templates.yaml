@@ -1,0 +1,155 @@
+templates:
+  - id: ge-plan
+    conceptId: ge.plan
+    hints: 2
+    items:
+      - { id: q1, q: ge-plan.q1, options: ["la légende", "le titre", "la flèche"] }
+      - { id: q2, q: ge-plan.q2, options: ["le nord", "le sud", "l'est"] }
+      - { id: q3, q: ge-plan.q3, options: ["le sud", "l'est", "l'ouest"] }
+      - { id: q4, q: ge-plan.q4, options: ["est", "ouest", "sud"] }
+      - { id: q5, q: ge-plan.q5, options: ["ouest", "est", "nord"] }
+      - { id: q6, q: ge-plan.q6, options: ["d'en haut", "de côté", "de dos"] }
+      - { id: q7, q: ge-plan.q7, options: ["la boussole", "la règle", "la montre"] }
+      - { id: q8, q: ge-plan.q8, options: ["une église", "un nuage", "un sentiment"] }
+      - { id: q9, q: ge-plan.q9, options: ["le rapport avec la réalité", "la date", "la météo"] }
+      - { id: q10, q: ge-plan.q10, options: ["un plan", "un dictionnaire", "un thermomètre"] }
+  - id: ge-continents
+    conceptId: ge.continents
+    hints: 2
+    items:
+      - { id: q1, q: ge-continents.q1, options: ["l'Europe", "l'Asie", "l'Afrique"] }
+      - { id: q2, q: ge-continents.q2, options: ["l'océan Atlantique", "l'océan Pacifique", "l'océan Indien"] }
+      - { id: q3, q: ge-continents.q3, options: ["la Méditerranée", "la mer du Nord", "la mer Rouge"] }
+      - { id: q4, q: ge-continents.q4, options: ["le Pacifique", "l'Atlantique", "l'Arctique"] }
+      - { id: q5, q: ge-continents.q5, options: ["Afrique", "Europe", "Amérique du Sud"] }
+      - { id: q6, q: ge-continents.q6, options: ["Asie", "Afrique", "Océanie"] }
+      - { id: q7, q: ge-continents.q7, options: ["l'Antarctique", "l'Océanie", "l'Europe"] }
+      - { id: q8, q: ge-continents.q8, options: ["l'hémisphère sud", "l'hémisphère est", "l'équateur"] }
+      - { id: q9, q: ge-continents.q9, options: ["globe", "atlas", "plan"] }
+      - { id: q10, q: ge-continents.q10, options: ["Océanie", "Europe", "Asie"] }
+  - id: ge-france
+    conceptId: ge.france
+    hints: 2
+    items:
+      - { id: q1, q: ge-france.q1, options: ["Paris", "Lyon", "Marseille"] }
+      - { id: q2, q: ge-france.q2, options: ["la Seine", "la Loire", "le Rhône"] }
+      - { id: q3, q: ge-france.q3, options: ["la Loire", "la Seine", "la Garonne"] }
+      - { id: q4, q: ge-france.q4, options: ["les Pyrénées", "les Alpes", "les Vosges"] }
+      - { id: q5, q: ge-france.q5, options: ["les Alpes", "les Pyrénées", "le Jura"] }
+      - { id: q6, q: ge-france.q6, options: ["la Corse", "la Crète", "la Sicile"] }
+      - { id: q7, q: ge-france.q7, options: ["la Guadeloupe", "la Corse", "la Bretagne"] }
+      - { id: q8, q: ge-france.q8, options: ["Indien", "Atlantique Nord", "Arctique"] }
+      - { id: q9, q: ge-france.q9, options: ["la Manche", "la Méditerranée", "la mer Noire"] }
+      - { id: q10, q: ge-france.q10, options: ["l'Allemagne", "le Portugal", "l'Irlande"] }
+  - id: ge-habiter
+    conceptId: ge.habiter
+    hints: 2
+    items:
+      - { id: q1, q: ge-habiter.q1, options: ["en ville", "dans un champ", "en forêt"] }
+      - { id: q2, q: ge-habiter.q2, options: ["rural", "urbain", "industriel"] }
+      - { id: q3, q: ge-habiter.q3, options: ["à la bibliothèque", "à la gare", "à la mairie"] }
+      - { id: q4, q: ge-habiter.q4, options: ["un musée", "un parking", "un stade de foot"] }
+      - { id: q5, q: ge-habiter.q5, options: ["dans les champs", "au musée", "à la piscine"] }
+      - { id: q6, q: ge-habiter.q6, options: ["un parc", "une usine", "un tribunal"] }
+      - { id: q7, q: ge-habiter.q7, options: ["la mairie", "la boulangerie", "le cinéma"] }
+      - { id: q8, q: ge-habiter.q8, options: ["urbain", "rural", "désertique"] }
+      - { id: q9, q: ge-habiter.q9, options: ["des immeubles", "des cabanes", "des phares"] }
+      - { id: q10, q: ge-habiter.q10, options: ["des visiteurs", "des fleuves", "des volcans"] }
+  - id: ge-consommer
+    conceptId: ge.consommer
+    hints: 2
+    items:
+      - { id: q1, q: ge-consommer.q1, options: ["l'énergie éolienne", "l'énergie solaire", "l'énergie nucléaire"] }
+      - { id: q2, q: ge-consommer.q2, options: ["l'énergie solaire", "l'énergie éolienne", "l'énergie hydraulique"] }
+      - { id: q3, q: ge-consommer.q3, options: ["dans les centrales nucléaires", "dans les parcs d'attractions", "dans les supermarchés"] }
+      - { id: q4, q: ge-consommer.q4, options: ["l'énergie hydraulique", "l'énergie solaire", "l'énergie éolienne"] }
+      - { id: q5, q: ge-consommer.q5, options: ["des rivières et des nappes d'eau", "des nuages en bouteille", "des magasins"] }
+      - { id: q6, q: ge-consommer.q6, options: ["les agriculteurs", "les pompiers", "les maçons"] }
+      - { id: q7, q: ge-consommer.q7, options: ["fermer le robinet pendant qu'on se brosse les dents", "laisser couler l'eau", "prendre des bains très longs"] }
+      - { id: q8, q: ge-consommer.q8, options: ["acheter des produits", "produire du blé", "traiter l'eau"] }
+      - { id: q9, q: ge-consommer.q9, options: ["éteindre la lumière en sortant", "laisser la télé allumée", "ouvrir le frigo longtemps"] }
+      - { id: q10, q: ge-consommer.q10, options: ["fabriqué près de chez soi", "fabriqué très loin", "fabriqué sur la Lune"] }
+  - id: ge-deplacer
+    conceptId: ge.deplacer
+    hints: 2
+    items:
+      - { id: q1, q: ge-deplacer.q1, options: ["le train", "la voiture", "l'avion"] }
+      - { id: q2, q: ge-deplacer.q2, options: ["l'avion", "le vélo", "la voiture"] }
+      - { id: q3, q: ge-deplacer.q3, options: ["train à grande vitesse", "train à grande ville", "transport grand voyageur"] }
+      - { id: q4, q: ge-deplacer.q4, options: ["le vélo", "l'avion", "le camion"] }
+      - { id: q5, q: ge-deplacer.q5, options: ["avions", "bateaux", "tramways"] }
+      - { id: q6, q: ge-deplacer.q6, options: ["bateaux", "trains", "avions"] }
+      - { id: q7, q: ge-deplacer.q7, options: ["en commun", "privés", "de marchandises seulement"] }
+      - { id: q8, q: ge-deplacer.q8, options: ["circulation", "météo", "santé"] }
+      - { id: q9, q: ge-deplacer.q9, options: ["moins de voitures sur la route", "plus de pollution", "plus de bruit"] }
+      - { id: q10, q: ge-deplacer.q10, options: ["aller vite sur de longues distances", "aller à pied", "aller en bateau"] }
+  - id: ge-internet
+    conceptId: ge.internet
+    hints: 2
+    items:
+      - { id: q1, q: ge-internet.q1, options: ["un réseau qui relie des ordinateurs", "un journal papier", "une chaîne de télé"] }
+      - { id: q2, q: ge-internet.q2, options: ["des câbles sous la mer", "des routes de montagne", "des rails"] }
+      - { id: q3, q: ge-internet.q3, options: ["un message électronique", "une lettre en papier", "un colis"] }
+      - { id: q4, q: ge-internet.q4, options: ["protéger son compte", "déverrouiller le frigo", "lire plus vite"] }
+      - { id: q5, q: ge-internet.q5, options: ["en parler à un adulte", "lui donner ton adresse", "lui envoyer des photos"] }
+      - { id: q6, q: ge-internet.q6, options: ["non, il faut vérifier", "oui, tout est vrai", "oui, si c'est une vidéo"] }
+      - { id: q7, q: ge-internet.q7, options: ["un ordinateur", "un livre", "une règle"] }
+      - { id: q8, q: ge-internet.q8, options: ["inégalité d'accès", "fête", "tradition"] }
+      - { id: q9, q: ge-internet.q9, options: ["navigateur", "thermomètre", "ciseau"] }
+      - { id: q10, q: ge-internet.q10, options: ["la visioconférence", "la boussole", "la radio de 1900"] }
+  - id: ge-mieux-habiter
+    conceptId: ge.mieux-habiter
+    hints: 2
+    items:
+      - { id: q1, q: ge-mieux-habiter.q1, options: ["le conteneur à verre", "le bac à compost", "la poubelle de la cuisine"] }
+      - { id: q2, q: ge-mieux-habiter.q2, options: ["du compost", "du plastique", "du métal"] }
+      - { id: q3, q: ge-mieux-habiter.q3, options: ["réutiliser la matière d'un déchet", "jeter dans la nature", "brûler sans filtre"] }
+      - { id: q4, q: ge-mieux-habiter.q4, options: ["pour rafraîchir et nettoyer l'air", "pour boucher les rues", "pour faire du bruit"] }
+      - { id: q5, q: ge-mieux-habiter.q5, options: ["qui respecte l'environnement", "sans habitants", "sous l'eau"] }
+      - { id: q6, q: ge-mieux-habiter.q6, options: ["une bouteille en plastique", "une pile", "un médicament"] }
+      - { id: q7, q: ge-mieux-habiter.q7, options: ["la rapporter dans un point de collecte", "la jeter dans la nature", "la mettre au compost"] }
+      - { id: q8, q: ge-mieux-habiter.q8, options: ["prendre le vélo", "prendre la voiture seul", "laisser tourner le moteur"] }
+      - { id: q9, q: ge-mieux-habiter.q9, options: ["de l'électricité", "du verre", "de l'eau"] }
+      - { id: q10, q: ge-mieux-habiter.q10, options: ["cultivé par les habitants d'un quartier", "réservé à une seule personne", "qui n'existe pas"] }
+  - id: ge-metropole
+    conceptId: ge.metropole
+    hints: 2
+    items:
+      - { id: q1, q: ge-metropole.q1, options: ["Paris", "Lyon", "Toulouse"] }
+      - { id: q2, q: ge-metropole.q2, options: ["une très grande ville qui attire beaucoup", "un petit village", "une île"] }
+      - { id: q3, q: ge-metropole.q3, options: ["Marseille", "Strasbourg", "Lille"] }
+      - { id: q4, q: ge-metropole.q4, options: ["des emplois et des services", "des champs de blé", "des glaciers"] }
+      - { id: q5, q: ge-metropole.q5, options: ["les embouteillages", "le manque de routes", "l'absence d'habitants"] }
+      - { id: q6, q: ge-metropole.q6, options: ["urbain en commun", "aérien", "maritime"] }
+      - { id: q7, q: ge-metropole.q7, options: ["autour d'une grande ville", "au sommet des montagnes", "sur les océans"] }
+      - { id: q8, q: ge-metropole.q8, options: ["Lyon", "Bordeaux", "Nantes"] }
+      - { id: q9, q: ge-metropole.q9, options: ["gouvernement", "marché", "carnaval"] }
+      - { id: q10, q: ge-metropole.q10, options: ["Londres", "Dublin", "Édimbourg"] }
+  - id: ge-littoraux
+    conceptId: ge.littoraux
+    hints: 2
+    items:
+      - { id: q1, q: ge-littoraux.q1, options: ["le bord de mer", "le sommet d'une montagne", "le centre d'une ville"] }
+      - { id: q2, q: ge-littoraux.q2, options: ["accueillir des bateaux", "atterrir des avions", "faire pousser du blé"] }
+      - { id: q3, q: ge-littoraux.q3, options: ["le tourisme", "les glaciers", "les mines de charbon"] }
+      - { id: q4, q: ge-littoraux.q4, options: ["de montée et descente de la mer", "des nuages", "des vents du désert"] }
+      - { id: q5, q: ge-littoraux.q5, options: ["elle protège de la mer", "elle fait de l'ombre", "elle produit des fraises"] }
+      - { id: q6, q: ge-littoraux.q6, options: ["pêcheur", "berger de montagne", "skieur"] }
+      - { id: q7, q: ge-littoraux.q7, options: ["littoral", "désert de glace", "forêt dense"] }
+      - { id: q8, q: ge-littoraux.q8, options: ["la montée du niveau de la mer", "le manque de vagues", "le gel de la mer tropicale"] }
+      - { id: q9, q: ge-littoraux.q9, options: ["guider les bateaux", "produire de l'eau", "protéger du soleil"] }
+      - { id: q10, q: ge-littoraux.q10, options: ["vacanciers", "skieurs", "alpinistes"] }
+  - id: ge-monde
+    conceptId: ge.monde
+    hints: 2
+    items:
+      - { id: q1, q: ge-monde.q1, options: ["l'Asie", "l'Europe", "l'Océanie"] }
+      - { id: q2, q: ge-monde.q2, options: ["un désert", "un littoral", "un delta fertile"] }
+      - { id: q3, q: ge-monde.q3, options: ["dans des villes", "dans des déserts", "sur les glaciers"] }
+      - { id: q4, q: ge-monde.q4, options: ["il y fait très froid", "il y fait trop chaud", "il n'y a pas de ciel"] }
+      - { id: q5, q: ge-monde.q5, options: ["de l'eau et des terres fertiles", "du sable chaud seulement", "de la neige"] }
+      - { id: q6, q: ge-monde.q6, options: ["l'Asie", "l'Afrique", "l'Europe"] }
+      - { id: q7, q: ge-monde.q7, options: ["l'Atlantique", "le Pacifique", "l'Indien"] }
+      - { id: q8, q: ge-monde.q8, options: ["le nombre d'habitants par km²", "la hauteur des montagnes", "la longueur des fleuves"] }
+      - { id: q9, q: ge-monde.q9, options: ["une ville de plus de dix millions d'habitants", "un village isolé", "un port de pêche"] }
+      - { id: q10, q: ge-monde.q10, options: ["un désert", "le centre de Paris", "une capitale"] }

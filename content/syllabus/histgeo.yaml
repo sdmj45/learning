@@ -1,14 +1,25 @@
-# Histoire cycle 3 : thèmes lus dans le programme. Géographie : non lue, pas encore listée.
+# Histoire et géographie, cycle 3 : titres des thèmes (histoire : texte du programme ; géographie : synthèse nomadeducation, à recouper).
 subject: histgeo
 sources:
   c3: https://www.herodote.net/Textes/programmes-histoire-cycle3.pdf
+  g3: https://www.nomadeducation.fr/revisions/concours-professeur-des-ecoles-crpe-lb296074/themes-de-geographie-cy5ff710
 items:
-  - { id: cm1.h1, grade: CM1, domain: histoire, ref: c3, label: "Et avant la France ?" }
-  - { id: cm1.h2, grade: CM1, domain: histoire, ref: c3, label: "Le temps des rois" }
-  - { id: cm1.h3, grade: CM1, domain: histoire, ref: c3, label: "Le temps de la Révolution et de l'Empire" }
-  - { id: cm2.h1, grade: CM2, domain: histoire, ref: c3, label: "Le temps de la République" }
-  - { id: cm2.h2, grade: CM2, domain: histoire, ref: c3, label: "L'âge industriel en France" }
-  - { id: cm2.h3, grade: CM2, domain: histoire, ref: c3, label: "La France, des guerres mondiales à l'Union européenne" }
+  - { id: cm1.h1, grade: CM1, domain: histoire, ref: c3, label: "Et avant la France ?", concept: hi.gaulois }
+  - { id: cm1.h2, grade: CM1, domain: histoire, ref: c3, label: "Le temps des rois", concept: hi.rois }
+  - { id: cm1.h3, grade: CM1, domain: histoire, ref: c3, label: "Le temps de la Révolution et de l'Empire", concept: hi.revolution }
+  - { id: cm2.h1, grade: CM2, domain: histoire, ref: c3, label: "Le temps de la République", concept: hi.republique }
+  - { id: cm2.h2, grade: CM2, domain: histoire, ref: c3, label: "L'âge industriel en France", concept: hi.industriel }
+  - { id: cm2.h3, grade: CM2, domain: histoire, ref: c3, label: "La France, des guerres mondiales à l'Union européenne", concept: hi.guerres }
   - { id: 6e.h1, grade: 6e, domain: histoire, ref: c3, label: "La longue histoire de l'humanité et des migrations", concept: hi.prehistoire }
-  - { id: 6e.h2, grade: 6e, domain: histoire, ref: c3, label: "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique" }
-  - { id: 6e.h3, grade: 6e, domain: histoire, ref: c3, label: "L'empire romain dans le monde antique", concept: hi.antiquite }
+  - { id: 6e.h2, grade: 6e, domain: histoire, ref: c3, label: "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique", concept: hi.mediterranee }
+  - { id: 6e.h3, grade: 6e, domain: histoire, ref: c3, label: "L'empire romain dans le monde antique", concept: hi.rome }
+  - { id: cm1.g1, grade: CM1, domain: geographie, ref: g3, unverified: true, label: "Découvrir le(s) lieu(x) où j'habite", concept: ge.france }
+  - { id: cm1.g2, grade: CM1, domain: geographie, ref: g3, unverified: true, label: "Se loger, travailler, se cultiver, avoir des loisirs en France", concept: ge.habiter }
+  - { id: cm1.g3, grade: CM1, domain: geographie, ref: g3, unverified: true, label: "Consommer en France", concept: ge.consommer }
+  - { id: cm2.g1, grade: CM2, domain: geographie, ref: g3, unverified: true, label: "Se déplacer", concept: ge.deplacer }
+  - { id: cm2.g2, grade: CM2, domain: geographie, ref: g3, unverified: true, label: "Communiquer d'un bout à l'autre du monde grâce à l'Internet", concept: ge.internet }
+  - { id: cm2.g3, grade: CM2, domain: geographie, ref: g3, unverified: true, label: "Mieux habiter", concept: ge.mieux-habiter }
+  - { id: 6e.g1, grade: 6e, domain: geographie, ref: g3, unverified: true, label: "Habiter une métropole", concept: ge.metropole }
+  - { id: 6e.g2, grade: 6e, domain: geographie, ref: g3, unverified: true, label: "Habiter un espace de faible densité" }
+  - { id: 6e.g3, grade: 6e, domain: geographie, ref: g3, unverified: true, label: "Habiter les littoraux", concept: ge.littoraux }
+  - { id: 6e.g4, grade: 6e, domain: geographie, ref: g3, unverified: true, label: "Le monde habité", concept: ge.monde }

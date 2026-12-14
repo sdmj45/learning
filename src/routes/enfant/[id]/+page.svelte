@@ -104,7 +104,7 @@
     <div class="grid bounce">
       {#each subjects.filter((s) => isOn(child?.subjects, s)) as s (s)}
         <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
-          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖' }[s]}</span>
+          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' }[s]}</span>
           <h2>{tr(`subject.${s}`)}</h2>
         </a>
       {/each}

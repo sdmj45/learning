@@ -5,6 +5,7 @@ import frenchYaml from '../../../content/syllabus/francais.yaml';
 import mondeYaml from '../../../content/syllabus/monde.yaml';
 import sciencesYaml from '../../../content/syllabus/sciences.yaml';
 import histgeoYaml from '../../../content/syllabus/histgeo.yaml';
+import emcYaml from '../../../content/syllabus/emc.yaml';
 import lvYaml from '../../../content/syllabus/lv.yaml';
 import { GRADES } from '../../engine/curriculum';
 import type { CycleSubjects, SyllabusPack } from '../../engine/syllabus';
@@ -36,4 +37,4 @@ const packSchema = z.strictObject({
 });
 
 export const cycleSubjects: CycleSubjects[] = cyclesSchema.parse(subjectsYaml).cycles;
-export const syllabus: SyllabusPack[] = [mathYaml, frenchYaml, mondeYaml, sciencesYaml, histgeoYaml, lvYaml].map((y) => packSchema.parse(y));
+export const syllabus: SyllabusPack[] = [mathYaml, frenchYaml, mondeYaml, sciencesYaml, histgeoYaml, lvYaml, emcYaml].map((y) => packSchema.parse(y));

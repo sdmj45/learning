@@ -20,6 +20,15 @@ concepts:
   - { id: en.days, topicId: en-cm, kind: skill, grade: CM1 }
   - { id: en.opposites, topicId: en-cm, kind: skill, grade: CM1 }
   - { id: en.verbs, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.greetings, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.school, topicId: en-eveil, kind: skill, grade: CE1 }
+  - { id: en.food, topicId: en-eveil, kind: skill, grade: CE1 }
+  - { id: en.house, topicId: en-cm, kind: skill, grade: CE2 }
+  - { id: en.months, topicId: en-cm, kind: skill, grade: CE2 }
+  - { id: en.have-got, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.can, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.questions, topicId: en-cm, kind: skill, grade: CM2 }
+  - { id: en.prepositions, topicId: en-cm, kind: skill, grade: CM2 }
 edges:
   - { from: en.words, to: en.sentences, type: prerequisite }
   - { from: en.be, to: en.sentences, type: prerequisite }
