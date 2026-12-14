@@ -6,7 +6,8 @@ import { build, files, version } from '$service-worker';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `learnnest-${version}`;
-const ASSETS = ['/', ...build, ...files];
+// Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
+const ASSETS = ['/', ...build, ...files.filter((f) => !f.endsWith('.apk'))];
 
 sw.addEventListener('install', (event) => {
   // Pas de skipWaiting : une page ouverte garde sa version jusqu'à la fermeture de l'application,
@@ -30,6 +31,8 @@ sw.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || url.origin !== sw.location.origin) return;
   // Les routes de Cloudflare (connexion Access) doivent toujours atteindre le réseau.
   if (url.pathname.startsWith('/cdn-cgi/')) return;
+  // Sans cela, le téléchargement recevrait la page de l'application.
+  if (url.pathname.endsWith('.apk')) return;
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       // Toute navigation est servie par la coquille de l'application.

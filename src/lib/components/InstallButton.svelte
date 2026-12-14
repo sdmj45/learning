@@ -15,7 +15,12 @@
 {#if install.installed || old === undefined}
   <!-- rien à proposer -->
 {:else if old}
-  <p class="notice">{t('install.old')}</p>
+  <a class="button primary" href="/download/piou-piou.apk" download>📲 {t('install.apk')}</a>
+  <ol class="notice">
+    <li>{t('install.apk.step1')}</li>
+    <li>{t('install.apk.step2')}</li>
+    <li>{t('install.apk.step3')}</li>
+  </ol>
 {:else}
   <button class="primary" onclick={() => (install.available ? installApp() : (help = !help))}>📲 {t('install.button')}</button>
   {#if help}<p class="notice" role="status">{t('install.help')}</p>{/if}
