@@ -50,6 +50,14 @@ export function exerciseKey(exercise: ExerciseInstance): string {
   return `${templateId}:${templates[templateId]?.key?.(params) ?? JSON.stringify(params)}`;
 }
 
+/** Variables de la solution rédigée : paramètres, valeurs intermédiaires et réponse (`ans`). */
+export function solutionVars(exercise: ExerciseInstance): Record<string, string | number> {
+  const t = templates[exercise.templateId];
+  const s = t.solve(exercise.params);
+  const ans = 'choice' in s ? s.choice : `${s.value} ${s.unit ?? ''}`.trim();
+  return { ...exercise.params, ...t.work?.(exercise.params), ans };
+}
+
 export type Verdict = { correct: true; errorType: null } | { correct: false; errorType: ErrorType };
 
 /** Accepte « 12 », « 12,5 » ou « 12.5 » ; toute autre saisie vaut NaN. */

@@ -21,7 +21,7 @@
   import { freshest } from '../../../../engine/variety';
   import { t } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
-  import { exerciseKey, generate, parseNumber, validate, view } from '../../../../modules';
+  import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
   const activity = activities.find((a) => a.id === page.params.activity);
   const childId = page.params.id!;
@@ -349,6 +349,14 @@
         <strong>🐤 {tr('help.title', { pet })}</strong>
         {#each { length: hints } as _, i (i)}<p class="slide"><b>{tr('help.step', { n: i + 1 })}</b> · {hintText(i + 1)}</p>{/each}
       </div>
+    {/if}
+    <!-- Solution rédigée pour les élèves lecteurs : après la réussite, ou quand tous les indices sont utilisés. -->
+    {#if !young && config?.steps && (feedback === 'correct' || hints >= config.hints)}
+      {@const vars = solutionVars(exercise!)}
+      <details class="notice" style="margin-top:1rem">
+        <summary><strong>📖 {tr('solution.title')}</strong></summary>
+        {#each { length: config.steps } as _, i (i)}<p><b>{tr('solution.step', { n: i + 1 })}</b> · {tr(`solution.${exercise!.templateId}.${i + 1}`, vars)}</p>{/each}
+      </details>
     {/if}
     <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 

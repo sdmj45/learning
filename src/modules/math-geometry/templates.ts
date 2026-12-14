@@ -35,6 +35,8 @@ export interface Template {
   interaction?: 'tap' | 'drag';
   /** Cible sur laquelle on glisse la réponse (interaction « drag »). */
   target?(p: Params): Choice;
+  /** Valeurs intermédiaires de la solution rédigée (clés `solution.<id>.<n>`). */
+  work?(p: Params): Params;
   /** Ce qui fait qu'un enfant perçoit deux exercices comme « le même ». */
   key?(p: Params): string;
 }
@@ -91,6 +93,7 @@ export const templates: Record<string, Template> = {
   'add-pictures': addition(true),
   'add-numbers': addition(false),
   'grid-perimeter': {
+    work: (p) => ({ sum: n(p.w) + n(p.h) }),
     units: LENGTH,
     sample: rectParams,
     solve: (p) => ({ value: 2 * (n(p.w) + n(p.h)), unit: 'cm' }),
@@ -98,6 +101,7 @@ export const templates: Record<string, Template> = {
     figure: (p) => ({ kind: 'grid', w: n(p.w), h: n(p.h), cutW: 0, cutH: 0 })
   },
   'polygon-perimeter': {
+    work: (p) => ({ sum: n(p.a) + n(p.b) }),
     units: LENGTH,
     sample: (r, min, max) => {
       const a = r.int(min + 1, max);
@@ -115,6 +119,7 @@ export const templates: Record<string, Template> = {
     figure: (p) => ({ kind: 'triangle', a: n(p.a), b: n(p.b), c: n(p.c) })
   },
   'rect-perimeter': {
+    work: (p) => ({ sum: n(p.w) + n(p.h) }),
     units: LENGTH,
     sample: (r, min, max) => ({ ...rectParams(r, min, max), u: r.pick(['cm', 'm']) }),
     solve: (p) => ({ value: 2 * (n(p.w) + n(p.h)), unit: p.u as Unit }),
@@ -136,6 +141,7 @@ export const templates: Record<string, Template> = {
     figure: (p) => rectFigure(n(p.w), n(p.h), String(p.u))
   },
   'reverse-perimeter': {
+    work: (p) => ({ half: n(p.p) / 2 }),
     units: LENGTH,
     sample: (r, min, max) => {
       const w = r.int(min, max);
@@ -166,6 +172,7 @@ export const templates: Record<string, Template> = {
     figure: (p) => ({ kind: 'rect', w: 6, h: 4, labelW: '?', labelH: `${p.w} cm` })
   },
   'composite-area': {
+    work: (p) => ({ big: n(p.w) * n(p.h), cut: n(p.cutW) * n(p.cutH) }),
     units: LENGTH,
     sample: (r, min, max) => {
       const w = r.int(min, max);
@@ -189,6 +196,7 @@ export const templates: Record<string, Template> = {
     })
   },
   'compare-area': {
+    work: (p) => ({ areaA: n(p.a) * (n(p.s) - n(p.a)), areaB: n(p.b) * (n(p.s) - n(p.b)), wa: n(p.s) - n(p.a), wb: n(p.s) - n(p.b) }),
     sample: (r, min, max) => {
       // Même demi-périmètre, formes différentes, donc aires différentes.
       const s = r.int(2 * min + 3, min + max + 2);

@@ -2,7 +2,7 @@
 export interface Pack {
   concepts: string[];
   edges: { from: string; to: string; type: string }[];
-  templates: { id: string; conceptId: string; hints: number; items?: { id: string; q?: string; options: string[] }[] }[];
+  templates: { id: string; conceptId: string; hints: number; steps?: number; items?: { id: string; q?: string; options: string[] }[] }[];
   objectives: { id: string; conceptId: string }[];
   activities: { id: string; objectiveId: string; templates: string[] }[];
 }
@@ -51,6 +51,7 @@ export function checkPack(pack: Pack, strings: Record<string, string>, implement
     const itemIds = t.items?.map((i) => i.id) ?? [];
     if (new Set(itemIds).size !== itemIds.length) problems.push(`question en double : ${t.id}`);
     for (let i = 1; i <= t.hints; i++) need(`hint.${t.id}.${i}`);
+    for (let i = 1; i <= (t.steps ?? 0); i++) need(`solution.${t.id}.${i}`);
     if (t.id !== 'shape-name' && !t.items?.every((i) => i.q)) need(`q.${t.id}`);
   }
   for (const [what, ids] of [

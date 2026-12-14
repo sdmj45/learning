@@ -1,3 +1,4 @@
+import { ageMode } from '../engine/ageMode';
 import { journey } from '../engine/journey';
 import type { Attempt } from '../engine/types';
 import { activities } from './content';
@@ -6,7 +7,11 @@ import { activities } from './content';
 export function forAge(birthYear: number) {
   const age = new Date().getFullYear() - birthYear;
   const suited = activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]);
-  return suited.length ? suited : activities;
+  const list = suited.length ? suited : activities;
+  // Tout-petits : leurs niveaux (modèles « toddler-… ») passent en tête, sans devoir finir l'ancien parcours.
+  return ageMode(birthYear) === 'toddler' ? list.map((a) => (a.templates.some(isToddler) ? { ...a, wave: 0 } : a)) : list;
 }
+
+const isToddler = (id: string) => id.startsWith('toddler-');
 
 export const childJourney = (birthYear: number, attempts: Attempt[]) => journey(forAge(birthYear), attempts);
