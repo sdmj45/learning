@@ -7,8 +7,9 @@ import { isWrongAsset } from './lib/assets';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `learnnest-${version}`;
+// Le .wasm d'ONNX est retiré du build (trop gros pour Pages) et chargé depuis un CDN.
 // Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
-const ASSETS = ['/', ...build, ...files.filter((f) => !f.endsWith('.apk'))];
+const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm')), ...files.filter((f) => !f.endsWith('.apk'))];
 
 const wrong = (path: string, res: Response) => isWrongAsset(path, res.headers.get('content-type'));
 

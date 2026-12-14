@@ -57,3 +57,8 @@
 ## 九、学习世界地图
 - 已做：浮空岛首页、锁/星数/完成状态、云/太阳动画、减少动画开关、图片插槽（见 docs/world-map.md）。
 - 未做：宝箱开启动画、岛间小人沿路移动动画、真机平板性能实测；岛位置固定为 7 科，新增科目需在 WorldMap.svelte 的 SPOTS 增加位置。
+
+## 十、英语跟读：本机识别回退
+- Web Speech 报 network/service-not-allowed 或连续两次静默 → 自动切到本机 Whisper tiny.en（transformers.js，模型首次从 HuggingFace 下载约 40 MB 并缓存）；家长页「Reconnaissance vocale」可强制本机模式、测试麦克风。仅英语；法语语音答题在本机模式下不可用。
+- ONNX 的 .wasm（27 MB）超过 Pages 单文件 25 MB 限制：`postbuild` 从 build 中删除，运行时从 jsdelivr 加载，SW 预缓存已排除；离线时 wasm 靠浏览器 HTTP 缓存（不保证）。
+- 未验证：真机（华为平板）识别效果与速度、jsdelivr 上该 dev 版本路径、HuggingFace 下载。验证：平板上家长页点「Tester le micro」，再进跟读按住说一句，首次会提示加载（需联网约 1 分钟）。
