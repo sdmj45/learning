@@ -67,7 +67,7 @@
   {#if subject && child}
     <p><a href="/enfant/{child.id}">← {tr('back')}</a></p>
   {:else}
-    <button class="small-button" onclick={() => (logout(), goto('/'))}>🚪 {tr('login.switch')}</button>
+    <button class="switch" onclick={() => (logout(), goto('/'))}>🚪 {tr('login.switch')}</button>
   {/if}
   {#if child}
     <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.1} /></a></h1>
@@ -170,3 +170,8 @@
     <a class="button" href="/fiche">{tr('missions.button')}</a>
   </p>
 {/if}
+
+<style>
+  /* Changer de joueur : couleur vive, pour que l'enfant le trouve tout de suite. */
+  .switch { font-size: 1.3rem; min-height: 3.4rem; color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / 0.25); background: linear-gradient(180deg, #ff9f43, #ff4f7b); border: 4px solid #fff; box-shadow: 0 6px 0 #c92a5b, 0 9px 14px rgb(43 42 76 / 0.25); }
+</style>
