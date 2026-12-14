@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { ageMode } from '../src/engine/ageMode';
+import { activities, templates } from '../src/lib/content';
+import { forAge } from '../src/lib/levels';
+import { generate, validate, view } from '../src/modules';
+
+const config = (id: string) => templates.find((t) => t.id === id)!;
+const make = (id: string, seed: number) => generate(config(id), 1, seed, 'test');
+
+describe('mode selon l’âge', () => {
+  it('bascule en mode tout-petits jusqu’à 6 ans', () => {
+    expect([ageMode(2021, 2026), ageMode(2020, 2026), ageMode(2019, 2026), ageMode(2016, 2026)]).toEqual(['toddler', 'toddler', 'school', 'school']);
+  });
+  it('un enfant de 5 ans a les niveaux tout-petits dans son parcours, pas celui de 11 ans', () => {
+    const ids = (year: number) => forAge(year).map((a) => a.id);
+    expect(ids(new Date().getFullYear() - 5)).toContain('e12-toddler-associer');
+    expect(ids(new Date().getFullYear() - 11)).not.toContain('e12-toddler-associer');
+  });
+});
+
+describe('modèles tout-petits', () => {
+  it('compter : la bonne réponse est le nombre d’images, une seule bonne réponse', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const ex = make('toddler-count', seed);
+      const v = view(ex);
+      expect([...v.pic!]).toHaveLength(Number(ex.params.count));
+      const good = v.choices!.filter((c) => validate(ex, c.id).correct);
+      expect(good.map((c) => c.id)).toEqual([String(ex.params.count)]);
+      expect(v.choices!.every((c) => Number(c.id) >= 1)).toBe(true);
+    }
+  });
+  it('comparer : plus / moins, jamais d’égalité, correction cohérente', () => {
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 300; seed++) {
+      const ex = make('toddler-compare', seed);
+      const { a, b, mode } = ex.params as { a: number; b: number; mode: string };
+      expect(a).not.toBe(b);
+      seen.add(`${mode}`);
+      const expected = (a > b) === (mode === 'more') ? 'a' : 'b';
+      expect(validate(ex, expected).correct).toBe(true);
+      expect(validate(ex, expected === 'a' ? 'b' : 'a').correct).toBe(false);
+      expect(view(ex).promptKey).toBe(`q.toddler-compare.${mode}`);
+    }
+    expect([...seen].sort()).toEqual(['less', 'more']);
+  });
+  it('associer : glisser ; la cible a la même forme que la bonne réponse, formes toutes différentes', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const ex = make('toddler-match', seed);
+      const v = view(ex);
+      expect(v.interaction).toBe('drag');
+      const ids = v.choices!.map((c) => c.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(ids).toContain(v.target!.shape);
+      expect(validate(ex, v.target!.shape!).correct).toBe(true);
+      expect(ids.filter((i) => validate(ex, i).correct)).toHaveLength(1);
+    }
+  });
+  it('les modèles classiques restent en mode toucher', () => {
+    expect(view(generate(config('count'), 1, 1, 't')).interaction).toBe('tap');
+  });
+  it('les niveaux tout-petits existent dans le contenu', () => {
+    expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-compare', 'toddler-count', 'toddler-match']);
+  });
+});

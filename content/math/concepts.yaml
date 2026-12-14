@@ -26,6 +26,7 @@ concepts:
   - { id: eveil.comparer, topicId: formes-nombres, kind: comprehension, grade: GS }
   - { id: eveil.trier-formes, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.associer, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.suites, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.addition, topicId: formes-nombres, kind: skill, grade: CP }
   - { id: eveil.addition-10, topicId: formes-nombres, kind: skill, grade: CP }
@@ -49,6 +50,7 @@ edges:
   - { from: eveil.compter-5, to: eveil.compter-10, type: prerequisite }
   - { from: eveil.compter-5, to: eveil.comparer, type: related }
   - { from: eveil.formes, to: eveil.trier-formes, type: prerequisite }
+  - { from: eveil.formes, to: eveil.associer, type: prerequisite }
 # verified: false = référence à contrôler dans le programme officiel avant de s'y fier.
 curriculumRefs:
   - { conceptId: geo.perimetre-rectangle, system: fr-eduscol, level: CM2, refText: "Grandeurs et mesures : périmètre du carré et du rectangle", verified: false }

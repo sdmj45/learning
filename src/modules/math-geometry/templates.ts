@@ -31,6 +31,10 @@ export interface Template {
   choices?(p: Params): Choice[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
+  /** Façon de répondre : toucher (défaut) ou glisser le bon choix sur la cible. */
+  interaction?: 'tap' | 'drag';
+  /** Cible sur laquelle on glisse la réponse (interaction « drag »). */
+  target?(p: Params): Choice;
   /** Ce qui fait qu'un enfant perçoit deux exercices comme « le même ». */
   key?(p: Params): string;
 }

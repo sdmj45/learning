@@ -107,6 +107,21 @@ strings:
   q.shape-name.rectangle: Touche le rectangle.
   q.count: Combien y a-t-il de pommes ?
   q.count-10: Combien y a-t-il de pommes ?
+  q.toddler-count: Combien y en a-t-il ?
+  q.toddler-compare: Touche le bon groupe.
+  q.toddler-compare.more: Touche le groupe qui en a le plus.
+  q.toddler-compare.less: Touche le groupe qui en a le moins.
+  q.toddler-match: Glisse la même forme dans la case.
+  hint.toddler-count.1: Touche chaque image en comptant doucement.
+  hint.toddler-count.2: Le dernier nombre que tu dis, c'est la réponse.
+  hint.toddler-compare.1: Compte chaque groupe.
+  hint.toddler-compare.2: Associe les images deux par deux. Quel groupe en a encore ?
+  hint.toddler-match.1: Regarde bien la forme dans la case.
+  hint.toddler-match.2: Cherche celle qui a les mêmes coins.
+  act.e10-toddler-compter: Je compte
+  act.e11-toddler-plus: Plus ou moins ?
+  act.e12-toddler-associer: Je range les formes
+  concept.eveil.associer: Associer les formes
   q.more: Touche le groupe où il y a le plus de pommes.
   q.odd-shape: Touche la forme qui n'est pas comme les autres.
   q.odd-color: Touche la couleur qui n'est pas comme les autres.
