@@ -23,6 +23,11 @@ strings:
   syllabus.title: "Programme officiel — {grade}"
   syllabus.hint: "Matières obligatoires du cycle {cycle} (Éducation nationale)."
   syllabus.source: Source
+  world.title: "Mon monde d'apprentissage"
+  world.play: "Jouer"
+  world.stars: "{n} étoiles sur 3"
+  world.levels: "Tous les niveaux"
+  p.motion: "Animations réduites sur la carte du monde"
   subjects.title: "Matières"
   subjects.hint: "Coche les matières à proposer. Le parcours « Jouer » mélange les matières cochées, plus souvent celles de priorité haute. Chaque matière garde ses propres niveaux."
   subjects.priority: "Priorité"

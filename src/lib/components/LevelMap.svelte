@@ -1,6 +1,6 @@
 <script lang="ts">
   import { subjectJourney } from '../../engine/journey';
-  import { pickMixed, type SubjectPrefs } from '../../engine/subjectPlan';
+  import { nextMixedIndex, type SubjectPrefs } from '../../engine/subjectPlan';
   import type { Attempt } from '../../engine/types';
   import type { Activity } from '$lib/content';
   import { t } from '$lib/i18n';
@@ -22,12 +22,7 @@
     Array.from({ length: Math.ceil(map.levels.length / PER_WORLD) }, (_, w) => map.levels.slice(w * PER_WORLD, (w + 1) * PER_WORLD))
   );
   /** Prochain niveau : le mélange du jour entre les matières activées, selon les priorités des parents. */
-  const nextIndex = $derived.by(() => {
-    const subjectOf = new Map(map.levels.map((l) => [l.activity.id, l.activity.subject]));
-    const recent = [...attempts].sort((a, b) => a.at - b.at).slice(-30).flatMap((a) => subjectOf.get(a.activityId) ?? []);
-    const open = new Map([...map.firstUndone].map(([subject, index]) => [subject, { activity: map.levels[index].activity, index }]));
-    return pickMixed(open, recent, prefs, [...open.keys()])?.index ?? -1;
-  });
+  const nextIndex = $derived(nextMixedIndex(map.levels, map.firstUndone, attempts, prefs));
   const next = $derived(map.levels[nextIndex]);
   // La carte joue l'air du niveau à atteindre.
   $effect(() => setTrack(map.current));

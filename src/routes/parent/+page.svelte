@@ -380,6 +380,7 @@
       </label>
       <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
       <label>{t('p.voice', { n: voiceShare(current) })} <input type="range" min="0" max="60" step="5" value={voiceShare(current)} onchange={(e) => change({ voiceShare: e.currentTarget.valueAsNumber })} /></label>
+      <label><input type="checkbox" checked={!!current.reduceMotion} onchange={(e) => change({ reduceMotion: e.currentTarget.checked })} /> {t('p.motion')}</label>
       <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
     </p>
