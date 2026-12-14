@@ -19,7 +19,7 @@
   import { BODY_PARTS } from '$lib/bodyParts';
   import { needed } from '../../../../engine/journey';
   import { freshest } from '../../../../engine/variety';
-  import { t } from '$lib/i18n';
+  import { t, themedKey } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
@@ -27,6 +27,8 @@
   const childId = page.params.id!;
   /** Choix des parents pour le cours d'anglais : tout en anglais, ou consignes en français. */
   let immersion = $state(true);
+  /** Thème des énoncés choisi par un parent. */
+  let interest = $state<string>();
   const english = activities.find((a) => a.id === page.params.activity)?.subject === 'english';
   const lang = $derived<'en' | 'fr'>(english && immersion ? 'en' : 'fr');
   const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, lang);
@@ -59,7 +61,7 @@
 
   const config = $derived(templates.find((c) => c.id === exercise?.templateId));
   const v = $derived(exercise && view(exercise));
-  const prompt = $derived(v ? tr(v.promptKey, v.params) : '');
+  const prompt = $derived(v ? tr(themedKey(v.promptKey, interest, lang), v.params) : '');
   const done = $derived(!!activity && index >= activity.count);
   // Niveau réussi : après la fête, « Suivant » s'actionne tout seul.
   $effect(() => {
@@ -80,7 +82,7 @@
 
   function read() {
     const current = view(exercise!);
-    speak(tr(current.promptKey, current.params), current.foreign, young, lang);
+    speak(tr(themedKey(current.promptKey, interest, lang), current.params), current.foreign, young, lang);
   }
 
   function load() {
@@ -118,6 +120,7 @@
       if (gone) return;
       if (!activity || !child || !family) return goto('/');
       immersion = child.englishImmersion !== false;
+      interest = child.interest;
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.

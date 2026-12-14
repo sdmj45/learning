@@ -14,6 +14,8 @@ export interface Family {
   dailyLimitMin: number;
   lastBackupAt: number | null;
 }
+export type Interest = 'football' | 'animals' | 'space';
+export const INTERESTS: Interest[] = ['football', 'animals', 'space'];
 export interface Child {
   id: string;
   displayName: string;
@@ -25,6 +27,8 @@ export interface Child {
   gender?: 'boy' | 'girl';
   /** Nom donné à la mascotte ; sinon Pip ou Pia. */
   petName?: string;
+  /** Thème des énoncés (football, animaux, espace) ; choisi par un parent, absent = énoncés neutres. */
+  interest?: Interest;
   /** Image choisie pour entrer dans son profil (voir avatar.ts). */
   avatar?: string;
   /** Code à 4 chiffres facultatif, posé par un parent : sans code, toucher son image suffit. */
