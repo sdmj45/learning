@@ -1,0 +1,16 @@
+# EMC, cycles 2 et 3 (programme de 2015 : sensibilité, droit et règle, jugement, engagement).
+subject: emc
+sources:
+  c23: https://pedagogie.ac-orleans-tours.fr/fileadmin/user_upload/ia28/doc_peda/Culture_humaniste/EMC/Programme_EMC_C2_C3_C4_2015.pdf
+items:
+  - { id: c2.sensibilite, cycle: 2, domain: sensibilite, ref: c23, label: "Émotions et vocabulaire des sentiments, écoute, respect des différences", concept: emc.emotions }
+  - { id: c2.regles, cycle: 2, domain: droit, ref: c23, label: "Règles de la classe et de la cour, droits et devoirs de l'élève, sanctions éducatives", concept: emc.regles }
+  - { id: c2.symboles, cycle: 2, domain: droit, ref: c23, label: "Symboles de la République : drapeau, hymne, Marianne, 14 juillet, devise", concept: emc.symboles }
+  - { id: c2.droits-enfant, cycle: 2, domain: droit, ref: c23, label: "Droits de l'enfant (CIDE)", concept: emc.droits-enfant }
+  - { id: c2.egalite, cycle: 2, domain: jugement, ref: c23, label: "Égalité filles-garçons, préjugés et stéréotypes, laïcité", concept: emc.egalite }
+  - { id: c2.engagement, cycle: 2, domain: engagement, ref: c23, label: "Coopérer, élections de délégués, solidarité, premiers secours, environnement" }
+  - { id: c3.debat, cycle: 3, domain: jugement, ref: c23, label: "Débat argumenté, esprit critique, intérêt général", concept: emc.debat }
+  - { id: c3.harcelement, cycle: 3, domain: sensibilite, ref: c23, label: "Tolérance, moqueries, harcèlement, respect des corps", concept: emc.harcelement }
+  - { id: c3.republique, cycle: 3, domain: droit, ref: c23, label: "Institutions de la République, démocratie représentative, Déclaration de 1789", concept: emc.republique }
+  - { id: c3.securite, cycle: 3, domain: engagement, ref: c23, label: "Sécurité routière et premiers secours (APS)", concept: emc.securite }
+  - { id: c3.medias, cycle: 3, domain: jugement, ref: c23, label: "Éducation aux médias et à l'information", concept: emc.medias }

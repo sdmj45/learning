@@ -127,3 +127,129 @@ templates:
       - { id: n10, q: hi-contemporain.n10, options: ["La machine à vapeur", "Le micro-ordinateur", "Le drone"] }
       - { id: n11, q: hi-contemporain.n11, options: ["La tour Eiffel", "Notre-Dame", "L'Arc de Triomphe"] }
       - { id: n12, q: hi-contemporain.n12, options: ["L'Union européenne", "L'Empire romain", "Le royaume des Francs"] }
+  - id: hi-gaulois
+    conceptId: hi.gaulois
+    hints: 2
+    items:
+      - { id: q1, q: hi-gaulois.q1, options: ["Vercingétorix", "Clovis", "Charlemagne"] }
+      - { id: q2, q: hi-gaulois.q2, options: ["Alésia", "Paris", "Versailles"] }
+      - { id: q3, q: hi-gaulois.q3, options: ["les Romains", "les Vikings", "les Mongols"] }
+      - { id: q4, q: hi-gaulois.q4, options: ["le latin", "le grec seulement", "l'anglais"] }
+      - { id: q5, q: hi-gaulois.q5, options: ["Clovis", "Louis XIV", "Napoléon"] }
+      - { id: q6, q: hi-gaulois.q6, options: ["des aqueducs", "des pyramides", "des cathédrales"] }
+      - { id: q7, q: hi-gaulois.q7, options: ["Lutèce", "Rome", "Lyon"] }
+      - { id: q8, q: hi-gaulois.q8, options: ["Francs", "Gaulois", "Romains"] }
+      - { id: q9, q: hi-gaulois.q9, options: ["un prêtre gaulois", "un soldat romain", "un roi franc"] }
+      - { id: q10, q: hi-gaulois.q10, options: ["des voies romaines", "des autoroutes", "des canaux de Suez"] }
+  - id: hi-rois
+    conceptId: hi.rois
+    hints: 2
+    items:
+      - { id: q1, q: hi-rois.q1, options: ["Charlemagne", "Louis XIV", "Clovis"] }
+      - { id: q2, q: hi-rois.q2, options: ["Louis XIV", "Saint Louis", "Charles V"] }
+      - { id: q3, q: hi-rois.q3, options: ["Versailles", "Chambord", "le Louvre"] }
+      - { id: q4, q: hi-rois.q4, options: ["Saint Louis", "Louis XVI", "Napoléon"] }
+      - { id: q5, q: hi-rois.q5, options: ["François Ier", "Louis XIV", "Clovis"] }
+      - { id: q6, q: hi-rois.q6, options: ["la cour", "des députés élus", "des citoyens"] }
+      - { id: q7, q: hi-rois.q7, options: ["des juges du roi", "les élèves", "les maires de 2020"] }
+      - { id: q8, q: hi-rois.q8, options: ["château fort", "gratte-ciel", "avion"] }
+      - { id: q9, q: hi-rois.q9, options: ["le denier", "l'euro", "le dollar"] }
+      - { id: q10, q: hi-rois.q10, options: ["le XVIIe siècle", "le Ve siècle", "le XXe siècle"] }
+  - id: hi-revolution
+    conceptId: hi.revolution
+    hints: 2
+    items:
+      - { id: q1, q: hi-revolution.q1, options: ["1789", "1515", "1914"] }
+      - { id: q2, q: hi-revolution.q2, options: ["la prise de la Bastille", "le couronnement de Charlemagne", "la fin de la guerre"] }
+      - { id: q3, q: hi-revolution.q3, options: ["la Déclaration des droits de l'homme et du citoyen", "la Marseillaise", "le Code civil"] }
+      - { id: q4, q: hi-revolution.q4, options: ["Napoléon Bonaparte", "Louis XVI", "Louis XIV"] }
+      - { id: q5, q: hi-revolution.q5, options: ["des valeurs de la République", "un jeu d'enfants", "une devise royale"] }
+      - { id: q6, q: hi-revolution.q6, options: ["une prison de Paris", "un palais de roi", "une église"] }
+      - { id: q7, q: hi-revolution.q7, options: ["Louis XVI", "Louis XIV", "Clovis"] }
+      - { id: q8, q: hi-revolution.q8, options: ["trois ordres", "quatre saisons", "deux équipes"] }
+      - { id: q9, q: hi-revolution.q9, options: ["l'hymne national", "une lettre", "un traité"] }
+      - { id: q10, q: hi-revolution.q10, options: ["lois", "jeux", "routes"] }
+  - id: hi-republique
+    conceptId: hi.republique
+    hints: 2
+    items:
+      - { id: q1, q: hi-republique.q1, options: ["Jules Ferry", "Napoléon", "Louis XIV"] }
+      - { id: q2, q: hi-republique.q2, options: ["XIXe siècle", "XVIe siècle", "XXIe siècle"] }
+      - { id: q3, q: hi-republique.q3, options: ["le peuple par le vote", "un roi", "un empereur"] }
+      - { id: q4, q: hi-republique.q4, options: ["Marianne", "Vercingétorix", "Charlemagne"] }
+      - { id: q5, q: hi-republique.q5, options: ["1944-1945", "1789", "1881"] }
+      - { id: q6, q: hi-republique.q6, options: ["tous les citoyens peuvent voter", "seuls les riches votent", "un seul vote par pays"] }
+      - { id: q7, q: hi-republique.q7, options: ["le 14 juillet", "le 25 décembre", "le 11 novembre"] }
+      - { id: q8, q: hi-republique.q8, options: ["6 à 13 ans à l'époque de Ferry", "3 à 5 ans", "18 à 25 ans"] }
+      - { id: q9, q: hi-republique.q9, options: ["les mairies et les écoles", "les billets du Moyen Âge", "les pyramides"] }
+      - { id: q10, q: hi-republique.q10, options: ["le Parlement", "un seul roi", "les pirates"] }
+  - id: hi-industriel
+    conceptId: hi.industriel
+    hints: 2
+    items:
+      - { id: q1, q: hi-industriel.q1, options: ["la machine à vapeur", "le téléphone portable", "l'ordinateur"] }
+      - { id: q2, q: hi-industriel.q2, options: ["la tour Eiffel", "la tour Montparnasse", "le Colisée"] }
+      - { id: q3, q: hi-industriel.q3, options: ["des usines", "des châteaux forts", "des bateaux gaulois"] }
+      - { id: q4, q: hi-industriel.q4, options: ["le charbon", "le pétrole seulement", "l'uranium"] }
+      - { id: q5, q: hi-industriel.q5, options: ["quittent la campagne pour la ville", "quittent la ville pour la mer", "restent chez eux"] }
+      - { id: q6, q: hi-industriel.q6, options: ["de voyager plus vite", "de supprimer les routes", "de remplacer les bateaux"] }
+      - { id: q7, q: hi-industriel.q7, options: ["Victor Hugo", "Molière", "Jules César"] }
+      - { id: q8, q: hi-industriel.q8, options: ["souvent à l'usine", "jamais", "seulement à l'école"] }
+      - { id: q9, q: hi-industriel.q9, options: ["XIXe siècle", "Ve siècle", "XIIe siècle"] }
+      - { id: q10, q: hi-industriel.q10, options: ["le charbon", "l'or", "le sable"] }
+  - id: hi-guerres
+    conceptId: hi.guerres
+    hints: 2
+    items:
+      - { id: q1, q: hi-guerres.q1, options: ["en 1918", "en 1789", "en 1969"] }
+      - { id: q2, q: hi-guerres.q2, options: ["le 11 novembre", "le 14 juillet", "le 1er mai"] }
+      - { id: q3, q: hi-guerres.q3, options: ["1945", "1914", "1870"] }
+      - { id: q4, q: hi-guerres.q4, options: ["le 8 mai", "le 14 juillet", "le 11 novembre"] }
+      - { id: q5, q: hi-guerres.q5, options: ["pour garder la paix et coopérer", "pour faire la guerre", "pour supprimer les pays"] }
+      - { id: q6, q: hi-guerres.q6, options: ["l'euro", "le franc", "le dollar"] }
+      - { id: q7, q: hi-guerres.q7, options: ["la flamme du Soldat inconnu", "la tour Eiffel", "le Louvre"] }
+      - { id: q8, q: hi-guerres.q8, options: ["Strasbourg", "Marseille", "Lille"] }
+      - { id: q9, q: hi-guerres.q9, options: ["Charles de Gaulle", "Louis XIV", "Napoléon"] }
+      - { id: q10, q: hi-guerres.q10, options: ["les soldats français de 14-18", "des animaux", "des rois"] }
+  - id: hi-migrations
+    conceptId: hi.migrations
+    hints: 2
+    items:
+      - { id: q1, q: hi-migrations.q1, options: ["chasse et de cueillette", "supermarchés", "industries"] }
+      - { id: q2, q: hi-migrations.q2, options: ["agriculteurs et éleveurs", "uniquement chasseurs", "marins"] }
+      - { id: q3, q: hi-migrations.q3, options: ["s'installer durablement au même endroit", "voyager tout le temps", "vivre dans les arbres"] }
+      - { id: q4, q: hi-migrations.q4, options: ["en Afrique", "en Amérique", "en Antarctique"] }
+      - { id: q5, q: hi-migrations.q5, options: ["le feu", "l'électricité", "le gaz"] }
+      - { id: q6, q: hi-migrations.q6, options: ["l'invention de l'écriture", "l'invention du téléphone", "l'arrivée des Romains"] }
+      - { id: q7, q: hi-migrations.q7, options: ["des animaux", "des voitures", "des châteaux"] }
+      - { id: q8, q: hi-migrations.q8, options: ["un déplacement de population", "un jeu", "une maladie"] }
+      - { id: q9, q: hi-migrations.q9, options: ["des silex taillés", "des téléphones", "des ordinateurs"] }
+      - { id: q10, q: hi-migrations.q10, options: ["5 000 ans", "500 ans", "50 ans"] }
+  - id: hi-mediterranee
+    conceptId: hi.mediterranee
+    hints: 2
+    items:
+      - { id: q1, q: hi-mediterranee.q1, options: ["Athènes", "Rome", "Alésia"] }
+      - { id: q2, q: hi-mediterranee.q2, options: ["l'Odyssée", "l'Énéide", "la Marseillaise"] }
+      - { id: q3, q: hi-mediterranee.q3, options: ["Olympie", "Paris", "Alexandrie"] }
+      - { id: q4, q: hi-mediterranee.q4, options: ["le grec", "le latin", "le gaulois"] }
+      - { id: q5, q: hi-mediterranee.q5, options: ["Olympe", "Blanc", "Fuji"] }
+      - { id: q6, q: hi-mediterranee.q6, options: ["le roi des dieux grecs", "un héros romain", "un philosophe"] }
+      - { id: q7, q: hi-mediterranee.q7, options: ["monothéistes", "polythéistes", "sans histoire"] }
+      - { id: q8, q: hi-mediterranee.q8, options: ["plusieurs dieux", "un seul dieu", "aucun dieu"] }
+      - { id: q9, q: hi-mediterranee.q9, options: ["l'Acropole d'Athènes", "Rome", "Lyon"] }
+      - { id: q10, q: hi-mediterranee.q10, options: ["Carthage", "Sparte", "Athènes"] }
+  - id: hi-rome
+    conceptId: hi.rome
+    hints: 2
+    items:
+      - { id: q1, q: hi-rome.q1, options: ["Auguste", "Vercingétorix", "Clovis"] }
+      - { id: q2, q: hi-rome.q2, options: ["le latin", "le grec", "l'anglais"] }
+      - { id: q3, q: hi-rome.q3, options: ["le Colisée", "le Parthénon", "l'Alhambra"] }
+      - { id: q4, q: hi-rome.q4, options: ["Jules César", "Charlemagne", "Napoléon"] }
+      - { id: q5, q: hi-rome.q5, options: ["relier l'empire", "faire du sport", "vendre des billets"] }
+      - { id: q6, q: hi-rome.q6, options: ["amener l'eau", "protéger du froid", "faire de la musique"] }
+      - { id: q7, q: hi-rome.q7, options: ["Rome", "Athènes", "Londres"] }
+      - { id: q8, q: hi-rome.q8, options: ["thermes", "châteaux", "stades de foot"] }
+      - { id: q9, q: hi-rome.q9, options: ["Ve siècle", "XVe siècle", "Ier siècle av. J.-C."] }
+      - { id: q10, q: hi-rome.q10, options: ["Rome", "Chine seulement", "l'Égypte actuelle"] }

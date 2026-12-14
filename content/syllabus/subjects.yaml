@@ -20,7 +20,7 @@ cycles:
       - { id: arts, label: Arts plastiques }
       - { id: musique, label: Éducation musicale }
       - { id: eps, label: Éducation physique et sportive }
-      - { id: emc, label: Enseignement moral et civique }
+      - { id: emc, label: Enseignement moral et civique, appSubject: emc }
   - cycle: 3
     source: https://eduscol.education.fr/4356/enseigner-au-cycle-3
     subjects:
@@ -32,7 +32,7 @@ cycles:
       - { id: arts, label: Arts plastiques }
       - { id: musique, label: Éducation musicale }
       - { id: eps, label: Éducation physique et sportive }
-      - { id: emc, label: Enseignement moral et civique }
+      - { id: emc, label: Enseignement moral et civique, appSubject: emc }
   - cycle: 4
     source: https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A
     subjects:

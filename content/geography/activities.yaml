@@ -1,0 +1,24 @@
+objectives:
+  - { id: o.ge-plan, conceptId: ge.plan, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.ge-continents, conceptId: ge.continents, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.ge-france, conceptId: ge.france, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.ge-habiter, conceptId: ge.habiter, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.ge-consommer, conceptId: ge.consommer, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.ge-deplacer, conceptId: ge.deplacer, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.ge-internet, conceptId: ge.internet, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.ge-mieux-habiter, conceptId: ge.mieux-habiter, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.ge-metropole, conceptId: ge.metropole, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.ge-littoraux, conceptId: ge.littoraux, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.ge-monde, conceptId: ge.monde, band: core, ageRange: [11, 13], minutes: 6 }
+activities:
+  - { id: ge-plan, step: 1, objectiveId: o.ge-plan, mode: mission, stage: practise, difficulty: 2, templates: [ge-plan], count: 6 }
+  - { id: ge-continents, step: 2, objectiveId: o.ge-continents, mode: mission, stage: practise, difficulty: 2, templates: [ge-continents], count: 6 }
+  - { id: ge-france, step: 3, objectiveId: o.ge-france, mode: mission, stage: practise, difficulty: 3, templates: [ge-france], count: 6 }
+  - { id: ge-habiter, step: 4, objectiveId: o.ge-habiter, mode: mission, stage: practise, difficulty: 3, templates: [ge-habiter], count: 6 }
+  - { id: ge-consommer, step: 5, objectiveId: o.ge-consommer, mode: mission, stage: practise, difficulty: 3, templates: [ge-consommer], count: 6 }
+  - { id: ge-deplacer, step: 6, objectiveId: o.ge-deplacer, mode: mission, stage: practise, difficulty: 3, templates: [ge-deplacer], count: 6 }
+  - { id: ge-internet, step: 7, objectiveId: o.ge-internet, mode: mission, stage: practise, difficulty: 3, templates: [ge-internet], count: 6 }
+  - { id: ge-mieux-habiter, step: 8, objectiveId: o.ge-mieux-habiter, mode: mission, stage: practise, difficulty: 3, templates: [ge-mieux-habiter], count: 6 }
+  - { id: ge-metropole, step: 9, objectiveId: o.ge-metropole, mode: mission, stage: practise, difficulty: 4, templates: [ge-metropole], count: 6 }
+  - { id: ge-littoraux, step: 10, objectiveId: o.ge-littoraux, mode: mission, stage: practise, difficulty: 4, templates: [ge-littoraux], count: 6 }
+  - { id: ge-monde, step: 11, objectiveId: o.ge-monde, mode: mission, stage: practise, difficulty: 4, templates: [ge-monde], count: 6 }

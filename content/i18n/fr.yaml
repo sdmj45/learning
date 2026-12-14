@@ -265,6 +265,8 @@ strings:
   subject.science: Sciences
   subject.history: Histoire
   subject.french: Français
+  subject.geography: Géographie
+  subject.emc: Éducation civique
   subject.choose: Que veux-tu apprendre ?
   update.ready: Une nouvelle version est prête.
   update.apply: Mettre à jour

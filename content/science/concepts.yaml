@@ -18,5 +18,13 @@ concepts:
   - { id: sc.nature, topicId: sc-eveil, kind: skill, grade: CP }
   - { id: sc.planete, topicId: sc-cm, kind: skill, grade: CM1 }
   - { id: sc.energie, topicId: sc-cm, kind: skill, grade: CM1 }
+  - { id: sc.vivant-besoins, topicId: sc-eveil, kind: skill, grade: CE1 }
+  - { id: sc.eau, topicId: sc-cm, kind: skill, grade: CE2 }
+  - { id: sc.circuits, topicId: sc-cm, kind: skill, grade: CE2 }
+  - { id: sc.classification, topicId: sc-cm, kind: skill, grade: CM1 }
+  - { id: sc.jour-nuit, topicId: sc-cm, kind: skill, grade: CM1 }
+  - { id: sc.materiaux, topicId: sc-cm, kind: skill, grade: CM2 }
+  - { id: sc.lune, topicId: sc-cm, kind: skill, grade: CM2 }
+  - { id: sc.ecosysteme, topicId: sc-cm, kind: skill, grade: 6e }
 edges: []
 curriculumRefs: []

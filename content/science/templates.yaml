@@ -235,3 +235,115 @@ templates:
       - { id: n10, q: sc-energie.n10, options: ["Un thermomètre", "Une balance", "Une règle"] }
       - { id: n11, q: sc-energie.n11, options: ["Une balance", "Un thermomètre", "Une boussole"] }
       - { id: n12, q: sc-energie.n12, options: ["Le nord", "L'heure", "La météo"] }
+  - id: sc-vivant-besoins
+    conceptId: sc.vivant-besoins
+    hints: 2
+    items:
+      - { id: q1, q: sc-vivant-besoins.q1, options: ["d'eau et de lumière", "de chocolat", "de bruit"] }
+      - { id: q2, q: sc-vivant-besoins.q2, options: ["la poule", "le chat", "la vache"] }
+      - { id: q3, q: sc-vivant-besoins.q3, options: ["un papillon", "une abeille", "un ver de terre"] }
+      - { id: q4, q: sc-vivant-besoins.q4, options: ["elle germe", "elle fond", "elle s'envole"] }
+      - { id: q5, q: sc-vivant-besoins.q5, options: ["le chien", "le poisson rouge", "l'escargot"] }
+      - { id: q6, q: sc-vivant-besoins.q6, options: ["le moineau", "la grenouille", "le serpent"] }
+      - { id: q7, q: sc-vivant-besoins.q7, options: ["des branchies", "des poumons seulement", "des plumes"] }
+      - { id: q8, q: sc-vivant-besoins.q8, options: ["des plantes", "de la viande", "des cailloux"] }
+      - { id: q9, q: sc-vivant-besoins.q9, options: ["de la viande", "des légumes seulement", "du sable"] }
+      - { id: q10, q: sc-vivant-besoins.q10, options: ["à manger, à boire et de l'attention", "seulement des câlins", "rien du tout"] }
+  - id: sc-eau
+    conceptId: sc.eau
+    hints: 2
+    items:
+      - { id: q1, q: sc-eau.q1, options: ["0 °C", "10 °C", "100 °C"] }
+      - { id: q2, q: sc-eau.q2, options: ["100 °C", "50 °C", "0 °C"] }
+      - { id: q3, q: sc-eau.q3, options: ["de l'eau liquide", "de la vapeur directement", "du sable"] }
+      - { id: q4, q: sc-eau.q4, options: ["de la vapeur", "de la glace", "du verre"] }
+      - { id: q5, q: sc-eau.q5, options: ["solide", "gazeux", "liquide"] }
+      - { id: q6, q: sc-eau.q6, options: ["gazeux", "solide", "liquide"] }
+      - { id: q7, q: sc-eau.q7, options: ["de minuscules gouttes d'eau", "de fumée de feu", "de coton"] }
+      - { id: q8, q: sc-eau.q8, options: ["buée", "glace épaisse", "fumée noire"] }
+      - { id: q9, q: sc-eau.q9, options: ["le thermomètre", "la balance", "la règle"] }
+      - { id: q10, q: sc-eau.q10, options: ["la condensation de l'eau dans les nuages", "la fonte de la Lune", "la poussière"] }
+  - id: sc-circuits
+    conceptId: sc.circuits
+    hints: 2
+    items:
+      - { id: q1, q: sc-circuits.q1, options: ["fermé", "ouvert", "coupé"] }
+      - { id: q2, q: sc-circuits.q2, options: ["le cuivre", "le plastique", "le bois"] }
+      - { id: q3, q: sc-circuits.q3, options: ["le plastique", "le fer", "l'aluminium"] }
+      - { id: q4, q: sc-circuits.q4, options: ["ouvrir ou fermer le circuit", "produire de l'électricité", "changer la couleur"] }
+      - { id: q5, q: sc-circuits.q5, options: ["une pile", "un livre", "un verre d'eau"] }
+      - { id: q6, q: sc-circuits.q6, options: ["c'est dangereux", "c'est amusant", "c'est froid"] }
+      - { id: q7, q: sc-circuits.q7, options: ["plastique isolant", "métal nu", "papier mouillé"] }
+      - { id: q8, q: sc-circuits.q8, options: ["non", "oui", "seulement le soir"] }
+      - { id: q9, q: sc-circuits.q9, options: ["conducteur", "isolant", "aimant"] }
+      - { id: q10, q: sc-circuits.q10, options: ["reste éteinte", "brille fort", "explose"] }
+  - id: sc-classification
+    conceptId: sc.classification
+    hints: 2
+    items:
+      - { id: q1, q: sc-classification.q1, options: ["allaite ses petits", "pond des œufs à coquille dure", "a des écailles"] }
+      - { id: q2, q: sc-classification.q2, options: ["la baleine", "le requin", "le thon"] }
+      - { id: q3, q: sc-classification.q3, options: ["des plumes", "des poils", "des écailles"] }
+      - { id: q4, q: sc-classification.q4, options: ["le lézard", "la grenouille", "le dauphin"] }
+      - { id: q5, q: sc-classification.q5, options: ["six pattes", "huit pattes", "quatre pattes"] }
+      - { id: q6, q: sc-classification.q6, options: ["huit pattes", "six pattes", "dix pattes"] }
+      - { id: q7, q: sc-classification.q7, options: ["la grenouille", "le lézard", "le serpent"] }
+      - { id: q8, q: sc-classification.q8, options: ["des branchies", "des poumons", "la peau seulement"] }
+      - { id: q9, q: sc-classification.q9, options: ["une colonne vertébrale", "une coquille externe", "aucun os"] }
+      - { id: q10, q: sc-classification.q10, options: ["l'escargot", "le chat", "l'aigle"] }
+  - id: sc-jour-nuit
+    conceptId: sc.jour-nuit
+    hints: 2
+    items:
+      - { id: q1, q: sc-jour-nuit.q1, options: ["24 heures", "un an", "un mois"] }
+      - { id: q2, q: sc-jour-nuit.q2, options: ["un an", "un jour", "un mois"] }
+      - { id: q3, q: sc-jour-nuit.q3, options: ["la Terre tourne sur elle-même", "le Soleil s'éteint", "la Lune cache la Terre"] }
+      - { id: q4, q: sc-jour-nuit.q4, options: ["éclairée", "dans l'ombre", "gelée"] }
+      - { id: q5, q: sc-jour-nuit.q5, options: ["est", "ouest", "sud"] }
+      - { id: q6, q: sc-jour-nuit.q6, options: ["incliné", "droit", "plat"] }
+      - { id: q7, q: sc-jour-nuit.q7, options: ["plus longs", "plus courts", "identiques toute l'année"] }
+      - { id: q8, q: sc-jour-nuit.q8, options: ["4", "3", "6"] }
+      - { id: q9, q: sc-jour-nuit.q9, options: ["365 jours", "300 jours", "400 jours"] }
+      - { id: q10, q: sc-jour-nuit.q10, options: ["à midi", "le matin très tôt", "le soir tard"] }
+  - id: sc-materiaux
+    conceptId: sc.materiaux
+    hints: 2
+    items:
+      - { id: q1, q: sc-materiaux.q1, options: ["le verre", "le bois", "le métal"] }
+      - { id: q2, q: sc-materiaux.q2, options: ["le fer", "le bois", "le verre"] }
+      - { id: q3, q: sc-materiaux.q3, options: ["végétale", "minérale seulement", "animale"] }
+      - { id: q4, q: sc-materiaux.q4, options: ["conducteur", "isolant", "tissu"] }
+      - { id: q5, q: sc-materiaux.q5, options: ["répondre à un besoin", "décorer seulement", "faire du bruit"] }
+      - { id: q6, q: sc-materiaux.q6, options: ["isolant thermique", "conducteur de chaleur", "transparent"] }
+      - { id: q7, q: sc-materiaux.q7, options: ["recyclé", "brûlé dans les poubelles ordinaires", "jeté dans la nature"] }
+      - { id: q8, q: sc-materiaux.q8, options: ["le bois sec", "la pierre", "le fer plein"] }
+      - { id: q9, q: sc-materiaux.q9, options: ["le caoutchouc", "le verre", "la pierre"] }
+      - { id: q10, q: sc-materiaux.q10, options: ["bois", "pétrole seulement", "verre"] }
+  - id: sc-lune
+    conceptId: sc.lune
+    hints: 2
+    items:
+      - { id: q1, q: sc-lune.q1, options: ["la Terre", "Mars", "le Soleil seulement"] }
+      - { id: q2, q: sc-lune.q2, options: ["environ un mois", "un jour", "un an"] }
+      - { id: q3, q: sc-lune.q3, options: ["non, elle reflète celle du Soleil", "oui", "seulement la nuit"] }
+      - { id: q4, q: sc-lune.q4, options: ["une étoile", "une planète", "un satellite"] }
+      - { id: q5, q: sc-lune.q5, options: ["Mercure", "Mars", "Jupiter"] }
+      - { id: q6, q: sc-lune.q6, options: ["la Terre", "Vénus", "Saturne"] }
+      - { id: q7, q: sc-lune.q7, options: ["une planète du système solaire", "une étoile", "un satellite naturel"] }
+      - { id: q8, q: sc-lune.q8, options: ["un satellite naturel", "une étoile", "une planète géante"] }
+      - { id: q9, q: sc-lune.q9, options: ["la Lune passe devant le Soleil", "la Terre s'arrête", "le Soleil s'éteint"] }
+      - { id: q10, q: sc-lune.q10, options: ["Saturne", "Mercure", "Vénus"] }
+  - id: sc-ecosysteme
+    conceptId: sc.ecosysteme
+    hints: 2
+    items:
+      - { id: q1, q: sc-ecosysteme.q1, options: ["la lumière", "le bruit", "la chaleur du feu"] }
+      - { id: q2, q: sc-ecosysteme.q2, options: ["les herbivores", "les carnivores seulement", "les décomposeurs seulement"] }
+      - { id: q3, q: sc-ecosysteme.q3, options: ["un producteur (une plante)", "un carnivore", "un décomposeur"] }
+      - { id: q4, q: sc-ecosysteme.q4, options: ["décomposent les êtres morts", "produisent de la lumière", "chassent les herbivores"] }
+      - { id: q5, q: sc-ecosysteme.q5, options: ["un milieu et les êtres qui y vivent", "un seul animal", "un jardin sans plantes"] }
+      - { id: q6, q: sc-ecosysteme.q6, options: ["l'eau", "le sucre", "le fer"] }
+      - { id: q7, q: sc-ecosysteme.q7, options: ["chasse d'autres animaux", "mange des cailloux", "fait de la photosynthèse"] }
+      - { id: q8, q: sc-ecosysteme.q8, options: ["un animal mangé par un prédateur", "un animal qui chasse", "une plante"] }
+      - { id: q9, q: sc-ecosysteme.q9, options: ["la variété des êtres vivants", "le nombre de maisons", "la hauteur des arbres"] }
+      - { id: q10, q: sc-ecosysteme.q10, options: ["trier ses déchets", "jeter ses déchets dans la rivière", "couper toutes les haies"] }

@@ -1,0 +1,20 @@
+version: 0.1.0
+subject: { id: emc, kind: emc, defaultLocales: [fr] }
+topics:
+  - { id: emc-sens, order: 1 }
+  - { id: emc-droit, order: 2 }
+  - { id: emc-jugement, order: 3 }
+  - { id: emc-engagement, order: 4 }
+concepts:
+  - { id: emc.emotions, topicId: emc-sens, kind: skill, grade: CP }
+  - { id: emc.regles, topicId: emc-droit, kind: skill, grade: CE1 }
+  - { id: emc.symboles, topicId: emc-droit, kind: skill, grade: CE1 }
+  - { id: emc.droits-enfant, topicId: emc-droit, kind: skill, grade: CE2 }
+  - { id: emc.egalite, topicId: emc-droit, kind: skill, grade: CE2 }
+  - { id: emc.debat, topicId: emc-jugement, kind: skill, grade: CM1 }
+  - { id: emc.harcelement, topicId: emc-sens, kind: skill, grade: CM1 }
+  - { id: emc.republique, topicId: emc-engagement, kind: skill, grade: CM2 }
+  - { id: emc.securite, topicId: emc-engagement, kind: skill, grade: CM2 }
+  - { id: emc.medias, topicId: emc-jugement, kind: skill, grade: 6e }
+edges: []
+curriculumRefs: []

@@ -1,0 +1,22 @@
+objectives:
+  - { id: o.emc-emotions, conceptId: emc.emotions, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.emc-regles, conceptId: emc.regles, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.emc-symboles, conceptId: emc.symboles, band: core, ageRange: [7, 13], minutes: 6 }
+  - { id: o.emc-droits-enfant, conceptId: emc.droits-enfant, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.emc-egalite, conceptId: emc.egalite, band: core, ageRange: [8, 13], minutes: 6 }
+  - { id: o.emc-debat, conceptId: emc.debat, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.emc-harcelement, conceptId: emc.harcelement, band: core, ageRange: [9, 13], minutes: 6 }
+  - { id: o.emc-republique, conceptId: emc.republique, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.emc-securite, conceptId: emc.securite, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.emc-medias, conceptId: emc.medias, band: core, ageRange: [11, 13], minutes: 6 }
+activities:
+  - { id: emc-emotions, step: 1, objectiveId: o.emc-emotions, mode: mission, stage: practise, difficulty: 1, templates: [emc-emotions], count: 6 }
+  - { id: emc-regles, step: 2, objectiveId: o.emc-regles, mode: mission, stage: practise, difficulty: 2, templates: [emc-regles], count: 6 }
+  - { id: emc-symboles, step: 3, objectiveId: o.emc-symboles, mode: mission, stage: practise, difficulty: 2, templates: [emc-symboles], count: 6 }
+  - { id: emc-droits-enfant, step: 4, objectiveId: o.emc-droits-enfant, mode: mission, stage: practise, difficulty: 2, templates: [emc-droits-enfant], count: 6 }
+  - { id: emc-egalite, step: 5, objectiveId: o.emc-egalite, mode: mission, stage: practise, difficulty: 2, templates: [emc-egalite], count: 6 }
+  - { id: emc-debat, step: 6, objectiveId: o.emc-debat, mode: mission, stage: practise, difficulty: 3, templates: [emc-debat], count: 6 }
+  - { id: emc-harcelement, step: 7, objectiveId: o.emc-harcelement, mode: mission, stage: practise, difficulty: 3, templates: [emc-harcelement], count: 6 }
+  - { id: emc-republique, step: 8, objectiveId: o.emc-republique, mode: mission, stage: practise, difficulty: 3, templates: [emc-republique], count: 6 }
+  - { id: emc-securite, step: 9, objectiveId: o.emc-securite, mode: mission, stage: practise, difficulty: 3, templates: [emc-securite], count: 6 }
+  - { id: emc-medias, step: 10, objectiveId: o.emc-medias, mode: mission, stage: practise, difficulty: 4, templates: [emc-medias], count: 6 }

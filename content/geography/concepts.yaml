@@ -1,0 +1,21 @@
+version: 0.1.0
+subject: { id: geography, kind: geography, defaultLocales: [fr] }
+topics:
+  - { id: ge-espace, order: 1 }
+  - { id: ge-lieu, order: 2 }
+  - { id: ge-habiter, order: 3 }
+  - { id: ge-monde, order: 4 }
+concepts:
+  - { id: ge.plan, topicId: ge-espace, kind: skill, grade: CE1 }
+  - { id: ge.continents, topicId: ge-espace, kind: skill, grade: CE2 }
+  - { id: ge.france, topicId: ge-lieu, kind: skill, grade: CM1 }
+  - { id: ge.habiter, topicId: ge-lieu, kind: skill, grade: CM1 }
+  - { id: ge.consommer, topicId: ge-lieu, kind: skill, grade: CM1 }
+  - { id: ge.deplacer, topicId: ge-habiter, kind: skill, grade: CM2 }
+  - { id: ge.internet, topicId: ge-habiter, kind: skill, grade: CM2 }
+  - { id: ge.mieux-habiter, topicId: ge-habiter, kind: skill, grade: CM2 }
+  - { id: ge.metropole, topicId: ge-monde, kind: skill, grade: 6e }
+  - { id: ge.littoraux, topicId: ge-monde, kind: skill, grade: 6e }
+  - { id: ge.monde, topicId: ge-monde, kind: skill, grade: 6e }
+edges: []
+curriculumRefs: []

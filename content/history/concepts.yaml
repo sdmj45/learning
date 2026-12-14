@@ -12,5 +12,14 @@ concepts:
   - { id: hi.moyenage, topicId: hi-cm, kind: comprehension, grade: CM1 }
   - { id: hi.moderne, topicId: hi-cm, kind: comprehension, grade: CM2 }
   - { id: hi.contemporain, topicId: hi-cm, kind: comprehension, grade: CM2 }
+  - { id: hi.gaulois, topicId: hi-cm, kind: skill, grade: CM1 }
+  - { id: hi.rois, topicId: hi-cm, kind: skill, grade: CM1 }
+  - { id: hi.revolution, topicId: hi-cm, kind: skill, grade: CM1 }
+  - { id: hi.republique, topicId: hi-cm, kind: skill, grade: CM2 }
+  - { id: hi.industriel, topicId: hi-cm, kind: skill, grade: CM2 }
+  - { id: hi.guerres, topicId: hi-cm, kind: skill, grade: CM2 }
+  - { id: hi.migrations, topicId: hi-cm, kind: skill, grade: 6e }
+  - { id: hi.mediterranee, topicId: hi-cm, kind: skill, grade: 6e }
+  - { id: hi.rome, topicId: hi-cm, kind: skill, grade: 6e }
 edges: []
 curriculumRefs: []
