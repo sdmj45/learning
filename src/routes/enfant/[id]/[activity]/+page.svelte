@@ -9,7 +9,7 @@
   import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
-  import { db } from '$lib/db';
+  import { db, voiceShare } from '$lib/db';
   import { chime, fanfare, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
@@ -21,6 +21,8 @@
   import { freshest } from '../../../../engine/variety';
   import { t, themedKey } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
+  import { isVoiceTurn, matchSpoken } from '../../../../engine/voiceTurn';
+  import { canRecognize, listen } from '$lib/recognition';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
   const activity = activities.find((a) => a.id === page.params.activity);
@@ -54,6 +56,13 @@
   let wrongs = $state(0);
   let feedback = $state<'correct' | ErrorType | null>(null);
   let byParent = $state(false);
+  /** Segment « voix seule » : écran de repos, l'enfant répond en parlant. */
+  let share = $state(0);
+  let voiceTurn = $state(false);
+  let listening = $state(false);
+  let misheard = $state(0);
+  let byVoice = false;
+  let stopListen: (() => void) | undefined;
   let saving = $state(false);
   let advance: ReturnType<typeof setTimeout> | undefined;
   /** Laisse le temps de voir (et d'entendre) la réussite avant la question suivante. */
@@ -82,7 +91,38 @@
 
   function read() {
     const current = view(exercise!);
-    speak(tr(themedKey(current.promptKey, interest, lang), current.params), current.foreign, young, lang);
+    const text = tr(themedKey(current.promptKey, interest, lang), current.params);
+    if (voiceTurn && current.choices) {
+      const options = current.choices.map((c) => tr(c.label!)).join(`, ${tr('voice.or')} `);
+      speak(`${tr('voice.intro')} ${text} ${options}`, current.foreign, young, lang);
+    } else speak(text, current.foreign, young, lang);
+  }
+
+  /** Seules les questions à réponses écrites (texte ou nombre) se font à la voix. */
+  const speakable = (e: ExerciseInstance) => {
+    const c = view(e);
+    return !!c.choices?.length && c.interaction !== 'drag' && c.choices.every((x) => x.label && !BODY_PARTS[x.label]);
+  };
+
+  async function holdToSpeak() {
+    if (!v?.choices || listening || saving || feedback === 'correct') return;
+    globalThis.speechSynthesis?.cancel();
+    listening = true;
+    const session = listen(lang === 'en' ? 'en-GB' : 'fr-FR');
+    stopListen = session.stop;
+    const { text } = await session.result;
+    listening = false;
+    const i = matchSpoken(text, v.choices.map((c) => tr(c.label!)));
+    if (i === null) {
+      // Après deux essais, l'écran revient pour ne pas bloquer l'enfant.
+      if (++misheard >= 2) voiceTurn = false;
+      speak(tr(voiceTurn ? 'voice.again' : 'voice.screen'), undefined, young, lang);
+      return;
+    }
+    byVoice = true;
+    choose(v.choices[i].id);
+    byVoice = false;
+    voiceTurn = false;
   }
 
   function load() {
@@ -96,6 +136,8 @@
     const next = freshest(draw, (e) => view(e).key, history);
     history.push(view(next).key);
     exercise = next;
+    voiceTurn = share > 0 && speakable(next) && isVoiceTurn(index, share);
+    misheard = 0;
     instanceId = crypto.randomUUID();
     shownAt = Date.now();
     answer = '';
@@ -121,6 +163,7 @@
       if (!activity || !child || !family) return goto('/');
       immersion = child.englishImmersion !== false;
       interest = child.interest;
+      share = canRecognize() && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
@@ -173,7 +216,7 @@
       difficulty: activity.difficulty,
       answer,
       unit,
-      inputMethod: byParent ? 'parent' : 'tap',
+      inputMethod: byVoice ? 'voice' : byParent ? 'parent' : 'tap',
       correct: verdict.correct,
       hintsUsed: hints,
       timeMs: Date.now() - shownAt,
@@ -292,6 +335,23 @@
       <Confetti />
       <span class="cheer" aria-hidden="true">{['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]}</span>
     {/if}
+    {#if voiceTurn}
+      <div class="rest" role="dialog" aria-label={tr('voice.title')}>
+        <p class="moon" aria-hidden="true">🌙</p>
+        <p>{tr('voice.rest')}</p>
+        <p class="row">
+          <button onclick={read}>🔊 {tr('play.listen')}</button>
+          <button
+            class="primary"
+            onpointerdown={holdToSpeak}
+            onpointerup={() => stopListen?.()}
+            onpointerleave={() => stopListen?.()}
+            onpointercancel={() => stopListen?.()}
+          >{listening ? `🎙️ ${tr('voice.listening')}` : `🎤 ${tr('voice.hold')}`}</button>
+        </p>
+        <button class="peek" onclick={() => (voiceTurn = false)}>👀 {tr('voice.show')}</button>
+      </div>
+    {/if}
     {#key exercise}
     <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
       {#if solved.has(v.key) && feedback !== 'correct'}<div><span class="badge">✔️ {tr('play.already')}</span></div>{/if}
@@ -385,4 +445,9 @@
   .card p, .card + p, p.small, p[aria-hidden] { margin-block: 0.35rem; }
   .card { padding-block: 0.6rem; }
   .foot { justify-content: center; margin-block: 0.6rem; }
+  /* Écran de repos : sombre, fixe, sans animation. */
+  .rest { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #0e1226; color: #aab3d6; text-align: center; padding: 1rem; }
+  .rest button { background: #1b2140; color: #cfd6f5; border-color: #2c3560; }
+  .moon { font-size: 6rem; opacity: 0.55; margin: 0; }
+  .peek { font-size: 0.9rem; opacity: 0.8; }
 </style>
