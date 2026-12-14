@@ -20,6 +20,11 @@ strings:
   path.backfill: Pour mieux comprendre la suite
   plan.title: Plan d'apprentissage
   plan.grade: Niveau
+  syllabus.title: "Programme officiel — {grade}"
+  syllabus.hint: "Matières obligatoires du cycle {cycle} (Éducation nationale)."
+  syllabus.source: Source
+  syllabus.soon: "bientôt"
+  syllabus.math: "Mathématiques : {n}/{total} attendus avec exercices"
   plan.mode: Mode
   plan.standard: Standard (programme officiel)
   plan.custom: Personnalisé
