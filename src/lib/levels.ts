@@ -1,5 +1,5 @@
 import { ageMode } from '../engine/ageMode';
-import { journey } from '../engine/journey';
+import { subjectJourney } from '../engine/journey';
 import type { Attempt } from '../engine/types';
 import { activities } from './content';
 
@@ -14,4 +14,4 @@ export function forAge(birthYear: number) {
 
 const isToddler = (id: string) => id.startsWith('toddler-');
 
-export const childJourney = (birthYear: number, attempts: Attempt[]) => journey(forAge(birthYear), attempts);
+export const childJourney = (birthYear: number, attempts: Attempt[]) => subjectJourney(forAge(birthYear), attempts);

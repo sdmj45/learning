@@ -23,6 +23,12 @@ strings:
   syllabus.title: "Programme officiel — {grade}"
   syllabus.hint: "Matières obligatoires du cycle {cycle} (Éducation nationale)."
   syllabus.source: Source
+  subjects.title: "Matières"
+  subjects.hint: "Coche les matières à proposer. Le parcours « Jouer » mélange les matières cochées, plus souvent celles de priorité haute. Chaque matière garde ses propres niveaux."
+  subjects.priority: "Priorité"
+  subjects.priority.high: "Haute"
+  subjects.priority.mid: "Moyenne"
+  subjects.priority.low: "Basse"
   syllabus.soon: "bientôt"
   syllabus.count: "{n}/{total} attendus avec exercices"
   syllabus.unverified: "à vérifier"

@@ -5,7 +5,8 @@
   import { applySuggestion, markReviewed, planReview, reviewDue, type PlanSuggestion } from '../../engine/planReview';
   import { INTERESTS, type Child } from '$lib/db';
   import type { Attempt } from '../../engine/types';
-  import { concepts } from '$lib/content';
+  import { concepts, subjects } from '$lib/content';
+  import { PRIORITIES, isOn, priorityOf, type Priority, type SubjectPrefs } from '../../engine/subjectPlan';
   import { t } from '$lib/i18n';
   import { cycleSubjects, syllabus } from '$lib/content/syllabus';
   import { coverage, itemsFor, subjectsForGrade } from '../../engine/syllabus';
@@ -16,6 +17,8 @@
   const officialSubjects = $derived(subjectsForGrade(cycleSubjects, grade));
   const officialCycle = $derived(cycleSubjects.find((c) => c.cycle === cycleOf(grade)));
   const syllabusOf = (subject: string) => itemsFor(syllabus.find((p) => p.subject === subject) ?? { subject, sources: {}, items: [] }, grade);
+  const setSubject = (subject: string, change: { on?: boolean; priority?: Priority }) =>
+    save({ subjects: { ...child.subjects, [subject]: { ...child.subjects?.[subject], ...change } } satisfies SubjectPrefs });
   const update = (next: Plan) => save({ plan: next });
 
   /** Bilan toutes les ~3 semaines : tout changement reste soumis à la confirmation du parent. */
@@ -56,6 +59,21 @@
   <button class:selected={!child.interest} onclick={() => save({ interest: undefined })}>{t('interest.none')}</button>
   {#each INTERESTS as i (i)}<button class:selected={child.interest === i} onclick={() => save({ interest: i })}>{t(`interest.${i}`)}</button>{/each}
 </p>
+
+<h2>{t('subjects.title')}</h2>
+<div class="card">
+  <p class="small">{t('subjects.hint')}</p>
+  <ul class="plain">
+    {#each subjects as s (s)}
+      <li class="row">
+        <label><input type="checkbox" checked={isOn(child.subjects, s)} onchange={(e) => setSubject(s, { on: e.currentTarget.checked })} /> {t(`subject.${s}`)}</label>
+        <select value={priorityOf(child.subjects, s)} disabled={!isOn(child.subjects, s)} onchange={(e) => setSubject(s, { priority: e.currentTarget.value as Priority })} aria-label={t('subjects.priority')}>
+          {#each PRIORITIES as p (p)}<option value={p}>{t(`subjects.priority.${p}`)}</option>{/each}
+        </select>
+      </li>
+    {/each}
+  </ul>
+</div>
 
 <h2>{t('syllabus.title', { grade })}</h2>
 <div class="card">

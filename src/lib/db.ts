@@ -1,3 +1,4 @@
+import type { SubjectPrefs } from '../engine/subjectPlan';
 import Dexie, { type EntityTable } from 'dexie';
 import { z } from 'zod';
 import type { Grade } from '../engine/curriculum';
@@ -37,6 +38,8 @@ export interface Child {
   code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
+  /** Par matière : activée ou non, priorité dans le mélange du jour (absent = tout activé, priorité moyenne). */
+  subjects?: SubjectPrefs;
   /** Part des questions (en %) faites à la voix seule, écran au repos ; 20 par défaut. */
   voiceShare?: number;
   breakMin?: number;
