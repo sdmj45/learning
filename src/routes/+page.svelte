@@ -2,6 +2,7 @@
   import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import Duck3D from '$lib/components/Duck3D.svelte';
   import InstallButton from '$lib/components/InstallButton.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import { createFamily, db, hashPin, type Child } from '$lib/db';
@@ -111,6 +112,7 @@
   </form>
 {:else if loaded}
   <div class="login">
+    {#if mode === 'login' && !chosen}<Duck3D />{/if}
     {#if mode !== 'forgot' && !chosen}
       <h2>{t('login.who')}</h2>
       <div class="row who bounce">
@@ -142,6 +144,10 @@
 
 <style>
   .login { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .who button { animation: hop 2.8s ease-in-out infinite; }
+  .who button:nth-child(2n) { animation-delay: -1.4s; }
+  @keyframes hop { 0%, 70%, 100% { translate: 0 0; rotate: 0deg; } 80% { translate: 0 -0.7rem; rotate: -2deg; } 90% { translate: 0 0; rotate: 2deg; } }
+  @media (prefers-reduced-motion: reduce) { .who button { animation: none; } }
   .who { justify-content: center; }
   .who button { flex-direction: column; min-width: 10rem; padding: 0.8rem 1.6rem; border-radius: 1.6rem; font-size: 1.6rem; }
   .who span { font-size: 4.5rem; line-height: 1.2; }

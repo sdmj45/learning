@@ -6,6 +6,8 @@
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
   import DragMatch from '$lib/components/DragMatch.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
+  import Gift from '$lib/components/Gift.svelte';
+  import StarFly from '$lib/components/StarFly.svelte';
   import Figure from '$lib/components/Figure.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
@@ -306,6 +308,7 @@
   {#if done}
     <div class="card tile">
       <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy {girl} /></div>
+      <Gift />
       <p><E t="🎉" /> {tr('play.done')}</p>
       <p style="font-size:2rem"><E t={'⭐'.repeat(won)} /></p>
       <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
@@ -333,6 +336,7 @@
       {/key}
     </div>
     {#if feedback === 'correct'}
+      <StarFly />
       <Confetti />
       <span class="cheer" aria-hidden="true"><E t={['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]} /></span>
     {/if}
