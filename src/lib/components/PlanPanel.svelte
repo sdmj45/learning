@@ -34,66 +34,6 @@
   };
 </script>
 
-<h2>{t('review.title')}</h2>
-<div class="card">
-  {#if due && !reviewing}<p class="notice">{t('review.due', { name: child.displayName })}</p>{/if}
-  {#if !reviewing}
-    <button onclick={() => (reviewing = true)}>{t('review.start')}</button>
-  {:else}
-    {#if suggestions.length === 0}<p>{t('review.empty')}</p>{/if}
-    <ul>
-      {#each suggestions as s (s.kind + s.conceptId)}
-        <li class="row">
-          {t(`review.${s.kind}`, { name: t(`concept.${s.conceptId}`), from: s.from ? t(`concept.${s.from}`) : '' })}
-          {#if s.kind !== 'reinforce'}<button onclick={() => update(applySuggestion(plan, s))}>✅ {t('review.accept')}</button>{/if}
-          <button onclick={() => ignore(s)}>✖ {t('review.ignore')}</button>
-        </li>
-      {/each}
-    </ul>
-    <button class="primary" onclick={finish}>{t('review.done')}</button>
-  {/if}
-</div>
-
-<h2>{t('interest.title')}</h2>
-<p class="row card">
-  <button class:selected={!child.interest} onclick={() => save({ interest: undefined })}>{t('interest.none')}</button>
-  {#each INTERESTS as i (i)}<button class:selected={child.interest === i} onclick={() => save({ interest: i })}>{t(`interest.${i}`)}</button>{/each}
-</p>
-
-<h2>{t('subjects.title')}</h2>
-<div class="card">
-  <p class="small">{t('subjects.hint')}</p>
-  <ul class="plain">
-    {#each subjects as s (s)}
-      <li class="row">
-        <label><input type="checkbox" checked={isOn(child.subjects, s)} onchange={(e) => setSubject(s, { on: e.currentTarget.checked })} /> {t(`subject.${s}`)}</label>
-        <select value={priorityOf(child.subjects, s)} disabled={!isOn(child.subjects, s)} onchange={(e) => setSubject(s, { priority: e.currentTarget.value as Priority })} aria-label={t('subjects.priority')}>
-          {#each PRIORITIES as p (p)}<option value={p}>{t(`subjects.priority.${p}`)}</option>{/each}
-        </select>
-      </li>
-    {/each}
-  </ul>
-</div>
-
-<h2>{t('syllabus.title', { grade })}</h2>
-<div class="card">
-  <p class="small">{t('syllabus.hint', { cycle: cycleOf(grade) })} <a href={officialCycle?.source} target="_blank" rel="noopener">{t('syllabus.source')}</a></p>
-  {#each officialSubjects as s (s.id)}
-    {@const items = syllabusOf(s.id)}
-    {@const cov = coverage(items)}
-    <details>
-      <summary>{s.label} <span class="small">{s.appSubject ? '✅' : t('syllabus.soon')}{items.length ? ` · ${t('syllabus.count', { n: cov.covered, total: cov.total })}` : ''}</span></summary>
-      {#if items.length}
-        <ul class="small">
-          {#each items as i (i.id)}<li>{i.concept ? '✅' : '▫️'} {i.label}{i.unverified ? ` (${t('syllabus.unverified')})` : ''}</li>{/each}
-        </ul>
-      {/if}
-    </details>
-  {/each}
-</div>
-
-<p class="small">🎤 {t('repeat.privacy')}</p>
-
 <h2>{t('plan.title')}</h2>
 <div class="card">
   <p class="row">
@@ -133,8 +73,29 @@
   {/if}
 </div>
 
-<h2>{t('school.title')}</h2>
+<h2>{t('subjects.title')}</h2>
 <div class="card">
+  <p class="small">{t('subjects.hint')}</p>
+  <ul class="plain">
+    {#each subjects as s (s)}
+      <li class="row">
+        <label><input type="checkbox" checked={isOn(child.subjects, s)} onchange={(e) => setSubject(s, { on: e.currentTarget.checked })} /> {t(`subject.${s}`)}</label>
+        <select value={priorityOf(child.subjects, s)} disabled={!isOn(child.subjects, s)} onchange={(e) => setSubject(s, { priority: e.currentTarget.value as Priority })} aria-label={t('subjects.priority')}>
+          {#each PRIORITIES as p (p)}<option value={p}>{t(`subjects.priority.${p}`)}</option>{/each}
+        </select>
+      </li>
+    {/each}
+  </ul>
+</div>
+
+<h2>{t('interest.title')}</h2>
+<p class="row card">
+  <button class:selected={!child.interest} onclick={() => save({ interest: undefined })}>{t('interest.none')}</button>
+  {#each INTERESTS as i (i)}<button class:selected={child.interest === i} onclick={() => save({ interest: i })}>{t(`interest.${i}`)}</button>{/each}
+</p>
+
+<details class="card">
+  <summary><strong>{t('school.title')}</strong></summary>
   <p class="small">{t('school.hint')}</p>
   <label>{t('school.tier')}
     <select value={plan.school?.tier ?? 'sync'} disabled={!plan.school} onchange={(e) => update(setTier(plan, e.currentTarget.value as Tier))}>
@@ -148,4 +109,43 @@
       <label><input type="checkbox" checked={plan.school?.concepts.includes(c.id) ?? false} onchange={() => update(toggleSchoolConcept(plan, c.id))} /> {t(`concept.${c.id}`)}</label>
     {/each}
   </div>
-</div>
+</details>
+
+<details class="card">
+  <summary><strong>{t('review.title')}</strong></summary>
+  {#if due && !reviewing}<p class="notice">{t('review.due', { name: child.displayName })}</p>{/if}
+  {#if !reviewing}
+    <button onclick={() => (reviewing = true)}>{t('review.start')}</button>
+  {:else}
+    {#if suggestions.length === 0}<p>{t('review.empty')}</p>{/if}
+    <ul>
+      {#each suggestions as s (s.kind + s.conceptId)}
+        <li class="row">
+          {t(`review.${s.kind}`, { name: t(`concept.${s.conceptId}`), from: s.from ? t(`concept.${s.from}`) : '' })}
+          {#if s.kind !== 'reinforce'}<button onclick={() => update(applySuggestion(plan, s))}>✅ {t('review.accept')}</button>{/if}
+          <button onclick={() => ignore(s)}>✖ {t('review.ignore')}</button>
+        </li>
+      {/each}
+    </ul>
+    <button class="primary" onclick={finish}>{t('review.done')}</button>
+  {/if}
+</details>
+
+<details class="card">
+  <summary><strong>{t('syllabus.title', { grade })}</strong></summary>
+  <p class="small">{t('syllabus.hint', { cycle: cycleOf(grade) })} <a href={officialCycle?.source} target="_blank" rel="noopener">{t('syllabus.source')}</a></p>
+  {#each officialSubjects as s (s.id)}
+    {@const items = syllabusOf(s.id)}
+    {@const cov = coverage(items)}
+    <details>
+      <summary>{s.label} <span class="small">{s.appSubject ? '✅' : t('syllabus.soon')}{items.length ? ` · ${t('syllabus.count', { n: cov.covered, total: cov.total })}` : ''}</span></summary>
+      {#if items.length}
+        <ul class="small">
+          {#each items as i (i.id)}<li>{i.concept ? '✅' : '▫️'} {i.label}{i.unverified ? ` (${t('syllabus.unverified')})` : ''}</li>{/each}
+        </ul>
+      {/if}
+    </details>
+  {/each}
+</details>
+
+<p class="small">🎤 {t('repeat.privacy')}</p>

@@ -21,6 +21,8 @@
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
   let family = $state.raw<Family>();
+  const TABS = ['overview', 'plan', 'settings', 'advanced'] as const;
+  let tab = $state<(typeof TABS)[number]>('overview');
   let unlocked = $state(false);
   let pin = $state('');
   let message = $state('');
@@ -73,6 +75,7 @@
   });
 
   function open(id: string) {
+    tab = 'overview';
     opened = true;
     void goto(`/parent?enfant=${id}`);
   }
@@ -287,64 +290,39 @@
       {/each}
     </div>
   {:else if current}
+  <div class="tabs" role="tablist">
+    {#each TABS as id (id)}
+      <button role="tab" aria-selected={tab === id} class:selected={tab === id} onclick={() => (tab = id)}>{t(`p.tab.${id}`)}</button>
+    {/each}
+  </div>
+
+  {#if tab === 'overview'}
   <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars} · 🏆 {reward.points}
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
-    <div class="card">
-      <p class="row">
-        🔑 {t('p.code')} : <strong>{current.code ?? t('login.nocode')}</strong>
-        {#if editing === current.id}
-          <button onclick={() => (editing = '')}>{t('p.code.cancel')}</button>
-        {:else}
-          <button class="primary" onclick={() => editCode(current.id)}>{t('p.code.change')}</button>
-          {#if current.code}<button onclick={() => change({ code: undefined })}>{t('p.code.remove')}</button>{/if}
-        {/if}
-      </p>
-      {#if editing === current.id}<PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />{/if}
-    </div>
-    <p class="row card" role="group" aria-label={t('setup.avatar')}>
-      {#each AVATARS as a (a)}
-        <button class:selected={avatarOf(current) === a} style="font-size:1.6rem" onclick={() => change({ avatar: a })} aria-label={a}>{a}</button>
-      {/each}
-    </p>
-    <p class="row card">
-      <label>{t('setup.gender')}
-        <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
-          <option value="boy">{t('setup.boy')}</option>
-          <option value="girl">{t('setup.girl')}</option>
-        </select>
-      </label>
-      <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
-      <label>{t('p.voice', { n: voiceShare(current) })} <input type="range" min="0" max="60" step="5" value={voiceShare(current)} onchange={(e) => change({ voiceShare: e.currentTarget.valueAsNumber })} /></label>
-      <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
-      <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
-    </p>
-    <p>
-      <label>
-        {t('p.english')} ({current.displayName})
-        <select value={current.englishImmersion === false ? 'fr' : 'en'} onchange={(e) => change({ englishImmersion: e.currentTarget.value === 'en' })}>
-          <option value="en">{t('p.english.en')}</option>
-          <option value="fr">{t('p.english.fr')}</option>
-        </select>
-      </label>
-    </p>
-
   <WeeklyReport {attempts} {sessions} goal={goalMin(current)} />
 
-  <PlanPanel child={current} save={change} {attempts} />
+  <h2>{t('p.watch')}</h2>
+  <h3>{t('p.errors')}</h3>
+  {#if errors.length === 0}<p>{t('p.none')}</p>{/if}
+  <ul>
+    {#each errors as e (e.conceptId + e.errorType)}
+      <li>{t(`concept.${e.conceptId}`)} — {t(`errname.${e.errorType}`)} × {e.count} ({date(e.lastAt)})</li>
+    {/each}
+  </ul>
 
-  <h2>{t('mask.title')}</h2>
-  <UploadMask onexport={keepMasked} />
-  {#if masked}
-    <p class="card">✅ {t('mask.done')}<br /><img src={masked} alt="" style="max-width:20rem" /><br /><a class="button" href={masked} download="document-masque.png">{t('mask.download')}</a></p>
-  {/if}
-
-  <AiDiagnose image={maskedBlob} child={current} {children} extraWords={family?.sensitiveWords ?? []} save={change} />
-  <p class="card">
-    <label>{t('ai.words')} <input value={(family?.sensitiveWords ?? []).join(', ')} onchange={async (e) => { await db.family.update('family', { sensitiveWords: e.currentTarget.value.split(',').map((w) => w.trim()).filter(Boolean) }); family = await db.family.get('family'); }} /></label>
+  <h3>{t('mistakes.title')}</h3>
+  <p class="row">
+    {#each ['concept', 'careless', 'reading'] as const as cat (cat)}<span class="chip">{t(`cause.${cat}`)} : {causes[cat]}</span>{/each}
   </p>
+  <ul>
+    {#each book.filter((m) => !m.resolved).slice(0, 10) as m (m.instanceId)}
+      <li>{date(m.at)} · {t(`concept.${m.conceptId}`)} — {t(`cause.${m.category}`)}</li>
+    {/each}
+  </ul>
 
-  <h2>{t('p.concepts')}</h2>
+  <details class="card">
+  <summary><strong>{t('p.concepts')}</strong></summary>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
     <div class="scroll">
       <table>
@@ -372,39 +350,81 @@
       </table>
     </div>
   {/if}
+  </details>
 
-  <h2>{t('p.errors')}</h2>
-  {#if errors.length === 0}<p>{t('p.none')}</p>{/if}
-  <ul>
-    {#each errors as e (e.conceptId + e.errorType)}
-      <li>{t(`concept.${e.conceptId}`)} — {t(`errname.${e.errorType}`)} × {e.count} ({date(e.lastAt)})</li>
-    {/each}
-  </ul>
-
-  <h2>{t('mistakes.title')}</h2>
-  <p class="row">
-    {#each ['concept', 'careless', 'reading'] as const as cat (cat)}<span class="chip">{t(`cause.${cat}`)} : {causes[cat]}</span>{/each}
-  </p>
-  <ul>
-    {#each book.filter((m) => !m.resolved).slice(0, 10) as m (m.instanceId)}
-      <li>{date(m.at)} · {t(`concept.${m.conceptId}`)} — {t(`cause.${m.category}`)}</li>
-    {/each}
-  </ul>
-
-  <h2>{t('p.recent')}</h2>
+  <details class="card">
+  <summary><strong>{t('p.recent')}</strong></summary>
   {#if recent.length === 0}<p>{t('p.none')}</p>{/if}
   <ul>
     {#each recent as a (a.id)}
       <li>{date(a.at)} · {t(`act.${a.activityId}`)} · {a.correct ? '✅' : '↻'} {a.inputMethod === 'parent' ? '(parent)' : ''}</li>
     {/each}
   </ul>
+  </details>
 
-  <h2>⚙️</h2>
+  {:else if tab === 'plan'}
+  <PlanPanel child={current} save={change} {attempts} />
+
+  {:else if tab === 'settings'}
+    <p class="row card" role="group" aria-label={t('setup.avatar')}>
+      {#each AVATARS as a (a)}
+        <button class:selected={avatarOf(current) === a} style="font-size:1.6rem" onclick={() => change({ avatar: a })} aria-label={a}>{a}</button>
+      {/each}
+    </p>
+    <p class="row card">
+      <label>{t('setup.gender')}
+        <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
+          <option value="boy">{t('setup.boy')}</option>
+          <option value="girl">{t('setup.girl')}</option>
+        </select>
+      </label>
+      <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
+      <label>{t('p.voice', { n: voiceShare(current) })} <input type="range" min="0" max="60" step="5" value={voiceShare(current)} onchange={(e) => change({ voiceShare: e.currentTarget.valueAsNumber })} /></label>
+      <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
+      <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
+    </p>
+    <p class="card">
+      <label>
+        {t('p.english')} ({current.displayName})
+        <select value={current.englishImmersion === false ? 'fr' : 'en'} onchange={(e) => change({ englishImmersion: e.currentTarget.value === 'en' })}>
+          <option value="en">{t('p.english.en')}</option>
+          <option value="fr">{t('p.english.fr')}</option>
+        </select>
+      </label>
+    </p>
+    <div class="card">
+      <p class="row">
+        🔑 {t('p.code')} : <strong>{current.code ?? t('login.nocode')}</strong>
+        {#if editing === current.id}
+          <button onclick={() => (editing = '')}>{t('p.code.cancel')}</button>
+        {:else}
+          <button class="primary" onclick={() => editCode(current.id)}>{t('p.code.change')}</button>
+          {#if current.code}<button onclick={() => change({ code: undefined })}>{t('p.code.remove')}</button>{/if}
+        {/if}
+      </p>
+      {#if editing === current.id}<PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />{/if}
+    </div>
+  {:else}
+  <details class="card">
+  <summary><strong>{t('mask.title')}</strong> · AI</summary>
+  <UploadMask onexport={keepMasked} />
+  {#if masked}
+    <p class="card">✅ {t('mask.done')}<br /><img src={masked} alt="" style="max-width:20rem" /><br /><a class="button" href={masked} download="document-masque.png">{t('mask.download')}</a></p>
+  {/if}
+
+  <AiDiagnose image={maskedBlob} child={current} {children} extraWords={family?.sensitiveWords ?? []} save={change} />
+  <p class="card">
+    <label>{t('ai.words')} <input value={(family?.sensitiveWords ?? []).join(', ')} onchange={async (e) => { await db.family.update('family', { sensitiveWords: e.currentTarget.value.split(',').map((w) => w.trim()).filter(Boolean) }); family = await db.family.get('family'); }} /></label>
+  </p>
+  </details>
+
+  <h2>{t('p.tab.data')}</h2>
   <p class="row">
     <button onclick={downloadChild}>{t('p.childExport')}</button>
     <button onclick={wipeChild}>{t('p.deleteChild')}</button>
     {#if children.length > 1}<button onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
   </p>
+  {/if}
   {/if}
 
   {#if !view}
@@ -423,7 +443,8 @@
     </form>
   </details>
 
-  <h2>⚙️</h2>
+  <details class="card">
+  <summary><strong>{t('p.tab.data')}</strong></summary>
   <p class="row">
     <button onclick={download}>{t('p.export')}</button>
     <label class="button">{t('p.merge')} <input type="file" accept="application/json,.json" onchange={merge} hidden /></label>
@@ -442,10 +463,13 @@
       {/each}
     </ul>
   </div>
+  </details>
   {/if}
 {/if}
 
 <style>
   .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
   .grid span { font-size: 3.5rem; line-height: 1.2; }
+  .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-block: 0.6rem; position: sticky; top: 0; background: var(--bg, #fff); z-index: 5; padding-block: 0.3rem; }
+  .tabs button { flex: 1; min-width: 7rem; }
 </style>
