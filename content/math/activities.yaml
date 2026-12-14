@@ -22,6 +22,15 @@ objectives:
   - { id: o.calc-tables, conceptId: calc.tables, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.calc-division, conceptId: calc.division, band: core, ageRange: [8, 12], minutes: 6 }
   - { id: o.calc-fractions, conceptId: calc.fractions, band: core, ageRange: [8, 12], minutes: 6 }
+  - { id: o.monnaie, conceptId: grand.monnaie, band: core, ageRange: [6, 12], minutes: 6 }
+  - { id: o.heures, conceptId: grand.heures, band: core, ageRange: [6, 12], minutes: 6 }
+  - { id: o.ordinaux, conceptId: nombres.ordinaux, band: core, ageRange: [6, 12], minutes: 6 }
+  - { id: o.longueurs, conceptId: grand.longueurs, band: core, ageRange: [7, 12], minutes: 6 }
+  - { id: o.masses, conceptId: grand.masses, band: core, ageRange: [7, 12], minutes: 6 }
+  - { id: o.durees, conceptId: grand.durees, band: core, ageRange: [7, 12], minutes: 6 }
+  - { id: o.fractions-simples, conceptId: nombres.fractions-simples, band: core, ageRange: [7, 12], minutes: 6 }
+  - { id: o.decimaux, conceptId: nombres.decimaux, band: core, ageRange: [9, 12], minutes: 6 }
+  - { id: o.unites-cm, conceptId: grand.unites-cm, band: core, ageRange: [9, 12], minutes: 6 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -51,3 +60,12 @@ activities:
   - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables], count: 6 }
   - { id: calc-division, step: 4, wave: 2, objectiveId: o.calc-division, mode: mission, stage: practise, difficulty: 3, templates: [calc-division], count: 6 }
   - { id: calc-fractions, step: 5, wave: 2, objectiveId: o.calc-fractions, mode: mission, stage: practise, difficulty: 4, templates: [calc-fractions], count: 6 }
+  - { id: monnaie, step: 1, wave: 3, objectiveId: o.monnaie, mode: mission, stage: practise, difficulty: 2, templates: [monnaie], count: 6 }
+  - { id: heures, step: 2, wave: 3, objectiveId: o.heures, mode: mission, stage: practise, difficulty: 2, templates: [heures], count: 6 }
+  - { id: ordinaux, step: 3, wave: 3, objectiveId: o.ordinaux, mode: mission, stage: practise, difficulty: 2, templates: [ordinaux], count: 6 }
+  - { id: longueurs, step: 4, wave: 3, objectiveId: o.longueurs, mode: mission, stage: practise, difficulty: 2, templates: [longueurs], count: 6 }
+  - { id: masses, step: 5, wave: 3, objectiveId: o.masses, mode: mission, stage: practise, difficulty: 2, templates: [masses], count: 6 }
+  - { id: durees, step: 6, wave: 3, objectiveId: o.durees, mode: mission, stage: practise, difficulty: 2, templates: [durees], count: 6 }
+  - { id: fractions-simples, step: 7, wave: 3, objectiveId: o.fractions-simples, mode: mission, stage: practise, difficulty: 2, templates: [fractions-simples], count: 6 }
+  - { id: decimaux, step: 8, wave: 3, objectiveId: o.decimaux, mode: mission, stage: practise, difficulty: 3, templates: [decimaux], count: 6 }
+  - { id: unites-cm, step: 9, wave: 3, objectiveId: o.unites-cm, mode: mission, stage: practise, difficulty: 3, templates: [unites-cm], count: 6 }
