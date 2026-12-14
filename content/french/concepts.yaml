@@ -1,0 +1,31 @@
+version: 0.1.0
+subject: { id: french, kind: language, defaultLocales: [fr] }
+topics:
+  - { id: fr-grammaire, order: 1 }
+  - { id: fr-conjugaison, order: 2 }
+  - { id: fr-orthographe, order: 3 }
+  - { id: fr-vocabulaire, order: 4 }
+concepts:
+  - { id: fr.phrase, topicId: fr-grammaire, kind: skill, grade: CP }
+  - { id: fr.nature-mots, topicId: fr-grammaire, kind: skill, grade: CP }
+  - { id: fr.etre-avoir, topicId: fr-conjugaison, kind: skill, grade: CP }
+  - { id: fr.syn-ant, topicId: fr-vocabulaire, kind: skill, grade: CP }
+  - { id: fr.types-phrases, topicId: fr-grammaire, kind: skill, grade: CE1 }
+  - { id: fr.accord-gn, topicId: fr-orthographe, kind: skill, grade: CE1 }
+  - { id: fr.sujet-verbe, topicId: fr-grammaire, kind: skill, grade: CE1 }
+  - { id: fr.present-1er, topicId: fr-conjugaison, kind: skill, grade: CE1 }
+  - { id: fr.passe-compose, topicId: fr-conjugaison, kind: skill, grade: CE2 }
+  - { id: fr.futur-imparfait, topicId: fr-conjugaison, kind: skill, grade: CE2 }
+  - { id: fr.pluriels, topicId: fr-orthographe, kind: skill, grade: CE2 }
+  - { id: fr.infinitif, topicId: fr-conjugaison, kind: skill, grade: CE2 }
+  - { id: fr.prefixes, topicId: fr-vocabulaire, kind: skill, grade: CE2 }
+  - { id: fr.cod-coi, topicId: fr-grammaire, kind: skill, grade: CM1 }
+  - { id: fr.accord-sv, topicId: fr-orthographe, kind: skill, grade: CM1 }
+  - { id: fr.participe-etre, topicId: fr-orthographe, kind: skill, grade: CM1 }
+  - { id: fr.compl-circ, topicId: fr-grammaire, kind: skill, grade: CM2 }
+  - { id: fr.participe-avoir, topicId: fr-orthographe, kind: skill, grade: CM2 }
+  - { id: fr.passe-simple, topicId: fr-conjugaison, kind: skill, grade: CM2 }
+  - { id: fr.proposition, topicId: fr-grammaire, kind: skill, grade: 6e }
+  - { id: fr.imperatif-cond, topicId: fr-conjugaison, kind: skill, grade: 6e }
+edges: []
+curriculumRefs: []

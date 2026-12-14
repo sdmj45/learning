@@ -7,8 +7,8 @@ concepts:
   - { id: hi.temps, topicId: hi-eveil, kind: comprehension, grade: CP }
   - { id: hi.autrefois, topicId: hi-eveil, kind: comprehension, grade: CE1 }
   - { id: hi.chateau, topicId: hi-eveil, kind: comprehension, grade: CE1 }
-  - { id: hi.prehistoire, topicId: hi-cm, kind: comprehension, grade: CM1 }
-  - { id: hi.antiquite, topicId: hi-cm, kind: comprehension, grade: CM1 }
+  - { id: hi.prehistoire, topicId: hi-cm, kind: comprehension, grade: 6e }
+  - { id: hi.antiquite, topicId: hi-cm, kind: comprehension, grade: 6e }
   - { id: hi.moyenage, topicId: hi-cm, kind: comprehension, grade: CM1 }
   - { id: hi.moderne, topicId: hi-cm, kind: comprehension, grade: CM2 }
   - { id: hi.contemporain, topicId: hi-cm, kind: comprehension, grade: CM2 }

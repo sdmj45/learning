@@ -15,8 +15,7 @@
   const grade = $derived(gradeOf(child));
   const officialSubjects = $derived(subjectsForGrade(cycleSubjects, grade));
   const officialCycle = $derived(cycleSubjects.find((c) => c.cycle === cycleOf(grade)));
-  const mathItems = $derived(itemsFor(syllabus[0], grade));
-  const mathCoverage = $derived(coverage(mathItems));
+  const syllabusOf = (subject: string) => itemsFor(syllabus.find((p) => p.subject === subject) ?? { subject, sources: {}, items: [] }, grade);
   const update = (next: Plan) => save({ plan: next });
 
   /** Bilan toutes les ~3 semaines : tout changement reste soumis à la confirmation du parent. */
@@ -61,15 +60,18 @@
 <h2>{t('syllabus.title', { grade })}</h2>
 <div class="card">
   <p class="small">{t('syllabus.hint', { cycle: cycleOf(grade) })} <a href={officialCycle?.source} target="_blank" rel="noopener">{t('syllabus.source')}</a></p>
-  <ul>
-    {#each officialSubjects as s (s.id)}
-      <li>{s.label} <span class="small">{s.appSubject ? '✅' : t('syllabus.soon')}</span></li>
-    {/each}
-  </ul>
-  <h3>{t('syllabus.math', { n: mathCoverage.covered, total: mathCoverage.total })}</h3>
-  <ul class="small">
-    {#each mathItems as i (i.id)}<li>{i.concept ? '✅' : '▫️'} {i.label}</li>{/each}
-  </ul>
+  {#each officialSubjects as s (s.id)}
+    {@const items = syllabusOf(s.id)}
+    {@const cov = coverage(items)}
+    <details>
+      <summary>{s.label} <span class="small">{s.appSubject ? '✅' : t('syllabus.soon')}{items.length ? ` · ${t('syllabus.count', { n: cov.covered, total: cov.total })}` : ''}</span></summary>
+      {#if items.length}
+        <ul class="small">
+          {#each items as i (i.id)}<li>{i.concept ? '✅' : '▫️'} {i.label}{i.unverified ? ` (${t('syllabus.unverified')})` : ''}</li>{/each}
+        </ul>
+      {/if}
+    </details>
+  {/each}
 </div>
 
 <p class="small">🎤 {t('repeat.privacy')}</p>

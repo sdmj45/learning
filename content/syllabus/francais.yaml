@@ -1,0 +1,49 @@
+# Français, cycles 2 et 3. Sources lues : attendus de fin d'année du cycle 2 et étude de la langue du cycle 3.
+# concept = notion de l'appli qui couvre l'attendu (absent = pas encore d'exercices).
+subject: francais
+sources:
+  c2: https://education.gouv.fr/media/194199/download
+  c3: https://education.gouv.fr/sites/default/files/ensel620_annexe1.pdf
+items:
+  - { id: cp.fluence, grade: CP, domain: lecture, ref: c2, label: "Déchiffrer environ 50 mots par minute, lire avec la ponctuation" }
+  - { id: cp.comprehension, grade: CP, domain: lecture, ref: c2, label: "Comprendre le sens global d'un texte et faire des inférences simples" }
+  - { id: cp.copie, grade: CP, domain: ecriture, ref: c2, label: "Copier trois ou quatre phrases sans erreur, écrire une à cinq lignes" }
+  - { id: cp.vocabulaire, grade: CP, domain: vocabulaire, ref: c2, label: "Sens des mots en contexte, familles de mots, synonymes et antonymes", concept: fr.syn-ant }
+  - { id: cp.phrase, grade: CP, domain: grammaire, ref: c2, label: "Repérer la phrase (majuscule, ponctuation finale)", concept: fr.phrase }
+  - { id: cp.nature, grade: CP, domain: grammaire, ref: c2, label: "Distinguer déterminant, nom et adjectif", concept: fr.nature-mots }
+  - { id: cp.etre-avoir, grade: CP, domain: conjugaison, ref: c2, label: "Conjuguer être et avoir au présent", concept: fr.etre-avoir }
+  - { id: ce1.fluence, grade: CE1, domain: lecture, ref: c2, label: "Lire environ 70 mots par minute, de façon expressive" }
+  - { id: ce1.comprehension, grade: CE1, domain: lecture, ref: c2, label: "Lire seul un texte d'une vingtaine de lignes, restituer la chronologie d'un récit" }
+  - { id: ce1.ecriture, grade: CE1, domain: ecriture, ref: c2, label: "Recopier une dizaine de lignes, écrire six ou sept phrases cohérentes" }
+  - { id: ce1.vocabulaire, grade: CE1, domain: vocabulaire, ref: c2, label: "Préfixes et suffixes, mots invariables, dictionnaire" }
+  - { id: ce1.sujet-verbe, grade: CE1, domain: grammaire, ref: c2, label: "Identifier le sujet et le verbe", concept: fr.sujet-verbe }
+  - { id: ce1.types-phrases, grade: CE1, domain: grammaire, ref: c2, label: "Les types de phrases, formes négative et exclamative", concept: fr.types-phrases }
+  - { id: ce1.nature, grade: CE1, domain: grammaire, ref: c2, label: "Nom commun et propre, adjectif, verbe, pronom sujet" }
+  - { id: ce1.present, grade: CE1, domain: conjugaison, ref: c2, label: "Conjuguer être, avoir et les verbes en -er au présent", concept: fr.present-1er }
+  - { id: ce1.temps, grade: CE1, domain: conjugaison, ref: c2, label: "Imparfait, futur et passé composé (être, avoir, 1er groupe)" }
+  - { id: ce1.accord-gn, grade: CE1, domain: orthographe, ref: c2, label: "Accorder en genre et en nombre dans le groupe nominal", concept: fr.accord-gn }
+  - { id: ce2.fluence, grade: CE2, domain: lecture, ref: c2, label: "Lire environ 90 mots par minute, lire expressivement une scène de théâtre" }
+  - { id: ce2.comprehension, grade: CE2, domain: lecture, ref: c2, label: "Textes narratifs, poétiques, documentaires et théâtraux, inférences" }
+  - { id: ce2.ecriture, grade: CE2, domain: ecriture, ref: c2, label: "Rédiger un texte d'une dizaine de lignes et le relire méthodiquement" }
+  - { id: ce2.prefixes, grade: CE2, domain: vocabulaire, ref: c2, label: "Préfixes dé-, mal-, in- ; suffixes ; éviter les répétitions", concept: fr.prefixes }
+  - { id: ce2.groupes, grade: CE2, domain: grammaire, ref: c2, label: "Groupe sujet, verbe, compléments ; discours rapporté" }
+  - { id: ce2.passe-compose, grade: CE2, domain: conjugaison, ref: c2, label: "Passé composé des verbes du 1er groupe et irréguliers du 3e", concept: fr.passe-compose }
+  - { id: ce2.futur-imparfait, grade: CE2, domain: conjugaison, ref: c2, label: "Imparfait et futur, y compris faire, aller, dire, venir, pouvoir, voir, vouloir, prendre", concept: fr.futur-imparfait }
+  - { id: ce2.infinitif, grade: CE2, domain: conjugaison, ref: c2, label: "Radical et terminaison pour retrouver l'infinitif", concept: fr.infinitif }
+  - { id: ce2.pluriels, grade: CE2, domain: orthographe, ref: c2, label: "Pluriels irréguliers (-x, -al/-aux) et féminins", concept: fr.pluriels }
+  - { id: cm1.cod-coi, grade: CM1, domain: grammaire, ref: c3, label: "Verbe conjugué, groupe sujet, distinction COD/COI", concept: fr.cod-coi }
+  - { id: cm1.phrase, grade: CM1, domain: grammaire, ref: c3, label: "Types et formes de phrases, groupe nominal et épithète" }
+  - { id: cm1.accords, grade: CM1, domain: orthographe, ref: c3, label: "Accord sujet-verbe", concept: fr.accord-sv }
+  - { id: cm1.participe-etre, grade: CM1, domain: orthographe, ref: c3, label: "Accord du participe passé avec être", concept: fr.participe-etre }
+  - { id: cm1.conjugaison, grade: CM1, domain: conjugaison, ref: c3, label: "Présent, imparfait, futur, passé composé : être, avoir, 1er et 2e groupes, verbes irréguliers" }
+  - { id: cm1.vocabulaire, grade: CM1, domain: vocabulaire, ref: c3, label: "Sens par la morphologie et le contexte, synonymes, antonymes, polysémie" }
+  - { id: cm2.cc, grade: CM2, domain: grammaire, ref: c3, label: "Compléments circonstanciels de temps, lieu et cause", concept: fr.compl-circ }
+  - { id: cm2.phrase, grade: CM2, domain: grammaire, ref: c3, label: "Attribut du sujet, sujet inversé, compléments du nom, phrase simple et complexe" }
+  - { id: cm2.participe-avoir, grade: CM2, domain: orthographe, ref: c3, label: "Accord du participe passé avec le COD (avoir)", concept: fr.participe-avoir }
+  - { id: cm2.passe-simple, grade: CM2, domain: conjugaison, ref: c3, label: "Passé simple et plus-que-parfait", concept: fr.passe-simple }
+  - { id: cm2.vocabulaire, grade: CM2, domain: vocabulaire, ref: c3, label: "Vocabulaire précis selon les disciplines, usage du dictionnaire, relations morphologiques" }
+  - { id: 6e.propositions, grade: 6e, domain: grammaire, ref: c3, label: "Proposition ; juxtaposition, coordination, subordination", concept: fr.proposition }
+  - { id: 6e.fonctions, grade: 6e, domain: grammaire, ref: c3, label: "COD, COI, attribut du sujet, épithète, complément du nom, pronoms et antécédent" }
+  - { id: 6e.accords, grade: 6e, domain: orthographe, ref: c3, label: "Chaîne d'accords, participe passé avec COD placé avant le verbe" }
+  - { id: 6e.modes, grade: 6e, domain: conjugaison, ref: c3, label: "Impératif présent et conditionnel présent", concept: fr.imperatif-cond }
+  - { id: 6e.vocabulaire, grade: 6e, domain: vocabulaire, ref: c3, label: "Mots dérivés et composés, étymologie, registres de langue" }

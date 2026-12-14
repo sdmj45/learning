@@ -4,6 +4,7 @@ subject: maths
 sources:
   c2: https://education.gouv.fr/media/194205/download
   c3: https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf
+  c4: https://eduscol.education.gouv.fr/sites/default/files/document/26-maths-c4-reperes-eduscol1114756pdf-74694.pdf
 items:
   - { id: cp.nombres-100, grade: CP, domain: nombres, ref: c2, label: "Nombres entiers jusqu'à 100" }
   - { id: cp.ordinaux, grade: CP, domain: nombres, ref: c2, label: "Nombres ordinaux jusqu'à vingtième", concept: nombres.ordinaux }
@@ -50,3 +51,18 @@ items:
   - { id: 6e.perim-aire, grade: 6e, domain: grandeurs, ref: c3, label: "Périmètre du disque, formules d'aire, conversions" }
   - { id: 6e.volumes, grade: 6e, domain: grandeurs, ref: c3, label: "Volumes (cm³)" }
   - { id: 6e.configurations, grade: 6e, domain: geometrie, ref: c3, label: "Milieu, médiatrice, bissectrice, triangles, somme des angles" }
+  # Cycle 4 : niveaux déduits de l'ordre des blocs dans le texte extrait (repères annuels), à recouper.
+  - { id: 5e.relatifs, grade: 5e, unverified: true, domain: nombres, ref: c4, label: "Nombres relatifs, opposé, addition et soustraction ; fractions égales, comparaison et somme" }
+  - { id: 5e.multiples, grade: 5e, unverified: true, domain: nombres, ref: c4, label: "Multiples, diviseurs, nombres premiers jusqu'à 30" }
+  - { id: 5e.grandeurs, grade: 5e, unverified: true, domain: grandeurs, ref: c4, label: "Aires du rectangle, du triangle et du disque ; volume du pavé droit" }
+  - { id: 5e.geometrie, grade: 5e, unverified: true, domain: geometrie, ref: c4, label: "Angles, somme des angles d'un triangle, inégalité triangulaire, parallélogramme ; symétrie centrale" }
+  - { id: 5e.algebre, grade: 5e, unverified: true, domain: algebre, ref: c4, label: "Expressions littérales, substitution, distributivité simple" }
+  - { id: 5e.donnees, grade: 5e, unverified: true, domain: donnees, ref: c4, label: "Statistiques (effectifs, fréquences, moyenne, médiane), probabilités, proportionnalité" }
+  - { id: 4e.nombres, grade: 4e, unverified: true, domain: nombres, ref: c4, label: "Produit et quotient de relatifs, opérations sur fractions, puissances de 10, racine carrée" }
+  - { id: 4e.grandeurs, grade: 4e, unverified: true, domain: grandeurs, ref: c4, label: "Aire du parallélogramme, volumes du prisme et du cylindre, conversions" }
+  - { id: 4e.geometrie, grade: 4e, unverified: true, domain: geometrie, ref: c4, label: "Cas d'égalité des triangles, théorème de Thalès, théorème de Pythagore, cosinus ; rotation" }
+  - { id: 4e.algebre, grade: 4e, unverified: true, domain: algebre, ref: c4, label: "Développer, factoriser, équations du premier degré" }
+  - { id: 3e.nombres, grade: 3e, unverified: true, domain: nombres, ref: c4, label: "Puissances de base quelconque, exposants positifs et négatifs" }
+  - { id: 3e.geometrie, grade: 3e, unverified: true, domain: geometrie, ref: c4, label: "Triangles semblables, Thalès, sinus et tangente, sections planes, repérage sur la sphère" }
+  - { id: 3e.algebre, grade: 3e, unverified: true, domain: algebre, ref: c4, label: "Double distributivité, factorisation, équations produits, fonctions affines et linéaires" }
+  - { id: 3e.donnees, grade: 3e, unverified: true, domain: donnees, ref: c4, label: "Histogrammes, probabilités avec tableaux à double entrée" }

@@ -447,7 +447,7 @@
   .foot { justify-content: center; margin-block: 0.6rem; }
   /* Écran de repos : sombre, fixe, sans animation. */
   .rest { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #0e1226; color: #aab3d6; text-align: center; padding: 1rem; }
-  .rest button { background: #1b2140; color: #cfd6f5; border-color: #2c3560; }
+  .rest button { background: #1b2140; color: #cfd6f5; border-color: #2c3560; box-shadow: none; }
   .moon { font-size: 6rem; opacity: 0.55; margin: 0; }
   .peek { font-size: 0.9rem; opacity: 0.8; }
 </style>

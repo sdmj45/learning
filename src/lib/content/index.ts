@@ -1,6 +1,9 @@
 import englishActivities from '../../../content/english/activities.yaml';
 import englishConcepts from '../../../content/english/concepts.yaml';
 import englishTemplates from '../../../content/english/templates.yaml';
+import frenchActivities from '../../../content/french/activities.yaml';
+import frenchConcepts from '../../../content/french/concepts.yaml';
+import frenchTemplates from '../../../content/french/templates.yaml';
 import historyActivities from '../../../content/history/activities.yaml';
 import historyConcepts from '../../../content/history/concepts.yaml';
 import historyTemplates from '../../../content/history/templates.yaml';
@@ -17,6 +20,7 @@ import { activitiesSchema, conceptsSchema, missionsSchema, rewardsSchema, templa
 // Ajouter une matière : un dossier sous content/ et une ligne ici.
 const packs = [
   [mathConcepts, mathTemplates, mathActivities],
+  [frenchConcepts, frenchTemplates, frenchActivities],
   [englishConcepts, englishTemplates, englishActivities],
   [scienceConcepts, scienceTemplates, scienceActivities],
   [historyConcepts, historyTemplates, historyActivities]

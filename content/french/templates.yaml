@@ -1,0 +1,295 @@
+templates:
+  - id: fr-phrase
+    conceptId: fr.phrase
+    hints: 2
+    items:
+      - { id: q1, q: fr-phrase.q1, options: ["Le chat dort.", "le chat dort.", "Le chat dort"] }
+      - { id: q2, q: fr-phrase.q2, options: ["Où vas-tu ?", "où vas-tu", "Où vas-tu"] }
+      - { id: q3, q: fr-phrase.q3, options: ["Une majuscule", "Un point", "Une virgule"] }
+      - { id: q4, q: fr-phrase.q4, options: ["Un point", "Une majuscule", "Un tiret"] }
+      - { id: q5, q: fr-phrase.q5, options: ["Maman prépare un gâteau.", "maman prépare un gâteau.", "Maman prépare un gâteau"] }
+      - { id: q6, q: fr-phrase.q6, options: ["?", "!", "."] }
+      - { id: q7, q: fr-phrase.q7, options: ["Il pleut.", "il pleut", "Il pleut"] }
+      - { id: q8, q: fr-phrase.q8, options: ["!", "?", ","] }
+      - { id: q9, q: fr-phrase.q9, options: ["Le chien mange sa pâtée.", "Le chien sa pâtée", "Mange le chien pâtée sa"] }
+      - { id: q10, q: fr-phrase.q10, options: ["2", "1", "3"] }
+  - id: fr-nature-mots
+    conceptId: fr.nature-mots
+    hints: 2
+    items:
+      - { id: q1, q: fr-nature-mots.q1, options: ["chat", "petit", "le"] }
+      - { id: q2, q: fr-nature-mots.q2, options: ["petit", "chat", "le"] }
+      - { id: q3, q: fr-nature-mots.q3, options: ["le", "chat", "petit"] }
+      - { id: q4, q: fr-nature-mots.q4, options: ["fleur", "belle", "une"] }
+      - { id: q5, q: fr-nature-mots.q5, options: ["belle", "fleur", "une"] }
+      - { id: q6, q: fr-nature-mots.q6, options: ["un", "maison", "joli"] }
+      - { id: q7, q: fr-nature-mots.q7, options: ["grand", "table", "des"] }
+      - { id: q8, q: fr-nature-mots.q8, options: ["bateau", "rapide", "la"] }
+      - { id: q9, q: fr-nature-mots.q9, options: ["rouges", "pommes", "des"] }
+      - { id: q10, q: fr-nature-mots.q10, options: ["la", "voiture", "bleue"] }
+  - id: fr-etre-avoir
+    conceptId: fr.etre-avoir
+    hints: 2
+    items:
+      - { id: q1, q: fr-etre-avoir.q1, options: ["suis", "es", "est"] }
+      - { id: q2, q: fr-etre-avoir.q2, options: ["as", "a", "ai"] }
+      - { id: q3, q: fr-etre-avoir.q3, options: ["est", "es", "suis"] }
+      - { id: q4, q: fr-etre-avoir.q4, options: ["sommes", "êtes", "sont"] }
+      - { id: q5, q: fr-etre-avoir.q5, options: ["ai", "as", "a"] }
+      - { id: q6, q: fr-etre-avoir.q6, options: ["a", "as", "ai"] }
+      - { id: q7, q: fr-etre-avoir.q7, options: ["êtes", "sommes", "sont"] }
+      - { id: q8, q: fr-etre-avoir.q8, options: ["ont", "a", "avons"] }
+      - { id: q9, q: fr-etre-avoir.q9, options: ["avons", "avez", "ont"] }
+      - { id: q10, q: fr-etre-avoir.q10, options: ["sont", "est", "êtes"] }
+  - id: fr-syn-ant
+    conceptId: fr.syn-ant
+    hints: 2
+    items:
+      - { id: q1, q: fr-syn-ant.q1, options: ["petit", "long", "gros"] }
+      - { id: q2, q: fr-syn-ant.q2, options: ["froid", "tiède", "brûlant"] }
+      - { id: q3, q: fr-syn-ant.q3, options: ["heureux", "triste", "fâché"] }
+      - { id: q4, q: fr-syn-ant.q4, options: ["descendre", "sauter", "grimper"] }
+      - { id: q5, q: fr-syn-ant.q5, options: ["vite", "lent", "doux"] }
+      - { id: q6, q: fr-syn-ant.q6, options: ["nuit", "matin", "soir"] }
+      - { id: q7, q: fr-syn-ant.q7, options: ["logement", "jardin", "voiture"] }
+      - { id: q8, q: fr-syn-ant.q8, options: ["fermer", "casser", "tirer"] }
+      - { id: q9, q: fr-syn-ant.q9, options: ["beau", "laid", "grand"] }
+      - { id: q10, q: fr-syn-ant.q10, options: ["vide", "lourd", "rempli"] }
+  - id: fr-types-phrases
+    conceptId: fr.types-phrases
+    hints: 2
+    items:
+      - { id: q1, q: fr-types-phrases.q1, options: ["Où vas-tu ?", "Je vais à l'école.", "Ferme la porte."] }
+      - { id: q2, q: fr-types-phrases.q2, options: ["Range ta chambre.", "Tu ranges ta chambre.", "Ranges-tu ta chambre ?"] }
+      - { id: q3, q: fr-types-phrases.q3, options: ["Le soleil brille.", "Quel beau soleil !", "Brille-t-il ?"] }
+      - { id: q4, q: fr-types-phrases.q4, options: ["Quel beau dessin !", "Il dessine bien.", "Dessines-tu ?"] }
+      - { id: q5, q: fr-types-phrases.q5, options: ["impérative", "déclarative", "interrogative"] }
+      - { id: q6, q: fr-types-phrases.q6, options: ["interrogative", "déclarative", "exclamative"] }
+      - { id: q7, q: fr-types-phrases.q7, options: ["négative", "interrogative", "exclamative"] }
+      - { id: q8, q: fr-types-phrases.q8, options: ["Je n'aime pas les épinards.", "J'aime les épinards.", "Aimes-tu les épinards ?"] }
+      - { id: q9, q: fr-types-phrases.q9, options: ["déclarative", "impérative", "interrogative"] }
+      - { id: q10, q: fr-types-phrases.q10, options: ["exclamative", "interrogative", "impérative"] }
+  - id: fr-accord-gn
+    conceptId: fr.accord-gn
+    hints: 2
+    items:
+      - { id: q1, q: fr-accord-gn.q1, options: ["petits chats", "petit chats", "petits chat"] }
+      - { id: q2, q: fr-accord-gn.q2, options: ["grande", "grand", "grands"] }
+      - { id: q3, q: fr-accord-gn.q3, options: ["fleurs rouges", "fleur rouges", "fleurs rouge"] }
+      - { id: q4, q: fr-accord-gn.q4, options: ["noire", "noir", "noirs"] }
+      - { id: q5, q: fr-accord-gn.q5, options: ["enfants contents", "enfant contents", "enfants content"] }
+      - { id: q6, q: fr-accord-gn.q6, options: ["robe", "robes", "robbe"] }
+      - { id: q7, q: fr-accord-gn.q7, options: ["garçons", "garçon", "garçonts"] }
+      - { id: q8, q: fr-accord-gn.q8, options: ["amie", "ami", "amies"] }
+      - { id: q9, q: fr-accord-gn.q9, options: ["grands", "grand", "grande"] }
+      - { id: q10, q: fr-accord-gn.q10, options: ["petite", "petit", "petits"] }
+  - id: fr-sujet-verbe
+    conceptId: fr.sujet-verbe
+    hints: 2
+    items:
+      - { id: q1, q: fr-sujet-verbe.q1, options: ["aboie", "chien", "Le"] }
+      - { id: q2, q: fr-sujet-verbe.q2, options: ["Le chien", "aboie", "Le"] }
+      - { id: q3, q: fr-sujet-verbe.q3, options: ["mange", "Léa", "pomme"] }
+      - { id: q4, q: fr-sujet-verbe.q4, options: ["Léa", "une pomme", "mange"] }
+      - { id: q5, q: fr-sujet-verbe.q5, options: ["Les oiseaux", "chantent", "oiseaux chantent"] }
+      - { id: q6, q: fr-sujet-verbe.q6, options: ["jouons", "Nous", "ballon"] }
+      - { id: q7, q: fr-sujet-verbe.q7, options: ["Tu", "cours", "vite"] }
+      - { id: q8, q: fr-sujet-verbe.q8, options: ["dort", "frère", "Mon"] }
+      - { id: q9, q: fr-sujet-verbe.q9, options: ["courir", "rapide", "table"] }
+      - { id: q10, q: fr-sujet-verbe.q10, options: ["Elle", "chante", "bien"] }
+  - id: fr-present-1er
+    conceptId: fr.present-1er
+    hints: 2
+    items:
+      - { id: q1, q: fr-present-1er.q1, options: ["chantons", "chantes", "chantent"] }
+      - { id: q2, q: fr-present-1er.q2, options: ["jouent", "jouons", "jouez"] }
+      - { id: q3, q: fr-present-1er.q3, options: ["manges", "mange", "mangent"] }
+      - { id: q4, q: fr-present-1er.q4, options: ["parlez", "parlons", "parlent"] }
+      - { id: q5, q: fr-present-1er.q5, options: ["danse", "danses", "dansons"] }
+      - { id: q6, q: fr-present-1er.q6, options: ["regarde", "regardes", "regardent"] }
+      - { id: q7, q: fr-present-1er.q7, options: ["aiment", "aimes", "aimons"] }
+      - { id: q8, q: fr-present-1er.q8, options: ["portes", "porte", "portez"] }
+      - { id: q9, q: fr-present-1er.q9, options: ["marchons", "marchez", "marchent"] }
+      - { id: q10, q: fr-present-1er.q10, options: ["chantez", "chantons", "chantent"] }
+  - id: fr-passe-compose
+    conceptId: fr.passe-compose
+    hints: 2
+    items:
+      - { id: q1, q: fr-passe-compose.q1, options: ["mangé", "mange", "manger"] }
+      - { id: q2, q: fr-passe-compose.q2, options: ["fini", "finie", "finit"] }
+      - { id: q3, q: fr-passe-compose.q3, options: ["chanté", "chanter", "chantons"] }
+      - { id: q4, q: fr-passe-compose.q4, options: ["pris", "prit", "prendu"] }
+      - { id: q5, q: fr-passe-compose.q5, options: ["fait", "fais", "faire"] }
+      - { id: q6, q: fr-passe-compose.q6, options: ["dit", "dis", "dire"] }
+      - { id: q7, q: fr-passe-compose.q7, options: ["vu", "vois", "voyé"] }
+      - { id: q8, q: fr-passe-compose.q8, options: ["voulu", "voulé", "veux"] }
+      - { id: q9, q: fr-passe-compose.q9, options: ["joué", "jouez", "jouer"] }
+      - { id: q10, q: fr-passe-compose.q10, options: ["pu", "peut", "pouvé"] }
+  - id: fr-futur-imparfait
+    conceptId: fr.futur-imparfait
+    hints: 2
+    items:
+      - { id: q1, q: fr-futur-imparfait.q1, options: ["chanterai", "chantais", "chante"] }
+      - { id: q2, q: fr-futur-imparfait.q2, options: ["jouais", "jouerai", "joue"] }
+      - { id: q3, q: fr-futur-imparfait.q3, options: ["mangions", "mangerons", "mangeons"] }
+      - { id: q4, q: fr-futur-imparfait.q4, options: ["ira", "allait", "va"] }
+      - { id: q5, q: fr-futur-imparfait.q5, options: ["feront", "faisaient", "font"] }
+      - { id: q6, q: fr-futur-imparfait.q6, options: ["étais", "seras", "es"] }
+      - { id: q7, q: fr-futur-imparfait.q7, options: ["avait", "aura", "a"] }
+      - { id: q8, q: fr-futur-imparfait.q8, options: ["parlerez", "parliez", "parlez"] }
+      - { id: q9, q: fr-futur-imparfait.q9, options: ["voulait", "voudra", "veut"] }
+      - { id: q10, q: fr-futur-imparfait.q10, options: ["serons", "étions", "sommes"] }
+  - id: fr-pluriels
+    conceptId: fr.pluriels
+    hints: 2
+    items:
+      - { id: q1, q: fr-pluriels.q1, options: ["chevaux", "chevals", "chevaus"] }
+      - { id: q2, q: fr-pluriels.q2, options: ["journaux", "journals", "journaus"] }
+      - { id: q3, q: fr-pluriels.q3, options: ["gâteaux", "gâteaus", "gâteau"] }
+      - { id: q4, q: fr-pluriels.q4, options: ["animaux", "animals", "animauxs"] }
+      - { id: q5, q: fr-pluriels.q5, options: ["bateaux", "bateaus", "bateau"] }
+      - { id: q6, q: fr-pluriels.q6, options: ["chapeaux", "chapeaus", "chapeauxs"] }
+      - { id: q7, q: fr-pluriels.q7, options: ["feux", "feus", "feuxs"] }
+      - { id: q8, q: fr-pluriels.q8, options: ["bijoux", "bijous", "bijoues"] }
+      - { id: q9, q: fr-pluriels.q9, options: ["hôpitaux", "hôpitals", "hôpitaus"] }
+      - { id: q10, q: fr-pluriels.q10, options: ["tuyaux", "tuyaus", "tuyauts"] }
+  - id: fr-infinitif
+    conceptId: fr.infinitif
+    hints: 2
+    items:
+      - { id: q1, q: fr-infinitif.q1, options: ["chanter", "chanton", "chanté"] }
+      - { id: q2, q: fr-infinitif.q2, options: ["finir", "finer", "finit"] }
+      - { id: q3, q: fr-infinitif.q3, options: ["aller", "vaser", "va"] }
+      - { id: q4, q: fr-infinitif.q4, options: ["faire", "fonter", "fonder"] }
+      - { id: q5, q: fr-infinitif.q5, options: ["dire", "dite", "diter"] }
+      - { id: q6, q: fr-infinitif.q6, options: ["pouvoir", "peuver", "pouvre"] }
+      - { id: q7, q: fr-infinitif.q7, options: ["voir", "voyer", "voyon"] }
+      - { id: q8, q: fr-infinitif.q8, options: ["vouloir", "vouler", "voulez"] }
+      - { id: q9, q: fr-infinitif.q9, options: ["prendre", "prender", "prendé"] }
+      - { id: q10, q: fr-infinitif.q10, options: ["venir", "viener", "viennir"] }
+  - id: fr-prefixes
+    conceptId: fr.prefixes
+    hints: 2
+    items:
+      - { id: q1, q: fr-prefixes.q1, options: ["impossible", "dépossible", "malpossible"] }
+      - { id: q2, q: fr-prefixes.q2, options: ["défaire", "infaire", "malfaire"] }
+      - { id: q3, q: fr-prefixes.q3, options: ["mécontent", "décontent", "incontent"] }
+      - { id: q4, q: fr-prefixes.q4, options: ["chanteur", "chantage", "chantaire"] }
+      - { id: q5, q: fr-prefixes.q5, options: ["danseur", "dansage", "dansaire"] }
+      - { id: q6, q: fr-prefixes.q6, options: ["faire de nouveau", "ne pas faire", "faire avant"] }
+      - { id: q7, q: fr-prefixes.q7, options: ["pas heureux", "très heureux", "un peu heureux"] }
+      - { id: q8, q: fr-prefixes.q8, options: ["poli", "polir", "police"] }
+      - { id: q9, q: fr-prefixes.q9, options: ["couvrir", "covrir", "couvert"] }
+      - { id: q10, q: fr-prefixes.q10, options: ["nageuse", "nageure", "nageaise"] }
+  - id: fr-cod-coi
+    conceptId: fr.cod-coi
+    hints: 2
+    items:
+      - { id: q1, q: fr-cod-coi.q1, options: ["COD", "COI", "sujet"] }
+      - { id: q2, q: fr-cod-coi.q2, options: ["COI", "COD", "sujet"] }
+      - { id: q3, q: fr-cod-coi.q3, options: ["COD", "COI", "sujet"] }
+      - { id: q4, q: fr-cod-coi.q4, options: ["COI", "COD", "sujet"] }
+      - { id: q5, q: fr-cod-coi.q5, options: ["COD", "COI", "verbe"] }
+      - { id: q6, q: fr-cod-coi.q6, options: ["COI", "COD", "sujet"] }
+      - { id: q7, q: fr-cod-coi.q7, options: ["COD", "COI", "sujet"] }
+      - { id: q8, q: fr-cod-coi.q8, options: ["COD", "COI", "sujet"] }
+      - { id: q9, q: fr-cod-coi.q9, options: ["COI", "COD", "sujet"] }
+      - { id: q10, q: fr-cod-coi.q10, options: ["COD", "COI", "sujet"] }
+  - id: fr-accord-sv
+    conceptId: fr.accord-sv
+    hints: 2
+    items:
+      - { id: q1, q: fr-accord-sv.q1, options: ["jouent", "joue", "jouons"] }
+      - { id: q2, q: fr-accord-sv.q2, options: ["dorment", "dort", "dormez"] }
+      - { id: q3, q: fr-accord-sv.q3, options: ["chantes", "chante", "chantent"] }
+      - { id: q4, q: fr-accord-sv.q4, options: ["arriveront", "arrivera", "arriverai"] }
+      - { id: q5, q: fr-accord-sv.q5, options: ["habite", "habitent", "habites"] }
+      - { id: q6, q: fr-accord-sv.q6, options: ["chantent", "chante", "chantes"] }
+      - { id: q7, q: fr-accord-sv.q7, options: ["êtes", "sont", "est"] }
+      - { id: q8, q: fr-accord-sv.q8, options: ["avons", "avez", "ont"] }
+      - { id: q9, q: fr-accord-sv.q9, options: ["font", "fait", "faites"] }
+      - { id: q10, q: fr-accord-sv.q10, options: ["partent", "part", "partons"] }
+  - id: fr-participe-etre
+    conceptId: fr.participe-etre
+    hints: 2
+    items:
+      - { id: q1, q: fr-participe-etre.q1, options: ["partie", "parti", "partis"] }
+      - { id: q2, q: fr-participe-etre.q2, options: ["arrivés", "arrivé", "arrivées"] }
+      - { id: q3, q: fr-participe-etre.q3, options: ["tombées", "tombé", "tombés"] }
+      - { id: q4, q: fr-participe-etre.q4, options: ["sorti", "sortie", "sortis"] }
+      - { id: q5, q: fr-participe-etre.q5, options: ["montés", "monté", "montées"] }
+      - { id: q6, q: fr-participe-etre.q6, options: ["fermée", "fermé", "fermés"] }
+      - { id: q7, q: fr-participe-etre.q7, options: ["née", "né", "nés"] }
+      - { id: q8, q: fr-participe-etre.q8, options: ["allées", "allé", "allés"] }
+      - { id: q9, q: fr-participe-etre.q9, options: ["resté", "restée", "restés"] }
+      - { id: q10, q: fr-participe-etre.q10, options: ["fanées", "fané", "fanés"] }
+  - id: fr-compl-circ
+    conceptId: fr.compl-circ
+    hints: 2
+    items:
+      - { id: q1, q: fr-compl-circ.q1, options: ["temps", "lieu", "cause"] }
+      - { id: q2, q: fr-compl-circ.q2, options: ["lieu", "temps", "cause"] }
+      - { id: q3, q: fr-compl-circ.q3, options: ["cause", "temps", "lieu"] }
+      - { id: q4, q: fr-compl-circ.q4, options: ["temps", "lieu", "cause"] }
+      - { id: q5, q: fr-compl-circ.q5, options: ["lieu", "temps", "cause"] }
+      - { id: q6, q: fr-compl-circ.q6, options: ["cause", "lieu", "temps"] }
+      - { id: q7, q: fr-compl-circ.q7, options: ["temps", "lieu", "cause"] }
+      - { id: q8, q: fr-compl-circ.q8, options: ["lieu", "temps", "cause"] }
+      - { id: q9, q: fr-compl-circ.q9, options: ["temps", "lieu", "cause"] }
+      - { id: q10, q: fr-compl-circ.q10, options: ["cause", "lieu", "temps"] }
+  - id: fr-participe-avoir
+    conceptId: fr.participe-avoir
+    hints: 2
+    items:
+      - { id: q1, q: fr-participe-avoir.q1, options: ["mangées", "mangé", "mangés"] }
+      - { id: q2, q: fr-participe-avoir.q2, options: ["écrite", "écrit", "écrits"] }
+      - { id: q3, q: fr-participe-avoir.q3, options: ["mangé", "mangée", "mangées"] }
+      - { id: q4, q: fr-participe-avoir.q4, options: ["cueillies", "cueilli", "cueillis"] }
+      - { id: q5, q: fr-participe-avoir.q5, options: ["vu", "vue", "vus"] }
+      - { id: q6, q: fr-participe-avoir.q6, options: ["vus", "vu", "vues"] }
+      - { id: q7, q: fr-participe-avoir.q7, options: ["chantées", "chanté", "chantés"] }
+      - { id: q8, q: fr-participe-avoir.q8, options: ["fini", "finie", "finis"] }
+      - { id: q9, q: fr-participe-avoir.q9, options: ["achetée", "acheté", "achetés"] }
+      - { id: q10, q: fr-participe-avoir.q10, options: ["pris", "prise", "prises"] }
+  - id: fr-passe-simple
+    conceptId: fr.passe-simple
+    hints: 2
+    items:
+      - { id: q1, q: fr-passe-simple.q1, options: ["chanta", "chantait", "chantera"] }
+      - { id: q2, q: fr-passe-simple.q2, options: ["allèrent", "allaient", "iront"] }
+      - { id: q3, q: fr-passe-simple.q3, options: ["eut", "avait", "aura"] }
+      - { id: q4, q: fr-passe-simple.q4, options: ["fut", "était", "sera"] }
+      - { id: q5, q: fr-passe-simple.q5, options: ["finirent", "finissaient", "finiront"] }
+      - { id: q6, q: fr-passe-simple.q6, options: ["parlai", "parlais", "parlerai"] }
+      - { id: q7, q: fr-passe-simple.q7, options: ["fit", "faisait", "fera"] }
+      - { id: q8, q: fr-passe-simple.q8, options: ["vinrent", "venaient", "viendront"] }
+      - { id: q9, q: fr-passe-simple.q9, options: ["dit", "disait", "dira"] }
+      - { id: q10, q: fr-passe-simple.q10, options: ["chantâmes", "chantions", "chanterons"] }
+  - id: fr-proposition
+    conceptId: fr.proposition
+    hints: 2
+    items:
+      - { id: q1, q: fr-proposition.q1, options: ["2", "1", "3"] }
+      - { id: q2, q: fr-proposition.q2, options: ["juxtaposées", "coordonnées", "subordonnées"] }
+      - { id: q3, q: fr-proposition.q3, options: ["coordonnées", "juxtaposées", "subordonnées"] }
+      - { id: q4, q: fr-proposition.q4, options: ["subordonnée", "coordonnée", "juxtaposée"] }
+      - { id: q5, q: fr-proposition.q5, options: ["mais", "parce que", "quand"] }
+      - { id: q6, q: fr-proposition.q6, options: ["donc", "lorsque", "puisque"] }
+      - { id: q7, q: fr-proposition.q7, options: ["2", "1", "3"] }
+      - { id: q8, q: fr-proposition.q8, options: ["car", "si", "comme"] }
+      - { id: q9, q: fr-proposition.q9, options: ["1", "2", "0"] }
+      - { id: q10, q: fr-proposition.q10, options: ["la virgule", "le point", "le tiret"] }
+  - id: fr-imperatif-cond
+    conceptId: fr.imperatif-cond
+    hints: 2
+    items:
+      - { id: q1, q: fr-imperatif-cond.q1, options: ["chante", "chantes", "chanter"] }
+      - { id: q2, q: fr-imperatif-cond.q2, options: ["finissons", "finirons", "finissions"] }
+      - { id: q3, q: fr-imperatif-cond.q3, options: ["voudrais", "voudrai", "voulais"] }
+      - { id: q4, q: fr-imperatif-cond.q4, options: ["aurait", "avait", "aura"] }
+      - { id: q5, q: fr-imperatif-cond.q5, options: ["serais", "seras", "étais"] }
+      - { id: q6, q: fr-imperatif-cond.q6, options: ["iraient", "iront", "allaient"] }
+      - { id: q7, q: fr-imperatif-cond.q7, options: ["va", "vas", "aller"] }
+      - { id: q8, q: fr-imperatif-cond.q8, options: ["faites", "faisez", "fait"] }
+      - { id: q9, q: fr-imperatif-cond.q9, options: ["chanterions", "chanterons", "chantions"] }
+      - { id: q10, q: fr-imperatif-cond.q10, options: ["prends", "prend", "prendre"] }
