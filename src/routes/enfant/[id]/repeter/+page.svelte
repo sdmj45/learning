@@ -8,7 +8,7 @@
   import { sentencesFor } from '$lib/content/repeat';
   import { chime } from '$lib/fun';
   import { t as tt } from '$lib/i18n';
-  import { canRecognize, listen } from '$lib/recognition';
+  import { canRecognize, listen, type Status } from '$lib/recognition';
   import { speak } from '$lib/speech';
 
   const t = (key: string, vars?: Record<string, string | number>) => tt(key, vars, 'en');
@@ -19,6 +19,7 @@
   let reading = $state<Reading>();
   let recording = $state(false);
   let error = $state('');
+  let status = $state<Status>();
   let stop: (() => void) | undefined;
   const supported = canRecognize();
   const sentence = $derived(list[index]);
@@ -37,12 +38,17 @@
     error = '';
     reading = undefined;
     recording = true;
-    const session = listen('en-GB');
+    const session = listen('en-GB', (s) => (status = s));
     stop = session.stop;
     const { text, error: err } = await session.result;
     recording = false;
+    status = undefined;
+    if (err === 'switched') {
+      error = t('repeat.switched');
+      return;
+    }
     if (err && err !== 'no-speech' && err !== 'aborted') {
-      error = err === 'not-allowed' ? t('repeat.denied') : t('repeat.offline');
+      error = t(err === 'not-allowed' ? 'repeat.denied' : err === 'audio-capture' ? 'repeat.nomic' : err === 'local-failed' ? 'repeat.failed' : 'repeat.offline');
       return;
     }
     const result = scoreReading(sentence.text, text);
@@ -106,6 +112,7 @@
       {#if reading.stars < 3}<p class="small">{t('repeat.tap-red')}</p>{/if}
       {#if reading.stars === 3}<Confetti />{/if}
     {/if}
+    {#if status === 'loading'}<p class="notice">{t('repeat.loading')}</p>{:else if status === 'thinking'}<p class="notice">{t('repeat.thinking')}</p>{/if}
     {#if error}<p class="notice">{error}</p>{/if}
     <p class="row">
       <button onclick={() => hear()}>🔊 {t('repeat.listen')}</button>

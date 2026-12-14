@@ -10,6 +10,7 @@
   import { concepts } from '$lib/content';
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
+  import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
   import PinPad from '$lib/components/PinPad.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
   import WeeklyReport from '$lib/components/WeeklyReport.svelte';
@@ -25,6 +26,8 @@
   let tab = $state<(typeof TABS)[number]>('overview');
   let unlocked = $state(false);
   let pin = $state('');
+  let asr = $state(asrMode());
+  let asrNote = $state('');
   let message = $state('');
   let children = $state.raw<Child[]>([]);
   let selected = $state('');
@@ -384,6 +387,15 @@
       <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
     </p>
+    <div class="card">
+        <h3>🎙️ {t('p.asr')}</h3>
+        <p>{asr === 'local' || activeMode() === 'local' ? t('p.asr.local') : t('p.asr.web')}</p>
+        <p class="row">
+          <button onclick={() => { asr = asr === 'local' ? 'auto' : 'local'; setAsrMode(asr); }}>{asr === 'local' ? t('p.asr.useAuto') : t('p.asr.useLocal')}</button>
+          <button onclick={async () => (asrNote = t(`p.asr.${await checkMic()}`))}>{t('p.asr.test')}</button>
+        </p>
+        {#if asrNote}<p class="notice">{asrNote}</p>{/if}
+      </div>
     <p class="card">
       <label>
         {t('p.english')} ({current.displayName})
