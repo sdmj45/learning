@@ -1,0 +1,6 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "com.couyaya.piou", "sha256_cert_fingerprints": ["E6:74:4B:72:E2:28:F4:63:D6:3B:F5:82:AA:4D:D0:9E:60:DF:F0:9E:EF:6E:D5:A3:75:99:32:1A:71:3C:24:4D"] }
+  }
+]
