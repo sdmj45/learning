@@ -9,12 +9,23 @@ export interface Proposal {
   at: number;
 }
 
+/** Rythme par rapport à l'école : préparer à l'avance, suivre en même temps, ou revoir. */
+export type Tier = 'preview' | 'sync' | 'review';
+
+export interface School {
+  /** Notions en cours à l'école (saisies par un parent, donc confirmées). */
+  concepts: string[];
+  tier: Tier;
+}
+
 export interface Plan {
   mode: PlanMode;
   /** Notions retenues en mode personnalisé (déjà confirmées par un parent). */
   concepts: string[];
   /** Souhaits de l'enfant, sans effet avant confirmation. */
   pending: Proposal[];
+  /** Progression de l'école ; absente = on suit le parcours standard. */
+  school?: School;
 }
 
 /** Démarrage à froid : parcours standard, rien de personnalisé. */
@@ -62,4 +73,19 @@ export function reject(plan: Plan, conceptId: string): Plan {
  */
 export function activeConcepts(plan: Plan, standard: string[]): string[] {
   return plan.mode === 'custom' && plan.concepts.length ? plan.concepts : standard;
+}
+
+export function setSchool(plan: Plan, school: School | undefined): Plan {
+  return { ...plan, school };
+}
+
+export function toggleSchoolConcept(plan: Plan, conceptId: string): Plan {
+  const school = plan.school ?? { concepts: [], tier: 'sync' as Tier };
+  const has = school.concepts.includes(conceptId);
+  const concepts = has ? school.concepts.filter((c) => c !== conceptId) : [...school.concepts, conceptId];
+  return { ...plan, school: concepts.length ? { ...school, concepts } : undefined };
+}
+
+export function setTier(plan: Plan, tier: Tier): Plan {
+  return plan.school ? { ...plan, school: { ...plan.school, tier } } : plan;
 }
