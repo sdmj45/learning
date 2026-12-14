@@ -42,6 +42,8 @@ export interface Child {
   subjects?: SubjectPrefs;
   /** Part des questions (en %) faites à la voix seule, écran au repos ; 20 par défaut. */
   voiceShare?: number;
+  /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
+  reduceMotion?: boolean;
   breakMin?: number;
   /** Objectif de jeu du jour (min) : un repère, jamais un blocage. */
   dailyGoalMin?: number;

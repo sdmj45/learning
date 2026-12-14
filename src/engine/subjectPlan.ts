@@ -40,3 +40,16 @@ export function pickMixed<L extends MixLevel>(
   }
   return best ? next.get(best) : undefined;
 }
+
+/** Indice (dans `levels`) du prochain niveau du mélange du jour, ou -1 s'il n'y en a pas. */
+export function nextMixedIndex(
+  levels: { activity: { id: string; subject: string } }[],
+  firstUndone: Map<string, number>,
+  attempts: { activityId: string; at: number }[],
+  prefs: SubjectPrefs | undefined
+): number {
+  const subjectOf = new Map(levels.map((l) => [l.activity.id, l.activity.subject]));
+  const recent = [...attempts].sort((a, b) => a.at - b.at).slice(-30).flatMap((a) => subjectOf.get(a.activityId) ?? []);
+  const open = new Map([...firstUndone].map(([subject, index]) => [subject, { activity: levels[index].activity, index }]));
+  return pickMixed(open, recent, prefs, [...open.keys()])?.index ?? -1;
+}

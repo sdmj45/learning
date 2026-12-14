@@ -10,6 +10,7 @@
   import { recommend } from '../../../engine/select';
   import type { Attempt } from '../../../engine/types';
   import LevelMap from '$lib/components/LevelMap.svelte';
+  import WorldMap from '$lib/components/WorldMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
   import { isOn } from '../../../engine/subjectPlan';
@@ -81,7 +82,11 @@
 </div>
 {#if child}
   {#if !subject}
-    <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child?.subjects} {attempts} childId={child.id} {petLevel} {girl} />
+    <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} still={child.reduceMotion} />
+    <details class="card">
+      <summary><strong>🗺️ {tr('world.levels')}</strong></summary>
+      <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} />
+    </details>
     <div class="row card" style="margin-top:1rem">
       <a class="pet-link" href="/enfant/{child.id}/pip">
         <Mascot level={petLevel} size={150} {girl} />
