@@ -4,21 +4,21 @@ topics:
   - { id: en-eveil, order: 1 }
   - { id: en-cm, order: 2 }
 concepts:
-  - { id: en.colours, topicId: en-eveil, kind: skill }
-  - { id: en.animals, topicId: en-eveil, kind: skill }
-  - { id: en.numbers, topicId: en-eveil, kind: skill }
-  - { id: en.words, topicId: en-cm, kind: skill }
-  - { id: en.be, topicId: en-cm, kind: method }
-  - { id: en.plural, topicId: en-cm, kind: method }
-  - { id: en.sentences, topicId: en-cm, kind: comprehension }
-  - { id: en.fruits, topicId: en-eveil, kind: skill }
-  - { id: en.body, topicId: en-eveil, kind: skill }
-  - { id: en.clothes, topicId: en-eveil, kind: skill }
-  - { id: en.family, topicId: en-eveil, kind: skill }
-  - { id: en.weather, topicId: en-eveil, kind: skill }
-  - { id: en.days, topicId: en-cm, kind: skill }
-  - { id: en.opposites, topicId: en-cm, kind: skill }
-  - { id: en.verbs, topicId: en-cm, kind: skill }
+  - { id: en.colours, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.animals, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.numbers, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.words, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.be, topicId: en-cm, kind: method, grade: CM1 }
+  - { id: en.plural, topicId: en-cm, kind: method, grade: CM1 }
+  - { id: en.sentences, topicId: en-cm, kind: comprehension, grade: CM1 }
+  - { id: en.fruits, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.body, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.clothes, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.family, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.weather, topicId: en-eveil, kind: skill, grade: CP }
+  - { id: en.days, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.opposites, topicId: en-cm, kind: skill, grade: CM1 }
+  - { id: en.verbs, topicId: en-cm, kind: skill, grade: CM1 }
 edges:
   - { from: en.words, to: en.sentences, type: prerequisite }
   - { from: en.be, to: en.sentences, type: prerequisite }

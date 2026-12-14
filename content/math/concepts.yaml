@@ -1,4 +1,5 @@
 version: 0.1.0
+# grade = niveau du programme officiel (cycle déduit du niveau). À contrôler : non vérifié, comme curriculumRefs.
 subject: { id: math, kind: math, defaultLocales: [fr] }
 topics:
   - { id: geometrie, order: 1 }
@@ -8,31 +9,31 @@ topics:
   - { id: calcul, order: 3 }
   - { id: calcul-eveil, order: 4 }
 concepts:
-  - { id: geo.contour, topicId: perimetre-aire, kind: comprehension }
-  - { id: geo.unite-longueur, topicId: perimetre-aire, kind: comprehension }
-  - { id: geo.perimetre-quadrillage, topicId: perimetre-aire, kind: method }
-  - { id: geo.perimetre-polygone, topicId: perimetre-aire, kind: method }
-  - { id: geo.perimetre-rectangle, topicId: perimetre-aire, kind: method }
-  - { id: geo.surface, topicId: perimetre-aire, kind: comprehension }
-  - { id: geo.unite-aire, topicId: perimetre-aire, kind: comprehension }
-  - { id: geo.aire-rectangle, topicId: perimetre-aire, kind: method }
-  - { id: geo.probleme-inverse, topicId: perimetre-aire, kind: skill }
-  - { id: geo.figures-composees, topicId: perimetre-aire, kind: skill }
-  - { id: geo.perimetre-vs-aire, topicId: perimetre-aire, kind: comprehension }
-  - { id: eveil.formes, topicId: formes-nombres, kind: comprehension }
-  - { id: eveil.compter-5, topicId: formes-nombres, kind: skill }
-  - { id: eveil.compter-10, topicId: formes-nombres, kind: skill }
-  - { id: eveil.comparer, topicId: formes-nombres, kind: comprehension }
-  - { id: eveil.trier-formes, topicId: formes-nombres, kind: skill }
-  - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill }
-  - { id: eveil.suites, topicId: formes-nombres, kind: skill }
-  - { id: eveil.addition, topicId: formes-nombres, kind: skill }
-  - { id: eveil.addition-10, topicId: formes-nombres, kind: skill }
-  - { id: calc.moins, topicId: calcul-eveil, kind: skill }
-  - { id: calc.nombres, topicId: calcul-eveil, kind: skill }
-  - { id: calc.tables, topicId: calcul, kind: skill }
-  - { id: calc.division, topicId: calcul, kind: skill }
-  - { id: calc.fractions, topicId: calcul, kind: skill }
+  - { id: geo.contour, topicId: perimetre-aire, kind: comprehension, grade: CE2 }
+  - { id: geo.unite-longueur, topicId: perimetre-aire, kind: comprehension, grade: CE2 }
+  - { id: geo.perimetre-quadrillage, topicId: perimetre-aire, kind: method, grade: CE2 }
+  - { id: geo.perimetre-polygone, topicId: perimetre-aire, kind: method, grade: CM1 }
+  - { id: geo.perimetre-rectangle, topicId: perimetre-aire, kind: method, grade: CM1 }
+  - { id: geo.surface, topicId: perimetre-aire, kind: comprehension, grade: CM1 }
+  - { id: geo.unite-aire, topicId: perimetre-aire, kind: comprehension, grade: CM1 }
+  - { id: geo.aire-rectangle, topicId: perimetre-aire, kind: method, grade: CM2 }
+  - { id: geo.probleme-inverse, topicId: perimetre-aire, kind: skill, grade: CM2 }
+  - { id: geo.figures-composees, topicId: perimetre-aire, kind: skill, grade: CM2 }
+  - { id: geo.perimetre-vs-aire, topicId: perimetre-aire, kind: comprehension, grade: CM2 }
+  - { id: eveil.formes, topicId: formes-nombres, kind: comprehension, grade: GS }
+  - { id: eveil.compter-5, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.compter-10, topicId: formes-nombres, kind: skill, grade: CP }
+  - { id: eveil.comparer, topicId: formes-nombres, kind: comprehension, grade: GS }
+  - { id: eveil.trier-formes, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.suites, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.addition, topicId: formes-nombres, kind: skill, grade: CP }
+  - { id: eveil.addition-10, topicId: formes-nombres, kind: skill, grade: CP }
+  - { id: calc.moins, topicId: calcul-eveil, kind: skill, grade: CP }
+  - { id: calc.nombres, topicId: calcul-eveil, kind: skill, grade: CP }
+  - { id: calc.tables, topicId: calcul, kind: skill, grade: CE1 }
+  - { id: calc.division, topicId: calcul, kind: skill, grade: CE2 }
+  - { id: calc.fractions, topicId: calcul, kind: skill, grade: CM1 }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

@@ -11,6 +11,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
+  import PlanPanel from '$lib/components/PlanPanel.svelte';
   import { setCode } from '$lib/session';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
@@ -242,6 +243,8 @@
         </select>
       </label>
     </p>
+
+  <PlanPanel child={current} save={change} />
 
   <h2>{t('p.concepts')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{:else}

@@ -1,5 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie';
 import { z } from 'zod';
+import type { Grade } from '../engine/curriculum';
+import type { Plan } from '../engine/plan';
 import { dayKey } from '../engine/time';
 import type { Attempt, MasteryState } from '../engine/types';
 
@@ -31,6 +33,10 @@ export interface Child {
   playMs?: number;
   lastPlayAt?: number;
   lockedUntil?: number;
+  /** Niveau scolaire explicite ; sinon déduit de schoolLevel ou de l'âge. */
+  grade?: Grade;
+  /** Mode standard (par défaut) ou personnalisé, avec les souhaits de l'enfant en attente. */
+  plan?: Plan;
 }
 
 export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
@@ -49,12 +55,22 @@ export interface Override {
   at: number;
 }
 
+/** Résultat du test d'entrée : point de départ de la carte de maîtrise. */
+export interface BaselineRow {
+  id: string;
+  childId: string;
+  conceptId: string;
+  known: boolean;
+  at: number;
+}
+
 export const db = new Dexie('learnnest') as Dexie & {
   family: EntityTable<Family, 'id'>;
   children: EntityTable<Child, 'id'>;
   attempts: EntityTable<Attempt, 'id'>;
   sessions: EntityTable<Session, 'id'>;
   overrides: EntityTable<Override, 'id'>;
+  baselines: EntityTable<BaselineRow, 'id'>;
 };
 db.version(1).stores({
   family: 'id',
@@ -63,6 +79,7 @@ db.version(1).stores({
   sessions: 'id, childId',
   overrides: 'id, childId'
 });
+db.version(2).stores({ baselines: 'id, childId' });
 
 export async function hashPin(pin: string, salt: string): Promise<string> {
   const data = new TextEncoder().encode(`${salt}:${pin}`);
@@ -97,10 +114,11 @@ export async function todayMs(childId: string, now = Date.now()): Promise<number
 }
 
 export async function deleteHistory(childId: string) {
-  await db.transaction('rw', db.attempts, db.sessions, db.overrides, async () => {
+  await db.transaction('rw', db.attempts, db.sessions, db.overrides, db.baselines, async () => {
     await db.attempts.where({ childId }).delete();
     await db.sessions.where({ childId }).delete();
     await db.overrides.where({ childId }).delete();
+    await db.baselines.where({ childId }).delete();
   });
 }
 
@@ -124,14 +142,15 @@ const backupSchema = z.object({
     })
   ),
   sessions: z.array(childRow),
-  overrides: z.array(row)
+  overrides: z.array(row),
+  baselines: z.array(childRow).default([])
 });
 
-const tables = () => [db.family, db.children, db.attempts, db.sessions, db.overrides];
+const tables = () => [db.family, db.children, db.attempts, db.sessions, db.overrides, db.baselines];
 
 export async function exportData(): Promise<string> {
-  const [family, children, attempts, sessions, overrides] = await Promise.all(tables().map((t) => t.toArray()));
-  return JSON.stringify({ app: 'learnnest', version: 1, family, children, attempts, sessions, overrides });
+  const [family, children, attempts, sessions, overrides, baselines] = await Promise.all(tables().map((t) => t.toArray()));
+  return JSON.stringify({ app: 'learnnest', version: 1, family, children, attempts, sessions, overrides, baselines });
 }
 
 /** Valide tout le fichier avant de toucher aux données, puis remplace en une transaction. */
@@ -144,6 +163,7 @@ export async function importData(json: string) {
     await db.attempts.bulkAdd(data.attempts as unknown as Attempt[]);
     await db.sessions.bulkAdd(data.sessions as unknown as Session[]);
     await db.overrides.bulkAdd(data.overrides as unknown as Override[]);
+    await db.baselines.bulkAdd(data.baselines as unknown as BaselineRow[]);
   });
 }
 

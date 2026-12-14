@@ -42,6 +42,8 @@ export interface Mastery {
   state: MasteryState;
   dims: Record<Dimension, number | null>;
   evidenceCount: number;
+  /** Score unifié 0–1 : exactitude récente, espacement et fraîcheur. Source unique pour recommandations et vue parent. */
+  score: number;
   confidence: 'low' | 'medium' | 'high';
   nextReviewAt: number | null;
 }

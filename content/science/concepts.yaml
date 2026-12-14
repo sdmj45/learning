@@ -4,19 +4,19 @@ topics:
   - { id: sc-eveil, order: 1 }
   - { id: sc-cm, order: 2 }
 concepts:
-  - { id: sc.animaux, topicId: sc-eveil, kind: comprehension }
-  - { id: sc.sens, topicId: sc-eveil, kind: comprehension }
-  - { id: sc.saisons, topicId: sc-eveil, kind: comprehension }
-  - { id: sc.matiere, topicId: sc-cm, kind: comprehension }
-  - { id: sc.systeme-solaire, topicId: sc-cm, kind: comprehension }
-  - { id: sc.corps, topicId: sc-cm, kind: comprehension }
-  - { id: sc.chaines, topicId: sc-cm, kind: skill }
-  - { id: sc.cris, topicId: sc-eveil, kind: skill }
-  - { id: sc.aliments, topicId: sc-eveil, kind: skill }
-  - { id: sc.hygiene, topicId: sc-eveil, kind: skill }
-  - { id: sc.vehicules, topicId: sc-eveil, kind: skill }
-  - { id: sc.nature, topicId: sc-eveil, kind: skill }
-  - { id: sc.planete, topicId: sc-cm, kind: skill }
-  - { id: sc.energie, topicId: sc-cm, kind: skill }
+  - { id: sc.animaux, topicId: sc-eveil, kind: comprehension, grade: CP }
+  - { id: sc.sens, topicId: sc-eveil, kind: comprehension, grade: CP }
+  - { id: sc.saisons, topicId: sc-eveil, kind: comprehension, grade: CP }
+  - { id: sc.matiere, topicId: sc-cm, kind: comprehension, grade: CM1 }
+  - { id: sc.systeme-solaire, topicId: sc-cm, kind: comprehension, grade: CM1 }
+  - { id: sc.corps, topicId: sc-cm, kind: comprehension, grade: CM1 }
+  - { id: sc.chaines, topicId: sc-cm, kind: skill, grade: CM1 }
+  - { id: sc.cris, topicId: sc-eveil, kind: skill, grade: CP }
+  - { id: sc.aliments, topicId: sc-eveil, kind: skill, grade: CP }
+  - { id: sc.hygiene, topicId: sc-eveil, kind: skill, grade: CP }
+  - { id: sc.vehicules, topicId: sc-eveil, kind: skill, grade: CP }
+  - { id: sc.nature, topicId: sc-eveil, kind: skill, grade: CP }
+  - { id: sc.planete, topicId: sc-cm, kind: skill, grade: CM1 }
+  - { id: sc.energie, topicId: sc-cm, kind: skill, grade: CM1 }
 edges: []
 curriculumRefs: []

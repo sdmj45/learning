@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { GRADES } from '../../engine/curriculum';
 
 const id = z.string().min(1);
 const difficulty = z.number().int().min(1).max(6);
@@ -7,7 +8,9 @@ export const conceptsSchema = z.strictObject({
   version: z.string(),
   subject: z.strictObject({ id, kind: z.string(), defaultLocales: z.array(z.string()) }),
   topics: z.array(z.strictObject({ id, parentId: id.optional(), order: z.number() })),
-  concepts: z.array(z.strictObject({ id, topicId: id, kind: z.enum(['comprehension', 'method', 'skill']) })),
+  concepts: z.array(
+    z.strictObject({ id, topicId: id, kind: z.enum(['comprehension', 'method', 'skill']), grade: z.enum(GRADES).optional() })
+  ),
   edges: z.array(z.strictObject({ from: id, to: id, type: z.enum(['prerequisite', 'related', 'extends']) })),
   curriculumRefs: z.array(
     z.strictObject({ conceptId: id, system: z.string(), level: z.string(), refText: z.string(), verified: z.boolean() })

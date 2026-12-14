@@ -17,6 +17,24 @@ strings:
   path.all: Voir toutes les activités
   path.recommended: Proposé pour toi
   path.review: À revoir
+  path.backfill: Pour mieux comprendre la suite
+  plan.title: Plan d'apprentissage
+  plan.grade: Niveau
+  plan.mode: Mode
+  plan.standard: Standard (programme officiel)
+  plan.custom: Personnalisé
+  plan.standard.hint: Le parcours suit l'ordre du programme officiel du niveau, avec révisions et rattrapage des bases.
+  plan.custom.hint: Seules les notions cochées sont proposées. Rien ne change sans votre confirmation.
+  plan.pending: Souhaits de l'enfant à confirmer
+  plan.accept: Accepter
+  plan.refuse: Refuser
+  diag.start: Faire le test d'entrée
+  diag.title: Test d'entrée
+  diag.next: Suivant
+  diag.done: Merci ! Le parcours est prêt.
+  wish.title: Je voudrais apprendre…
+  wish.send: Proposer
+  wish.sent: Proposition envoyée ! Un parent doit la valider.
   offline.card: Fiche à faire sans écran
   stars: "{n} étoiles"
   mode.training: Entraînement
