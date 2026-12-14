@@ -30,3 +30,21 @@ export function journey<T extends Stop>(activities: T[], attempts: Attempt[]) {
   const current = first < 0 ? ordered.length : first;
   return { current, levels: ordered.map((activity, i) => ({ activity, done: done[i], open: i <= current })) };
 }
+
+/**
+ * Parcours par matière : chaque matière a sa propre suite de niveaux, qui s'ouvrent un à un sans dépendre des autres.
+ * `levels` garde l'ordre général (vague, difficulté, étape) pour que les positions restent stables.
+ */
+export function subjectJourney<T extends Stop & { subject: string }>(activities: T[], attempts: Attempt[]) {
+  const ordered = [...activities].sort((a, b) => (a.wave ?? 1) - (b.wave ?? 1) || a.difficulty - b.difficulty || a.step - b.step);
+  const done = ordered.map((a) => successes(a.id, attempts) >= needed(a.count));
+  /** Premier niveau non réussi de chaque matière. */
+  const firstUndone = new Map<string, number>();
+  ordered.forEach((a, i) => !done[i] && !firstUndone.has(a.subject) && firstUndone.set(a.subject, i));
+  const current = firstUndone.size ? Math.min(...firstUndone.values()) : ordered.length;
+  return {
+    current,
+    firstUndone,
+    levels: ordered.map((activity, i) => ({ activity, done: done[i], open: i <= (firstUndone.get(activity.subject) ?? Infinity) }))
+  };
+}

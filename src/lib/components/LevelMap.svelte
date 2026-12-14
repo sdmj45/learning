@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { journey } from '../../engine/journey';
+  import { subjectJourney } from '../../engine/journey';
+  import { pickMixed, type SubjectPrefs } from '../../engine/subjectPlan';
   import type { Attempt } from '../../engine/types';
   import type { Activity } from '$lib/content';
   import { t } from '$lib/i18n';
   import { setTrack } from '$lib/music';
   import Mascot from './Mascot.svelte';
 
-  let { activities, attempts, childId, petLevel, girl }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean } = $props();
+  let { activities, attempts, childId, petLevel, girl, prefs }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs } = $props();
 
   const WORLDS = [
     { icon: '🌳', color: '#d6f5c4' },
@@ -16,11 +17,18 @@
     { icon: '🚀', color: '#d9d6ff' }
   ];
   const PER_WORLD = 5;
-  const map = $derived(journey(activities, attempts));
+  const map = $derived(subjectJourney(activities, attempts));
   const worlds = $derived(
     Array.from({ length: Math.ceil(map.levels.length / PER_WORLD) }, (_, w) => map.levels.slice(w * PER_WORLD, (w + 1) * PER_WORLD))
   );
-  const next = $derived(map.levels[map.current]);
+  /** Prochain niveau : le mélange du jour entre les matières activées, selon les priorités des parents. */
+  const nextIndex = $derived.by(() => {
+    const subjectOf = new Map(map.levels.map((l) => [l.activity.id, l.activity.subject]));
+    const recent = [...attempts].sort((a, b) => a.at - b.at).slice(-30).flatMap((a) => subjectOf.get(a.activityId) ?? []);
+    const open = new Map([...map.firstUndone].map(([subject, index]) => [subject, { activity: map.levels[index].activity, index }]));
+    return pickMixed(open, recent, prefs, [...open.keys()])?.index ?? -1;
+  });
+  const next = $derived(map.levels[nextIndex]);
   // La carte joue l'air du niveau à atteindre.
   $effect(() => setTrack(map.current));
   const icon = { math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖' } as Record<string, string>;
@@ -29,7 +37,7 @@
 <div class="row head">
   <h2>🗺️ {t('map.title')}</h2>
   {#if next}
-    <a class="button primary" href="/enfant/{childId}/{next.activity.id}">▶ {t('map.play', { n: map.current + 1 })} · {t(`act.${next.activity.id}`)}</a>
+    <a class="button primary" href="/enfant/{childId}/{next.activity.id}">▶ {t('map.play', { n: nextIndex + 1 })} · {t(`act.${next.activity.id}`)}</a>
   {:else}
     <strong class="chip">🏆 {t('map.all')}</strong>
   {/if}

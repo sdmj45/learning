@@ -12,6 +12,7 @@
   import LevelMap from '$lib/components/LevelMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
+  import { isOn } from '../../../engine/subjectPlan';
   import { concepts, subjects } from '$lib/content';
   import { childJourney, forAge } from '$lib/levels';
   import { logout } from '$lib/session';
@@ -80,7 +81,7 @@
 </div>
 {#if child}
   {#if !subject}
-    <LevelMap activities={path} {attempts} childId={child.id} {petLevel} {girl} />
+    <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child?.subjects} {attempts} childId={child.id} {petLevel} {girl} />
     <div class="row card" style="margin-top:1rem">
       <a class="pet-link" href="/enfant/{child.id}/pip">
         <Mascot level={petLevel} size={150} {girl} />
@@ -101,7 +102,7 @@
     </div>
     <h2>{tr('subject.choose')}</h2>
     <div class="grid bounce">
-      {#each subjects as s (s)}
+      {#each subjects.filter((s) => isOn(child?.subjects, s)) as s (s)}
         <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
           <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖' }[s]}</span>
           <h2>{tr(`subject.${s}`)}</h2>
