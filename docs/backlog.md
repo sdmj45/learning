@@ -62,3 +62,13 @@
 - Web Speech 报 network/service-not-allowed 或连续两次静默 → 自动切到本机 Whisper tiny.en（transformers.js，模型首次从 HuggingFace 下载约 40 MB 并缓存）；家长页「Reconnaissance vocale」可强制本机模式、测试麦克风。仅英语；法语语音答题在本机模式下不可用。
 - ONNX 的 .wasm（27 MB）超过 Pages 单文件 25 MB 限制：`postbuild` 从 build 中删除，运行时从 jsdelivr 加载，SW 预缓存已排除；离线时 wasm 靠浏览器 HTTP 缓存（不保证）。
 - 未验证：真机（华为平板）识别效果与速度、jsdelivr 上该 dev 版本路径、HuggingFace 下载。验证：平板上家长页点「Tester le micro」，再进跟读按住说一句，首次会提示加载（需联网约 1 分钟）。
+
+## 十一、整体分析与改进队列（2026-12-14，按优先级）
+1. （已做）**PIN 恢复码 + 修改 PIN**：家长页「Code oublié ?」输入恢复码（XXXX-XXXX，仅存哈希）后设新 PIN，不动孩子数据；设置页可改 PIN/重新生成恢复码；未建恢复码时首页提示。老家庭需先进入家长页生成一次。
+2. **题库抽查页**：家长页列出各科各知识点的题目与答案，供抽查我编写的 ~400 道题；可标「有误」导出清单。
+3. **错题本精确重做**：现在只能跳到整个活动，应能按原种子重做该题。
+4. **控制台噪音**：`static/audio/manifest.json` 与 `static/world/*.webp` 探测在线上 404（功能正常但日志脏）；改为构建期清单或 HEAD 探测。
+5. **测试缺口**：无组件/E2E 测试；可把本轮用的 Playwright 冒烟（建档→孩子页→跟读回退→PIN 恢复）放进 CI，并在 deploy 前运行。
+6. **听写（纸上作答，孩子自评）与自动接着听**：见第四节。
+7. **离线 wasm**：本机识别的 ONNX wasm 靠 CDN/HTTP 缓存；若要保证离线，需自托管（>25 MB，需拆分或放 R2）。
+8. **世界地图**：宝箱/小人动画；用户已在 CLI 做 3D 小鸭改版，后续动画改动前先拉最新 main，勿覆盖。

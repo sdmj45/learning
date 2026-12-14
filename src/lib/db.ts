@@ -11,6 +11,9 @@ export interface Family {
   locale: string;
   pinSalt: string;
   pinHash: string;
+  /** Code de récupération du code parent (haché) ; absent tant que le parent n'en a pas généré. */
+  recoverySalt?: string;
+  recoveryHash?: string;
   /** Ancienne limite quotidienne, plus appliquée ; gardée pour les sauvegardes existantes. */
   dailyLimitMin: number;
   lastBackupAt: number | null;
@@ -114,6 +117,30 @@ export async function hashPin(pin: string, salt: string): Promise<string> {
   const data = new TextEncoder().encode(`${salt}:${pin}`);
   const digest = await crypto.subtle.digest('SHA-256', data);
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const RECOVERY_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const normRecovery = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+/** Génère un nouveau code de récupération « XXXX-XXXX » (rendu une seule fois ; seul son hachage est gardé). */
+export async function createRecoveryCode(): Promise<string> {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const raw = Array.from(bytes, (b) => RECOVERY_CHARS[b % RECOVERY_CHARS.length]).join('');
+  const salt = crypto.randomUUID();
+  await db.family.update('family', { recoverySalt: salt, recoveryHash: await hashPin(raw, salt) });
+  return `${raw.slice(0, 4)}-${raw.slice(4)}`;
+}
+
+export async function checkRecoveryCode(code: string): Promise<boolean> {
+  const f = await db.family.get('family');
+  return !!f?.recoverySalt && !!f.recoveryHash && (await hashPin(normRecovery(code), f.recoverySalt)) === f.recoveryHash;
+}
+
+/** Change le code parent (4 chiffres). Les données des enfants ne sont pas touchées. */
+export async function setParentPin(pin: string) {
+  if (!/^\d{4}$/.test(pin)) throw new Error('PIN invalide');
+  const salt = crypto.randomUUID();
+  await db.family.update('family', { pinSalt: salt, pinHash: await hashPin(pin, salt) });
 }
 
 export async function createFamily(pin: string, children: Omit<Child, 'id'>[]) {
