@@ -1,0 +1,16 @@
+# Phrases à répéter (cours d'anglais). grade = premier niveau où la phrase est proposée.
+sentences:
+  - { id: r1, grade: CP, text: "I like red." }
+  - { id: r2, grade: CP, text: "This is a cat." }
+  - { id: r3, grade: CP, text: "Hello, my name is Tom." }
+  - { id: r4, grade: CP, text: "I have two dogs." }
+  - { id: r5, grade: CE1, text: "I am happy today." }
+  - { id: r6, grade: CE1, text: "The sun is yellow." }
+  - { id: r7, grade: CE1, text: "She likes apples and bananas." }
+  - { id: r8, grade: CE1, text: "It is a sunny day." }
+  - { id: r9, grade: CE2, text: "My brother plays football." }
+  - { id: r10, grade: CE2, text: "We have lunch at twelve." }
+  - { id: r11, grade: CM1, text: "There are five books on the table." }
+  - { id: r12, grade: CM1, text: "I get up at seven o'clock every morning." }
+  - { id: r13, grade: CM2, text: "My favourite subject is science because it is fun." }
+  - { id: r14, grade: CM2, text: "Can you help me with my homework, please?" }

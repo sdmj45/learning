@@ -77,3 +77,5 @@ strings:
   hint.en-verbs.1: "Avec he, she ou it, le verbe prend un s."
   hint.en-verbs.2: "Après can, do ou does, le verbe ne change pas."
   q.en-verbs: "Complète la phrase."
+  concept.en.repeat: "Répéter des phrases en anglais"
+  repeat.privacy: "Répéter à voix haute : la reconnaissance vocale de Chrome envoie l'enregistrement à Google pour le transcrire ; il faut une connexion. Rien n'est enregistré dans l'appli, seul le score est gardé."
