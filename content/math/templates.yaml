@@ -151,3 +151,129 @@ templates:
       - { id: n10, q: calc-fractions.n10, options: ["20", "10", "2"] }
       - { id: n11, q: calc-fractions.n11, options: ["30 minutes", "50 minutes", "15 minutes"] }
       - { id: n12, q: calc-fractions.n12, options: ["12", "1,20", "120"] }
+  - id: monnaie
+    conceptId: grand.monnaie
+    hints: 2
+    items:
+      - { id: q1, q: monnaie.q1, options: ["4 €", "3 €", "5 €"] }
+      - { id: q2, q: monnaie.q2, options: ["7 €", "6 €", "8 €"] }
+      - { id: q3, q: monnaie.q3, options: ["15 €", "10 €", "20 €"] }
+      - { id: q4, q: monnaie.q4, options: ["2 €", "3 €", "1 €"] }
+      - { id: q5, q: monnaie.q5, options: ["20 €", "12 €", "10 €"] }
+      - { id: q6, q: monnaie.q6, options: ["3 €", "2 €", "4 €"] }
+      - { id: q7, q: monnaie.q7, options: ["2 €", "3 €", "1 €"] }
+      - { id: q8, q: monnaie.q8, options: ["10 €", "5 €", "2 €"] }
+      - { id: q9, q: monnaie.q9, options: ["5 €", "6 €", "4 €"] }
+      - { id: q10, q: monnaie.q10, options: ["4 €", "5 €", "3 €"] }
+  - id: heures
+    conceptId: grand.heures
+    hints: 2
+    items:
+      - { id: q1, q: heures.q1, options: ["3 h", "12 h", "4 h"] }
+      - { id: q2, q: heures.q2, options: ["7 h", "12 h", "6 h"] }
+      - { id: q3, q: heures.q3, options: ["Sur le 6", "Sur le 12", "Sur le 3"] }
+      - { id: q4, q: heures.q4, options: ["Le matin", "La nuit", "Le soir"] }
+      - { id: q5, q: heures.q5, options: ["L'après-midi", "Le matin", "La nuit"] }
+      - { id: q6, q: heures.q6, options: ["12", "6", "3"] }
+      - { id: q7, q: heures.q7, options: ["5 h", "3 h", "6 h"] }
+      - { id: q8, q: heures.q8, options: ["8 h", "10 h", "7 h"] }
+      - { id: q9, q: heures.q9, options: ["Je me lève", "Je dors", "Je dîne"] }
+      - { id: q10, q: heures.q10, options: ["3 h", "2 h", "4 h"] }
+  - id: ordinaux
+    conceptId: nombres.ordinaux
+    hints: 2
+    items:
+      - { id: q1, q: ordinaux.q1, options: ["premier", "deuxième", "dernier"] }
+      - { id: q2, q: ordinaux.q2, options: ["deuxième", "premier", "troisième"] }
+      - { id: q3, q: ordinaux.q3, options: ["troisième", "deuxième", "quatrième"] }
+      - { id: q4, q: ordinaux.q4, options: ["cinquième", "quatrième", "sixième"] }
+      - { id: q5, q: ordinaux.q5, options: ["7", "6", "8"] }
+      - { id: q6, q: ordinaux.q6, options: ["10", "9", "11"] }
+      - { id: q7, q: ordinaux.q7, options: ["20", "12", "19"] }
+      - { id: q8, q: ordinaux.q8, options: ["Le premier", "Le troisième", "Le quatrième"] }
+      - { id: q9, q: ordinaux.q9, options: ["8", "7", "9"] }
+      - { id: q10, q: ordinaux.q10, options: ["quatrième", "troisième", "cinquième"] }
+  - id: longueurs
+    conceptId: grand.longueurs
+    hints: 2
+    items:
+      - { id: q1, q: longueurs.q1, options: ["cm", "km", "kg"] }
+      - { id: q2, q: longueurs.q2, options: ["km", "cm", "g"] }
+      - { id: q3, q: longueurs.q3, options: ["100", "10", "1 000"] }
+      - { id: q4, q: longueurs.q4, options: ["1 000", "100", "10"] }
+      - { id: q5, q: longueurs.q5, options: ["1 m", "50 cm", "90 cm"] }
+      - { id: q6, q: longueurs.q6, options: ["200", "20", "2 000"] }
+      - { id: q7, q: longueurs.q7, options: ["3 000", "300", "30"] }
+      - { id: q8, q: longueurs.q8, options: ["m", "km", "mm"] }
+      - { id: q9, q: longueurs.q9, options: ["30 cm", "1 m", "2 m"] }
+      - { id: q10, q: longueurs.q10, options: ["1 km", "1 m", "1 cm"] }
+  - id: masses
+    conceptId: grand.masses
+    hints: 2
+    items:
+      - { id: q1, q: masses.q1, options: ["kg", "g", "km"] }
+      - { id: q2, q: masses.q2, options: ["g", "kg", "m"] }
+      - { id: q3, q: masses.q3, options: ["1 000", "100", "10"] }
+      - { id: q4, q: masses.q4, options: ["2 000", "200", "20"] }
+      - { id: q5, q: masses.q5, options: ["Un éléphant", "Un chat", "Une souris"] }
+      - { id: q6, q: masses.q6, options: ["Une plume", "Un livre", "Une chaise"] }
+      - { id: q7, q: masses.q7, options: ["1 kg", "1 g", "100 kg"] }
+      - { id: q8, q: masses.q8, options: ["3", "30", "300"] }
+      - { id: q9, q: masses.q9, options: ["1 kg", "500 g", "900 g"] }
+      - { id: q10, q: masses.q10, options: ["200 g", "1 kg", "2 kg"] }
+  - id: durees
+    conceptId: grand.durees
+    hints: 2
+    items:
+      - { id: q1, q: durees.q1, options: ["60", "30", "100"] }
+      - { id: q2, q: durees.q2, options: ["30", "15", "60"] }
+      - { id: q3, q: durees.q3, options: ["15", "30", "45"] }
+      - { id: q4, q: durees.q4, options: ["3 h 30", "3 h 15", "4 h"] }
+      - { id: q5, q: durees.q5, options: ["5 h 15", "5 h 30", "6 h"] }
+      - { id: q6, q: durees.q6, options: ["6 h", "5 h", "7 h"] }
+      - { id: q7, q: durees.q7, options: ["1 heure", "30 minutes", "45 minutes"] }
+      - { id: q8, q: durees.q8, options: ["10 minutes", "1 heure", "30 minutes"] }
+      - { id: q9, q: durees.q9, options: ["120", "90", "200"] }
+      - { id: q10, q: durees.q10, options: ["19 h", "7 h", "17 h"] }
+  - id: fractions-simples
+    conceptId: nombres.fractions-simples
+    hints: 2
+    items:
+      - { id: q1, q: fractions-simples.q1, options: ["un demi", "un quart", "un tiers"] }
+      - { id: q2, q: fractions-simples.q2, options: ["un quart", "un demi", "un tiers"] }
+      - { id: q3, q: fractions-simples.q3, options: ["un tiers", "un quart", "un demi"] }
+      - { id: q4, q: fractions-simples.q4, options: ["1/2", "1/4", "2/1"] }
+      - { id: q5, q: fractions-simples.q5, options: ["1/4", "1/2", "4/1"] }
+      - { id: q6, q: fractions-simples.q6, options: ["5", "2", "20"] }
+      - { id: q7, q: fractions-simples.q7, options: ["2", "4", "1"] }
+      - { id: q8, q: fractions-simples.q8, options: ["1/2", "1/4", "1/8"] }
+      - { id: q9, q: fractions-simples.q9, options: ["1/8", "1/2", "1/3"] }
+      - { id: q10, q: fractions-simples.q10, options: ["1/2", "1/4", "3/4"] }
+  - id: decimaux
+    conceptId: nombres.decimaux
+    hints: 2
+    items:
+      - { id: q1, q: decimaux.q1, options: ["3,5", "3,05", "2,9"] }
+      - { id: q2, q: decimaux.q2, options: ["2", "7", "4"] }
+      - { id: q3, q: decimaux.q3, options: ["7", "2", "4"] }
+      - { id: q4, q: decimaux.q4, options: ["1/10", "1/100", "10"] }
+      - { id: q5, q: decimaux.q5, options: ["1/100", "1/10", "1/1 000"] }
+      - { id: q6, q: decimaux.q6, options: ["6", "8", "68"] }
+      - { id: q7, q: decimaux.q7, options: ["7", "6", "8"] }
+      - { id: q8, q: decimaux.q8, options: ["3", "4", "2"] }
+      - { id: q9, q: decimaux.q9, options: ["0,09", "0,1", "0,9"] }
+      - { id: q10, q: decimaux.q10, options: ["2,50", "2,05", "25"] }
+  - id: unites-cm
+    conceptId: grand.unites-cm
+    hints: 2
+    items:
+      - { id: q1, q: unites-cm.q1, options: ["100", "10", "1 000"] }
+      - { id: q2, q: unites-cm.q2, options: ["10", "100", "1"] }
+      - { id: q3, q: unites-cm.q3, options: ["1 000", "100", "10 000"] }
+      - { id: q4, q: unites-cm.q4, options: ["1 000", "100", "10"] }
+      - { id: q5, q: unites-cm.q5, options: ["1 000", "100", "10"] }
+      - { id: q6, q: unites-cm.q6, options: ["1 000", "100", "10"] }
+      - { id: q7, q: unites-cm.q7, options: ["3,5", "35", "0,35"] }
+      - { id: q8, q: unites-cm.q8, options: ["200", "20", "2 000"] }
+      - { id: q9, q: unites-cm.q9, options: ["4,5", "45", "0,45"] }
+      - { id: q10, q: unites-cm.q10, options: ["L", "kg", "m"] }
