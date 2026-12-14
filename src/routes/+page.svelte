@@ -5,16 +5,16 @@
   import PinPad from '$lib/components/PinPad.svelte';
   import { createFamily, db, hashPin, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
-  import { currentChild, login, setCode } from '$lib/session';
+  import { AVATARS, avatarOf } from '$lib/avatar';
+  import { currentChild, login } from '$lib/session';
 
-  /** « login » : choisir son profil puis taper son code ; « create » : en choisir un ; « forgot » : un parent le retrouve. */
-  let mode = $state<'login' | 'create' | 'forgot'>('login');
+  /** « login » : toucher son image (puis son code, s'il en a un) ; « forgot » : un parent retrouve les codes. */
+  let mode = $state<'login' | 'forgot'>('login');
   let loaded = $state(false);
   let children = $state.raw<Child[]>([]);
   let code = $state('');
   let message = $state('');
   let chosen = $state.raw<Child>();
-  let first = $state('');
   let parentOk = $state(false);
   let pin = $state('');
   let problem = $state(false);
@@ -32,13 +32,13 @@
 
   function go(next: typeof mode, child?: Child) {
     mode = next;
-    code = first = message = '';
+    code = message = '';
     chosen = child;
     parentOk = false;
   }
 
-  /** On choisit d'abord qui se connecte ; sans code, on en crée un. */
-  const pick = (child: Child) => go(child.code ? 'login' : 'create', child);
+  /** On touche son image : sans code on entre directement, sinon on tape son code. */
+  const pick = (child: Child) => (child.code ? go('login', child) : enter(child.id));
 
   function enter(id: string) {
     login(id);
@@ -52,12 +52,6 @@
     if (mode === 'login' && chosen) {
       if (chosen.code === value) return enter(chosen.id);
       message = t('login.wrong');
-    } else if (mode === 'create' && chosen) {
-      if (!first) return void ((first = value), (message = ''));
-      if (first !== value) message = t('login.mismatch');
-      else if (await setCode(chosen.id, value)) return enter(chosen.id);
-      else message = t('login.taken');
-      first = '';
     } else if (mode === 'forgot') {
       const family = await db.family.get('family');
       parentOk = !!family && (await hashPin(value, family.pinSalt)) === family.pinHash;
@@ -99,6 +93,12 @@
             <option value="girl">{t('setup.girl')}</option>
           </select>
         </label>
+        <label>{t('setup.avatar')}
+          <select bind:value={form.avatar}>
+            <option value={undefined}>{form.gender === 'girl' ? '👧' : '👦'}</option>
+            {#each AVATARS as a (a)}<option value={a}>{a}</option>{/each}
+          </select>
+        </label>
         <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
         {#if forms.length > 1}<button type="button" onclick={() => forms.splice(i, 1)}>✖ {t('setup.remove')}</button>{/if}
       </fieldset>
@@ -114,13 +114,11 @@
       <h2>{t('login.who')}</h2>
       <div class="row who bounce">
         {#each children as child (child.id)}
-          <button onclick={() => pick(child)}><span aria-hidden="true">{child.gender === 'girl' ? '👧' : '👦'}</span>{child.displayName}</button>
+          <button onclick={() => pick(child)}><span aria-hidden="true">{avatarOf(child)}</span>{child.displayName}</button>
         {/each}
       </div>
     {:else if mode === 'login' && chosen}
       <PinPad bind:value={code} label={t('login.name', { name: chosen.displayName })} />
-    {:else if mode === 'create' && chosen}
-      <PinPad bind:value={code} label={t(first ? 'login.again' : 'login.choose', { name: chosen.displayName })} />
     {:else if !parentOk}
       <PinPad bind:value={code} label={t('login.parentpin')} />
     {:else}

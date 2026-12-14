@@ -8,12 +8,13 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportData, hashPin, importData, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, importChild, importData, goalMin, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import PinPad from '$lib/components/PinPad.svelte';
   import WeeklyReport from '$lib/components/WeeklyReport.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
   import UploadMask from '$lib/components/UploadMask.svelte';
+  import { AVATARS, avatarOf } from '$lib/avatar';
   import { setCode } from '$lib/session';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
@@ -163,6 +164,29 @@
     family = await db.family.get('family');
   }
 
+  async function downloadChild() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([await exportChild(selected)], { type: 'application/json' }));
+    a.download = `learnnest-${current?.displayName ?? 'profil'}-${dayKey(Date.now())}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  async function uploadChild(event: Event & { currentTarget: HTMLInputElement }) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (file) {
+      try {
+        await importChild(await file.text());
+        message = t('p.childImported');
+        await reload();
+      } catch {
+        message = t('p.importBad');
+      }
+    }
+    input.value = '';
+  }
+
   async function upload(event: Event & { currentTarget: HTMLInputElement }) {
     const input = event.currentTarget;
     const file = input.files?.[0];
@@ -217,7 +241,7 @@
   {#if !view}
     <div class="grid">
       {#each children as c (c.id)}
-        <button onclick={() => open(c.id)}><span aria-hidden="true">{c.gender === 'girl' ? '👧' : '👦'}</span>{c.displayName} ›</button>
+        <button onclick={() => open(c.id)}><span aria-hidden="true">{avatarOf(c)}</span>{c.displayName} ›</button>
       {/each}
     </div>
   {:else if current}
@@ -231,10 +255,16 @@
           <button onclick={() => (editing = '')}>{t('p.code.cancel')}</button>
         {:else}
           <button class="primary" onclick={() => editCode(current.id)}>{t('p.code.change')}</button>
+          {#if current.code}<button onclick={() => change({ code: undefined })}>{t('p.code.remove')}</button>{/if}
         {/if}
       </p>
       {#if editing === current.id}<PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />{/if}
     </div>
+    <p class="row card" role="group" aria-label={t('setup.avatar')}>
+      {#each AVATARS as a (a)}
+        <button class:selected={avatarOf(current) === a} style="font-size:1.6rem" onclick={() => change({ avatar: a })} aria-label={a}>{a}</button>
+      {/each}
+    </p>
     <p class="row card">
       <label>{t('setup.gender')}
         <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
@@ -323,6 +353,7 @@
 
   <h2>⚙️</h2>
   <p class="row">
+    <button onclick={downloadChild}>{t('p.childExport')}</button>
     <button onclick={wipeChild}>{t('p.deleteChild')}</button>
     {#if children.length > 1}<button onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
   </p>
@@ -347,6 +378,7 @@
   <h2>⚙️</h2>
   <p class="row">
     <button onclick={download}>{t('p.export')}</button>
+    <label class="button">{t('p.childImport')} <input type="file" accept="application/json,.json" onchange={uploadChild} hidden /></label>
     <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
     <button onclick={wipeAll}>{t('p.deleteAll')}</button>
   </p>
