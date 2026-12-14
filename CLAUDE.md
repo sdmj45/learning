@@ -21,6 +21,7 @@ LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语�
 - build：`npm run build`；本地预览：`npm run preview`
 - 生成法语音频（macOS）：`npm run audio`（改过 `fr.yaml` 后重跑）
 - 部署（Cloudflare Pages，项目 `learnnest`）：`npm run deploy`（会删除 `static/audio/`，线上用浏览器朗读）
+- 自动部署：push 到 main 触发 `.github/workflows/deploy.yml`（需仓库 secrets：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID）；线上不含 `static/audio/`
 - lint：未配置
 
 ## 工作规则（省 token）
