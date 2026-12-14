@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -69,56 +70,56 @@
   {#if subject && child}
     <p><a href="/enfant/{child.id}">← {tr('back')}</a></p>
   {:else}
-    <button class="switch" onclick={() => (logout(), goto('/'))}>🚪 {tr('login.switch')}</button>
+    <button class="switch" onclick={() => (logout(), goto('/'))}><E t="🚪" /> {tr('login.switch')}</button>
   {/if}
   {#if child}
     <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.1} /></a></h1>
-    <span class="chip">⭐ {reward.stars}</span>
+    <span class="chip"><E t="⭐" /> {reward.stars}</span>
     {#if reward.badges.length}
-      <a class="chip" href="/enfant/{child.id}/profil" aria-label={reward.badges.map((b) => tr(`reward.${b.recognizes}`)).join(', ')}>🏅 {reward.badges.length}</a>
+      <a class="chip" href="/enfant/{child.id}/profil" aria-label={reward.badges.map((b) => tr(`reward.${b.recognizes}`)).join(', ')}><E t="🏅" /> {reward.badges.length}</a>
     {/if}
-    <a class="button small-button" href="/enfant/{child.id}/profil">👤 {tr('profile.title')}</a>
+    <a class="button small-button" href="/enfant/{child.id}/profil"><E t="👤" /> {tr('profile.title')}</a>
   {/if}
 </div>
 {#if child}
   {#if !subject}
     <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} still={child.reduceMotion} />
     <details class="card">
-      <summary><strong>🗺️ {tr('world.levels')}</strong></summary>
+      <summary><strong><E t="🗺️" /> {tr('world.levels')}</strong></summary>
       <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} />
     </details>
     <div class="row card" style="margin-top:1rem">
       <a class="pet-link" href="/enfant/{child.id}/pip">
         <Mascot level={petLevel} size={150} {girl} />
-        <span class="button">🏠 {tr('pet.visit', { pet })}</span>
+        <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
       </a>
       <div>
-        <p class="score">🏆 {tr('points', { n: reward.points })}</p>
+        <p class="score"><E t="🏆" /> {tr('points', { n: reward.points })}</p>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
-        <p aria-hidden="true">{'💪'.repeat(Math.min(petLevel, 10))}</p>
+        <p aria-hidden="true"><E t={'💪'.repeat(Math.min(petLevel, 10))} /></p>
         <p>{reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { n: nextGoal - reward.points, pet })}</p>
         <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:14rem; height:1.2rem"></progress>
       </div>
       <!-- La prochaine évolution, en ombre, pour donner envie. -->
       <div class="next-pet" aria-hidden="true">
         <Mascot level={petLevel + 1} size={70} {girl} />
-        <p class="small">{levelPoints(petLevel + 1)} 🏆</p>
+        <p class="small">{levelPoints(petLevel + 1)} <E t="🏆" /></p>
       </div>
     </div>
     <h2>{tr('subject.choose')}</h2>
     <div class="grid bounce">
       {#each subjects.filter((s) => isOn(child?.subjects, s)) as s (s)}
         <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
-          <span class="big">{{ math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' }[s]}</span>
+          <span class="big"><E t={{ math: '📐', english: '👑', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' }[s] ?? '⭐'} /></span>
           <h2>{tr(`subject.${s}`)}</h2>
         </a>
       {/each}
     </div>
     <p><a class="button" href="/fiche">{tr('missions.button')}</a></p>
-    <p><a class="button" href="/enfant/{child.id}/repeter">🎤 {t('repeat.button', {}, 'en')}</a></p>
-    <p><a class="button" href="/enfant/{child.id}/erreurs">📒 {tr('mistakes.title')}</a></p>
+    <p><a class="button" href="/enfant/{child.id}/repeter"><E t="🎤" /> {t('repeat.button', {}, 'en')}</a></p>
+    <p><a class="button" href="/enfant/{child.id}/erreurs"><E t="📒" /> {tr('mistakes.title')}</a></p>
     {#if baselines.length === 0}
-      <p class="card"><a class="button" href="/enfant/{child.id}/diagnostic">🧭 {tr('diag.start')}</a></p>
+      <p class="card"><a class="button" href="/enfant/{child.id}/diagnostic"><E t="🧭" /> {tr('diag.start')}</a></p>
     {/if}
     <details class="card">
       <summary>{tr('wish.title')}</summary>
@@ -136,7 +137,7 @@
     <p class="small">{tr('album.next', { n: STARS_PER_STICKER })}</p>
     <div class="row card">
       {#each STICKERS as sticker, i (sticker)}
-        <span style="font-size:2rem; width:2.6rem; text-align:center">{i < stickers ? sticker : '❔'}</span>
+        <span style="font-size:2rem; width:2.6rem; text-align:center"><E t={i < stickers ? sticker : '❔'} /></span>
       {/each}
     </div>
   {:else}
@@ -157,12 +158,12 @@
           class:finished={done.rounds > 0}
           href={open.has(a.id) ? `/enfant/${child.id}/${a.id}` : undefined}
         >
-          {#if !open.has(a.id)}<div>🔒 {tr('path.locked')}</div>{/if}
-          {#if picked}<div>👉 {tr({ review: 'path.review', backfill: 'path.backfill', next: 'path.recommended' }[suggestion?.reason ?? 'next'])}</div>{/if}
+          {#if !open.has(a.id)}<div><E t="🔒" /> {tr('path.locked')}</div>{/if}
+          {#if picked}<div><E t="👉" /> {tr({ review: 'path.review', backfill: 'path.backfill', next: 'path.recommended' }[suggestion?.reason ?? 'next'])}</div>{/if}
           {#if done.rounds > 0}
-            <div><span class="badge">✅ {tr('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
+            <div><span class="badge"><E t="✅" /> {tr('play.finished')}{done.rounds > 1 ? ` × ${done.rounds}` : ''}</span></div>
           {:else if done.seen > 0}
-            <div class="small">⏳ {tr('play.ongoing', { n: done.current, total: a.count })}</div>
+            <div class="small"><E t="⏳" /> {tr('play.ongoing', { n: done.current, total: a.count })}</div>
           {:else}
             <div class="small">{tr('play.new')}</div>
           {/if}

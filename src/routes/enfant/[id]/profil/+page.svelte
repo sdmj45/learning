@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -92,7 +93,7 @@
 
   <div class="grid stats">
     {#each stats as s (s.label)}
-      <div class="card tile"><span class="icon">{s.icon}</span><div class="small">{s.label}</div><strong>{s.value}</strong></div>
+      <div class="card tile"><span class="icon"><E t={s.icon} /></span><div class="small">{s.label}</div><strong>{s.value}</strong></div>
     {/each}
   </div>
 
@@ -107,7 +108,7 @@
 
   {#if reward.badges.length}
     <h2>{t('profile.badges')}</h2>
-    <p class="row">{#each reward.badges as badge (badge.id)}<span class="chip">🏅 {t(`reward.${badge.recognizes}`)}</span>{/each}</p>
+    <p class="row">{#each reward.badges as badge (badge.id)}<span class="chip"><E t="🏅" /> {t(`reward.${badge.recognizes}`)}</span>{/each}</p>
   {/if}
 
   <p><button onclick={() => ((changingCode = !changingCode), (codeMessage = ''))}>🔑 {t('profile.code')}</button></p>

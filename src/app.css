@@ -124,3 +124,6 @@ main:has(.update) .actions { bottom: 7.5rem; }
 .toddler button, .toddler .button { min-height: 4.5rem; font-size: 1.5rem; padding: 0.6rem 1.8rem; }
 .toddler .card strong { font-size: 1.6rem; }
 .toddler .small { display: none; }
+
+/* Icônes 3D à la place des emoji : elles suivent la taille du texte. */
+img.emo { width: 1.25em; height: 1.25em; vertical-align: -0.25em; object-fit: contain; -webkit-user-drag: none; }

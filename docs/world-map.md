@@ -1,6 +1,12 @@
 # 学习世界地图（孩子首页）
 
-首页以「浮空岛」呈现各科：点岛进入该科关卡，家长关闭的科目或暂无关卡的科目显示灰色锁；每座岛显示星数与完成数，全部完成变金色并有 ✨🏆。使用纯 CSS/SVG/emoji 绘制，无实时 3D，平板友好。组件：`src/lib/components/WorldMap.svelte`。
+首页以「浮空岛」呈现各科：点岛进入该科关卡，家长关闭的科目或暂无关卡的科目显示灰色锁；每座岛显示星数与完成数，全部完成变金色并有 ✨🏆。组件：`src/lib/components/WorldMap.svelte`。
+
+## 3D 场景与降级
+默认用 three.js 实时渲染（`src/lib/scene3d.ts`，模型由代码生成，无外部模型文件），手指左右拖动可转视角。以下情况退回 CSS 绘制的静态地图：开启「减少动画」、没有可用的 WebGL、前几秒帧率过低（本次会话内记住，`sessionStorage: learnnest-3d-off`）、或放了自定义背景 `static/world/bg.webp`。
+
+## 图标
+孩子页面的 emoji 由 `E.svelte` 换成 `static/fluent/` 里的 Fluent 3D 图标（Microsoft，MIT，许可见该目录 `LICENSE.txt`）；清单在 `src/lib/emoji.ts`。
 
 ## 用自己的图片替换（插槽）
 把图片放进 `static/world/`，存在即自动替换，不存在则回退到内置绘制：

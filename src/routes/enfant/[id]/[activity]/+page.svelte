@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -305,11 +306,11 @@
   {#if done}
     <div class="card tile">
       <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy {girl} /></div>
-      <p>🎉 {tr('play.done')}</p>
-      <p style="font-size:2rem">{'⭐'.repeat(won)}</p>
+      <p><E t="🎉" /> {tr('play.done')}</p>
+      <p style="font-size:2rem"><E t={'⭐'.repeat(won)} /></p>
       <p>{won > 0 ? tr('play.won', { n: won }) : tr('play.nostar')}</p>
       {#if activity && good < needed(activity.count)}<p class="notice">{tr('play.again', { n: needed(activity.count) })}</p>{/if}
-      {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem">🚀 {tr('play.levelup', { n: level(best), pet })}</p>{/if}
+      {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem"><E t="🚀" /> {tr('play.levelup', { n: level(best), pet })}</p>{/if}
     </div>
     <Confetti big={!!activity && good >= needed(activity.count)} />
     <a class="button primary" href={back}>{tr('play.next')}</a>
@@ -322,7 +323,7 @@
         </p>
       </div>
       <div class="score">
-        🏆 {score}
+        <E t="🏆" /> {score}
         {#key `${score}`}
           {#if change}<span class="delta" class:minus={change < 0}>{change > 0 ? '+' : '−'}{Math.abs(change)}</span>{/if}
         {/key}
@@ -333,14 +334,14 @@
     </div>
     {#if feedback === 'correct'}
       <Confetti />
-      <span class="cheer" aria-hidden="true">{['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]}</span>
+      <span class="cheer" aria-hidden="true"><E t={['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]} /></span>
     {/if}
     {#if voiceTurn}
       <div class="rest" role="dialog" aria-label={tr('voice.title')}>
-        <p class="moon" aria-hidden="true">🌙</p>
+        <p class="moon" aria-hidden="true"><E t="🌙" /></p>
         <p>{tr('voice.rest')}</p>
         <p class="row">
-          <button onclick={read}>🔊 {tr('play.listen')}</button>
+          <button onclick={read}><E t="🔊" /> {tr('play.listen')}</button>
           <button
             class="primary"
             onpointerdown={holdToSpeak}
@@ -349,14 +350,14 @@
             onpointercancel={() => stopListen?.()}
           >{listening ? `🎙️ ${tr('voice.listening')}` : `🎤 ${tr('voice.hold')}`}</button>
         </p>
-        <button class="peek" onclick={() => (voiceTurn = false)}>👀 {tr('voice.show')}</button>
+        <button class="peek" onclick={() => (voiceTurn = false)}><E t="👀" /> {tr('voice.show')}</button>
       </div>
     {/if}
     {#key exercise}
     <div class="card slide {activity.subject}" class:shake={!!feedback && feedback !== 'correct'}>
       {#if solved.has(v.key) && feedback !== 'correct'}<div><span class="badge">✔️ {tr('play.already')}</span></div>{/if}
       <p><strong>{prompt}</strong></p>
-      <button onclick={read}>🔊 {tr('play.listen')}</button>
+      <button onclick={read}><E t="🔊" /> {tr('play.listen')}</button>
       <!-- Les longues suites d'images restent sur une ou deux lignes. -->
       {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '3.5rem' : '5.5rem'}>{v.pic}</p>{/if}
       {#if v.foreign}
@@ -364,7 +365,7 @@
         {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
       {/if}
       {#if v.figure}<div class="figure"><Figure figure={v.figure} /></div>{/if}
-      {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span>🍎</span>{/each}</p>{/if}
+      {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span><E t="🍎" /></span>{/each}</p>{/if}
 
       {#if v.choices && v.interaction === 'drag' && v.target}
         <DragMatch target={v.target} choices={v.choices} onpick={choose} disabled={saving || feedback === 'correct'} />
@@ -373,7 +374,7 @@
           {#each v.choices as c (c.id)}
             <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? tr(c.label) : (c.shape ?? c.id)}>
               {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
-              {:else if c.apples}<span style="font-size:3.2rem; max-width:14rem">{'🍎'.repeat(c.apples)}</span>
+              {:else if c.apples}<span style="font-size:3.2rem; max-width:14rem"><E t={'🍎'.repeat(c.apples)} /></span>
               {:else if c.rect}<span>
                   <svg width={c.rect.w * 22} height={c.rect.h * 22} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
                   <br />{c.label}
@@ -417,7 +418,7 @@
     {#if !young && config?.steps && (feedback === 'correct' || hints >= config.hints)}
       {@const vars = solutionVars(exercise!)}
       <details class="notice" style="margin-top:1rem">
-        <summary><strong>📖 {tr('solution.title')}</strong></summary>
+        <summary><strong><E t="📖" /> {tr('solution.title')}</strong></summary>
         {#each { length: config.steps } as _, i (i)}<p><b>{tr('solution.step', { n: i + 1 })}</b> · {tr(`solution.${exercise!.templateId}.${i + 1}`, vars)}</p>{/each}
       </details>
     {/if}
@@ -431,7 +432,7 @@
         {#if !v.choices}
           <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
-        <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}>💡 {tr('play.hint')}</button>
+        <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}><E t="💡" /> {tr('play.hint')}</button>
         {#if wrongs >= 3}<button onclick={next}>{tr('play.skip')}</button>{/if}
       {/if}
     </p>

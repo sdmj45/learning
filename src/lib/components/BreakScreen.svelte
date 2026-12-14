@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from './E.svelte';
   import { onMount } from 'svelte';
   import { db, hashPin, type Child } from '$lib/db';
   import { holdMusic } from '$lib/music';
@@ -29,13 +30,13 @@
 </script>
 
 <div class="lock" role="dialog" aria-modal="true">
-  <p class="moon">🌙 💤</p>
+  <p class="moon"><E t="🌙" /> 💤</p>
   <Mascot level={1} size={180} girl={child.gender === 'girl'} />
   <h1>{t('break.title', { pet: petName(child) })}</h1>
   <p>{t('break.text')}</p>
-  <p class="clock">⏳ {clock}</p>
+  <p class="clock"><E t="⏳" /> {clock}</p>
   <!-- Un autre enfant peut prendre la suite avec son propre code. -->
-  <p><button onclick={() => (logout(), goto('/'))}>🚪 {t('login.switch')}</button></p>
+  <p><button onclick={() => (logout(), goto('/'))}><E t="🚪" /> {t('login.switch')}</button></p>
   <details>
     <summary>{t('break.parent')}</summary>
     <form onsubmit={unlock} class="row">

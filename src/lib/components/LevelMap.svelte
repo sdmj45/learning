@@ -1,4 +1,5 @@
 <script lang="ts">
+  import E from './E.svelte';
   import { subjectJourney } from '../../engine/journey';
   import { nextMixedIndex, type SubjectPrefs } from '../../engine/subjectPlan';
   import type { Attempt } from '../../engine/types';
@@ -26,15 +27,15 @@
   const next = $derived(map.levels[nextIndex]);
   // La carte joue l'air du niveau à atteindre.
   $effect(() => setTrack(map.current));
-  const icon = { math: '📐', english: '🇬🇧', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' } as Record<string, string>;
+  const icon = { math: '📐', english: '👑', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' } as Record<string, string>;
 </script>
 
 <div class="row head">
-  <h2>🗺️ {t('map.title')}</h2>
+  <h2><E t="🗺️" /> {t('map.title')}</h2>
   {#if next}
     <a class="button primary" href="/enfant/{childId}/{next.activity.id}">▶ {t('map.play', { n: nextIndex + 1 })} · {t(`act.${next.activity.id}`)}</a>
   {:else}
-    <strong class="chip">🏆 {t('map.all')}</strong>
+    <strong class="chip"><E t="🏆" /> {t('map.all')}</strong>
   {/if}
 </div>
 
@@ -43,7 +44,7 @@
   {#each worlds as levels, w (w)}
     {@const world = WORLDS[w % WORLDS.length]}
     <section style="background:{world.color}">
-      <h3>{world.icon} {t(`map.world.${w % WORLDS.length}`)}</h3>
+      <h3><E t={world.icon} /> {t(`map.world.${w % WORLDS.length}`)}</h3>
       <ol class:back={w % 2 === 1}>
         {#each levels as level, i (level.activity.id)}
           {@const n = w * PER_WORLD + i}
@@ -58,8 +59,8 @@
               aria-label="{t('map.level', { n: n + 1 })} : {t(`act.${level.activity.id}`)}"
             >
               {#if n === map.current}<span class="pip"><Mascot level={petLevel} size={44} {girl} /></span>{/if}
-              <span class="dot">{level.open ? icon[level.activity.subject] : '🔒'}</span>
-              <span class="number"><b>{n + 1}</b>{level.done ? ' ⭐' : ''}</span>
+              <span class="dot"><E t={level.open ? icon[level.activity.subject] : '🔒'} /></span>
+              <span class="number"><b>{n + 1}</b><E t={level.done ? ' ⭐' : ''} /></span>
               {#if level.open}<span class="name">{t(`act.${level.activity.id}`)}</span>{/if}
             </svelte:element>
           </li>
