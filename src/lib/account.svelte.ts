@@ -87,6 +87,12 @@ export async function logout() {
   await api('/api/logout', {});
   await refresh();
 }
+export async function deleteAccount(email: string): Promise<string | null> {
+  const r = await api('/api/account/delete', { email });
+  if (!r.ok) return r.body.error ?? 'Erreur';
+  await refresh();
+  return null;
+}
 export const adminApi = {
   overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[] }>('/api/admin/overview'),
   invites: (count: number, maxUses: number, note: string) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note }),

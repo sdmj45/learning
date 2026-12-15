@@ -11,7 +11,10 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
-  import { account, logout } from '$lib/account.svelte';
+  import { account, logout, deleteAccount } from '$lib/account.svelte';
+  let delAsk = $state(false);
+  let delEmail = $state('');
+  let delError = $state('');
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
@@ -368,7 +371,13 @@
   {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
 
   {#if !view && account.accounts && account.me}
-    <p class="small">👤 {account.me.email} · <button onclick={logout}>{t('acct.logout')}</button>{#if account.me.admin} · <a href="/admin">🛠️ {t('acct.admin')}</a>{/if}</p>
+    <p class="small">👤 {account.me.email} · <button onclick={logout}>{t('acct.logout')}</button>{#if account.me.admin} · <a href="/admin">🛠️ {t('acct.admin')}</a>{:else} · <button onclick={() => (delAsk = !delAsk)}>{t('acct.delete')}</button>{/if}</p>
+    {#if delAsk}
+      <p class="small">{t('acct.delete.ask')}</p>
+      <input type="email" bind:value={delEmail} autocomplete="off" />
+      <button disabled={!delEmail.trim()} onclick={async () => { delError = (await deleteAccount(delEmail)) ?? ''; }}>{t('acct.delete.confirm')}</button>
+      {#if delError}<p class="small">{delError}</p>{/if}
+    {/if}
   {/if}
   {#if !view && !guideHidden}
     <section class="card guide">

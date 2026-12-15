@@ -147,3 +147,16 @@ it('sans e-mail configuré : le code d’invitation sert de clé, l’admin entr
   env = { ...env, RESEND_API_KEY: 'r', MAIL_FROM: 'a@b.fr' };
   expect((await direct({ email: 'mum@example.com', invite })).status).toBe(400);
 });
+
+it('suppression du compte : confirmation par e-mail, données effacées, administrateur exclu', async () => {
+  await login('boss@example.com');
+  const invite = ((await call('/api/admin/invites', { maxUses: 1 })).body.codes as string[])[0];
+  expect((await call('/api/account/delete', { email: 'boss@example.com' })).status).toBe(403);
+  cookie = '';
+  await login('mum@example.com', invite);
+  expect((await call('/api/account/delete', { email: 'autre@example.com' })).status).toBe(400);
+  expect((await call('/api/account/delete', { email: 'Mum@Example.com' })).status).toBe(200);
+  expect((await call('/api/me')).status).toBe(401);
+  const rows = await (env.DB as D1).prepare('SELECT COUNT(*) AS n FROM users WHERE email = ?').bind('mum@example.com').first<{ n: number }>();
+  expect(rows?.n).toBe(0);
+});

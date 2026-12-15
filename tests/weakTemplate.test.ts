@@ -21,3 +21,9 @@ it('un seul modèle, ou ancien problème noyé dans les réussites : pas de chan
   const many = [o('b', false), o('b', false), ...Array.from({ length: 8 }, () => o('b', true))];
   expect(pickTemplate(ids, 1, many, 0)).toBe('b');
 });
+
+import { weakKeys } from '../src/engine/weakTemplate';
+it('weakKeys : seules les questions dont la dernière première réponse est fausse', () => {
+  expect(weakKeys([{ key: 'a', correct: false }, { key: 'b', correct: false }, { key: 'a', correct: true }])).toEqual(['b']);
+  expect(weakKeys([{ key: 'a', correct: true }, { key: 'a', correct: false }])).toEqual(['a']);
+});
