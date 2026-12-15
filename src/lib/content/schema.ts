@@ -80,7 +80,11 @@ export const missionsSchema = z.strictObject({
 });
 
 export const rewardsSchema = z.strictObject({
-  points: z.strictObject({ correct: z.number().int().min(0), wrong: z.number().int().min(0) }),
+  points: z.strictObject({
+    correct: z.number().int().min(0),
+    wrong: z.number().int().min(0),
+    legacy: z.strictObject({ correct: z.number().int().min(0), wrong: z.number().int().min(0), before: z.string() }).optional()
+  }),
   rules: z.array(
     z.strictObject({
       id,

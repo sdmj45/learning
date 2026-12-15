@@ -116,3 +116,7 @@
 ## Avantages de forfait pas encore implémentés (interrupteurs seulement)
 - `multi_device_sync` (synchronisation multi-appareils), `ai_explain` (explication par IA d'une erreur), `ai_generate` (exercices générés par IA selon les points faibles), `export_pdf` (rapport de période exportable), `exclusive_skins` (tenues/thèmes exclusifs), `priority_support`. Le serveur expose déjà `features` dans `/api/me` ; il reste à écrire la fonction et à vérifier l'avantage côté serveur/appareil.
 - Le nombre d'enfants n'est vérifié que sur l'appareil (données locales) : suffisant pour l'offre, contournable par un utilisateur averti.
+
+## Niveaux sans fin (tout-petits)
+- `src/lib/endless.ts` : niveaux `inf-N` générés (5 modèles toddler en rotation, 5 questions, 4 réussies pour passer), difficulté +1 tous les 2 niveaux jusqu'à 6, puis niveaux infinis à difficulté maximale. Carte « Étoiles sans fin » sur l'accueil des 3–5 ans. Idées : modèles supplémentaires (suites, tri), niveaux sans fin pour les plus grands, récompense à chaque 5e niveau.
+- Barème des points réduit (4 / 2) pour les essais après le 2026-12-15 18:00 UTC ; avant, l'ancien 10 / 5 (`legacy` dans `content/rewards.yaml`).

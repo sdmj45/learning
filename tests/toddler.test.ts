@@ -93,3 +93,35 @@ it('un enfant de CP (6 ans) est en mode scolaire : pas de niveaux tout-petits, �
   expect(math.find((l) => l.activity.id === 'e1-formes')?.activity.optional).toBe(true);
   expect(forAge(year - 8).some((a) => a.templates.some((t) => t.startsWith('toddler-')))).toBe(false);
 });
+
+describe('niveaux sans fin', () => {
+  it('niveau par niveau, difficulté croissante plafonnée, jamais de fin', async () => {
+    const { endlessActivity, endlessLevel, endlessDifficulty, MAX_DIFFICULTY } = await import('../src/lib/endless');
+    const { needed } = await import('../src/engine/journey');
+    expect(endlessDifficulty(1)).toBe(1);
+    expect(endlessDifficulty(3)).toBe(2);
+    expect(endlessDifficulty(500)).toBe(MAX_DIFFICULTY);
+    const mk = (activityId: string, i: number, correct = true) => ({ id: `${activityId}${i}`, instanceId: `${activityId}-${i}`, activityId, correct }) as never;
+    expect(endlessLevel([])).toBe(1);
+    const passed = Array.from({ length: needed(5) }, (_, i) => mk('inf-1', i));
+    expect(endlessLevel(passed)).toBe(2);
+    expect(endlessLevel([...passed, mk('inf-2', 0), mk('inf-2', 1)])).toBe(2);
+    const many = Array.from({ length: 40 }, (_, k) => Array.from({ length: needed(5) }, (_, i) => mk(`inf-${k + 1}`, i))).flat();
+    expect(endlessLevel(many)).toBe(41);
+    expect(endlessActivity(7).templates).toContain('toddler-add');
+  });
+
+  it('toddler-add : somme exacte, les nombres grandissent avec la difficulté', () => {
+    const cfg = { id: 'toddler-add', conceptId: 'eveil.addition', range: [2, 4] as [number, number], grow: 1, hints: 2, version: '1' };
+    let top = 0;
+    for (let seed = 1; seed <= 60; seed++) {
+      const ex = generate(cfg as never, 5, seed, '1');
+      const sum = Number(ex.params.a) + Number(ex.params.b);
+      expect(validate(ex, String(sum)).correct).toBe(true);
+      expect(Number(ex.params.a)).toBeGreaterThanOrEqual(1);
+      expect(Number(ex.params.b)).toBeGreaterThanOrEqual(1);
+      top = Math.max(top, sum);
+    }
+    expect(top).toBeGreaterThan(5);
+  });
+});

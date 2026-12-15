@@ -14,10 +14,11 @@ templates:
   - { id: count, conceptId: eveil.compter-5, range: [1, 5], grow: 0, hints: 2 }
   - { id: count-10, conceptId: eveil.compter-10, range: [4, 10], grow: 0, hints: 2 }
   - { id: more, conceptId: eveil.comparer, range: [1, 6], grow: 0, hints: 2 }
-  - { id: toddler-count, conceptId: eveil.compter-5, range: [1, 5], grow: 0, hints: 2 }
-  - { id: toddler-compare, conceptId: eveil.comparer, range: [1, 6], grow: 0, hints: 2 }
+  - { id: toddler-count, conceptId: eveil.compter-5, range: [1, 5], grow: 1, hints: 2 }
+  - { id: toddler-compare, conceptId: eveil.comparer, range: [1, 6], grow: 1, hints: 2 }
   - { id: toddler-color, conceptId: eveil.couleurs, range: [3, 3], grow: 0, hints: 2 }
-  - { id: toddler-match, conceptId: eveil.associer, range: [3, 4], grow: 0, hints: 2 }
+  - { id: toddler-match, conceptId: eveil.associer, range: [3, 4], grow: 1, hints: 2 }
+  - { id: toddler-add, conceptId: eveil.addition, range: [2, 4], grow: 1, hints: 2 }
   - { id: odd-shape, conceptId: eveil.trier-formes, range: [3, 4], grow: 0, hints: 2 }
   - { id: odd-color, conceptId: eveil.trier-couleurs, range: [3, 4], grow: 0, hints: 2 }
   - id: suites
