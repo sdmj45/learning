@@ -1,6 +1,8 @@
 <script lang="ts">
   import { diagnoseUpload, type UploadResult } from '$lib/ai/pipeline';
   import { gemini } from '$lib/ai/gemini';
+  import { serverAi } from '$lib/ai/server';
+  import { account } from '$lib/account.svelte';
   import { aiSettings } from '$lib/ai/provider';
   import { concepts } from '$lib/content';
   import type { Child } from '$lib/db';
@@ -36,7 +38,7 @@
         concepts: concepts.concepts.map((c) => ({ id: c.id, name: t(`concept.${c.id}`) })),
         words: sensitiveWords(children.map((c) => c.displayName), extraWords),
         recognize: recognizeLocally,
-        provider: gemini(settings.key())
+        provider: account.accounts ? serverAi() : gemini(settings.key())
       });
       chosen = result.status === 'ok' ? result.items.filter((i) => i.level === 'weak').map((i) => i.conceptId) : [];
     } catch (e) {
@@ -58,9 +60,13 @@
 <h2>🤖 {t('ai.title')}</h2>
 <div class="card">
   <p class="small">{t('ai.hint')}</p>
-  <label><input type="checkbox" checked={on} onchange={(e) => toggle(e.currentTarget.checked)} /> {t('ai.enable')}</label>
-  <label>{t('ai.key')} <input type="password" bind:value={key} autocomplete="off" placeholder={settings.key() ? '••••••••' : ''} /></label>
-  {#if on}
+  {#if account.accounts}
+    <p>{account.me?.ai ? t('ai.account.on') : t('ai.account.off')}</p>
+  {:else}
+    <label><input type="checkbox" checked={on} onchange={(e) => toggle(e.currentTarget.checked)} /> {t('ai.enable')}</label>
+    <label>{t('ai.key')} <input type="password" bind:value={key} autocomplete="off" placeholder={settings.key() ? '••••••••' : ''} /></label>
+  {/if}
+  {#if account.accounts ? account.me?.ai : on}
     <button class="primary" disabled={!image || busy} onclick={run}>{busy ? t('ai.busy') : t('ai.run')}</button>
     {#if !image}<p class="small">{t('ai.needmask')}</p>{/if}
   {/if}

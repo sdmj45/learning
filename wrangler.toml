@@ -1,3 +1,9 @@
 name = "learnnest"
 pages_build_output_dir = "build"
 compatibility_date = "2026-12-01"
+
+# --- Comptes (facultatif) : décommentez après `wrangler d1 create couyaya` et collez l'identifiant. Voir docs/accounts.md.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "couyaya"
+# database_id = "REMPLACER-PAR-L-IDENTIFIANT"
