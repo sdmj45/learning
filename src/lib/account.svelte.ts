@@ -7,7 +7,10 @@ export interface Me {
 const CACHE = 'couyaya.acct';
 const GRACE = 30 * 86_400_000;
 
-export const account = $state({ ready: false, accounts: false, gate: false, mail: true, me: null as Me | null });
+import { db } from './db';
+import { hasPass, isValidInvite, savePass, SOFT_GATE } from './softGate';
+
+export const account = $state({ passed: false, soft: false, ready: false, accounts: false, gate: false, mail: true, me: null as Me | null });
 
 async function api<T>(path: string, data?: unknown): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const response = await fetch(path, {
@@ -54,7 +57,19 @@ export async function refresh() {
       account.accounts = account.gate = false;
     }
   }
+  // Portail provisoire : actif tant que le serveur n'impose pas le sien ; un appareil qui a déjà une famille (ou un code valide) passe.
+  account.passed = hasPass() || (await db.family.count().catch(() => 0)) > 0;
+  if (account.passed) savePass();
+  account.soft = SOFT_GATE && !account.gate;
   account.ready = true;
+}
+
+/** Entre avec un code d'invitation (portail provisoire). */
+export async function useInvite(code: string): Promise<boolean> {
+  if (!(await isValidInvite(code))) return false;
+  savePass();
+  account.passed = true;
+  return true;
 }
 
 export const directLogin = async (email: string, invite: string, secret: string) => {

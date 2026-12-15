@@ -12,6 +12,7 @@
   import { page } from '$app/state';
   import Landing from '$lib/components/Landing.svelte';
   import { account } from '$lib/account.svelte';
+  import InviteGate from '$lib/components/InviteGate.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
 
   /** « login » : toucher son image (puis son code, s'il en a un) ; « forgot » : un parent retrouve les codes. */
@@ -88,7 +89,9 @@
   <p class="chip">{t('app.tagline')}</p>
 </header>
 
-{#if loaded && account.ready && account.gate && !account.me}
+{#if account.ready && account.soft && !account.passed}
+  <InviteGate />
+{:else if loaded && account.ready && account.gate && !account.me}
   <Landing onstart={() => goto('/connexion')} />
 {:else if loaded && children.length === 0 && !started}
   <Landing onstart={() => (started = true)} />
