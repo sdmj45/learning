@@ -34,6 +34,7 @@ fi
 # 3. Tables (création seule, rien n'est supprimé).
 npx wrangler d1 execute "$DB" --remote --file migrations/0001_init.sql
 npx wrangler d1 execute "$DB" --remote --file migrations/0002_beta.sql
+npx wrangler d1 execute "$DB" --remote --file migrations/0003_security.sql
 
 # 4. Secrets du projet Pages.
 put() { printf %s "$2" | npx wrangler pages secret put "$1" --project-name "$PROJECT"; }

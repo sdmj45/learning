@@ -28,11 +28,13 @@ export interface Env {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_DAILY_LIMIT?: string;
+  AI_GLOBAL_DAILY_LIMIT?: string;
   /** Test uniquement : renvoie le code dans la réponse au lieu de l'envoyer. Jamais en production. */
   ECHO_CODES?: string;
 }
 
 const DAY = 86_400_000;
+const MAX_BODY = 2_700_000;
 const CODE_TTL = 10 * 60_000;
 const SESSION_TTL = 30 * DAY;
 const COOKIE = 'cy_session';
@@ -96,10 +98,37 @@ async function sendCode(env: Env, email: string, code: string): Promise<boolean>
   return response.ok;
 }
 
+/** Limite de débit partagée (D1). Renvoie true si la limite est dépassée. Sans la table (migration 0003), ne bloque pas. */
+async function hit(db: D1, key: string, max: number, windowMs: number, now: number): Promise<boolean> {
+  try {
+    const row = await db.prepare('SELECT COUNT(*) AS n FROM rate_limits WHERE key = ? AND at > ?').bind(key, now - windowMs).first<{ n: number }>();
+    if ((row?.n ?? 0) >= max) return true;
+    await db.prepare('INSERT INTO rate_limits (key, at) VALUES (?, ?)').bind(key, now).run();
+    if (Math.random() < 0.02) await db.prepare('DELETE FROM rate_limits WHERE at < ?').bind(now - DAY).run();
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function originHost(origin: string) {
+  try {
+    return new URL(origin).host;
+  } catch {
+    return '';
+  }
+}
+
+function ipOf(request: Request) {
+  return request.headers.get('cf-connecting-ip') ?? 'inconnu';
+}
+
 async function body(request: Request): Promise<Record<string, unknown> | null> {
   if (!(request.headers.get('content-type') ?? '').includes('application/json')) return null;
   try {
-    const data = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_BODY) return null;
+    const data = JSON.parse(text);
     return data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
   } catch {
     return null;
@@ -120,6 +149,10 @@ async function requestCode(db: D1, env: Env, data: Record<string, unknown>, now:
   const recent = await db.prepare('SELECT COUNT(*) AS n FROM login_codes WHERE email = ? AND created_at > ?').bind(email, now - CODE_TTL).first<{ n: number }>();
   if ((recent?.n ?? 0) >= 3) return fail(429, 'Trop de demandes : réessayez dans quelques minutes');
   const code = randomFrom('0123456789', 6);
+  if (Math.random() < 0.1) {
+    await db.prepare('DELETE FROM login_codes WHERE expires_at < ?').bind(now).run();
+    await db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now).run();
+  }
   await db.prepare('INSERT INTO login_codes (email, code_hash, expires_at, attempts, created_at) VALUES (?, ?, ?, 0, ?)').bind(email, await sha256(`${email}:${code}`), now + CODE_TTL, now).run();
   if (env.ECHO_CODES === '1') return json({ ok: true, code });
   if (!(await sendCode(env, email, code))) return fail(502, "Envoi de l'e-mail impossible");
@@ -258,6 +291,9 @@ async function diagnose(db: D1, env: Env, user: User, request: Request, now: num
   const list = concepts.map((c) => ({ id: String(c.id ?? '').slice(0, 60), name: String(c.name ?? '').slice(0, 120) }));
   const limit = Number(env.AI_DAILY_LIMIT) || 30;
   const day = dayKey(now);
+  if (await hit(db, `ai:${user.id}`, 6, 60_000, now)) return fail(429, 'Trop de demandes, patientez une minute');
+  const total = await db.prepare('SELECT COALESCE(SUM(count), 0) AS n FROM ai_usage WHERE day = ?').bind(day).first<{ n: number }>();
+  if ((total?.n ?? 0) >= (Number(env.AI_GLOBAL_DAILY_LIMIT) || 500)) return fail(429, "Limite globale d'utilisation de l'IA atteinte pour aujourd'hui");
   await db.prepare('INSERT OR IGNORE INTO ai_usage (user_id, day, count) VALUES (?, ?, 0)').bind(user.id, day).run();
   const claimed = await db.prepare('UPDATE ai_usage SET count = count + 1 WHERE user_id = ? AND day = ? AND count < ?').bind(user.id, day, limit).run();
   if (!claimed.meta.changes) return fail(429, "Limite quotidienne d'utilisation de l'IA atteinte");
@@ -307,7 +343,7 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   if (!validEmail(email)) return fail(400, 'E-mail invalide');
   if (message.length < 10 || message.length > 2000) return fail(400, 'Le message doit faire entre 10 et 2000 caractères');
   if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
-  if (limited(request, 'contact', 5, now)) return fail(429, 'Trop de messages, réessayez plus tard');
+  if (limited(request, 'contact', 5, now) || (env.DB && ((await hit(env.DB, `contact:${ipOf(request)}`, 5, 3_600_000, now)) || (await hit(env.DB, 'contact:all', 100, DAY, now))))) return fail(429, 'Trop de messages, réessayez plus tard');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
@@ -346,7 +382,7 @@ async function feedback(db: D1, request: Request, user: User | null, now: number
   if (!(rating >= 1 && rating <= 5)) return fail(400, 'Note invalide');
   if (typeof data.image === 'string' && data.image && (!image || image.length > MAX_SHOT)) return fail(400, 'Capture invalide ou trop lourde');
   if (!message && !image) return fail(400, 'Écrivez un message');
-  if (limited(request, 'feedback', 10, now)) return fail(429, 'Trop d’avis envoyés, réessayez plus tard');
+  if ((await hit(db, `feedback:${ipOf(request)}`, 10, 3_600_000, now)) || (await hit(db, 'feedback:all', 500, DAY, now))) return fail(429, 'Trop d’avis envoyés, réessayez plus tard');
   await db.prepare('INSERT INTO feedback (created_at, user_id, email, rating, message, image) VALUES (?, ?, ?, ?, ?, ?)').bind(now, user?.id ?? null, user?.email ?? '', rating, message, image).run();
   return json({ ok: true });
 }
@@ -477,17 +513,23 @@ async function unsubscribe(db: D1, request: Request): Promise<Response> {
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const db = env.DB;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const origin = request.headers.get('origin');
+    if (origin && originHost(origin) !== new URL(request.url).host) return fail(403, 'Origine refusée');
+  }
   if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env) });
   if (path === '/api/contact') return contact(env, request, now);
   if (!db) return fail(503, 'Comptes non configurés');
   if (path === '/api/auth/request' || path === '/api/auth/verify') {
     if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+    if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
     const data = await body(request);
     if (!data) return fail(400, 'Requête invalide');
     return path.endsWith('request') ? requestCode(db, env, data, now) : verifyCode(db, env, data, now);
   }
   if (path === '/api/auth/direct') {
     if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+    if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
     const data = await body(request);
     return data ? direct(db, env, data, now) : fail(400, 'Requête invalide');
   }

@@ -26,6 +26,7 @@ npx wrangler d1 create couyaya            # note le database_id affiché
 # 2. Schéma (création de tables uniquement)
 npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql
 npx wrangler d1 execute couyaya --remote --file migrations/0002_beta.sql   # avis, sauvegarde chiffrée, rapport hebdomadaire
+npx wrangler d1 execute couyaya --remote --file migrations/0003_security.sql   # limitation de débit partagée (table rate_limits)
 
 # 3. Secrets du projet Pages (chaque commande demande la valeur)
 npx wrangler pages secret put ADMIN_EMAILS   --project-name learnnest   # votre e-mail (plusieurs : séparés par des virgules)
@@ -69,3 +70,10 @@ Le script peut être relancé sans risque (il réutilise la base existante, ne r
 - **Secrets à ajouter** : `CRON_SECRET` à la fois dans Cloudflare Pages (`npx wrangler pages secret put CRON_SECRET --project-name learnnest`) et dans GitHub (Settings → Secrets and variables → Actions → *Secrets*), même valeur.
 - **Audience** : Cloudflare Web Analytics, sans cookie, chargée seulement sur les pages publiques. Cloudflare → *Analytics & Logs* → *Web Analytics* → *Add a site* → `learn.couyaya.com` (choisir l'installation manuelle) → copier le `token` du script → GitHub → Settings → Secrets and variables → Actions → onglet *Variables* → `CF_BEACON_TOKEN` = ce token → relancer le déploiement. Sans variable, aucun script n'est chargé.
 - **Contact** : `POST /api/contact` envoie à `contact@couyaya.com` (ou `CONTACT_TO`) via Resend ; sans Resend, la page propose un lien `mailto:`.
+
+## Sécurité (migration 0003)
+- `migrations/0003_security.sql` : table `rate_limits` (création seule). Sans elle, la limitation de débit se désactive sans casser le reste.
+- Limites : connexion 30 appels/10 min/IP ; avis 10/h/IP + 500/jour au total ; contact 5/h/IP + 100/jour ; IA 6/min/compte, `AI_DAILY_LIMIT` (30/compte/jour) et `AI_GLOBAL_DAILY_LIMIT` (500/jour au total, variable optionnelle).
+- Les requêtes POST/PUT/DELETE dont l'en-tête `Origin` n'est pas le site sont refusées ; corps JSON > 2,7 Mo refusé.
+- `functions/_middleware.ts` : redirection `*.pages.dev` → learn.couyaya.com (301) + en-têtes sur `/api/*`. `scripts/headers.mjs` (postbuild) écrit `build/_headers` (CSP avec empreinte du script d'amorçage, HSTS, nosniff, anti-iframe) et `build/_routes.json`.
+- Si la reconnaissance locale (OCR/Whisper) ou une image est bloquée par la CSP, regarder la console du navigateur et ajouter l'hôte dans `scripts/headers.mjs`.

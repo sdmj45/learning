@@ -8,6 +8,7 @@ function fakeD1(): D1 {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync('migrations/0001_init.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0002_beta.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0003_security.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -246,4 +247,27 @@ it('rapport hebdomadaire : désactivé par défaut, cron protégé, envoi une fo
   expect((await handle(new Request(link), env, now)).status).toBe(200);
   expect((await call('/api/report')).body.weekly).toBe(false);
   vi.unstubAllGlobals();
+});
+
+it('sécurité : limite par IP sur la connexion, origine étrangère refusée, corps trop gros refusé', async () => {
+  const send = (headers: Record<string, string>, payload: string) =>
+    handle(new Request('https://x.test/api/auth/request', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: payload }), env, now);
+  expect((await send({ origin: 'https://evil.test' }, '{}')).status).toBe(403);
+  expect((await send({ origin: 'https://x.test' }, 'x'.repeat(2_800_000))).status).toBe(400);
+  let last = 0;
+  for (let i = 0; i < 31; i++) last = (await send({ 'cf-connecting-ip': '1.2.3.4' }, '{"email":"a@b.co"}')).status;
+  expect(last).toBe(429);
+  expect((await send({ 'cf-connecting-ip': '5.6.7.8' }, '{"email":"a@b.co"}')).status).not.toBe(429);
+});
+
+it('IA : plafond global quotidien', async () => {
+  env = { ...env, AI_GLOBAL_DAILY_LIMIT: '1', AI_DAILY_LIMIT: '5' };
+  await login('boss@example.com');
+  await call('/api/admin/users/ai', { email: 'boss@example.com', enabled: true });
+  const day = Math.floor(now / 86_400_000);
+  const dayKeyValue = new Date(now).toISOString().slice(0, 10);
+  await env.DB!.prepare('INSERT INTO ai_usage (user_id, day, count) VALUES (999, ?, 1)').bind(dayKeyValue).run();
+  void day;
+  const r = await call('/api/ai/diagnose', { image: 'aaaa', mime: 'image/png', concepts: [{ id: 'a', name: 'b' }] });
+  expect(r.status).toBe(429);
 });
