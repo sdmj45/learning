@@ -9,7 +9,19 @@
   const BERET = ['#e63946', '#b77cf0', '#2ea8e0', '#46c28e', '#ffb22e'];
   const beret = $derived(BERET[Math.max(0, level - 9) % BERET.length]);
   const OUT = '#c9d3e3';
+  /** Images 3D (static/clay) : 1 œuf, 2 caneton, 3 béret, 4 lunettes, 5 écharpe, 6 cape, 7 couronne. Sans image, le dessin SVG sert de repli. */
+  const STAGE = [1, 2, 2, 3, 4, 5, 6, 7];
+  const art = $derived(STAGE[Math.min(level, 7)]);
+  let broken = $state(false);
+  const px = $derived(size * (1 + Math.min(level, 10) * 0.025));
 </script>
+
+{#if !broken}
+  <span class="clay" class:happy style:width="{px}px" style:height="{px}px">
+    <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
+    {#if level >= 8}<b class="lv">{level}</b>{/if}
+  </span>
+{:else}
 
 <svg class="mascot" class:happy viewBox="0 0 120 120" width={size * (1 + Math.min(level, 10) * 0.025)} height={size * (1 + Math.min(level, 10) * 0.025)} aria-hidden="true">
   {#if level >= 7}<path d="M34 58 L12 102 Q60 90 108 102 L86 58 Z" fill="#1d3461" />{/if}
@@ -74,8 +86,12 @@
   <path d="M14 104 q46 20 92 0 q-6 14 -46 14 t-46 -14z" fill="#c99650" />
   <path d="M18 107 q42 12 84 -2" fill="none" stroke="#9c6f32" stroke-width="2.5" stroke-linecap="round" />
 </svg>
+{/if}
 
 <style>
+  .clay { position: relative; display: inline-block; }
+  .art { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.18)); }
+  .lv { position: absolute; right: 0; bottom: 4%; min-width: 1.5em; padding: 0 0.35em; border-radius: 999px; background: #ffd23f; border: 2px solid #e09b00; color: #2b2a4c; font-size: 0.8rem; text-align: center; }
   .mascot { animation: float 3s ease-in-out infinite; overflow: visible; }
   .happy { animation: jump 0.6s ease-out 2; }
   .eye { animation: blink 4s infinite; transform-origin: 60px 44px; }

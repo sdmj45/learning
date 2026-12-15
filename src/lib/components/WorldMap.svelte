@@ -39,9 +39,11 @@
   const next = $derived(map.levels[nextIndex]);
 
   /** Images de remplacement facultatives : static/world/bg.webp et static/world/island-<matière>.webp (voir docs/world-map.md). */
+  /** L'éducation civique n'a pas d'île dédiée : elle prend l'île « art ». */
+  const artOf = (id: string) => (id === 'emc' ? 'art' : id);
   let have = $state<Record<string, boolean>>({});
   onMount(() => {
-    for (const key of ['bg', ...subjects.map((s) => `island-${s}`)]) {
+    for (const key of ['bg', ...subjects.map((s) => `island-${artOf(s)}`)]) {
       const img = new Image();
       img.onload = () => (have[key] = true);
       img.src = `/world/${key}.webp`;
@@ -150,8 +152,8 @@
       aria-label={t(`subject.${isl.id}`)}
       aria-disabled={isl.locked}
     >
-      {#if have[`island-${isl.id}`]}
-        <img class="art" src="/world/island-{isl.id}.webp" alt="" />
+      {#if have[`island-${artOf(isl.id)}`]}
+        <img class="art" src="/world/island-{artOf(isl.id)}.webp" alt="" />
       {:else}
         <span class="icon" aria-hidden="true"><E t={ICON[isl.id] ?? '⭐'} /></span>
         <span class="land" aria-hidden="true">
