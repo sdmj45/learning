@@ -76,3 +76,5 @@ strings:
   path.locked: "Finish the earlier levels first"
   play.again: "Get {n} questions right to open the next level. Play again!"
   profile.title: "My profile"
+  repeat.manual: "Listen to the sentence, then read it out loud. When you are done, tap \"I read it!\"."
+  repeat.done: "I read it!"
