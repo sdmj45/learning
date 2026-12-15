@@ -38,3 +38,11 @@ describe('contenu étiqueté', () => {
       expect(gradeRank(grade.get(edge.from)!), `${edge.from} → ${edge.to}`).toBeLessThanOrEqual(gradeRank(grade.get(edge.to)!));
   });
 });
+
+import { gradeOf as gradeOfLevel, pickable } from '../src/engine/curriculum';
+it('liste de classes : le collège est ramené à CM2', () => {
+  expect(pickable('6e')).toBe('CM2');
+  expect(pickable('ce1')).toBe('CE1');
+  expect(pickable('')).toBe('');
+  expect(gradeOfLevel({ birthYear: 2010, schoolLevel: '4e' })).toBe('CM2');
+});
