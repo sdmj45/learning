@@ -9,16 +9,26 @@ const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `learnnest-${version}`;
 // Le .wasm d'ONNX est retiré du build (trop gros pour Pages) et chargé depuis un CDN.
 // Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
-const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm')), ...files.filter((f) => !f.endsWith('.apk'))];
+const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm') && f !== '/content-packs.json'), ...files.filter((f) => !f.endsWith('.apk'))];
+/** Paquets de questions par classe : pas précachés (on ne télécharge que ce dont l'enfant a besoin), mais gardés en cache dès qu'ils sont reçus. */
+async function packFiles(): Promise<string[]> {
+  try {
+    const res = await fetch('/content-packs.json', { cache: 'reload' });
+    return res.ok ? ((await res.json()) as { files: string[] }).files : [];
+  } catch {
+    return [];
+  }
+}
 
 const wrong = (path: string, res: Response) => isWrongAsset(path, res.headers.get('content-type'));
 
 /** Tout ou rien, sans passer par le cache du navigateur : au moindre fichier faux, l'ancienne version reste. */
 async function fill() {
   const cache = await caches.open(CACHE);
+  const lazy = new Set(await packFiles());
   try {
     await Promise.all(
-      ASSETS.map(async (path) => {
+      ASSETS.filter((path) => !lazy.has(path)).map(async (path) => {
         const res = await fetch(path, { cache: 'reload' });
         if (!res.ok || wrong(path, res)) throw new Error(`Fichier indisponible : ${path}`);
         await cache.put(path, res);
@@ -72,7 +82,10 @@ sw.addEventListener('fetch', (event) => {
       // Toute navigation est servie par la coquille de l'application.
       const cached = await cache.match(event.request.mode === 'navigate' ? '/' : url.pathname);
       if (cached && (event.request.mode === 'navigate' || !wrong(url.pathname, cached))) return cached;
-      return fetch(event.request, cached ? { cache: 'reload' } : undefined);
+      const res = await fetch(event.request, cached ? { cache: 'reload' } : undefined);
+      // Un paquet de questions reçu reste disponible hors ligne.
+      if (res.ok && !cached && url.pathname.startsWith('/_app/immutable/') && !wrong(url.pathname, res)) await cache.put(url.pathname, res.clone());
+      return res;
     })
   );
 });

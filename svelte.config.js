@@ -6,6 +6,8 @@ export default {
   kit: {
     adapter: adapter({ fallback: 'index.html' }),
     // La coquille mise en cache sert toutes les adresses : ses chemins doivent être absolus.
-    paths: { relative: false }
+    paths: { relative: false },
+    // Les fichiers cachés (.gitkeep…) ne sont pas publiés : les précacher ferait échouer l'installation du service worker.
+    serviceWorker: { files: (file) => !/(^|\/)\./.test(file) }
   }
 };

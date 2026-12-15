@@ -43,6 +43,7 @@ LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语�
 ## 文档索引
 - `docs/architecture.md` — 技术架构评审（含决策、数据模型、AI 架构、MVP 范围、路线图）、I 节个性化画像与上传诊断/隐私流程；按需读取相关小节，不要通读。
 - `docs/world-map.md` — 孩子首页世界地图、图片插槽替换与关闭动画。
+- `docs/content-packs.md` — questions des modèles déclaratifs découpées par matière et classe, téléchargées à la demande (à lire avant d'ajouter du contenu ou de lire `templates` en dehors d'une page de jeu).
 - `docs/backlog.md` — 尚未实现的后续项与已知缺口（新增功能前先查，避免重复）。
 
 ## 压缩上下文时

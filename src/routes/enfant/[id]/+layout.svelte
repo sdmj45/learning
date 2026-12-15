@@ -13,6 +13,10 @@
   import { speak } from '$lib/speech';
   import { petName } from '$lib/pet';
   import { ageMode } from '../../../engine/ageMode';
+  import { gradeOf } from '../../../engine/curriculum';
+  import { isOn } from '../../../engine/subjectPlan';
+  import { subjects } from '$lib/content';
+  import { ensureGrade, packStatus } from '$lib/content/packs.svelte';
 
   let { children } = $props();
   /** Chaque enfant n'ouvre que son propre profil, après avoir tapé son code. */
@@ -69,6 +73,17 @@
     setCustomTrack(chosen(wornNow(found.owned, found.worn), 'music')?.id);
   }
 
+  /** Télécharge d'avance les questions de la classe de l'enfant (les autres classes viennent à la demande) ; refait si la classe change. */
+  let prefetched = '';
+  $effect(() => {
+    if (!child) return;
+    const on = subjects.filter((s) => isOn(child!.subjects, s));
+    const key = `${child.id}:${gradeOf(child)}:${on.join()}`;
+    if (key === prefetched) return;
+    prefetched = key;
+    ensureGrade(gradeOf(child), on).catch(() => {});
+  });
+
   onMount(() => {
     void count(0);
     const counter = setInterval(() => document.visibilityState === 'visible' && !locked && count(STEP), STEP);
@@ -104,6 +119,7 @@
       <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
     </div>
   {/if}
+  {#if packStatus.loading > 0 && !page.params.activity}<p class="noprint small" role="status" style="text-align:center">⏬ {t('packs.loading')}</p>{/if}
   {#if alert}
     <button class="warn noprint pop" onclick={() => (alert = undefined)} aria-live="assertive"><span aria-hidden="true">⏰</span> {alert}</button>
   {/if}

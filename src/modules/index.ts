@@ -5,20 +5,24 @@ import { quiz } from './quiz';
 import { classifyQuiz, matchQuiz, sortQuiz } from './drag';
 import { templates as toddlerTemplates } from './toddler';
 import { templates as contentTemplates } from '../lib/content';
+import { kinds } from 'virtual:packs';
+import { onPackLoaded } from '../lib/content/packs.svelte';
 
-/** Générateurs en code, complétés par les modèles purement déclaratifs du contenu. */
+const declarative = (t: (typeof contentTemplates)[number]): [string, Template][] =>
+  t.items ? [[t.id, quiz(t.id, t.items)]] : t.sort ? [[t.id, sortQuiz(t.id, t.sort)]] : t.classify ? [[t.id, classifyQuiz(t.id, t.classify)]] : t.match ? [[t.id, matchQuiz(t.id, t.match)]] : [];
+
+/** Générateurs en code, complétés par les modèles déclaratifs du contenu (ceux d'un paquet s'ajoutent quand il est téléchargé). */
 const templates: Record<string, Template> = {
   ...generators,
   ...toddlerTemplates,
-  ...Object.fromEntries(
-    contentTemplates.flatMap((t) =>
-      t.items ? [[t.id, quiz(t.id, t.items)]] : t.sort ? [[t.id, sortQuiz(t.id, t.sort)]] : t.classify ? [[t.id, classifyQuiz(t.id, t.classify)]] : t.match ? [[t.id, matchQuiz(t.id, t.match)]] : []
-    )
-  )
+  ...Object.fromEntries(contentTemplates.flatMap(declarative))
 };
+onPackLoaded((ids) => {
+  for (const t of contentTemplates) if (ids.includes(t.id)) Object.assign(templates, Object.fromEntries(declarative(t)));
+});
 
 /** Façon de répondre à un modèle (toucher, glisser, ranger, associer…), pour varier les séries de questions. */
-export const interactionOf = (id: string) => templates[id]?.interaction ?? (templates[id]?.cards ? 'sort' : 'tap');
+export const interactionOf = (id: string) => templates[id]?.interaction ?? (templates[id]?.cards ? 'sort' : (kinds as Record<string, string>)[id] ?? 'tap');
 
 export interface TemplateConfig {
   id: string;
@@ -60,7 +64,15 @@ export function view(exercise: ExerciseInstance) {
 /** Identité d'une question, indépendante de l'ordre d'affichage (sûre pour les anciens contenus). */
 export function exerciseKey(exercise: ExerciseInstance): string {
   const { templateId, params } = exercise;
-  return `${templateId}:${templates[templateId]?.key?.(params) ?? JSON.stringify(params)}`;
+  return `${templateId}:${templates[templateId]?.key?.(params) ?? stubKey(templateId, params) ?? JSON.stringify(params)}`;
+}
+
+/** Même identité qu'une fois le paquet téléchargé, pour compter les étoiles sans devoir le charger (doit rester d'accord avec `key` de quiz.ts et drag.ts). */
+export function stubKey(templateId: string, p: Record<string, number | string>): string | undefined {
+  const kind = (kinds as Record<string, string>)[templateId];
+  if (!kind) return undefined;
+  const picked = (field: string) => String(p[field]).split(',').map(Number).sort((a, b) => a - b).join('-');
+  return kind === 'classify' ? `${p.item}:${picked('cards')}` : kind === 'match' ? `${p.item}:${picked('pairs')}` : String(p.item);
 }
 
 /** Variables de la solution rédigée : paramètres, valeurs intermédiaires et réponse (`ans`). */
