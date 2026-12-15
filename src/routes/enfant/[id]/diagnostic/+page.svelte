@@ -58,7 +58,7 @@
   }
 </script>
 
-<p><a href="/enfant/{page.params.id}">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{page.params.id}">← {t('back')}</a></p>
 <h1>{t('diag.title')}</h1>
 {#if finished}
   <p class="card">🎉 {t('diag.done')}</p>

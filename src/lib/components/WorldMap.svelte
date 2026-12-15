@@ -27,7 +27,7 @@
     { x: 86, y: 76 }
   ];
 
-  const map = $derived(subjectJourney(activities, attempts));
+  const map = $derived(subjectJourney(activities, attempts, (a) => !!(a as { optional?: boolean }).optional));
   const islands = $derived(
     subjects.map((s, i) => {
       const levels = map.levels.filter((l) => l.activity.subject === s);
@@ -166,9 +166,9 @@
       {/if}
       <span class="label">
         <strong><E t={isl.locked ? '🔒 ' : ''} />{t(`subject.${isl.id}`)}</strong>
+        {#if isl.locked}<small>{t('world.soon')}</small>{/if}
         {#if !isl.locked}
           <span class="stars" aria-label={t('world.stars', { n: isl.stars })}><E t={'⭐'.repeat(isl.stars) + '☆'.repeat(3 - isl.stars)} /></span>
-          <small>{isl.done}/{isl.total}</small>
         {/if}
       </span>
       {#if isl.complete}<span class="sparkle" aria-hidden="true"><E t="✨🏆✨" /></span>{/if}
@@ -211,8 +211,9 @@
   .icon { position: absolute; top: -34%; font-size: clamp(2rem, 7vw, 4.2rem); text-shadow: 0 6px 10px rgba(0, 0, 0, 0.3); z-index: 2; animation: float 3.2s ease-in-out infinite; animation-delay: var(--d); }
   @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8%) rotate(3deg); } }
   .art { width: 100%; height: auto; filter: drop-shadow(0 12px 8px rgba(30, 60, 110, 0.35)); }
-  .label { display: grid; justify-items: center; background: rgba(255, 255, 255, 0.92); border-radius: 1rem; padding: 0.15rem 0.7rem; box-shadow: 0 3px 8px rgba(30, 60, 110, 0.25); margin-top: -0.2rem; font-size: clamp(0.7rem, 1.8vw, 1rem); text-align: center; line-height: 1.15; }
-  .stars { letter-spacing: -0.1em; font-size: 0.85em; }
+  .label { display: grid; justify-items: center; background: rgba(255, 255, 255, 0.92); border-radius: 1rem; padding: 0.15rem 0.7rem; box-shadow: 0 3px 8px rgba(30, 60, 110, 0.25); margin-top: -0.2rem; font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 800; color: var(--navy, #1d3b6b); text-align: center; line-height: 1.15; }
+  .label small { font-size: 0.8em; font-weight: 700; }
+  .stars { letter-spacing: -0.1em; font-size: 0.95em; }
   .locked { filter: grayscale(1) brightness(0.9); opacity: 0.75; cursor: default; animation: none; }
   .complete .grass { background: radial-gradient(ellipse at 40% 30%, #fff3a8, #ffd34d 60%, #f0a81c); }
   .sparkle { position: absolute; top: -45%; font-size: clamp(0.9rem, 2.4vw, 1.4rem); animation: twinkle 1.8s ease-in-out infinite; }

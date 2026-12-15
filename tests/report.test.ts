@@ -39,3 +39,10 @@ it('suggestions : concepts faibles, régularité, objectif ; sinon « ok »', as
   const sessions = [0, 1, 2].map((d) => ({ startedAt: at(d), durationMs: 25 * 60_000 }));
   expect(suggestions(weeklyReport(good, sessions, now), 20)).toEqual([{ key: 'ok' }]);
 });
+
+it("l'objectif du jour avance en continu (pas seulement par minute entière)", async () => {
+  const { dailyGoal } = await import('../src/engine/report');
+  expect(dailyGoal(30_000, 20).percent).toBe(3);
+  expect(dailyGoal(30_000, 20).reached).toBe(false);
+  expect(dailyGoal(20 * 60_000, 20)).toMatchObject({ reached: true, percent: 100 });
+});

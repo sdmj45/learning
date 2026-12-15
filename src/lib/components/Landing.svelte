@@ -17,7 +17,7 @@
   {:else}
     <a class="button primary big" href="/?start=1">Créer mon espace famille — gratuit</a>
   {/if}
-  <p class="small">Sans compte · sans publicité · installable sur tablette et téléphone</p>
+  <p class="trust"><strong>Sans publicité. Les données de vos enfants restent sur votre appareil.</strong><br />Installable sur tablette et téléphone.</p>
 </section>
 
 <section class="grid pillars">
@@ -50,7 +50,7 @@
 
 <section class="card">
   <h2>La vie privée avant tout</h2>
-  <p>Pas de compte à créer : les prénoms, les réponses et les scores restent <strong>sur votre appareil</strong>. Rien n'est vendu ni utilisé pour de la publicité. Les parents gardent la main : sauvegarde, effacement, réglages — tout est dans l'espace parents, protégé par un code.</p>
+  <p>Les prénoms, les réponses et les scores des enfants restent <strong>sur votre appareil</strong>. Rien n'est vendu ni utilisé pour de la publicité. Les parents gardent la main : sauvegarde, effacement, réglages — tout est dans l'espace parents, protégé par un code.</p>
 </section>
 
 <section class="hero">
@@ -67,6 +67,7 @@
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin: 1rem 0 1.5rem; }
   .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
   .banner { width: 100%; max-width: 54rem; height: auto; border-radius: 1.5rem; box-shadow: 0 10px 30px rgb(40 60 110 / 0.2); }
+  .trust { margin: 0; max-width: 34rem; background: #fff; border-radius: 1.2rem; padding: 0.6rem 1.1rem; font-size: 1.05rem; line-height: 1.4; box-shadow: 0 3px 10px rgb(27 58 92 / 0.12); }
   .lead { max-width: 40rem; margin: 0; }
   .invite { text-align: center; margin-top: 0.5rem; }
   .big { font-size: 1.3rem; padding: 0.8rem 2rem; }

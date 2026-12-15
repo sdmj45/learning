@@ -96,7 +96,7 @@
   }
 </script>
 
-<p><a href="/enfant/{childId}?matiere=english">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{childId}?matiere=english">← {t('back')}</a></p>
 <h1>🎤 {t('repeat.title')}</h1>
 
 {#if !supported}

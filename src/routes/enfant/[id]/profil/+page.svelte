@@ -5,67 +5,41 @@
   import { page } from '$app/state';
   import Mascot from '$lib/components/Mascot.svelte';
   import { wornNow } from '../../../../engine/shop';
-  import PinPad from '$lib/components/PinPad.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
   import { activities, subjects } from '$lib/content';
   import { ACHIEVEMENTS, earned } from '../../../../engine/achievements';
-  import { childAttempts, db, hashPin, type Child } from '$lib/db';
+  import { childAttempts, db, type Child } from '$lib/db';
   import { STICKERS, level, stickerCount } from '$lib/fun';
   import { t } from '$lib/i18n';
   import { childJourney } from '$lib/levels';
+  import { needed, successes } from '../../../../engine/journey';
   import { petName, petTitle } from '$lib/pet';
-  import { setCode } from '$lib/session';
   import { childRewards } from '$lib/stars';
   import type { Attempt } from '../../../../engine/types';
 
   const childId = page.params.id!;
-  const year = new Date().getFullYear();
   let child = $state.raw<Child>();
   let attempts = $state.raw<Attempt[]>([]);
-  let form = $state({ displayName: '', petName: '', age: 0, schoolLevel: '', gender: 'boy' as 'boy' | 'girl' });
+  let form = $state({ petName: '' });
   const subjectByActivity = new Map(activities.map((a) => [a.id, a.subject]));
   const won = $derived(earned(attempts, (id) => subjectByActivity.get(id), subjects, new Date().getTimezoneOffset()));
   let message = $state('');
-  let changingCode = $state(false);
-  let newCode = $state('');
-  let codeMessage = $state('');
-
-  $effect(() => {
-    if (newCode.length === 4) void saveCode(newCode);
-  });
-
-  async function saveCode(value: string) {
-    newCode = '';
-    const ok = await setCode(childId, value);
-    codeMessage = t(ok ? 'profile.saved' : 'login.taken');
-    if (ok) changingCode = false;
-  }
-  let pin = $state('');
-  /** L'âge choisit la carte : seul un parent peut le changer. */
-  const ageChanged = $derived(!!child && form.age !== year - child.birthYear);
 
   onMount(async () => {
     const found = await db.children.get(childId);
     if (!found) return goto('/');
     attempts = await childAttempts(childId);
     child = found;
-    form = { displayName: found.displayName, petName: petName(found), age: year - found.birthYear, schoolLevel: found.schoolLevel, gender: found.gender ?? 'boy' };
+    form = { petName: petName(found) };
   });
 
   async function save(event: SubmitEvent) {
     event.preventDefault();
-    const displayName = form.displayName.trim();
-    if (!displayName || !(form.age >= 3 && form.age <= 15)) return void (message = t('profile.invalid'));
-    if (ageChanged) {
-      const family = await db.family.get('family');
-      const ok = !!family && (await hashPin(pin, family.pinSalt)) === family.pinHash;
-      pin = '';
-      if (!ok) return void (message = t('p.badpin'));
-    }
+    // Seul le nom du compagnon se change ici ; le reste du profil est réservé aux parents.
     // Vide ou nom d'origine : la mascotte suit le choix garçon ou fille.
     const typed = form.petName.trim();
     const custom = typed === 'Couyaya' || typed === 'Pip' || typed === 'Pia' ? '' : typed;
-    const values = { displayName, petName: custom, birthYear: year - form.age, schoolLevel: form.schoolLevel.trim(), gender: form.gender };
+    const values = { petName: custom };
     await db.children.update(childId, values);
     child = { ...child!, ...values };
     form.petName = petName(child);
@@ -73,21 +47,20 @@
   }
 
   const reward = $derived(childRewards(attempts));
-  const map = $derived(childJourney(child?.birthYear ?? 0, attempts));
+  const map = $derived(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel));
   const petLevel = $derived(level(reward.best));
   const girl = $derived(child?.gender === 'girl');
   const good = $derived(attempts.filter((a) => a.correct).length);
   const stats = $derived([
     { icon: '🗺️', label: t('profile.level'), value: `${Math.min(map.current + 1, map.levels.length)} / ${map.levels.length}` },
     { icon: '🐣', label: t('profile.pet', { pet: petName(child) }), value: `${petLevel} · ${t(petTitle(child, petLevel), { pet: petName(child) })}` },
-    { icon: '🏆', label: t('profile.points'), value: reward.points },
     { icon: '⭐', label: t('profile.stars'), value: reward.stars },
     { icon: '✅', label: t('profile.good'), value: good },
     { icon: '📔', label: t('profile.stickers'), value: `${stickerCount(reward.stars)} / ${STICKERS.length}` }
   ]);
 </script>
 
-<p><a href="/enfant/{childId}">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{childId}">← {t('back')}</a></p>
 
 {#if child}
   <div class="tile">
@@ -105,8 +78,9 @@
   <div class="card">
     {#each subjects as subject (subject)}
       {@const levels = map.levels.filter((l) => l.activity.subject === subject)}
-      {@const done = levels.filter((l) => l.done).length}
-      <p>{t(`subject.${subject}`)} · {done} / {levels.length}<br /><progress max={levels.length || 1} value={done} style="width:100%"></progress></p>
+      {@const need = levels.reduce((n, l) => n + needed(l.activity.count), 0)}
+      {@const got = levels.reduce((n, l) => n + Math.min(needed(l.activity.count), successes(l.activity.id, attempts)), 0)}
+      <p><strong>{t(`subject.${subject}`)}</strong><br /><progress max={need || 1} value={got} style="width:100%" aria-label={t(`subject.${subject}`)}></progress></p>
     {/each}
   </div>
 
@@ -126,28 +100,13 @@
     <p class="row">{#each reward.badges as badge (badge.id)}<span class="chip"><E t="🏅" /> {t(`reward.${badge.recognizes}`)}</span>{/each}</p>
   {/if}
 
-  <p><button onclick={() => ((changingCode = !changingCode), (codeMessage = ''))}>🔑 {t('profile.code')}</button></p>
-  {#if changingCode}<PinPad bind:value={newCode} label={t('profile.newcode')} />{/if}
-  {#if codeMessage}<p class="notice" role="status">{codeMessage}</p>{/if}
-
-  <h2>{t('profile.edit')}</h2>
+  <h2>{t('profile.petname')}</h2>
   <form class="card row" onsubmit={save}>
-    <label>{t('setup.name')} <input bind:value={form.displayName} maxlength="30" /></label>
-    <label>🐤 {t('profile.petname')} <input bind:value={form.petName} maxlength="12" /></label>
-    <label>{t('profile.age')} <input type="number" min="3" max="15" bind:value={form.age} /></label>
-    {#if ageChanged}
-      <PinPad bind:value={pin} label={t('profile.pin')} />
-    {/if}
-    <label>{t('setup.gender')}
-      <select bind:value={form.gender}>
-        <option value="boy">{t('setup.boy')}</option>
-        <option value="girl">{t('setup.girl')}</option>
-      </select>
-    </label>
-    <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
+    <label>🐤 <input bind:value={form.petName} maxlength="12" aria-label={t('profile.petname')} /></label>
     <button class="primary">{t('profile.save')}</button>
     {#if message}<p class="notice" role="status">{message}</p>{/if}
   </form>
+  <p class="small">🔒 {t('profile.ask')}</p>
 {/if}
 
 <style>

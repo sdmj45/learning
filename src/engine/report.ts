@@ -5,7 +5,7 @@ import type { Attempt } from './types';
 /** Objectif quotidien : un repère doux, il ne bloque jamais le jeu (la pause s'en charge). */
 export function dailyGoal(playedMs: number, goalMin: number) {
   const minutes = Math.floor(playedMs / 60_000);
-  return { minutes, goal: goalMin, reached: minutes >= goalMin, percent: Math.min(100, Math.round((minutes / goalMin) * 100)) };
+  return { minutes, goal: goalMin, reached: minutes >= goalMin, percent: Math.min(100, Math.round((playedMs / 60_000 / goalMin) * 100)) };
 }
 
 export interface TimedSession {

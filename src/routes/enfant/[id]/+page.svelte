@@ -42,7 +42,7 @@
   });
 
   const subject = $derived(subjects.find((s) => s === page.url.searchParams.get('matiere')));
-  const path = $derived(forAge(child?.birthYear ?? 0));
+  const path = $derived(forAge(child?.birthYear ?? 0, child?.schoolLevel));
   const plan = $derived(planOf(child ?? {}));
   /** Parcours standard du niveau (ordre du programme) ; le mode personnalisé ne garde que les notions confirmées. */
   const standard = $derived(child ? standardPath(concepts.concepts, concepts.edges, gradeOf(child)).map((c) => c.id) : []);
@@ -51,7 +51,7 @@
   const shown = $derived(path.filter((a) => a.subject === subject && (!custom || active.includes(a.conceptId))));
   const order = $derived(schoolOrder(active, plan.school, concepts.edges));
   const known = $derived(new Map(baselines.map((b) => [b.conceptId, { known: b.known, at: b.at }])));
-  const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts).levels.filter((l) => l.open).map((l) => l.activity.id)));
+  const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel).levels.filter((l) => l.open).map((l) => l.activity.id)));
   const suggestion = $derived(
     recommend(shown, concepts.edges, (id) => computeMastery(id, attempts, Date.now(), known.get(id)), Date.now(), order)
   );
@@ -69,78 +69,67 @@
 <!-- Tout l'en-tête tient sur une ligne : la carte doit rester visible. -->
 <div class="row top">
   {#if subject && child}
-    <p><a href="/enfant/{child.id}">← {tr('back')}</a></p>
+    <p><a class="button" href="/enfant/{child.id}">← {tr('back')}</a></p>
   {:else}
     <button class="switch" onclick={() => (logout(), goto('/'))}><E t="🚪" /> {tr('login.switch')}</button>
   {/if}
   {#if child}
     <h1><a class="name-link" href="/enfant/{child.id}/profil"><NameTag name={child.displayName} {girl} size={1.1} /></a></h1>
     <span class="chip"><E t="⭐" /> {reward.stars}</span>
-    {#if reward.badges.length}
-      <a class="chip" href="/enfant/{child.id}/profil" aria-label={reward.badges.map((b) => tr(`reward.${b.recognizes}`)).join(', ')}><E t="🏅" /> {reward.badges.length}</a>
-    {/if}
     <a class="button small-button" href="/enfant/{child.id}/profil"><E t="👤" /> {tr('profile.title')}</a>
     <a class="button small-button" href="/enfant/{child.id}/boutique">🛍️ {tr('shop.link')}</a>
   {/if}
 </div>
 {#if child}
   {#if !subject}
+    <div class="twocol">
     <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} worn={wornNow(child.owned, child.worn)} still={child.reduceMotion} />
-    <details class="card">
-      <summary><strong><E t="🗺️" /> {tr('world.levels')}</strong></summary>
-      <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} />
-    </details>
-    <div class="row card" style="margin-top:1rem">
+    <div class="side">
+    <div class="row card pet">
       <a class="pet-link" href="/enfant/{child.id}/pip">
-        <Mascot level={petLevel} size={150} {girl} worn={wornNow(child.owned, child.worn)} />
+        <Mascot level={petLevel} size={130} {girl} worn={wornNow(child.owned, child.worn)} />
         <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
       </a>
       <div>
-        <p class="score"><E t="🏆" /> {tr('points', { n: reward.points })}</p>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
-        <p aria-hidden="true"><E t={'💪'.repeat(Math.min(petLevel, 10))} /></p>
-        <p>{reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { n: nextGoal - reward.points, pet })}</p>
-        <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:14rem; height:1.2rem"></progress>
-      </div>
-      <!-- La prochaine évolution, en ombre, pour donner envie. -->
-      <div class="next-pet" aria-hidden="true">
-        <Mascot level={petLevel + 1} size={70} {girl} />
-        <p class="small">{levelPoints(petLevel + 1)} <E t="🏆" /></p>
+        <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:min(14rem, 100%); height:1.2rem" aria-label={tr('pet.hello', { pet })}></progress>
+        <p>{reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>
       </div>
     </div>
-    <h2>{tr('subject.choose')}</h2>
-    <div class="grid bounce">
-      {#each subjects.filter((s) => isOn(child?.subjects, s)) as s (s)}
-        <a class="card tile {s}" href="/enfant/{child.id}?matiere={s}">
-          <span class="big"><E t={{ math: '📐', english: '👑', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' }[s] ?? '⭐'} /></span>
-          <h2>{tr(`subject.${s}`)}</h2>
-        </a>
-      {/each}
-    </div>
-    <p><a class="button" href="/fiche">{tr('missions.button')}</a></p>
-    <p><a class="button" href="/enfant/{child.id}/repeter"><E t="🎤" /> {t('repeat.button', {}, 'en')}</a></p>
-    <p><a class="button" href="/enfant/{child.id}/erreurs"><E t="📒" /> {tr('mistakes.title')}</a></p>
-    {#if baselines.length === 0}
-      <p class="card"><a class="button" href="/enfant/{child.id}/diagnostic"><E t="🧭" /> {tr('diag.start')}</a></p>
-    {/if}
-    <details class="card">
-      <summary>{tr('wish.title')}</summary>
-      <p class="row">
-        <select bind:value={wish}>
-          <option value="">—</option>
-          {#each concepts.concepts.filter((c) => c.id.match(/^(geo|eveil|calc)\./)) as c (c.id)}<option value={c.id}>{tr(`concept.${c.id}`)}</option>{/each}
-        </select>
-        <button disabled={!wish} onclick={async () => { await db.children.update(child!.id, { plan: propose(plan, wish, Date.now()) }); wished = true; wish = ''; }}>{tr('wish.send')}</button>
-      </p>
-      {#if wished}<p class="small">{tr('wish.sent')}</p>{/if}
+    <details class="card more">
+      <summary><strong><E t="🎒" /> {tr('home.more')}</strong></summary>
+      <div class="grid">
+        <a class="button" href="/fiche">{tr('missions.button')}</a>
+        <a class="button" href="/enfant/{child.id}/repeter"><E t="🎤" /> {t('repeat.button', {}, 'en')}</a>
+        <a class="button" href="/enfant/{child.id}/erreurs"><E t="📒" /> {tr('mistakes.title')}</a>
+        {#if baselines.length === 0}<a class="button" href="/enfant/{child.id}/diagnostic"><E t="🧭" /> {tr('diag.start')}</a>{/if}
+      </div>
+      <details>
+        <summary>{tr('wish.title')}</summary>
+        <p class="row">
+          <select bind:value={wish}>
+            <option value="">—</option>
+            {#each concepts.concepts.filter((c) => c.id.match(/^(geo|eveil|calc)\./)) as c (c.id)}<option value={c.id}>{tr(`concept.${c.id}`)}</option>{/each}
+          </select>
+          <button disabled={!wish} onclick={async () => { await db.children.update(child!.id, { plan: propose(plan, wish, Date.now()) }); wished = true; wish = ''; }}>{tr('wish.send')}</button>
+        </p>
+        {#if wished}<p class="small">{tr('wish.sent')}</p>{/if}
+      </details>
+      <details>
+        <summary>{tr('album.title', { n: stickers, total: STICKERS.length })}</summary>
+        <p class="small">{tr('album.next', { n: STARS_PER_STICKER })}</p>
+        <div class="row">
+          {#each STICKERS as sticker, i (sticker)}
+            <span style="font-size:2rem; width:2.6rem; text-align:center"><E t={i < stickers ? sticker : '❔'} /></span>
+          {/each}
+        </div>
+      </details>
+      <details>
+        <summary><E t="🗺️" /> {tr('world.levels')}</summary>
+        <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} />
+      </details>
     </details>
-
-    <h2>{tr('album.title', { n: stickers, total: STICKERS.length })}</h2>
-    <p class="small">{tr('album.next', { n: STARS_PER_STICKER })}</p>
-    <div class="row card">
-      {#each STICKERS as sticker, i (sticker)}
-        <span style="font-size:2rem; width:2.6rem; text-align:center"><E t={i < stickers ? sticker : '❔'} /></span>
-      {/each}
+    </div>
     </div>
   {:else}
     <h2>{tr(`subject.${subject}`)}</h2>

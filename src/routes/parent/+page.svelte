@@ -335,6 +335,10 @@
     setParentLang(code);
     location.reload();
   }
+  /** Rappels techniques : regroupés dans un encart discret sous les cartes enfants. */
+  const alerts = $derived(
+    [!family?.recoveryHash && !shownRecovery ? t('p.rec.cta') : '', backupDue ? t('p.backupDue') : '', !persisted ? t('p.persistNo') : ''].filter(Boolean)
+  );
   const percent = (v: number | null) => (v === null ? '–' : `${Math.round(v * 100)} %`);
   const date = (at: number | null) => (at === null ? '–' : new Date(at).toLocaleDateString('fr-FR'));
 </script>
@@ -346,23 +350,28 @@
   <p><a href="/">← {t('p.leave')}</a></p>
   <h1>{t('p.title')}</h1>
 {/if}
-<p class="langbar noprint">
-  <label>🌐 {t('lang.label')}
+{#snippet langPicker()}
+  <label class="langbar noprint">🌐 {t('lang.label')}
     <select value={lang} onchange={(e) => changeLang(e.currentTarget.value as Locale)}>
       {#each PARENT_LANGS as l (l.code)}<option value={l.code}>{l.label}</option>{/each}
     </select>
   </label>
-</p>
+{/snippet}
 {#if message}<p class="notice" role="status">{message}</p>{/if}
 
 {#if !unlocked && family}
   {#if forgot === ''}
-  <p style="text-align:center"><Pose pose="parent-gate" size={170} /></p>
-  <form onsubmit={unlock} class="row">
-    <PinPad bind:value={pin} label={t('p.pin')} />
-    <button class="primary">{t('p.enter')}</button>
-  </form>
-    <p><button onclick={() => (forgot = 'code')}>{t('p.forgot')}</button></p>
+  <section class="card gate">
+    <div class="gl">
+      <Pose pose="parent-gate" size={120} />
+      <button onclick={() => (forgot = 'code')}>{t('p.forgot')}</button>
+      {@render langPicker()}
+    </div>
+    <form onsubmit={unlock}>
+      <PinPad bind:value={pin} label={t('p.pin')} />
+      <button class="primary">{t('p.enter')}</button>
+    </form>
+  </section>
   {:else if forgot === 'code'}
     <p><button onclick={() => { forgot = ''; message = ''; }}>← {t('back')}</button></p>
     {#if family.recoveryHash}
@@ -377,15 +386,24 @@
     <PinPad bind:value={recNew} label={t('p.rec.new')} />
   {/if}
 {:else if unlocked && family}
-  {#if !family.recoveryHash && !shownRecovery}
-    <div class="notice"><p>{t('p.rec.cta')}</p><button onclick={makeRecovery}>{t('p.rec.make')}</button></div>
-  {/if}
   {#if shownRecovery}
     <div class="notice"><p>{t('p.rec.show')}</p><p><strong style="font-size:1.6rem;letter-spacing:0.15rem">{shownRecovery}</strong></p><button onclick={() => (shownRecovery = '')}>OK</button></div>
   {/if}
-  {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
-  {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
-
+  {#if !view}
+    <p style="text-align:right">{@render langPicker()}</p>
+    <div class="grid">
+      {#each children as c (c.id)}
+        <button onclick={() => open(c.id)}><span aria-hidden="true">{avatarOf(c)}</span>{c.displayName} ›</button>
+      {/each}
+    </div>
+    {#if alerts.length}
+      <details class="alerts">
+        <summary>⚠️ {t('p.alerts', { n: alerts.length })}</summary>
+        {#each alerts as a (a)}<p>{a}</p>{/each}
+        {#if !family.recoveryHash && !shownRecovery}<button onclick={makeRecovery}>{t('p.rec.make')}</button>{/if}
+      </details>
+    {/if}
+  {/if}
   {#if !view && account.accounts && account.me}
     <p class="small">👤 {account.me.email} · <button onclick={logout}>{t('acct.logout')}</button>{#if account.me.admin} · <a href="/admin">🛠️ {t('acct.admin')}</a>{:else} · <button onclick={() => (delAsk = !delAsk)}>{t('acct.delete')}</button>{/if}</p>
     {#if delAsk}
@@ -408,13 +426,7 @@
       <button onclick={() => { guideHidden = true; localStorage.setItem('couyaya.guide', '1'); }}>{t('guide.ok')}</button>
     </section>
   {/if}
-  {#if !view}
-    <div class="grid">
-      {#each children as c (c.id)}
-        <button onclick={() => open(c.id)}><span aria-hidden="true">{avatarOf(c)}</span>{c.displayName} ›</button>
-      {/each}
-    </div>
-  {:else if current}
+  {#if view && current}
   <div class="tabs" role="tablist">
     {#each TABS as id (id)}
       <button role="tab" aria-selected={tab === id} class:selected={tab === id} onclick={() => (tab = id)}>{t(`p.tab.${id}`)}</button>
@@ -425,8 +437,10 @@
   <p>{t('p.today', { n: minutes })} · ⭐ {reward.stars} · 🏆 {reward.points}
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
+  <div class="twocol">
   <WeeklyReport {attempts} {sessions} goal={goalMin(current)} />
 
+  <div class="side">
   <h2>{t('p.watch')}</h2>
   <h3>{t('p.errors')}</h3>
   {#if errors.length === 0}<p>{t('p.none')}</p>{/if}
@@ -456,39 +470,31 @@
     {/each}
   </ul>
   </details>
+  </div>
+  </div>
 
   {:else if tab === 'progress'}
   <ProgressPanel {attempts} />
   <h2>{t('p.concepts.bySubject')}</h2>
   {#if rows.length === 0}<p>{t('p.none')}</p>{/if}
   {#each rowsBySubject as [subject, list] (subject)}
-  <details class="card" open>
-    <summary><strong>{SUBJECT_ICON[subject] ?? '📚'} {subject === '?' ? t('p.other') : t(`subject.${subject}`)}</strong> <span class="small">· {list.length}</span></summary>
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr><th>{t('p.concepts')}</th><th>{t('p.state')}</th><th>Compréh.</th><th>Méthode</th><th>Aisance</th><th>Applic.</th><th>Raisonn.</th><th>{t('p.evidence')}</th><th>{t('p.confidence')}</th><th>{t('p.review')}</th><th>{t('p.override')}</th></tr>
-        </thead>
-        <tbody>
-          {#each list as { m, manual } (m.conceptId)}
-            <tr>
-              <td>{t(`concept.${m.conceptId}`)}</td>
-              <td><span class="state {manual?.state ?? m.state}">{t(`state.${manual?.state ?? m.state}`)}</span>{manual ? ' ✎' : ''}</td>
-              {#each [m.dims.understanding, m.dims.method, m.dims.fluency, m.dims.application, m.dims.reasoning] as d, i (i)}<td>{percent(d)}</td>{/each}
-              <td>{m.evidenceCount}</td>
-              <td>{t(`conf.${m.confidence}`)}</td>
-              <td>{date(m.nextReviewAt)}</td>
-              <td>
-                <select value={manual?.state ?? ''} onchange={(e) => override(m.conceptId, e.currentTarget.value)}>
-                  <option value="">{t('p.auto')}</option>
-                  {#each STATES as s (s)}<option value={s}>{t(`state.${s}`)}</option>{/each}
-                </select>
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
+  {@const done = list.filter(({ m, manual }) => ['mastered', 'consolidated'].includes(manual?.state ?? m.state)).length}
+  <details class="card">
+    <summary><strong>{SUBJECT_ICON[subject] ?? '📚'} {subject === '?' ? t('p.other') : t(`subject.${subject}`)}</strong>
+      <span class="small">· {t('p.sum', { n: list.length, done })}</span></summary>
+    <ul class="concepts">
+      {#each list as { m, manual } (m.conceptId)}
+        <li>
+          <span class="cname">{t(`concept.${m.conceptId}`)}</span>
+          <span class="state {manual?.state ?? m.state}">{t(`state.${manual?.state ?? m.state}`)}</span>{manual ? ' ✎' : ''}
+          <small>{t('p.sum.row', { n: m.evidenceCount, date: date(m.nextReviewAt) })}</small>
+          <select value={manual?.state ?? ''} onchange={(e) => override(m.conceptId, e.currentTarget.value)} aria-label={t('p.override')}>
+            <option value="">{t('p.auto')}</option>
+            {#each STATES as st (st)}<option value={st}>{t(`state.${st}`)}</option>{/each}
+          </select>
+        </li>
+      {/each}
+    </ul>
   </details>
   {/each}
 
@@ -503,6 +509,9 @@
       {/each}
     </p>
     <p class="row card">
+      <label>{t('setup.name')} <input value={current.displayName} maxlength="30" onchange={(e) => e.currentTarget.value.trim() && change({ displayName: e.currentTarget.value.trim() })} /></label>
+      <label>{t('profile.age')} <input type="number" min="3" max="15" value={new Date().getFullYear() - current.birthYear} onchange={(e) => e.currentTarget.valueAsNumber >= 3 && e.currentTarget.valueAsNumber <= 15 && change({ birthYear: new Date().getFullYear() - e.currentTarget.valueAsNumber })} /></label>
+      <label>{t('setup.level')} <input value={current.schoolLevel} maxlength="10" size="6" onchange={(e) => change({ schoolLevel: e.currentTarget.value.trim() })} /></label>
       <label>{t('setup.gender')}
         <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
           <option value="boy">{t('setup.boy')}</option>
@@ -551,7 +560,7 @@
     </div>
   {:else}
   <details class="card">
-  <summary><strong>{t('mask.title')}</strong> · AI</summary>
+  <summary><strong>{t('mask.title')}</strong> · IA</summary>
   <UploadMask onexport={keepMasked} />
   {#if masked}
     <p class="card">✅ {t('mask.done')}<br /><img src={masked} alt="" style="max-width:20rem" /><br /><a class="button" href={masked} download="document-masque.png">{t('mask.download')}</a></p>
@@ -566,8 +575,8 @@
   <h2>{t('p.tab.data')}</h2>
   <p class="row">
     <button onclick={downloadChild}>{t('p.childExport')}</button>
-    <button onclick={wipeChild}>{t('p.deleteChild')}</button>
-    {#if children.length > 1}<button onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
+    <button class="danger" onclick={wipeChild}>{t('p.deleteChild')}</button>
+    {#if children.length > 1}<button class="danger" onclick={deleteProfile}>{t('p.removeChild')}</button>{/if}
   </p>
   {/if}
   {/if}
@@ -595,7 +604,7 @@
     <label class="button">{t('p.merge')} <input type="file" accept="application/json,.json" onchange={merge} hidden /></label>
     <label class="button">{t('p.childImport')} <input type="file" accept="application/json,.json" onchange={uploadChild} hidden /></label>
     <label class="button">{t('p.import')} <input type="file" accept="application/json,.json" onchange={upload} hidden /></label>
-    <button onclick={wipeAll}>{t('p.deleteAll')}</button>
+    <button class="danger" onclick={wipeAll}>{t('p.deleteAll')}</button>
   </p>
 
   <h2>{t('p.snap.title')}</h2>
@@ -619,7 +628,18 @@
 <LegalLinks />
 
 <style>
-  .langbar { text-align: right; margin: 0; }
+  .alerts { margin: 0.8rem 0; padding: 0.4rem 1rem; border-radius: 1.2rem; background: #fff3d6; font-size: 1rem; }
+  .alerts summary { cursor: pointer; font-weight: 800; padding: 0.4rem 0; }
+  .concepts { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+  .concepts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.5rem 0; border-top: 2px solid var(--line); }
+  .cname { font-weight: 800; flex: 1 1 14rem; }
+  .gate { max-width: 24rem; margin: 0.5rem auto; display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
+  .gate .gl { display: grid; justify-items: center; gap: 0.5rem; }
+  .gate form { display: grid; justify-items: center; gap: 0.6rem; width: 100%; }
+  @media (min-width: 800px) and (orientation: landscape) {
+    .gate { max-width: 44rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+  .langbar { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 1rem; }
   .langbar select { min-height: 2.4rem; }
   .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
   .grid span { font-size: 3.5rem; line-height: 1.2; }

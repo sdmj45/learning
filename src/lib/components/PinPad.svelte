@@ -1,12 +1,12 @@
 <script lang="ts">
   /** Clavier à chiffres dans la page : le code se saisit même si le clavier du système ne s'ouvre pas. */
-  let { value = $bindable(''), label }: { value?: string; label: string } = $props();
+  let { value = $bindable(''), label, keyboard = true }: { value?: string; label: string; keyboard?: boolean } = $props();
 
   const press = (digit: string) => value.length < 4 && (value += digit);
   const erase = () => (value = value.slice(0, -1));
 
   function key(event: KeyboardEvent) {
-    if (event.target instanceof HTMLInputElement) return;
+    if (!keyboard || event.target instanceof HTMLInputElement) return;
     if (/^\d$/.test(event.key)) press(event.key);
     else if (event.key === 'Backspace') erase();
   }

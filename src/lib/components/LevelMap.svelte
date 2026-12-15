@@ -18,7 +18,7 @@
     { icon: '🚀', color: '#d9d6ff' }
   ];
   const PER_WORLD = 5;
-  const map = $derived(subjectJourney(activities, attempts));
+  const map = $derived(subjectJourney(activities, attempts, (a) => !!(a as { optional?: boolean }).optional));
   const worlds = $derived(
     Array.from({ length: Math.ceil(map.levels.length / PER_WORLD) }, (_, w) => map.levels.slice(w * PER_WORLD, (w + 1) * PER_WORLD))
   );

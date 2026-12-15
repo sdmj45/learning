@@ -55,7 +55,9 @@
     setTimeout(() => void speak(message, undefined, true), 1500);
   });
 
-  const goal = $derived(child ? dailyGoal(played, goalMin(child)) : undefined);
+  /** Réponses données aujourd'hui : chacune compte au moins 30 s d'effort, pour que la barre avance dès la première réponse. */
+  let answers = $state(0);
+  const goal = $derived(child ? dailyGoal(Math.max(played, answers * 30_000), goalMin(child)) : undefined);
   /** Félicite une seule fois, quand l'objectif passe de non atteint à atteint (pas à l'ouverture). */
   let wasReached: boolean | undefined;
   $effect(() => {
@@ -82,13 +84,18 @@
     if (next !== state) await db.children.update(found.id, { ...next });
     child = { ...found, ...next };
     played = await todayMs(found.id, now);
+    const today = new Date(now).toDateString();
+    answers = (await db.attempts.where({ childId: found.id }).toArray()).filter((a) => new Date(a.at).toDateString() === today).length;
   }
 
   onMount(() => {
     void count(0);
     const counter = setInterval(() => document.visibilityState === 'visible' && !locked && count(STEP), STEP);
     const clock = setInterval(() => (now = Date.now()), 1000);
+    const onAnswer = () => void count(0);
+    addEventListener('couyaya:answer', onAnswer);
     return () => {
+      removeEventListener('couyaya:answer', onAnswer);
       clearInterval(counter);
       clearInterval(clock);
     };
@@ -114,7 +121,7 @@
       <span class="small">🕒 {time}</span>
       <strong>⏳ <span class="word">{t('timer.left')}</span> {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong>
       <progress max={playRule(child).playMin * 60} value={left} aria-label={t('timer.label')}></progress>
-      {#if goal}<span class="small" class:done={goal.reached}>🎯 {goal.reached ? '✅ ' : ''}{t('goal.progress', { n: goal.minutes, goal: goal.goal })}</span>{/if}
+      {#if goal}<span class="small goal" class:done={goal.reached}>🎯 {goal.reached ? '✅' : ''} <progress class="goalbar" max="100" value={goal.percent} aria-label={t('goal.progress', { n: goal.minutes, goal: goal.goal })}></progress></span>{/if}
     </div>
   {/if}
   {#if alert}

@@ -10,7 +10,7 @@
   onMount(async () => (book = mistakeBook(await childAttempts(page.params.id!)).filter((m) => !m.resolved)));
 </script>
 
-<p><a href="/enfant/{page.params.id}">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{page.params.id}">← {t('back')}</a></p>
 <h1>📒 {t('mistakes.title')}</h1>
 {#if book.length === 0}
   <div class="card" style="text-align:center"><Pose pose="empty-state" size={200} /><p>{t('mistakes.empty')}</p></div>

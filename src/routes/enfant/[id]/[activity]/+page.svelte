@@ -47,6 +47,10 @@
 
   let ready = $state(false);
   let score = $state(0);
+  /** L'enfant ne voit qu'un compteur : les étoiles. Les points ne servent qu'à faire grandir la mascotte. */
+  let stars = $state(0);
+  let starFlash = $state(0);
+  let tried = $state.raw<Attempt[]>([]);
   let best = $state(0);
   /** Dernière variation du score, affichée un instant. */
   let change = $state(0);
@@ -229,7 +233,7 @@
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
-      const levels = childJourney(child.birthYear, past).levels;
+      const levels = childJourney(child.birthYear, past, child.schoolLevel).levels;
       const position = levels.findIndex((l) => l.activity.id === activity.id);
       if (!levels[position]?.open) return goto(back);
       setTrack(position);
@@ -238,6 +242,8 @@
       calm = !!child.reduceMotion;
       pet = petName(child);
       ({ points: score, best } = childRewards(past));
+      tried = past;
+      stars = childRewards(past).stars;
       levelAtStart = level(best);
       correctIds = new Set(past.filter((a) => a.activityId === activity.id && a.correct).map((a) => a.instanceId));
       good = correctIds.size;
@@ -275,7 +281,7 @@
     if (!exercise || !activity || !config || saving || !canCheck) return;
     saving = true;
     const verdict = validate(exercise, answer, unit);
-    await db.attempts.add({
+    const row: Attempt = {
       id: crypto.randomUUID(),
       childId,
       conceptId: config.conceptId,
@@ -294,7 +300,14 @@
       errorType: verdict.errorType,
       explanationScore: null,
       at: Date.now()
-    });
+    };
+    await db.attempts.add(row);
+    tried = [...tried, row];
+    const gained = childRewards(tried).stars - stars;
+    if (gained > 0) starFlash = gained;
+    stars += gained;
+    // Le minuteur de l'objectif du jour se met à jour tout de suite.
+    dispatchEvent(new Event('couyaya:answer'));
     if (!seen.has(instanceId)) {
       seen.add(instanceId);
       outcomes.push({ templateId: exercise.templateId, correct: verdict.correct });
@@ -405,10 +418,10 @@
           {#each { length: activity.count } as _, i (i)}<span style="margin-right:0.3rem">{i < index || (i === index && feedback === 'correct') ? '🌟' : i === index ? '🔵' : '⚪'}</span>{/each}
         </p>
       </div>
-      <div class="score">
-        <E t="🏆" /> {score}
-        {#key `${score}`}
-          {#if change}<span class="delta" class:minus={change < 0}>{change > 0 ? '+' : '−'}{Math.abs(change)}</span>{/if}
+      <div class="score" aria-label={t('stars.count', { n: stars })}>
+        <E t="⭐" /> {stars}
+        {#key `${stars}`}
+          {#if starFlash}<span class="delta">+{starFlash}</span>{/if}
         {/key}
       </div>
       {#key `${feedback}:${hints > 0}`}

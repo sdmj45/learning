@@ -46,7 +46,7 @@
   }
 </script>
 
-<p><a href="/enfant/{childId}">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{childId}">← {t('back')}</a></p>
 <h1>🛍️ {t('shop.title')}</h1>
 {#if child}
   <div class="card shop-head">
@@ -67,7 +67,7 @@
           <button class="primary" onclick={() => wear(item.id)}>{worn.includes(item.id) ? t('shop.unwear') : t('shop.wear')}</button>
         {:else}
           <button disabled={!canBuy(item.id, earned, owned)} onclick={() => purchase(item.id)}><E t="⭐" /> {item.price}</button>
-          {#if left < item.price}<small>{t('shop.missing', { n: item.price - left })}</small>{/if}
+          {#if left < item.price}<small class="missing">{t('shop.missing', { n: item.price - left })}{#if item.price - left <= 8} <E t={'⭐'.repeat(item.price - left)} />{/if}</small>{/if}
         {/if}
       </div>
     {/each}
@@ -80,5 +80,7 @@
   .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
   .item { display: grid; justify-items: center; gap: 0.3rem; text-align: center; }
   .item img { object-fit: contain; }
+  .item button:disabled { color: var(--navy, #1d3b6b); opacity: 1; background: #e9f0fb; border-color: #9db4dc; }
+  .missing { font-weight: 800; color: var(--navy, #1d3b6b); font-size: 1rem; }
   .item.have { outline: 3px solid #46c28e; }
 </style>

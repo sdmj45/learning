@@ -5,6 +5,8 @@ const rate = (list: Attempt[]) => (list.length ? list.filter((a) => a.correct).l
 const STRONG = 0.8;
 const WEAK = 0.6;
 const MIN_ATTEMPTS = 3;
+/** En dessous de ce nombre de réponses, un pourcentage ne veut rien dire (« 100 % » sur 1 réponse) : on ne l'affiche pas. */
+export const MIN_FOR_PERCENT = 20;
 
 export interface DayStat {
   day: string;
