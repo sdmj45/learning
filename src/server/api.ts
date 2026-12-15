@@ -19,6 +19,8 @@ export interface Env {
   MAIL_FROM?: string;
   /** E-mails administrateurs, séparés par des virgules : peuvent se connecter sans invitation et ont l'IA. */
   ADMIN_EMAILS?: string;
+  /** Phrase secrète de l'administrateur : permet d'entrer sans e-mail (tant que Resend n'est pas configuré, ou en secours). */
+  ADMIN_SECRET?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_DAILY_LIMIT?: string;
@@ -45,6 +47,7 @@ export const newInviteCode = () => `${randomFrom(ALPHABET, 4)}-${randomFrom(ALPH
 const normInvite = (code: unknown) => String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.{4})(.{4})$/, '$1-$2');
 const normEmail = (email: unknown) => String(email ?? '').trim().toLowerCase();
 const validEmail = (email: string) => email.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+const mailReady = (env: Env) => !!env.RESEND_API_KEY && !!env.MAIL_FROM;
 const admins = (env: Env) => (env.ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 const dayKey = (at: number) => new Date(at).toISOString().slice(0, 10);
 
@@ -124,7 +127,7 @@ async function verifyCode(db: D1, env: Env, data: Record<string, unknown>, now: 
   const code = String(data.code ?? '').replace(/\D/g, '');
   if (!validEmail(email) || code.length !== 6) return fail(400, 'Code invalide');
   const row = await db
-    .prepare('SELECT id, code_hash, attempts FROM login_codes WHERE email = ? AND expires_at > ? ORDER BY created_at DESC, id DESC LIMIT 1')
+    .prepare("SELECT id, code_hash, attempts FROM login_codes WHERE email = ? AND code_hash != 'direct' AND expires_at > ? ORDER BY created_at DESC, id DESC LIMIT 1")
     .bind(email, now)
     .first<{ id: number; code_hash: string; attempts: number }>();
   if (!row || row.attempts >= 5) return fail(400, 'Code expiré : demandez-en un nouveau');
@@ -145,10 +148,50 @@ async function verifyCode(db: D1, env: Env, data: Record<string, unknown>, now: 
   }
   if (!user || user.disabled) return fail(403, 'Compte désactivé');
   await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(email).run();
+  return startSession(db, env, user, now);
+}
+
+function same(a: string, b: string) {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+async function startSession(db: D1, env: Env, user: User, now: number) {
   const token = randomFrom('abcdefghijklmnopqrstuvwxyz0123456789', 48);
   await db.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)').bind(await sha256(token), user.id, now + SESSION_TTL).run();
   const cookie = `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL / 1000}`;
   return json({ ok: true, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email) }, 200, { 'set-cookie': cookie });
+}
+
+/** Connexion sans e-mail (tant que l'envoi de mails n'est pas configuré) : le code d'invitation sert de clé personnelle ; l'administrateur utilise sa phrase secrète. */
+async function direct(db: D1, env: Env, data: Record<string, unknown>, now: number) {
+  const email = normEmail(data.email);
+  if (!validEmail(email)) return fail(400, 'E-mail invalide');
+  const isAdmin = admins(env).includes(email);
+  const secret = String(data.secret ?? '');
+  const invite = normInvite(data.invite);
+  if (!(isAdmin && env.ADMIN_SECRET && secret) && mailReady(env)) return fail(400, "Utilisez le code reçu par e-mail");
+  const recent = await db.prepare('SELECT COUNT(*) AS n FROM login_codes WHERE email = ? AND created_at > ?').bind(email, now - CODE_TTL).first<{ n: number }>();
+  if ((recent?.n ?? 0) >= 10) return fail(429, 'Trop de tentatives : réessayez dans quelques minutes');
+  await db.prepare('INSERT INTO login_codes (email, code_hash, expires_at, attempts, created_at) VALUES (?, ?, ?, 99, ?)').bind(email, 'direct', now + CODE_TTL, now).run();
+  let user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+  if (isAdmin) {
+    if (!env.ADMIN_SECRET || !secret || !same(await sha256(secret), await sha256(env.ADMIN_SECRET))) return fail(403, 'Phrase secrète incorrecte');
+    if (!user) {
+      await db.prepare('INSERT INTO users (email, created_at, ai_enabled) VALUES (?, ?, 1)').bind(email, now).run();
+      user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+    }
+  } else if (user) {
+    if (!user.invite_code || user.invite_code !== invite) return fail(403, "Code d'invitation incorrect pour ce compte");
+  } else {
+    const used = await db.prepare('UPDATE invites SET uses = uses + 1 WHERE code = ? AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?)').bind(invite, now).run();
+    if (!used.meta.changes) return fail(403, "Code d'invitation invalide ou épuisé");
+    await db.prepare('INSERT INTO users (email, created_at, ai_enabled, invite_code) VALUES (?, ?, 0, ?)').bind(email, now, invite).run();
+    user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+  }
+  if (!user || user.disabled) return fail(403, 'Compte désactivé');
+  return startSession(db, env, user, now);
 }
 
 async function admin(db: D1, env: Env, user: User, path: string, request: Request, now: number) {
@@ -222,13 +265,18 @@ async function diagnose(db: D1, env: Env, user: User, request: Request, now: num
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const db = env.DB;
-  if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on' });
+  if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env) });
   if (!db) return fail(503, 'Comptes non configurés');
   if (path === '/api/auth/request' || path === '/api/auth/verify') {
     if (request.method !== 'POST') return fail(405, 'Méthode non permise');
     const data = await body(request);
     if (!data) return fail(400, 'Requête invalide');
     return path.endsWith('request') ? requestCode(db, env, data, now) : verifyCode(db, env, data, now);
+  }
+  if (path === '/api/auth/direct') {
+    if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+    const data = await body(request);
+    return data ? direct(db, env, data, now) : fail(400, 'Requête invalide');
   }
   if (path === '/api/logout' && request.method === 'POST') {
     const token = cookieOf(request, COOKIE);

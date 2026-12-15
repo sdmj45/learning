@@ -41,9 +41,9 @@ async function login(email: string, invite?: string) {
 }
 
 it('statut : sans base, pas de portail ; avec base et GATE=on, portail actif', async () => {
-  expect((await call('/api/status')).body).toEqual({ accounts: true, gate: true });
+  expect((await call('/api/status')).body).toEqual({ accounts: true, gate: true, mail: false });
   env = { ...env, DB: undefined };
-  expect((await call('/api/status')).body).toEqual({ accounts: false, gate: false });
+  expect((await call('/api/status')).body).toEqual({ accounts: false, gate: false, mail: false });
   expect((await call('/api/me')).status).toBe(503);
 });
 
@@ -127,4 +127,23 @@ it('désactiver un compte coupe sa session ; déconnexion', async () => {
   await login('boss@example.com');
   await call('/api/logout', {});
   expect((await call('/api/me')).status).toBe(401);
+});
+
+it('sans e-mail configuré : le code d’invitation sert de clé, l’admin entre avec sa phrase secrète', async () => {
+  env = { ...env, ADMIN_SECRET: 'phrase secrète' };
+  expect((await call('/api/status')).body).toMatchObject({ gate: true, mail: false });
+  const direct = (data: object) => call('/api/auth/direct', data);
+  expect((await direct({ email: 'boss@example.com', secret: 'faux' })).status).toBe(403);
+  expect((await direct({ email: 'boss@example.com', secret: 'phrase secrète' })).body).toMatchObject({ ok: true, admin: true, ai: true });
+  const invite = ((await call('/api/admin/invites', { maxUses: 1 })).body.codes as string[])[0];
+  cookie = '';
+  expect((await direct({ email: 'mum@example.com', invite: 'AAAA-AAAA' })).status).toBe(403);
+  expect((await direct({ email: 'mum@example.com', invite })).body).toMatchObject({ ok: true, ai: false });
+  cookie = '';
+  expect((await direct({ email: 'mum@example.com', invite })).status).toBe(200); // reconnexion avec la même clé
+  cookie = '';
+  expect((await direct({ email: 'mum@example.com', invite: 'BBBB-BBBB' })).status).toBe(403);
+  // un invité ne peut pas devenir administrateur ni deviner : et le code e-mail reste utilisable plus tard
+  env = { ...env, RESEND_API_KEY: 'r', MAIL_FROM: 'a@b.fr' };
+  expect((await direct({ email: 'mum@example.com', invite })).status).toBe(400);
 });
