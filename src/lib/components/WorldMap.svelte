@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { subjectJourney } from '../../engine/journey';
-  import { isOn, nextMixedIndex, type SubjectPrefs } from '../../engine/subjectPlan';
+  import { isOn, isOptional, nextMixedIndex, type SubjectPrefs } from '../../engine/subjectPlan';
   import type { Attempt } from '../../engine/types';
   import type { Activity } from '$lib/content';
   import { subjects } from '$lib/content';
@@ -14,7 +14,7 @@
 
   let { activities, attempts, childId, petLevel, girl, prefs, still = false, worn = [] }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean; worn?: string[] } = $props();
 
-  const ICON: Record<string, string> = { math: '📐', french: '📖', geography: '🌍', emc: '⚖️', english: '👑', science: '🔬', history: '🏰' };
+  const ICON: Record<string, string> = { math: '📐', french: '📖', geography: '🌍', emc: '⚖️', chinese: '🀄', english: '👑', science: '🔬', history: '🏰' };
   const TREES = ['🌳', '🌲', '🌴', '🌷', '🍄'];
   /** Position (%) des îles sur la carte, de la première matière à la dernière ; le chemin les relie dans l'ordre. */
   const SPOTS = [
@@ -28,8 +28,10 @@
   ];
 
   const map = $derived(subjectJourney(activities, attempts, (a) => !!(a as { optional?: boolean }).optional));
+  /** Les matières facultatives (chinois) n'ont pas d'île : la carte peinte en compte sept. Elles ont leur bouton sous la carte. */
+  const shownSubjects = $derived(subjects.filter((s) => !isOptional(s)));
   const islands = $derived(
-    subjects.map((s, i) => {
+    shownSubjects.map((s, i) => {
       const levels = map.levels.filter((l) => l.activity.subject === s);
       const done = levels.filter((l) => l.done).length;
       const locked = !isOn(prefs, s) || levels.length === 0;

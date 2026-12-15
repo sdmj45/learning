@@ -10,6 +10,9 @@ import emcTemplates from '../../../content/emc/templates.yaml';
 import geographyActivities from '../../../content/geography/activities.yaml';
 import geographyConcepts from '../../../content/geography/concepts.yaml';
 import geographyTemplates from '../../../content/geography/templates.yaml';
+import chineseActivities from '../../../content/chinese/activities.yaml';
+import chineseConcepts from '../../../content/chinese/concepts.yaml';
+import chineseTemplates from '../../../content/chinese/templates.yaml';
 import historyActivities from '../../../content/history/activities.yaml';
 import historyConcepts from '../../../content/history/concepts.yaml';
 import historyTemplates from '../../../content/history/templates.yaml';
@@ -21,6 +24,7 @@ import rewardsYaml from '../../../content/rewards.yaml';
 import scienceActivities from '../../../content/science/activities.yaml';
 import scienceConcepts from '../../../content/science/concepts.yaml';
 import scienceTemplates from '../../../content/science/templates.yaml';
+import { isOptional } from '../../engine/subjectPlan';
 import { activitiesSchema, conceptsSchema, missionsSchema, rewardsSchema, templatesSchema } from './schema';
 
 // Ajouter une matière : un dossier sous content/ et une ligne ici.
@@ -31,7 +35,8 @@ const packs = [
   [emcConcepts, emcTemplates, emcActivities],
   [englishConcepts, englishTemplates, englishActivities],
   [scienceConcepts, scienceTemplates, scienceActivities],
-  [historyConcepts, historyTemplates, historyActivities]
+  [historyConcepts, historyTemplates, historyActivities],
+  [chineseConcepts, chineseTemplates, chineseActivities]
 ].map(([c, t, a]) => ({
   ...conceptsSchema.parse(c),
   templates: templatesSchema.parse(t).templates,
@@ -44,6 +49,8 @@ export const concepts = {
   concepts: packs.flatMap((p) => p.concepts),
   edges: packs.flatMap((p) => p.edges)
 };
+/** Notions des matières obligatoires : le parcours standard et les listes de plan n'y mêlent pas les matières facultatives (chinois). */
+export const coreConcepts = packs.filter((p) => !isOptional(p.subject.id)).flatMap((p) => p.concepts);
 export const templates = packs.flatMap((p) => p.templates.map((t) => ({ ...t, version: p.version })));
 export const { rules, points: pointRule } = rewardsSchema.parse(rewardsYaml);
 

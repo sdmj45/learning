@@ -1,6 +1,7 @@
 import { ageMode } from '../engine/ageMode';
 import { GRADES, gradeOf, gradeRank, type Grade } from '../engine/curriculum';
 import { subjectJourney } from '../engine/journey';
+import { isOn, type SubjectPrefs } from '../engine/subjectPlan';
 import type { Attempt } from '../engine/types';
 import { activities, concepts } from './content';
 
@@ -11,10 +12,12 @@ const gradeOfConcept = new Map(concepts.concepts.map((c) => [c.id, c.grade as Gr
  * Celles dont la notion est d'une classe inférieure à la sienne restent accessibles mais « facultatives » (elles ne bloquent pas la suite),
  * de sorte que « Jouer » démarre au niveau de sa classe (un CP ne commence pas par les formes de grande section).
  */
-export function forAge(birthYear: number, schoolLevel?: string) {
+export function forAge(birthYear: number, schoolLevel?: string, prefs?: SubjectPrefs) {
   const age = new Date().getFullYear() - birthYear;
-  const suited = activities.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]);
-  const list = suited.length ? suited : activities;
+  // Les matières facultatives (chinois) n'apparaissent que si le parent les a activées.
+  const available = activities.filter((a) => isOn(prefs, a.subject));
+  const suited = available.filter((a) => age >= a.ageRange[0] && age <= a.ageRange[1]);
+  const list = suited.length ? suited : available;
   const toddler = ageMode(birthYear) === 'toddler';
   // Tout-petits : leurs niveaux (modèles « toddler-… ») passent en tête, sans devoir finir l'ancien parcours.
   // Dès 7 ans, ces niveaux de maternelle ne sont plus proposés.
@@ -39,5 +42,5 @@ export function forAge(birthYear: number, schoolLevel?: string) {
 
 const isToddler = (id: string) => id.startsWith('toddler-');
 
-export const childJourney = (birthYear: number, attempts: Attempt[], schoolLevel?: string) =>
-  subjectJourney(forAge(birthYear, schoolLevel), attempts, (a) => a.optional);
+export const childJourney = (birthYear: number, attempts: Attempt[], schoolLevel?: string, prefs?: SubjectPrefs) =>
+  subjectJourney(forAge(birthYear, schoolLevel, prefs), attempts, (a) => a.optional);

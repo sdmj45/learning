@@ -9,7 +9,10 @@ export type SubjectPrefs = Record<string, SubjectPref>;
 export const PRIORITIES: Priority[] = ['high', 'mid', 'low'];
 const WEIGHT: Record<Priority, number> = { high: 3, mid: 2, low: 1 };
 
-export const isOn = (prefs: SubjectPrefs | undefined, subject: string) => prefs?.[subject]?.on !== false;
+/** Matières facultatives : désactivées tant que le parent ne les a pas activées pour l'enfant. */
+export const OPTIONAL_SUBJECTS = ['chinese'];
+export const isOptional = (subject: string) => OPTIONAL_SUBJECTS.includes(subject);
+export const isOn = (prefs: SubjectPrefs | undefined, subject: string) => prefs?.[subject]?.on ?? !isOptional(subject);
 export const priorityOf = (prefs: SubjectPrefs | undefined, subject: string): Priority => prefs?.[subject]?.priority ?? 'mid';
 export const weightOf = (prefs: SubjectPrefs | undefined, subject: string) => WEIGHT[priorityOf(prefs, subject)];
 

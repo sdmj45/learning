@@ -27,7 +27,7 @@
   const next = $derived(map.levels[nextIndex]);
   // La carte joue l'air du niveau à atteindre.
   $effect(() => setTrack(map.current));
-  const icon = { math: '📐', english: '👑', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️' } as Record<string, string>;
+  const icon = { math: '📐', english: '👑', science: '🔬', history: '🏰', french: '📖', geography: '🌍', emc: '⚖️', chinese: '🀄' } as Record<string, string>;
 </script>
 
 <div class="row head">

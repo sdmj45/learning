@@ -120,3 +120,8 @@
 ## Niveaux sans fin (tout-petits)
 - `src/lib/endless.ts` : niveaux `inf-N` générés (5 modèles toddler en rotation, 5 questions, 4 réussies pour passer), difficulté +1 tous les 2 niveaux jusqu'à 6, puis niveaux infinis à difficulté maximale. Carte « Étoiles sans fin » sur l'accueil des 3–5 ans. Idées : modèles supplémentaires (suites, tri), niveaux sans fin pour les plus grands, récompense à chaque 5e niveau.
 - Barème des points réduit (4 / 2) pour les essais après le 2026-12-15 18:00 UTC ; avant, l'ancien 10 / 5 (`legacy` dans `content/rewards.yaml`).
+
+## Chinois (matière facultative)
+- `content/chinese/` : 18 notions, 27 modèles, ~340 questions auto-écrites (QCM déclaratif, première option = bonne réponse) couvrant les mêmes points que le programme chinois (义务教育语文课程标准) et les thèmes des manuels 统编版 : chiffres, couleurs, animaux, famille, corps (maternelle), pinyin (initiales, finales, syllabes à lecture globale, tons), 识字 (caractères du 1er niveau), radicaux, contraires, mots de mesure, ponctuation, phrases, synonymes, vieux poèmes (古诗, domaine public), mots de liaison, figures de style, 成语. Aucun texte de manuel n'est recopié. Le contenu est généré par un script à partir de tableaux de vocabulaire : à relire par un locuteur natif avant de le présenter comme officiel.
+- Désactivé par défaut (`OPTIONAL_SUBJECTS` dans `src/engine/subjectPlan.ts`), activé par enfant dans l'espace parents (Matières). Pas d'île sur la carte peinte (7 îles) : bouton « Chinois » sous la carte. Pas de voix (pas de Web Speech sur les tablettes sans services Google) : à faire plus tard avec des audios enregistrés.
+- Idées : ordre des traits, écriture à la main, dictée audio, niveaux supérieurs (5e/6e du primaire chinois), version pour parents anglophones.

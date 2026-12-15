@@ -1,0 +1,446 @@
+templates:
+  - id: zh-nombres
+    conceptId: zh.nombres
+    hints: 2
+    items:
+      - { id: zh-nombres1, pic: "一", options: ["1", "4", "7"] }
+      - { id: zh-nombres2, pic: "二", options: ["2", "1", "3"] }
+      - { id: zh-nombres3, pic: "三", options: ["3", "7", "1"] }
+      - { id: zh-nombres4, pic: "四", options: ["4", "6", "10"] }
+      - { id: zh-nombres5, pic: "五", options: ["5", "7", "2"] }
+      - { id: zh-nombres6, pic: "六", options: ["6", "7", "8"] }
+      - { id: zh-nombres7, pic: "七", options: ["7", "4", "9"] }
+      - { id: zh-nombres8, pic: "八", options: ["8", "2", "1"] }
+      - { id: zh-nombres9, pic: "九", options: ["9", "8", "6"] }
+      - { id: zh-nombres10, pic: "十", options: ["10", "2", "9"] }
+  - id: zh-nombres-inv
+    conceptId: zh.nombres
+    hints: 2
+    items:
+      - { id: zh-nombresi1, pic: "1", options: ["一", "五", "六"] }
+      - { id: zh-nombresi2, pic: "2", options: ["二", "六", "十"] }
+      - { id: zh-nombresi3, pic: "3", options: ["三", "六", "七"] }
+      - { id: zh-nombresi4, pic: "4", options: ["四", "十", "三"] }
+      - { id: zh-nombresi5, pic: "5", options: ["五", "一", "三"] }
+      - { id: zh-nombresi6, pic: "6", options: ["六", "十", "二"] }
+      - { id: zh-nombresi7, pic: "7", options: ["七", "八", "五"] }
+      - { id: zh-nombresi8, pic: "8", options: ["八", "七", "二"] }
+      - { id: zh-nombresi9, pic: "9", options: ["九", "三", "五"] }
+      - { id: zh-nombresi10, pic: "10", options: ["十", "四", "一"] }
+  - id: zh-couleurs
+    conceptId: zh.couleurs
+    hints: 2
+    items:
+      - { id: zh-couleurs1, pic: "红色", options: ["rouge", "noir", "bleu"] }
+      - { id: zh-couleurs2, pic: "黄色", options: ["jaune", "rouge", "bleu"] }
+      - { id: zh-couleurs3, pic: "蓝色", options: ["bleu", "rouge", "jaune"] }
+      - { id: zh-couleurs4, pic: "绿色", options: ["vert", "orange", "violet"] }
+      - { id: zh-couleurs5, pic: "白色", options: ["blanc", "noir", "bleu"] }
+      - { id: zh-couleurs6, pic: "黑色", options: ["noir", "jaune", "blanc"] }
+      - { id: zh-couleurs7, pic: "紫色", options: ["violet", "blanc", "jaune"] }
+      - { id: zh-couleurs8, pic: "橙色", options: ["orange", "rouge", "bleu"] }
+  - id: zh-couleurs-inv
+    conceptId: zh.couleurs
+    hints: 2
+    items:
+      - { id: zh-couleursi1, pic: "rouge", options: ["红色", "绿色", "黄色"] }
+      - { id: zh-couleursi2, pic: "jaune", options: ["黄色", "绿色", "蓝色"] }
+      - { id: zh-couleursi3, pic: "bleu", options: ["蓝色", "白色", "紫色"] }
+      - { id: zh-couleursi4, pic: "vert", options: ["绿色", "蓝色", "白色"] }
+      - { id: zh-couleursi5, pic: "blanc", options: ["白色", "橙色", "紫色"] }
+      - { id: zh-couleursi6, pic: "noir", options: ["黑色", "蓝色", "白色"] }
+      - { id: zh-couleursi7, pic: "violet", options: ["紫色", "红色", "橙色"] }
+      - { id: zh-couleursi8, pic: "orange", options: ["橙色", "蓝色", "紫色"] }
+  - id: zh-animaux
+    conceptId: zh.animaux
+    hints: 2
+    items:
+      - { id: zh-animaux1, pic: "猫", options: ["le chat", "la vache", "le canard"] }
+      - { id: zh-animaux2, pic: "狗", options: ["le chien", "le lapin", "le mouton"] }
+      - { id: zh-animaux3, pic: "鱼", options: ["le poisson", "l'oiseau", "le cheval"] }
+      - { id: zh-animaux4, pic: "鸟", options: ["l'oiseau", "le canard", "le chat"] }
+      - { id: zh-animaux5, pic: "马", options: ["le cheval", "le chien", "le lapin"] }
+      - { id: zh-animaux6, pic: "牛", options: ["la vache", "le mouton", "le canard"] }
+      - { id: zh-animaux7, pic: "羊", options: ["le mouton", "le cheval", "le poisson"] }
+      - { id: zh-animaux8, pic: "猪", options: ["le cochon", "le chien", "le lapin"] }
+      - { id: zh-animaux9, pic: "兔子", options: ["le lapin", "l'oiseau", "le chat"] }
+      - { id: zh-animaux10, pic: "鸡", options: ["la poule", "le cochon", "l'oiseau"] }
+      - { id: zh-animaux11, pic: "鸭", options: ["le canard", "le chien", "le chat"] }
+  - id: zh-animaux-inv
+    conceptId: zh.animaux
+    hints: 2
+    items:
+      - { id: zh-animauxi1, pic: "le chat", options: ["猫", "狗", "牛"] }
+      - { id: zh-animauxi2, pic: "le chien", options: ["狗", "鱼", "猪"] }
+      - { id: zh-animauxi3, pic: "le poisson", options: ["鱼", "鸭", "狗"] }
+      - { id: zh-animauxi4, pic: "l'oiseau", options: ["鸟", "马", "鱼"] }
+      - { id: zh-animauxi5, pic: "le cheval", options: ["马", "鸡", "猪"] }
+      - { id: zh-animauxi6, pic: "la vache", options: ["牛", "猫", "鸡"] }
+      - { id: zh-animauxi7, pic: "le mouton", options: ["羊", "马", "鸟"] }
+      - { id: zh-animauxi8, pic: "le cochon", options: ["猪", "鸡", "羊"] }
+      - { id: zh-animauxi9, pic: "le lapin", options: ["兔子", "羊", "猫"] }
+      - { id: zh-animauxi10, pic: "la poule", options: ["鸡", "兔子", "猪"] }
+      - { id: zh-animauxi11, pic: "le canard", options: ["鸭", "猪", "猫"] }
+  - id: zh-famille
+    conceptId: zh.famille
+    hints: 2
+    items:
+      - { id: zh-famille1, pic: "爸爸", options: ["papa", "maman", "la petite sœur"] }
+      - { id: zh-famille2, pic: "妈妈", options: ["maman", "la grand-mère (côté maman)", "la grande sœur"] }
+      - { id: zh-famille3, pic: "哥哥", options: ["le grand frère", "le petit frère", "la grand-mère (côté maman)"] }
+      - { id: zh-famille4, pic: "姐姐", options: ["la grande sœur", "le grand frère", "le petit frère"] }
+      - { id: zh-famille5, pic: "弟弟", options: ["le petit frère", "la grand-mère (côté maman)", "maman"] }
+      - { id: zh-famille6, pic: "妹妹", options: ["la petite sœur", "le grand-père (côté maman)", "papa"] }
+      - { id: zh-famille7, pic: "爷爷", options: ["le grand-père (côté papa)", "le petit frère", "papa"] }
+      - { id: zh-famille8, pic: "奶奶", options: ["la grand-mère (côté papa)", "le grand-père (côté papa)", "le grand-père (côté maman)"] }
+      - { id: zh-famille9, pic: "外公", options: ["le grand-père (côté maman)", "la grand-mère (côté papa)", "la petite sœur"] }
+      - { id: zh-famille10, pic: "外婆", options: ["la grand-mère (côté maman)", "la petite sœur", "le grand-père (côté maman)"] }
+  - id: zh-famille-inv
+    conceptId: zh.famille
+    hints: 2
+    items:
+      - { id: zh-famillei1, pic: "papa", options: ["爸爸", "妹妹", "奶奶"] }
+      - { id: zh-famillei2, pic: "maman", options: ["妈妈", "爷爷", "奶奶"] }
+      - { id: zh-famillei3, pic: "le grand frère", options: ["哥哥", "弟弟", "奶奶"] }
+      - { id: zh-famillei4, pic: "la grande sœur", options: ["姐姐", "外公", "爷爷"] }
+      - { id: zh-famillei5, pic: "le petit frère", options: ["弟弟", "外婆", "奶奶"] }
+      - { id: zh-famillei6, pic: "la petite sœur", options: ["妹妹", "爷爷", "奶奶"] }
+      - { id: zh-famillei7, pic: "le grand-père (côté papa)", options: ["爷爷", "爸爸", "弟弟"] }
+      - { id: zh-famillei8, pic: "la grand-mère (côté papa)", options: ["奶奶", "弟弟", "妈妈"] }
+      - { id: zh-famillei9, pic: "le grand-père (côté maman)", options: ["外公", "爸爸", "哥哥"] }
+      - { id: zh-famillei10, pic: "la grand-mère (côté maman)", options: ["外婆", "姐姐", "妹妹"] }
+  - id: zh-corps
+    conceptId: zh.corps
+    hints: 2
+    items:
+      - { id: zh-corps1, pic: "头", options: ["la tête", "l'oreille", "la jambe"] }
+      - { id: zh-corps2, pic: "手", options: ["la main", "le nez", "le pied"] }
+      - { id: zh-corps3, pic: "脚", options: ["le pied", "le ventre", "la main"] }
+      - { id: zh-corps4, pic: "眼睛", options: ["les yeux", "la main", "le pied"] }
+      - { id: zh-corps5, pic: "耳朵", options: ["l'oreille", "les cheveux", "le ventre"] }
+      - { id: zh-corps6, pic: "鼻子", options: ["le nez", "les cheveux", "la tête"] }
+      - { id: zh-corps7, pic: "嘴巴", options: ["la bouche", "le nez", "le pied"] }
+      - { id: zh-corps8, pic: "腿", options: ["la jambe", "les yeux", "la bouche"] }
+      - { id: zh-corps9, pic: "牙齿", options: ["les dents", "les cheveux", "le pied"] }
+      - { id: zh-corps10, pic: "头发", options: ["les cheveux", "le nez", "le ventre"] }
+      - { id: zh-corps11, pic: "肚子", options: ["le ventre", "la main", "les yeux"] }
+  - id: zh-corps-inv
+    conceptId: zh.corps
+    hints: 2
+    items:
+      - { id: zh-corpsi1, pic: "la tête", options: ["头", "鼻子", "腿"] }
+      - { id: zh-corpsi2, pic: "la main", options: ["手", "眼睛", "耳朵"] }
+      - { id: zh-corpsi3, pic: "le pied", options: ["脚", "鼻子", "头"] }
+      - { id: zh-corpsi4, pic: "les yeux", options: ["眼睛", "耳朵", "嘴巴"] }
+      - { id: zh-corpsi5, pic: "l'oreille", options: ["耳朵", "腿", "眼睛"] }
+      - { id: zh-corpsi6, pic: "le nez", options: ["鼻子", "头发", "头"] }
+      - { id: zh-corpsi7, pic: "la bouche", options: ["嘴巴", "腿", "手"] }
+      - { id: zh-corpsi8, pic: "la jambe", options: ["腿", "手", "眼睛"] }
+      - { id: zh-corpsi9, pic: "les dents", options: ["牙齿", "头", "脚"] }
+      - { id: zh-corpsi10, pic: "les cheveux", options: ["头发", "眼睛", "肚子"] }
+      - { id: zh-corpsi11, pic: "le ventre", options: ["肚子", "牙齿", "眼睛"] }
+  - id: zh-pinyin-sheng
+    conceptId: zh.pinyin
+    hints: 2
+    items:
+      - { id: zh-pinyin-sheng1, options: ["b", "a", "o"] }
+      - { id: zh-pinyin-sheng2, options: ["p", "i", "u"] }
+      - { id: zh-pinyin-sheng3, options: ["m", "e", "ü"] }
+      - { id: zh-pinyin-sheng4, options: ["d", "ai", "ei"] }
+      - { id: zh-pinyin-sheng5, options: ["t", "ao", "ou"] }
+      - { id: zh-pinyin-sheng6, options: ["n", "an", "en"] }
+      - { id: zh-pinyin-sheng7, options: ["l", "ang", "eng"] }
+      - { id: zh-pinyin-sheng8, options: ["g", "ie", "ue"] }
+      - { id: zh-pinyin-sheng9, options: ["k", "in", "un"] }
+      - { id: zh-pinyin-sheng10, options: ["h", "ong", "iu"] }
+      - { id: zh-pinyin-sheng11, options: ["zh", "a", "o"] }
+      - { id: zh-pinyin-sheng12, options: ["sh", "i", "u"] }
+  - id: zh-pinyin-yun
+    conceptId: zh.pinyin
+    hints: 2
+    items:
+      - { id: zh-pinyin-yun1, options: ["a", "b", "p"] }
+      - { id: zh-pinyin-yun2, options: ["ai", "d", "t"] }
+      - { id: zh-pinyin-yun3, options: ["ou", "m", "n"] }
+      - { id: zh-pinyin-yun4, options: ["ie", "g", "k"] }
+      - { id: zh-pinyin-yun5, options: ["an", "l", "h"] }
+      - { id: zh-pinyin-yun6, options: ["eng", "j", "q"] }
+      - { id: zh-pinyin-yun7, options: ["ong", "x", "z"] }
+      - { id: zh-pinyin-yun8, options: ["o", "f", "s"] }
+      - { id: zh-pinyin-yun9, options: ["ü", "c", "r"] }
+      - { id: zh-pinyin-yun10, options: ["iu", "zh", "ch"] }
+      - { id: zh-pinyin-yun11, options: ["ang", "sh", "b"] }
+  - id: zh-pinyin-global
+    conceptId: zh.pinyin
+    hints: 2
+    items:
+      - { id: zh-pinyin-global1, options: ["zhi", "ba", "ma"] }
+      - { id: zh-pinyin-global2, options: ["chi", "pa", "da"] }
+      - { id: zh-pinyin-global3, options: ["shi", "ta", "na"] }
+      - { id: zh-pinyin-global4, options: ["ri", "la", "ga"] }
+      - { id: zh-pinyin-global5, options: ["zi", "ka", "ha"] }
+      - { id: zh-pinyin-global6, options: ["ci", "bu", "fa"] }
+      - { id: zh-pinyin-global7, options: ["si", "mi", "la"] }
+      - { id: zh-pinyin-global8, options: ["yi", "bi", "di"] }
+      - { id: zh-pinyin-global9, options: ["wu", "bu", "pu"] }
+      - { id: zh-pinyin-global10, options: ["yu", "ju", "qu"] }
+      - { id: zh-pinyin-global11, options: ["ye", "bie", "pie"] }
+      - { id: zh-pinyin-global12, options: ["yuan", "juan", "quan"] }
+      - { id: zh-pinyin-global13, options: ["yin", "bin", "pin"] }
+      - { id: zh-pinyin-global14, options: ["ying", "bing", "ping"] }
+  - id: zh-tons
+    conceptId: zh.tons
+    hints: 2
+    items:
+      - { id: zh-tons1, pic: "妈", options: ["mā", "má", "mǎ"] }
+      - { id: zh-tons2, pic: "麻", options: ["má", "mā", "mà"] }
+      - { id: zh-tons3, pic: "马", options: ["mǎ", "mā", "mà"] }
+      - { id: zh-tons4, pic: "大", options: ["dà", "dǎ", "dá"] }
+      - { id: zh-tons5, pic: "水", options: ["shuǐ", "shuí", "shuì"] }
+      - { id: zh-tons6, pic: "山", options: ["shān", "shǎn", "shàn"] }
+      - { id: zh-tons7, pic: "人", options: ["rén", "rēn", "rèn"] }
+      - { id: zh-tons8, pic: "火", options: ["huǒ", "huō", "huò"] }
+      - { id: zh-tons9, pic: "月", options: ["yuè", "yuē", "yué"] }
+      - { id: zh-tons10, pic: "好", options: ["hǎo", "hāo", "háo"] }
+      - { id: zh-tons11, pic: "你", options: ["nǐ", "ní", "nì"] }
+      - { id: zh-tons12, pic: "天", options: ["tiān", "tián", "tiàn"] }
+      - { id: zh-tons13, pic: "书", options: ["shū", "shú", "shǔ"] }
+      - { id: zh-tons14, pic: "花", options: ["huā", "huá", "huà"] }
+      - { id: zh-tons15, pic: "鸟", options: ["niǎo", "niāo", "niáo"] }
+      - { id: zh-tons16, pic: "云", options: ["yún", "yūn", "yǔn"] }
+  - id: zh-caracteres
+    conceptId: zh.caracteres
+    hints: 2
+    items:
+      - { id: zh-caracteres1, pic: "天", options: ["le ciel", "petit", "en bas"] }
+      - { id: zh-caracteres2, pic: "地", options: ["la terre", "le champ", "l'arbre"] }
+      - { id: zh-caracteres3, pic: "人", options: ["la personne", "la fleur", "la lune"] }
+      - { id: zh-caracteres4, pic: "你", options: ["toi", "moi", "le soleil"] }
+      - { id: zh-caracteres5, pic: "我", options: ["moi", "la montagne", "la pluie"] }
+      - { id: zh-caracteres6, pic: "他", options: ["lui", "l'été", "grand"] }
+      - { id: zh-caracteres7, pic: "日", options: ["le soleil", "le champ", "l'été"] }
+      - { id: zh-caracteres8, pic: "月", options: ["la lune", "moi", "la personne"] }
+      - { id: zh-caracteres9, pic: "水", options: ["l'eau", "le soleil", "la bouche"] }
+      - { id: zh-caracteres10, pic: "火", options: ["le feu", "le vent", "le soleil"] }
+      - { id: zh-caracteres11, pic: "山", options: ["la montagne", "le champ", "la pierre"] }
+      - { id: zh-caracteres12, pic: "石", options: ["la pierre", "le feu", "en haut"] }
+      - { id: zh-caracteres13, pic: "田", options: ["le champ", "le feu", "le printemps"] }
+      - { id: zh-caracteres14, pic: "木", options: ["l'arbre", "la bouche", "le vent"] }
+      - { id: zh-caracteres15, pic: "上", options: ["en haut", "la fleur", "la bouche"] }
+      - { id: zh-caracteres16, pic: "下", options: ["en bas", "la pierre", "le feu"] }
+      - { id: zh-caracteres17, pic: "大", options: ["grand", "l'hiver", "l'arbre"] }
+      - { id: zh-caracteres18, pic: "小", options: ["petit", "l'arbre", "la pierre"] }
+      - { id: zh-caracteres19, pic: "口", options: ["la bouche", "petit", "lui"] }
+      - { id: zh-caracteres20, pic: "云", options: ["le nuage", "le vent", "la pierre"] }
+      - { id: zh-caracteres21, pic: "雨", options: ["la pluie", "l'été", "en bas"] }
+      - { id: zh-caracteres22, pic: "风", options: ["le vent", "le printemps", "le soleil"] }
+      - { id: zh-caracteres23, pic: "花", options: ["la fleur", "en haut", "l'eau"] }
+      - { id: zh-caracteres24, pic: "春", options: ["le printemps", "petit", "le ciel"] }
+      - { id: zh-caracteres25, pic: "夏", options: ["l'été", "le vent", "la terre"] }
+      - { id: zh-caracteres26, pic: "秋", options: ["l'automne", "la pierre", "le soleil"] }
+      - { id: zh-caracteres27, pic: "冬", options: ["l'hiver", "en haut", "le nuage"] }
+  - id: zh-caracteres-inv
+    conceptId: zh.caracteres
+    hints: 2
+    items:
+      - { id: zh-caracteresi1, pic: "le ciel", options: ["天", "大", "花"] }
+      - { id: zh-caracteresi2, pic: "la terre", options: ["地", "木", "天"] }
+      - { id: zh-caracteresi3, pic: "la personne", options: ["人", "石", "口"] }
+      - { id: zh-caracteresi4, pic: "toi", options: ["你", "冬", "秋"] }
+      - { id: zh-caracteresi5, pic: "moi", options: ["我", "小", "你"] }
+      - { id: zh-caracteresi6, pic: "lui", options: ["他", "上", "山"] }
+      - { id: zh-caracteresi7, pic: "le soleil", options: ["日", "下", "山"] }
+      - { id: zh-caracteresi8, pic: "la lune", options: ["月", "云", "水"] }
+      - { id: zh-caracteresi9, pic: "l'eau", options: ["水", "我", "火"] }
+      - { id: zh-caracteresi10, pic: "le feu", options: ["火", "春", "你"] }
+      - { id: zh-caracteresi11, pic: "la montagne", options: ["山", "木", "石"] }
+      - { id: zh-caracteresi12, pic: "la pierre", options: ["石", "雨", "下"] }
+      - { id: zh-caracteresi13, pic: "le champ", options: ["田", "风", "人"] }
+      - { id: zh-caracteresi14, pic: "l'arbre", options: ["木", "人", "田"] }
+      - { id: zh-caracteresi15, pic: "en haut", options: ["上", "水", "人"] }
+      - { id: zh-caracteresi16, pic: "en bas", options: ["下", "天", "我"] }
+      - { id: zh-caracteresi17, pic: "grand", options: ["大", "雨", "水"] }
+      - { id: zh-caracteresi18, pic: "petit", options: ["小", "地", "你"] }
+      - { id: zh-caracteresi19, pic: "la bouche", options: ["口", "风", "地"] }
+      - { id: zh-caracteresi20, pic: "le nuage", options: ["云", "日", "人"] }
+      - { id: zh-caracteresi21, pic: "la pluie", options: ["雨", "云", "他"] }
+      - { id: zh-caracteresi22, pic: "le vent", options: ["风", "你", "口"] }
+      - { id: zh-caracteresi23, pic: "la fleur", options: ["花", "月", "大"] }
+      - { id: zh-caracteresi24, pic: "le printemps", options: ["春", "水", "冬"] }
+      - { id: zh-caracteresi25, pic: "l'été", options: ["夏", "你", "小"] }
+      - { id: zh-caracteresi26, pic: "l'automne", options: ["秋", "口", "田"] }
+      - { id: zh-caracteresi27, pic: "l'hiver", options: ["冬", "花", "地"] }
+  - id: zh-radicaux
+    conceptId: zh.radicaux
+    hints: 2
+    items:
+      - { id: zh-radicaux1, pic: "氵", options: ["河", "姐", "请"] }
+      - { id: zh-radicaux2, pic: "氵", options: ["海", "话", "说"] }
+      - { id: zh-radicaux3, pic: "扌", options: ["打", "铁", "听"] }
+      - { id: zh-radicaux4, pic: "扌", options: ["拍", "洗", "好"] }
+      - { id: zh-radicaux5, pic: "口", options: ["吃", "你", "铁"] }
+      - { id: zh-radicaux6, pic: "口", options: ["听", "打", "这"] }
+      - { id: zh-radicaux7, pic: "木", options: ["树", "菜", "海"] }
+      - { id: zh-radicaux8, pic: "木", options: ["林", "听", "这"] }
+      - { id: zh-radicaux9, pic: "亻", options: ["你", "菜", "好"] }
+      - { id: zh-radicaux10, pic: "亻", options: ["他", "姐", "拍"] }
+      - { id: zh-radicaux11, pic: "辶", options: ["这", "吃", "针"] }
+      - { id: zh-radicaux12, pic: "辶", options: ["过", "海", "吗"] }
+      - { id: zh-radicaux13, pic: "讠", options: ["说", "推", "听"] }
+      - { id: zh-radicaux14, pic: "讠", options: ["话", "洗", "海"] }
+      - { id: zh-radicaux15, pic: "女", options: ["妈", "吗", "针"] }
+      - { id: zh-radicaux16, pic: "女", options: ["姐", "花", "听"] }
+      - { id: zh-radicaux17, pic: "艹", options: ["花", "姐", "吃"] }
+      - { id: zh-radicaux18, pic: "艹", options: ["草", "好", "河"] }
+      - { id: zh-radicaux19, pic: "钅", options: ["钱", "他", "远"] }
+      - { id: zh-radicaux20, pic: "钅", options: ["铁", "姐", "河"] }
+  - id: zh-contraires
+    conceptId: zh.contraires
+    hints: 2
+    items:
+      - { id: zh-contraires1, pic: "早", options: ["晚", "远", "开"] }
+      - { id: zh-contraires2, pic: "长", options: ["短", "高", "新"] }
+      - { id: zh-contraires3, pic: "远", options: ["近", "旧", "冷"] }
+      - { id: zh-contraires4, pic: "慢", options: ["快", "矮", "右"] }
+      - { id: zh-contraires5, pic: "黑", options: ["白", "慢", "高"] }
+      - { id: zh-contraires6, pic: "新", options: ["旧", "前", "快"] }
+      - { id: zh-contraires7, pic: "下", options: ["上", "左", "冷"] }
+      - { id: zh-contraires8, pic: "矮", options: ["高", "快", "短"] }
+      - { id: zh-contraires9, pic: "大", options: ["小", "快", "黑"] }
+      - { id: zh-contraires10, pic: "上", options: ["下", "少", "远"] }
+      - { id: zh-contraires11, pic: "高", options: ["矮", "冷", "快"] }
+      - { id: zh-contraires12, pic: "冷", options: ["热", "短", "白"] }
+      - { id: zh-contraires13, pic: "晚", options: ["早", "矮", "旧"] }
+      - { id: zh-contraires14, pic: "热", options: ["冷", "晚", "小"] }
+  - id: zh-liangci
+    conceptId: zh.liangci
+    hints: 2
+    items:
+      - { id: zh-liangci1, pic: "一（　）书", options: ["本", "杯", "辆"] }
+      - { id: zh-liangci2, pic: "一（　）猫", options: ["只", "张", "棵"] }
+      - { id: zh-liangci3, pic: "一（　）人", options: ["个", "条", "辆"] }
+      - { id: zh-liangci4, pic: "一（　）鱼", options: ["条", "辆", "朵"] }
+      - { id: zh-liangci5, pic: "一（　）桌子", options: ["张", "杯", "个"] }
+      - { id: zh-liangci6, pic: "一（　）车", options: ["辆", "朵", "个"] }
+      - { id: zh-liangci7, pic: "一（　）花", options: ["朵", "个", "只"] }
+      - { id: zh-liangci8, pic: "一（　）衣服", options: ["件", "杯", "条"] }
+      - { id: zh-liangci9, pic: "一（　）树", options: ["棵", "只", "条"] }
+      - { id: zh-liangci10, pic: "一（　）笔", options: ["支", "辆", "只"] }
+      - { id: zh-liangci11, pic: "一（　）水", options: ["杯", "件", "支"] }
+      - { id: zh-liangci12, pic: "一（　）鸟", options: ["只", "条", "张"] }
+  - id: zh-ponctuation
+    conceptId: zh.ponctuation
+    hints: 2
+    items:
+      - { id: zh-ponctuation1, pic: "你叫什么名字", options: ["？", "。", "！"] }
+      - { id: zh-ponctuation2, pic: "今天天气真好", options: ["！", "。", "？"] }
+      - { id: zh-ponctuation3, pic: "我喜欢画画", options: ["。", "？", "！"] }
+      - { id: zh-ponctuation4, pic: "你吃饭了吗", options: ["？", "。", "！"] }
+      - { id: zh-ponctuation5, pic: "太棒了", options: ["！", "。", "？"] }
+      - { id: zh-ponctuation6, pic: "他是我的朋友", options: ["。", "？", "！"] }
+      - { id: zh-ponctuation7, pic: "你几岁了", options: ["？", "。", "！"] }
+      - { id: zh-ponctuation8, pic: "我们去公园", options: ["。", "？", "！"] }
+      - { id: zh-ponctuation9, pic: "哇，好漂亮", options: ["！", "。", "？"] }
+      - { id: zh-ponctuation10, pic: "小心点", options: ["！", "。", "？"] }
+  - id: zh-phrases
+    conceptId: zh.phrases
+    hints: 2
+    items:
+      - { id: zh-phrases1, pic: "我是学生。", options: ["Je suis élève.", "C'est mon livre.", "Comment vas-tu ?"] }
+      - { id: zh-phrases2, pic: "你好吗？", options: ["Comment vas-tu ?", "Nous allons à l'école.", "Il fait très beau aujourd'hui."] }
+      - { id: zh-phrases3, pic: "我爱妈妈。", options: ["J'aime maman.", "Il fait très beau aujourd'hui.", "C'est mon livre."] }
+      - { id: zh-phrases4, pic: "他有一只猫。", options: ["Il a un chat.", "Comment vas-tu ?", "Je suis élève."] }
+      - { id: zh-phrases5, pic: "我们去学校。", options: ["Nous allons à l'école.", "J'aime maman.", "Merci."] }
+      - { id: zh-phrases6, pic: "今天天气很好。", options: ["Il fait très beau aujourd'hui.", "Comment vas-tu ?", "Nous allons à l'école."] }
+      - { id: zh-phrases7, pic: "我喜欢吃苹果。", options: ["J'aime manger des pommes.", "Nous allons à l'école.", "Comment vas-tu ?"] }
+      - { id: zh-phrases8, pic: "这是我的书。", options: ["C'est mon livre.", "Demain, c'est samedi.", "Il fait très beau aujourd'hui."] }
+      - { id: zh-phrases9, pic: "明天是星期六。", options: ["Demain, c'est samedi.", "Il a un chat.", "Désolé."] }
+      - { id: zh-phrases10, pic: "谢谢你。", options: ["Merci.", "Il a un chat.", "Je suis élève."] }
+      - { id: zh-phrases11, pic: "再见。", options: ["Au revoir.", "J'aime manger des pommes.", "Désolé."] }
+      - { id: zh-phrases12, pic: "对不起。", options: ["Désolé.", "Comment vas-tu ?", "Il fait très beau aujourd'hui."] }
+  - id: zh-phrases-trou
+    conceptId: zh.phrases
+    hints: 2
+    items:
+      - { id: zh-phrases-trou1, pic: "我（　）学生。", options: ["是", "有", "吃"] }
+      - { id: zh-phrases-trou2, pic: "他（　）一只猫。", options: ["有", "是", "吃"] }
+      - { id: zh-phrases-trou3, pic: "我（　）苹果。", options: ["吃", "喝", "看"] }
+      - { id: zh-phrases-trou4, pic: "我（　）水。", options: ["喝", "吃", "看"] }
+      - { id: zh-phrases-trou5, pic: "我们（　）学校。", options: ["去", "吃", "喝"] }
+      - { id: zh-phrases-trou6, pic: "妈妈（　）书。", options: ["看", "吃", "喝"] }
+      - { id: zh-phrases-trou7, pic: "小鸟（　）歌。", options: ["唱", "跳", "吃"] }
+      - { id: zh-phrases-trou8, pic: "弟弟（　）舞。", options: ["跳", "唱", "吃"] }
+  - id: zh-synonymes
+    conceptId: zh.synonymes
+    hints: 2
+    items:
+      - { id: zh-synonymes1, pic: "高兴", options: ["快乐", "爱护", "宁静"] }
+      - { id: zh-synonymes2, pic: "漂亮", options: ["美丽", "爱惜", "马上"] }
+      - { id: zh-synonymes3, pic: "马上", options: ["立刻", "认真", "美丽"] }
+      - { id: zh-synonymes4, pic: "安静", options: ["宁静", "父亲", "母亲"] }
+      - { id: zh-synonymes5, pic: "聪明", options: ["机灵", "母亲", "漂亮"] }
+      - { id: zh-synonymes6, pic: "仔细", options: ["认真", "妈妈", "爱惜"] }
+      - { id: zh-synonymes7, pic: "勇敢", options: ["英勇", "快乐", "机灵"] }
+      - { id: zh-synonymes8, pic: "爸爸", options: ["父亲", "快乐", "宁静"] }
+      - { id: zh-synonymes9, pic: "妈妈", options: ["母亲", "爱护", "立刻"] }
+      - { id: zh-synonymes10, pic: "房子", options: ["房屋", "聪明", "机灵"] }
+      - { id: zh-synonymes11, pic: "爱护", options: ["爱惜", "母亲", "英勇"] }
+  - id: zh-poemes
+    conceptId: zh.poemes
+    hints: 2
+    items:
+      - { id: zh-poemes1, pic: "床前明月光，疑是地上（　）。", options: ["霜", "雪", "水"] }
+      - { id: zh-poemes2, pic: "举头望明月，低头思（　）。", options: ["故乡", "朋友", "爸爸"] }
+      - { id: zh-poemes3, pic: "春眠不觉晓，处处闻啼（　）。", options: ["鸟", "鱼", "猫"] }
+      - { id: zh-poemes4, pic: "白日依山尽，黄河入海（　）。", options: ["流", "走", "飞"] }
+      - { id: zh-poemes5, pic: "欲穷千里目，更上一层（　）。", options: ["楼", "山", "树"] }
+      - { id: zh-poemes6, pic: "鹅鹅鹅，曲项向（　）歌。", options: ["天", "地", "山"] }
+      - { id: zh-poemes7, pic: "白毛浮绿水，红掌拨（　）波。", options: ["清", "红", "绿"] }
+      - { id: zh-poemes8, pic: "锄禾日当午，汗滴禾下（　）。", options: ["土", "水", "石"] }
+      - { id: zh-poemes9, pic: "谁知盘中餐，粒粒皆（　）苦。", options: ["辛", "甜", "香"] }
+      - { id: zh-poemes10, pic: "离离原上草，一岁一枯（　）。", options: ["荣", "黄", "绿"] }
+      - { id: zh-poemes11, pic: "红豆生南国，春来发几（　）。", options: ["枝", "花", "朵"] }
+      - { id: zh-poemes12, pic: "夜来风雨声，花落知多（　）。", options: ["少", "大", "高"] }
+  - id: zh-connecteurs
+    conceptId: zh.connecteurs
+    hints: 2
+    items:
+      - { id: zh-connecteurs1, pic: "（　）下雨了，（　）我们不去公园。", options: ["因为…所以", "虽然…但是", "如果…就"] }
+      - { id: zh-connecteurs2, pic: "（　）他很累，（　）他还在坚持。", options: ["虽然…但是", "因为…所以", "不但…而且"] }
+      - { id: zh-connecteurs3, pic: "（　）明天天晴，我们（　）去爬山。", options: ["如果…就", "虽然…但是", "因为…所以"] }
+      - { id: zh-connecteurs4, pic: "他（　）聪明，（　）勤奋。", options: ["不但…而且", "如果…就", "因为…所以"] }
+      - { id: zh-connecteurs5, pic: "（　）你努力，（　）会成功。", options: ["只要…就", "虽然…但是", "不但…而且"] }
+      - { id: zh-connecteurs6, pic: "（　）天很冷，（　）河水结冰了。", options: ["因为…所以", "如果…就", "不但…而且"] }
+      - { id: zh-connecteurs7, pic: "（　）下大雪，比赛（　）会照常进行。", options: ["即使…也", "因为…所以", "不但…而且"] }
+      - { id: zh-connecteurs8, pic: "（　）我病了，（　）我还是去上学。", options: ["虽然…但是", "如果…就", "只要…就"] }
+      - { id: zh-connecteurs9, pic: "她（　）会唱歌，（　）会跳舞。", options: ["不但…而且", "因为…所以", "虽然…但是"] }
+      - { id: zh-connecteurs10, pic: "（　）小明病了，（　）今天没来上学。", options: ["因为…所以", "虽然…但是", "只要…就"] }
+      - { id: zh-connecteurs11, pic: "（　）你认真听讲，（　）一定能学会。", options: ["只要…就", "因为…所以", "虽然…但是"] }
+  - id: zh-rhetorique
+    conceptId: zh.rhetorique
+    hints: 2
+    items:
+      - { id: zh-rhetorique1, pic: "月亮像一个大圆盘。", options: ["比喻", "拟人", "排比"] }
+      - { id: zh-rhetorique2, pic: "春风妈妈轻轻地抚摸着大地。", options: ["拟人", "比喻", "排比"] }
+      - { id: zh-rhetorique3, pic: "云朵像棉花糖一样白。", options: ["比喻", "拟人", "排比"] }
+      - { id: zh-rhetorique4, pic: "小河唱着歌向前流。", options: ["拟人", "比喻", "排比"] }
+      - { id: zh-rhetorique5, pic: "弯弯的月亮像小船。", options: ["比喻", "拟人", "排比"] }
+      - { id: zh-rhetorique6, pic: "花儿对我们点头微笑。", options: ["拟人", "比喻", "排比"] }
+      - { id: zh-rhetorique7, pic: "有的在跑，有的在跳，有的在笑。", options: ["排比", "比喻", "拟人"] }
+      - { id: zh-rhetorique8, pic: "他的脸红得像熟透的苹果。", options: ["比喻", "拟人", "排比"] }
+      - { id: zh-rhetorique9, pic: "我爱春天的花，我爱夏天的雨，我爱秋天的果。", options: ["排比", "比喻", "拟人"] }
+      - { id: zh-rhetorique10, pic: "风儿在树林里捉迷藏。", options: ["拟人", "比喻", "排比"] }
+  - id: zh-chengyu
+    conceptId: zh.chengyu
+    hints: 2
+    items:
+      - { id: zh-chengyu1, pic: "一心一意", options: ["de tout son cœur", "attendre la chance sans agir", "avoir une vue étroite"] }
+      - { id: zh-chengyu2, pic: "画蛇添足", options: ["ajouter une chose inutile", "profiter de l'autorité d'un autre", "avoir une vue étroite"] }
+      - { id: zh-chengyu3, pic: "守株待兔", options: ["attendre la chance sans agir", "de tout son cœur", "avoir une vue étroite"] }
+      - { id: zh-chengyu4, pic: "亡羊补牢", options: ["mieux vaut tard que jamais", "profiter de l'autorité d'un autre", "attendre la chance sans agir"] }
+      - { id: zh-chengyu5, pic: "掩耳盗铃", options: ["se tromper soi-même", "de tout son cœur", "ajouter une chose inutile"] }
+      - { id: zh-chengyu6, pic: "井底之蛙", options: ["avoir une vue étroite", "attendre la chance sans agir", "de tout son cœur"] }
+      - { id: zh-chengyu7, pic: "对牛弹琴", options: ["parler à qui ne comprend pas", "attendre la chance sans agir", "ajouter une chose inutile"] }
+      - { id: zh-chengyu8, pic: "半途而废", options: ["abandonner en chemin", "se tromper soi-même", "faire d'une pierre deux coups"] }
+      - { id: zh-chengyu9, pic: "一举两得", options: ["faire d'une pierre deux coups", "mieux vaut tard que jamais", "attendre la chance sans agir"] }
+      - { id: zh-chengyu10, pic: "狐假虎威", options: ["profiter de l'autorité d'un autre", "avoir une vue étroite", "abandonner en chemin"] }

@@ -16,7 +16,7 @@
   import { wornNow } from '../../../engine/shop';
   import NameTag from '$lib/components/NameTag.svelte';
   import { isOn } from '../../../engine/subjectPlan';
-  import { concepts, subjects } from '$lib/content';
+  import { concepts, coreConcepts, subjects } from '$lib/content';
   import { childJourney, forAge } from '$lib/levels';
   import { endlessLevel } from '$lib/endless';
   import { ageMode } from '../../../engine/ageMode';
@@ -44,16 +44,16 @@
   });
 
   const subject = $derived(subjects.find((s) => s === page.url.searchParams.get('matiere')));
-  const path = $derived(forAge(child?.birthYear ?? 0, child?.schoolLevel));
+  const path = $derived(forAge(child?.birthYear ?? 0, child?.schoolLevel, child?.subjects));
   const plan = $derived(planOf(child ?? {}));
   /** Parcours standard du niveau (ordre du programme) ; le mode personnalisé ne garde que les notions confirmées. */
-  const standard = $derived(child ? standardPath(concepts.concepts, concepts.edges, gradeOf(child)).map((c) => c.id) : []);
+  const standard = $derived(child ? standardPath(coreConcepts, concepts.edges, gradeOf(child)).map((c) => c.id) : []);
   const active = $derived(activeConcepts(plan, standard));
   const custom = $derived(plan.mode === 'custom' && plan.concepts.length > 0);
   const shown = $derived(path.filter((a) => a.subject === subject && (!custom || active.includes(a.conceptId))));
   const order = $derived(schoolOrder(active, plan.school, concepts.edges));
   const known = $derived(new Map(baselines.map((b) => [b.conceptId, { known: b.known, at: b.at }])));
-  const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel).levels.filter((l) => l.open).map((l) => l.activity.id)));
+  const open = $derived(new Set(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel, child?.subjects).levels.filter((l) => l.open).map((l) => l.activity.id)));
   const suggestion = $derived(
     recommend(shown, concepts.edges, (id) => computeMastery(id, attempts, Date.now(), known.get(id)), Date.now(), order)
   );
@@ -85,7 +85,12 @@
 {#if child}
   {#if !subject}
     <div class="twocol">
+    <div>
     <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} worn={wornNow(child.owned, child.worn)} still={child.reduceMotion} />
+    {#if child && !subject && isOn(child.subjects, 'chinese') && path.some((a) => a.subject === 'chinese')}
+      <a class="button" href="/enfant/{child.id}?matiere=chinese" style="margin-top:0.6rem"><E t="🀄" /> {tr('subject.chinese')} · <span lang="zh">中文</span></a>
+    {/if}
+    </div>
     <div class="side">
     {#if child && ageMode(child.birthYear) === 'toddler'}
       <a class="card" href="/enfant/{child.id}/inf-{endlessLevel(attempts)}" style="display:block;text-decoration:none;color:inherit">

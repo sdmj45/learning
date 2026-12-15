@@ -6,7 +6,7 @@
   import { INTERESTS, type Child } from '$lib/db';
   import type { Attempt } from '../../engine/types';
   import { concepts, subjects } from '$lib/content';
-  import { PRIORITIES, isOn, priorityOf, type Priority, type SubjectPrefs } from '../../engine/subjectPlan';
+  import { PRIORITIES, isOn, isOptional, priorityOf, type Priority, type SubjectPrefs } from '../../engine/subjectPlan';
   import { t } from '$lib/i18n';
   import { cycleSubjects, syllabus } from '$lib/content/syllabus';
   import { coverage, itemsFor, subjectsForGrade } from '../../engine/syllabus';
@@ -66,7 +66,7 @@
 
   {#if plan.mode === 'custom'}
     <div class="row">
-      {#each concepts.concepts as c (c.id)}
+      {#each concepts.concepts.filter((c) => !c.id.startsWith('zh.') || isOn(child.subjects, 'chinese')) as c (c.id)}
         <label><input type="checkbox" checked={plan.concepts.includes(c.id)} onchange={() => update(toggleConcept(plan, c.id))} /> {t(`concept.${c.id}`)} <span class="small">(C{c.grade ? cycleOf(c.grade) : '?'} · {c.grade})</span></label>
       {/each}
     </div>
@@ -80,6 +80,7 @@
     {#each subjects as s (s)}
       <li class="row">
         <label><input type="checkbox" checked={isOn(child.subjects, s)} onchange={(e) => setSubject(s, { on: e.currentTarget.checked })} /> {t(`subject.${s}`)}</label>
+        {#if isOptional(s)}<span class="small">{t('subjects.optional')}</span>{/if}
         <select value={priorityOf(child.subjects, s)} disabled={!isOn(child.subjects, s)} onchange={(e) => setSubject(s, { priority: e.currentTarget.value as Priority })} aria-label={t('subjects.priority')}>
           {#each PRIORITIES as p (p)}<option value={p}>{t(`subjects.priority.${p}`)}</option>{/each}
         </select>
