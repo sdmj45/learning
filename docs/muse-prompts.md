@@ -43,5 +43,6 @@ Five circular avatar frames for a children's game, clay / plasticine 3D style, e
 ```
 
 ## Statut d'intégration (2026-12-15)
-Intégrés (redimensionnés, WebP) : fx-*, frame-*, map-* (thèmes), home-*, room-*, scene-* et aura-* (objets de saison), pet-mount, pet-throne (compagnons), acc-wings-gem et acc-cape-stars (trésors de collection : les images montrent un corps, elles ne se portent pas).
-Non intégrés : growth-* (Couyaya a déjà ses 7 étapes `couyaya-1..7` et les accessoires sont ancrés dessus ; les images ont aussi des bords découpés au sommet de la tête) et action-* (planches sans accessoires, cadrage irrégulier : les mouvements gardent l'animation CSS qui porte les accessoires).
+Lot 1 intégré : fx-*, frame-*, map-* (thèmes), home-*, room-*, scene-* et aura-* (objets de saison), pet-mount, pet-throne.
+Lot 2 (refaits) : action-* en 8 images (planches 2560x320 reconstruites à partir des images 01–08) remplacent l'animation CSS pendant un mouvement acheté ; acc-wings-gem et acc-cape-stars sont des habits « dans le dos » (derrière Couyaya, ancrés sur les 7 étapes).
+Non intégrés : growth-* (propres et lisses, mais Couyaya garde ses 7 étapes `couyaya-1..7` qui portent béret et lunettes et sur lesquelles les accessoires sont ancrés).

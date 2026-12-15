@@ -21,18 +21,21 @@
   const scene = $derived(items.find((x) => x.kind === 'scene'));
   const frame = $derived(items.find((x) => x.kind === 'frame'));
   const buddy = $derived(items.find((x) => x.kind === 'pet'));
+  /** Planche d'images de l'action en cours (dance, flip, spin ou jump). */
+  const move = $derived(action.startsWith('move-') ? action.slice(5) : '');
   const px = $derived(size * growth(level));
   const tier = $derived(tierOf(level));
 </script>
 
 {#if !broken}
-  <span class="clay" class:happy class:levelup={levelUp} class:act-dance={action === 'move-dance'} class:act-flip={action === 'move-flip'} class:act-spin={action === 'move-spin'} class:act-jump={action === 'move-jump'} class:spin={aura?.spin && !aura.img} class:halo={!!aura && !aura.img} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+  <span class="clay" class:happy class:levelup={levelUp} class:acting={!!move} class:spin={aura?.spin && !aura.img} class:halo={!!aura && !aura.img} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
     {#if frame?.img}<img class="frame" src="/clay/{frame.img}.webp" alt="" draggable="false" />{:else if frame}<i class="ring" style:background={frame.bg}></i>{/if}
     {#if aura?.img}<img class="aurimg" src="/clay/{aura.img}.webp" alt="" draggable="false" />{/if}
     {#if scene}<i class="scene" style:background={scene.bg}></i>{/if}
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
     {#each dress.filter((d) => !d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
+    {#if move}<i class="actspr" style:background-image="url(/clay/action-{move}.webp)"></i>{/if}
     {#if tier >= 2 && !aura}<b class="spark s1" aria-hidden="true">✨</b><b class="spark s2" aria-hidden="true">✨</b>{/if}
     {#if buddy}<img class="buddy" src="/clay/{buddy.emoji}.webp" alt="" draggable="false" />{/if}
     {#if level >= 8}<b class="lv">{level}</b>{/if}
@@ -116,13 +119,10 @@
   .levelup { animation: levelup 2.2s ease-out 1; }
   @keyframes levelup { 0% { transform: scale(0.6); filter: brightness(2); } 40% { transform: scale(1.25); filter: drop-shadow(0 0 22px #ffd23f) brightness(1.4); } 70% { transform: scale(0.95); } 100% { transform: scale(1); } }
   .ring { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.8)); }
-  .act-dance { animation: dance 0.6s ease-in-out 4; }
-  .act-flip { animation: flip 1s ease-in-out 2; }
-  .act-spin { animation: spin 0.8s linear 3; }
-  .act-jump { animation: jump 0.5s ease-out 4; }
-  @keyframes dance { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-8px); } }
-  @keyframes flip { to { transform: rotate(360deg) translateY(-10px); } }
-  @keyframes spin { to { transform: rotateY(360deg); } }
+  /* Pendant un mouvement acheté, la planche d'images remplace Couyaya (8 images, sans accessoires). */
+  .acting > .art, .acting > .gear, .acting > .buddy { visibility: hidden; }
+  .clay > i.actspr { position: absolute; inset: 0; z-index: 2; background-size: 800% 100%; background-repeat: no-repeat; animation: frames 0.9s infinite; animation-timing-function: steps(1, end); }
+  @keyframes frames { 0% { background-position: 0 0; } 12.5% { background-position: 14.286% 0; } 25% { background-position: 28.571% 0; } 37.5% { background-position: 42.857% 0; } 50% { background-position: 57.143% 0; } 62.5% { background-position: 71.429% 0; } 75% { background-position: 85.714% 0; } 87.5%, 100% { background-position: 100% 0; } }
   .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
   .clay > :not(.scene) { position: relative; z-index: 1; }
   .clay > .gear { position: absolute; }

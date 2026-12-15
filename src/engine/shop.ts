@@ -52,13 +52,13 @@ const BASE: Accessory[] = [
   gear('glasses-diamond', 'face', 4000, 108 / 256, 'glasses-star', 'hue-rotate(150deg) saturate(2) brightness(1.3)'),
   gear('hat-legend', 'head', 8000, 251 / 256, 'hat-wizard', 'sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.25)'),
   gear('crown-diamond', 'head', 12000, 223 / 300),
+  // Dans le dos : ailes de cristal et cape étoilée (se portent derrière Couyaya).
+  gear('wings-gem', 'back', 5500, 0.748),
+  gear('cape-stars', 'back', 4800, 0.768),
   // Compagnon : un ami qui se tient à côté de Couyaya.
   pet('pet-dragon', 6000, 'pet-dragon', 360 / 306),
   pet('pet-mount', 8000, 'pet-mount', 1),
   pet('pet-throne', 10000, 'pet-throne', 1),
-  // Trésors de luxe pour la collection.
-  collect('wings-gem', 5500, '🪽'),
-  collect('cape-stars', 4800, '🧣'),
   // Auras : une lueur autour de Couyaya.
   aura('aura-sun', 300, '#ffd23f'),
   aura('aura-ice', 600, '#6fd3ff'),
@@ -146,7 +146,6 @@ const BASE: Accessory[] = [
 
 /** Images 3D de Muse (static/clay) : seul l'id change, le reste de l'objet est inchangé. */
 const IMAGES: Record<string, string> = {
-  'wings-gem': 'acc-wings-gem', 'cape-stars': 'acc-cape-stars',
   'fx-stars': 'fx-stars', 'fx-rainbow': 'fx-rainbow', 'fx-fireworks': 'fx-fireworks', 'fx-hearts': 'fx-hearts',
   'frame-bronze': 'frame-bronze', 'frame-silver': 'frame-silver', 'frame-gold': 'frame-gold', 'frame-rainbow': 'frame-rainbow', 'frame-diamond': 'frame-diamond',
   'theme-night': 'map-night', 'theme-ice': 'map-ice', 'theme-candy': 'map-candy', 'theme-gold': 'map-gold',
@@ -302,6 +301,8 @@ export function placement(id: string, stage: number): Placement | undefined {
     filter: item.filter
   });
   switch (item.base ?? id) {
+    case 'wings-gem': return at(a.hw * 2.3, a.ex, a.ey + a.hw * 0.85, true);
+    case 'cape-stars': return at(a.hw * 1.9, a.ex, a.ey + a.hw * 1.2, true);
     case 'glasses-star': return at(a.sp * 2.3, a.ex, a.ey);
     case 'bowtie': return at(a.hw * 0.5, a.ex, a.ey + a.hw * 0.6);
     case 'headphones': {
