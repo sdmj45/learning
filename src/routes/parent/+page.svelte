@@ -11,7 +11,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { PARENT_LANGS, parentLang, setParentLang, t, type Locale } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
-  import { account, logout, deleteAccount } from '$lib/account.svelte';
+  import { account, logout, deleteAccount, FEATURE_FLAGS } from '$lib/account.svelte';
   let delAsk = $state(false);
   let delEmail = $state('');
   let delError = $state('');
@@ -188,6 +188,8 @@
     event.preventDefault();
     const displayName = newName.trim();
     if (!displayName || !(newAge >= 3 && newAge <= 15)) return void (message = t('profile.invalid'));
+    const max = account.me?.features?.max_children;
+    if (max && children.length >= max) return void (message = t('plan.maxChildren', { n: max }));
     await addChild({ displayName, birthYear: new Date().getFullYear() - newAge, schoolLevel: '', gender: newGender });
     newName = '';
     message = t('profile.saved');
@@ -406,6 +408,9 @@
   {/if}
   {#if !view && account.accounts && account.me}
     <p class="small">👤 {account.me.email} · <button onclick={logout}>{t('acct.logout')}</button>{#if account.me.admin} · <a href="/admin">🛠️ {t('acct.admin')}</a>{:else} · <button onclick={() => (delAsk = !delAsk)}>{t('acct.delete')}</button>{/if}</p>
+    {#if account.me.planName}
+      <p class="small">🎟️ {t('plan.current', { name: account.me.planName })}{account.me.priceNote ? ` (${account.me.priceNote})` : ''} · {t('plan.children', { n: account.me.features?.max_children ?? 1 })}{#each FEATURE_FLAGS.filter((k) => account.me?.features?.[k]) as k (k)} · {t(`plan.f.${k}`)}{/each}</p>
+    {/if}
     {#if delAsk}
       <p class="small">{t('acct.delete.ask')}</p>
       <input type="email" bind:value={delEmail} autocomplete="off" />
