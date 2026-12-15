@@ -86,7 +86,7 @@
         <p><strong>{'★'.repeat(f.rating)}{'☆'.repeat(5 - f.rating)}</strong> · {f.email || 'anonyme'} · {new Date(f.created_at).toLocaleString('fr-FR')}
           <button onclick={async () => { await adminApi.deleteFeedback(f.id); await loadFeedback(); }}>Supprimer</button></p>
         {#if f.message}<p class="msg">{f.message}</p>{/if}
-        {#if f.image}<a href={f.image} target="_blank" rel="noopener"><img src={f.image} alt="Capture jointe" width="240" /></a>{/if}
+        {#if f.image}<img src={f.image} alt="Capture jointe" width="240" />{/if}
       </article>
     {:else}
       <p>Aucun avis pour l'instant.</p>

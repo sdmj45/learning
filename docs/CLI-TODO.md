@@ -37,7 +37,7 @@ npm ci && npm test && npm run build
 
 ## 2. Comptes, base D1, secrets de base, déploiement (`setup-accounts.sh`)
 
-Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les deux migrations** (`0001_init.sql`, `0002_beta.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
+Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les trois migrations** (`0001_init.sql`, `0002_beta.sql`, `0003_security.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
 
 🌐 Demander à l'utilisateur : son **e-mail d'administrateur** et une **phrase secrète d'administrateur de 16 caractères minimum** (à noter dans son gestionnaire de mots de passe). Il peut les saisir à l'invite du script (recommandé : `! bash scripts/setup-accounts.sh` dans Claude Code) ou les passer par l'environnement `ADMIN_EMAIL=… ADMIN_SECRET=… bash scripts/setup-accounts.sh` (ne pas afficher la valeur).
 
@@ -215,3 +215,10 @@ Fin : indiquer à l'utilisateur ce qui a réussi, ce qui a échoué et ce qui re
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | GitHub (secrets) | déploiement (déjà en place) |
 
 Voir aussi : `docs/accounts.md` (comptes, D1), `docs/publication.md`, `docs/a-verifier.md` (relecture juridique), `docs/rgpd-registre.md`.
+
+## Annexe sécurité (après le déploiement)
+1. 🖥️ Si vous aviez déjà lancé le script avant la migration 0003 : `npx wrangler d1 execute couyaya --remote --file migrations/0003_security.sql`.
+2. 🖥️ En-têtes : `curl -sI https://learn.couyaya.com/ | grep -iE "content-security|strict-transport|x-frame"` doit afficher les trois. Redirection : `curl -sI https://learnnest.pages.dev/ | grep -i location` doit pointer vers learn.couyaya.com.
+3. 🌐 Ouvrir le site, la reconnaissance vocale/OCR et l'import d'une photo : si quelque chose est bloqué, ouvrir la console (F12) et chercher « Content Security Policy » ; me donner l'hôte bloqué.
+4. 🖥️ Facultatif : `npx wrangler pages secret put AI_GLOBAL_DAILY_LIMIT` (500 par défaut) pour plafonner le coût total de l'IA.
+5. 🌐 Phrase secrète admin : au moins 16 caractères (non imposé par le serveur) ; protéger `/admin` et `/api/admin` avec Cloudflare Access (étape déjà listée).
