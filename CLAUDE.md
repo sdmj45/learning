@@ -6,7 +6,7 @@ LearnNest：面向儿童的个性化、AI 辅助学习平台（首发：法语�
 架构评审见 `docs/architecture.md`。
 
 ## 核心目录结构
-- `content/` 课程包 YAML（`math/`、`english/`、`science/`：概念、活动、题型；`i18n/`；`rewards.yaml`）；新增学科要在 `src/lib/content/index.ts` 和 `src/lib/i18n.ts` 登记
+- `content/` 课程包 YAML（`math/`、`english/`、`science/`、`chinese/`（选修，默认关闭，由脚本生成，见 docs/backlog.md）：概念、活动、题型；`i18n/`；`rewards.yaml`）；新增学科要在 `src/lib/content/index.ts` 和 `src/lib/i18n.ts` 登记
 - `src/engine/` 纯函数内核：掌握度、复习、错误统计、奖励、积分、闯关地图、推荐（无 IO/UI）
 - `src/modules/` 题型注册表；`math-geometry/` 生成器与校验器；`quiz.ts` 声明式选择题（英语、科学）
 - `src/lib/` 内容加载与校验、IndexedDB（Dexie）、i18n、语音朗读、组件

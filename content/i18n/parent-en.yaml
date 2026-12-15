@@ -316,3 +316,5 @@ strings:
   ai.quota.left: "about {n} {n|analysis|analyses} left"
   ai.quota.reset: "renews on {d}"
   ai.quota.mail: "Email me at 80% and 100% of the quota"
+  subject.chinese: "Chinese"
+  subjects.optional: "(optional, off by default: tick to offer Chinese to this child)"

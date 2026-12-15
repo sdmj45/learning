@@ -4,7 +4,7 @@
   import { serverAi } from '$lib/ai/server';
   import { account, betaApi } from '$lib/account.svelte';
   import { aiSettings } from '$lib/ai/provider';
-  import { concepts } from '$lib/content';
+  import { coreConcepts } from '$lib/content';
   import type { Child } from '$lib/db';
   import { t } from '$lib/i18n';
   import { recognizeLocally, sensitiveWords } from '$lib/ocr';
@@ -40,7 +40,7 @@
     try {
       result = await diagnoseUpload({
         image,
-        concepts: concepts.concepts.map((c) => ({ id: c.id, name: t(`concept.${c.id}`) })),
+        concepts: coreConcepts.map((c) => ({ id: c.id, name: t(`concept.${c.id}`) })),
         words: sensitiveWords(children.map((c) => c.displayName), extraWords),
         recognize: recognizeLocally,
         provider: account.accounts ? serverAi() : gemini(settings.key())

@@ -989,3 +989,4 @@ strings:
   endless.next: "Niveau suivant"
   endless.passed: "Niveau réussi ! Tu passes au niveau {n}."
   endless.retry: "Rejouer ce niveau"
+  subjects.optional: "(facultatif, désactivé par défaut : cochez pour proposer le chinois à cet enfant)"

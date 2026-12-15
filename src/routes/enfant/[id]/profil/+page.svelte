@@ -7,6 +7,7 @@
   import { wornNow } from '../../../../engine/shop';
   import NameTag from '$lib/components/NameTag.svelte';
   import { activities, subjects } from '$lib/content';
+  import { isOn, isOptional } from '../../../../engine/subjectPlan';
   import { ACHIEVEMENTS, earned } from '../../../../engine/achievements';
   import { childAttempts, db, type Child } from '$lib/db';
   import { STICKERS, level, stickerCount } from '$lib/fun';
@@ -22,7 +23,7 @@
   let attempts = $state.raw<Attempt[]>([]);
   let form = $state({ petName: '' });
   const subjectByActivity = new Map(activities.map((a) => [a.id, a.subject]));
-  const won = $derived(earned(attempts, (id) => subjectByActivity.get(id), subjects, new Date().getTimezoneOffset()));
+  const won = $derived(earned(attempts, (id) => subjectByActivity.get(id), subjects.filter((s) => !isOptional(s)), new Date().getTimezoneOffset()));
   let message = $state('');
 
   onMount(async () => {
@@ -47,7 +48,7 @@
   }
 
   const reward = $derived(childRewards(attempts));
-  const map = $derived(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel));
+  const map = $derived(childJourney(child?.birthYear ?? 0, attempts, child?.schoolLevel, child?.subjects));
   const petLevel = $derived(level(reward.best));
   const girl = $derived(child?.gender === 'girl');
   const good = $derived(attempts.filter((a) => a.correct).length);
@@ -76,7 +77,7 @@
 
   <h2>{t('profile.subjects')}</h2>
   <div class="card">
-    {#each subjects as subject (subject)}
+    {#each subjects.filter((s) => isOn(child?.subjects, s)) as subject (subject)}
       {@const levels = map.levels.filter((l) => l.activity.subject === subject)}
       {@const need = levels.reduce((n, l) => n + needed(l.activity.count), 0)}
       {@const got = levels.reduce((n, l) => n + Math.min(needed(l.activity.count), successes(l.activity.id, attempts)), 0)}

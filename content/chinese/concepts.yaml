@@ -1,0 +1,28 @@
+version: 0.1.0
+subject: { id: chinese, kind: language, defaultLocales: [fr] }
+topics:
+  - { id: zh-eveil, order: 1 }
+  - { id: zh-pinyin, order: 2 }
+  - { id: zh-hanzi, order: 3 }
+  - { id: zh-langue, order: 4 }
+concepts:
+  - { id: zh.nombres, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.couleurs, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.animaux, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.famille, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.corps, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.pinyin, topicId: zh-pinyin, kind: skill, grade: CP }
+  - { id: zh.tons, topicId: zh-pinyin, kind: skill, grade: CP }
+  - { id: zh.caracteres, topicId: zh-hanzi, kind: skill, grade: CP }
+  - { id: zh.radicaux, topicId: zh-hanzi, kind: skill, grade: CE1 }
+  - { id: zh.contraires, topicId: zh-hanzi, kind: skill, grade: CP }
+  - { id: zh.liangci, topicId: zh-hanzi, kind: skill, grade: CP }
+  - { id: zh.ponctuation, topicId: zh-hanzi, kind: skill, grade: CE1 }
+  - { id: zh.phrases, topicId: zh-langue, kind: comprehension, grade: CE1 }
+  - { id: zh.synonymes, topicId: zh-langue, kind: skill, grade: CE2 }
+  - { id: zh.poemes, topicId: zh-langue, kind: skill, grade: CE1 }
+  - { id: zh.connecteurs, topicId: zh-langue, kind: skill, grade: CM1 }
+  - { id: zh.rhetorique, topicId: zh-langue, kind: skill, grade: CM1 }
+  - { id: zh.chengyu, topicId: zh-langue, kind: skill, grade: CM2 }
+edges: []
+curriculumRefs: []

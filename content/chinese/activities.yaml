@@ -1,0 +1,38 @@
+objectives:
+  - { id: o.zh-nombres, conceptId: zh.nombres, band: core, ageRange: [3, 9], minutes: 5 }
+  - { id: o.zh-couleurs, conceptId: zh.couleurs, band: core, ageRange: [3, 9], minutes: 5 }
+  - { id: o.zh-animaux, conceptId: zh.animaux, band: core, ageRange: [3, 9], minutes: 5 }
+  - { id: o.zh-famille, conceptId: zh.famille, band: core, ageRange: [3, 10], minutes: 5 }
+  - { id: o.zh-corps, conceptId: zh.corps, band: core, ageRange: [4, 9], minutes: 5 }
+  - { id: o.zh-pinyin, conceptId: zh.pinyin, band: core, ageRange: [5, 9], minutes: 5 }
+  - { id: o.zh-tons, conceptId: zh.tons, band: core, ageRange: [6, 10], minutes: 5 }
+  - { id: o.zh-caracteres, conceptId: zh.caracteres, band: core, ageRange: [6, 10], minutes: 5 }
+  - { id: o.zh-radicaux, conceptId: zh.radicaux, band: core, ageRange: [7, 11], minutes: 5 }
+  - { id: o.zh-contraires, conceptId: zh.contraires, band: core, ageRange: [6, 10], minutes: 5 }
+  - { id: o.zh-liangci, conceptId: zh.liangci, band: core, ageRange: [7, 11], minutes: 5 }
+  - { id: o.zh-ponctuation, conceptId: zh.ponctuation, band: core, ageRange: [7, 11], minutes: 5 }
+  - { id: o.zh-phrases, conceptId: zh.phrases, band: core, ageRange: [8, 12], minutes: 5 }
+  - { id: o.zh-synonymes, conceptId: zh.synonymes, band: core, ageRange: [8, 12], minutes: 5 }
+  - { id: o.zh-poemes, conceptId: zh.poemes, band: core, ageRange: [7, 12], minutes: 5 }
+  - { id: o.zh-connecteurs, conceptId: zh.connecteurs, band: core, ageRange: [9, 13], minutes: 5 }
+  - { id: o.zh-rhetorique, conceptId: zh.rhetorique, band: core, ageRange: [9, 13], minutes: 5 }
+  - { id: o.zh-chengyu, conceptId: zh.chengyu, band: core, ageRange: [10, 13], minutes: 5 }
+activities:
+  - { id: zh-nombres, step: 1, objectiveId: o.zh-nombres, mode: training, stage: practise, difficulty: 1, templates: [zh-nombres, zh-nombres-inv], count: 6 }
+  - { id: zh-couleurs, step: 2, objectiveId: o.zh-couleurs, mode: training, stage: practise, difficulty: 1, templates: [zh-couleurs, zh-couleurs-inv], count: 6 }
+  - { id: zh-animaux, step: 3, objectiveId: o.zh-animaux, mode: training, stage: practise, difficulty: 1, templates: [zh-animaux, zh-animaux-inv], count: 6 }
+  - { id: zh-famille, step: 4, objectiveId: o.zh-famille, mode: training, stage: practise, difficulty: 1, templates: [zh-famille, zh-famille-inv], count: 6 }
+  - { id: zh-corps, step: 5, objectiveId: o.zh-corps, mode: training, stage: practise, difficulty: 2, templates: [zh-corps, zh-corps-inv], count: 6 }
+  - { id: zh-pinyin, step: 6, objectiveId: o.zh-pinyin, mode: training, stage: practise, difficulty: 2, templates: [zh-pinyin-sheng, zh-pinyin-yun, zh-pinyin-global], count: 6 }
+  - { id: zh-tons, step: 9, objectiveId: o.zh-tons, mode: training, stage: practise, difficulty: 2, templates: [zh-tons], count: 6 }
+  - { id: zh-caracteres, step: 10, objectiveId: o.zh-caracteres, mode: training, stage: practise, difficulty: 2, templates: [zh-caracteres, zh-caracteres-inv], count: 6 }
+  - { id: zh-radicaux, step: 11, objectiveId: o.zh-radicaux, mode: training, stage: practise, difficulty: 3, templates: [zh-radicaux], count: 6 }
+  - { id: zh-contraires, step: 12, objectiveId: o.zh-contraires, mode: training, stage: practise, difficulty: 2, templates: [zh-contraires], count: 6 }
+  - { id: zh-liangci, step: 13, objectiveId: o.zh-liangci, mode: training, stage: practise, difficulty: 3, templates: [zh-liangci], count: 6 }
+  - { id: zh-ponctuation, step: 14, objectiveId: o.zh-ponctuation, mode: training, stage: practise, difficulty: 3, templates: [zh-ponctuation], count: 6 }
+  - { id: zh-phrases, step: 15, objectiveId: o.zh-phrases, mode: training, stage: practise, difficulty: 3, templates: [zh-phrases, zh-phrases-trou], count: 6 }
+  - { id: zh-synonymes, step: 16, objectiveId: o.zh-synonymes, mode: training, stage: practise, difficulty: 3, templates: [zh-synonymes], count: 6 }
+  - { id: zh-poemes, step: 17, objectiveId: o.zh-poemes, mode: training, stage: practise, difficulty: 4, templates: [zh-poemes], count: 6 }
+  - { id: zh-connecteurs, step: 18, objectiveId: o.zh-connecteurs, mode: training, stage: practise, difficulty: 4, templates: [zh-connecteurs], count: 6 }
+  - { id: zh-rhetorique, step: 19, objectiveId: o.zh-rhetorique, mode: training, stage: practise, difficulty: 4, templates: [zh-rhetorique], count: 6 }
+  - { id: zh-chengyu, step: 20, objectiveId: o.zh-chengyu, mode: training, stage: practise, difficulty: 4, templates: [zh-chengyu], count: 6 }

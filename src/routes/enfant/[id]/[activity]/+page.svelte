@@ -243,7 +243,7 @@
         if (endlessLevelOf(activity.id) > endlessLevel(past)) return goto(`/enfant/${childId}/${ENDLESS_PREFIX}${endlessLevel(past)}`, { replaceState: true });
         setTrack(0);
       } else {
-        const levels = childJourney(child.birthYear, past, child.schoolLevel).levels;
+        const levels = childJourney(child.birthYear, past, child.schoolLevel, child.subjects).levels;
         const position = levels.findIndex((l) => l.activity.id === activity.id);
         if (!levels[position]?.open) return goto(back);
         setTrack(position);

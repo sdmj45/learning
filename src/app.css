@@ -4,7 +4,7 @@
   /* Charte Couyaya */
   --couyaya-navy: #1b3a5c; --couyaya-turquoise: #1fb6a6; --couyaya-red: #e63946; --couyaya-yellow: #ffc93c;
   --couyaya-bg: #fff7e8; --couyaya-sky: #eaf6ff; --couyaya-text: #1b3a5c; --couyaya-success: #2fbf71; --couyaya-error: #e4572e;
-  --display: 'Baloo 2', 'Chalkboard SE', 'Comic Neue', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --display: 'Baloo 2', 'Chalkboard SE', 'Comic Neue', 'Arial Rounded MT Bold', 'Noto Sans SC', 'Noto Sans CJK SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --navy: var(--couyaya-navy); --ink: var(--couyaya-text); --green: var(--couyaya-turquoise); --paper: var(--couyaya-sky); --card: #fff; --line: #d7e6f4; --warm: var(--couyaya-yellow);
   --math: #ffe3a3; --english: #cfe0ff; --science: #c9f2d5; --history: #f3d9c4;
 }
@@ -12,7 +12,7 @@
 body {
   margin: 0; color: var(--ink); min-height: 100vh;
   background: linear-gradient(180deg, #8fd3ff 0%, #cdeeff 50%, var(--couyaya-bg) 100%) fixed;
-  font: 1.2rem/1.5 'Chalkboard SE', 'Comic Neue', casual, 'Arial Rounded MT Bold', 'Nunito', 'Varela Round', system-ui, sans-serif;
+  font: 1.2rem/1.5 'Chalkboard SE', 'Comic Neue', casual, 'Arial Rounded MT Bold', 'Nunito', 'Varela Round', 'Noto Sans SC', 'Noto Sans CJK SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 main { max-width: 56rem; margin: 0 auto; padding: 4.5rem 1rem 2rem; }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; }

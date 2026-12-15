@@ -4,6 +4,7 @@ import en from '../../content/i18n/en.yaml';
 import fr from '../../content/i18n/fr.yaml';
 import zh from '../../content/i18n/zh.yaml';
 import emc from '../../content/emc/fr.yaml';
+import chinese from '../../content/chinese/fr.yaml';
 import geography from '../../content/geography/fr.yaml';
 import french from '../../content/french/fr.yaml';
 import science from '../../content/science/fr.yaml';
@@ -12,7 +13,7 @@ import { localeSchema } from './content/schema';
 
 export const locales = {
   // Chaque matière apporte ses propres chaînes.
-  fr: Object.assign({}, ...[fr, english, science, history, french, geography, emc].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
+  fr: Object.assign({}, ...[fr, english, science, history, french, geography, emc, chinese].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
   en: Object.assign({}, ...[en, englishImmersion].map((f) => localeSchema.parse(f).strings)) as Record<string, string>,
   zh: localeSchema.parse(zh).strings
 };
