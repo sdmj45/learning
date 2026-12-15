@@ -134,3 +134,34 @@ export function chime() {
     // pas de son disponible : la réussite reste visible
   }
 }
+
+/** Bruitages de bonne réponse à choisir à la boutique, synthétisés comme le reste. */
+export function playSfx(id: string | undefined) {
+  if (!id) return chime();
+  try {
+    audio ??= new AudioContext();
+    void audio.resume();
+    const note = (frequency: number, at: number, length: number, type: OscillatorType = 'sine', volume = 0.2, slideTo?: number) => {
+      const start = audio!.currentTime + at;
+      const gain = audio!.createGain();
+      const tone = audio!.createOscillator();
+      tone.type = type;
+      tone.frequency.setValueAtTime(frequency, start);
+      if (slideTo) tone.frequency.exponentialRampToValueAtTime(slideTo, start + length);
+      gain.gain.setValueAtTime(volume, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + length);
+      tone.connect(gain).connect(audio!.destination);
+      tone.start(start);
+      tone.stop(start + length + 0.05);
+    };
+    if (id === 'sfx-bell') [1319, 1760].forEach((f, i) => note(f, i * 0.12, 0.7, 'sine', 0.16));
+    else if (id === 'sfx-duck') [0, 0.22].forEach((at) => note(520, at, 0.18, 'sawtooth', 0.12, 330));
+    else if (id === 'sfx-firework') {
+      note(300, 0, 0.35, 'sine', 0.15, 1400);
+      [0.4, 0.46, 0.52].forEach((at, i) => note(1800 - i * 300, at, 0.25, 'triangle', 0.1, 400));
+    } else if (id === 'sfx-magic') [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.07, 0.45, 'triangle', 0.12));
+    else chime();
+  } catch {
+    // pas de son disponible : sans conséquence
+  }
+}

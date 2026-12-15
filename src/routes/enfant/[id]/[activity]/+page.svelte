@@ -14,11 +14,12 @@
   import LottieOnce from '$lib/components/LottieOnce.svelte';
   import Pose from '$lib/components/Pose.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
-  import { wornNow } from '../../../../engine/shop';
+  import { chosen, wornNow } from '../../../../engine/shop';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
   import { db, voiceShare } from '$lib/db';
-  import { chime, fanfare, level, oops } from '$lib/fun';
+  import { fanfare, level, oops, playSfx } from '$lib/fun';
+  import FxBurst from '$lib/components/FxBurst.svelte';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
   import { ageMode } from '../../../../engine/ageMode';
@@ -113,6 +114,9 @@
   let history: string[] = [];
   /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
   let worn = $state<string[]>([]);
+  /** Effet visuel de bonne réponse choisi à la boutique (un compteur relance l'animation). */
+  let fxKey = $state(0);
+  const fxEmoji = $derived(chosen(worn, 'fx')?.emoji);
   let calm = $state(false);
   let redo: Attempt | undefined;
   let redoId: string | undefined;
@@ -351,7 +355,8 @@
         solved = new Set(solved).add(key);
         won++;
       }
-      chime();
+      playSfx(chosen(worn, 'sfx')?.id);
+      fxKey++;
     }
     if (!verdict.correct) {
       wrongs++;
@@ -415,6 +420,7 @@
 <!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
 <div class="row head">
   <a class="button" href={back}>← {tr('back')}</a>
+  {#key fxKey}{#if fxKey && fxEmoji}<FxBurst emoji={fxEmoji} />{/if}{/key}
   {#if ready && activity}<h1>{endless ? `🚀 ${tr("endless.title")}` : tr(`act.${activity.id}`)}</h1>{/if}
 </div>
 

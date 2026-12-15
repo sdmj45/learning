@@ -10,6 +10,7 @@
   import { seasonOf } from '../../engine/season';
   import Mascot from './Mascot.svelte';
   import E from './E.svelte';
+  import { chosen } from '../../engine/shop';
   import { endlessId, endlessLevel, endlessProgress } from '$lib/endless';
   import type { Placed } from '$lib/scene3d';
 
@@ -42,6 +43,15 @@
       return { id: s, spot: SPOTS[i % SPOTS.length], total: levels.length, done, locked, complete, stars: levels.length ? Math.ceil((done / levels.length) * 3) : 0, lvl, progress: complete ? endlessProgress(attempts, s) : 0 };
     })
   );
+  const theme = $derived(chosen(worn, 'theme')?.id);
+  const dance = $derived(chosen(worn, 'move')?.id);
+  /** Toucher Couyaya le fait danser (si un mouvement est choisi). */
+  let acting = $state('');
+  const perform = () => {
+    if (!dance || acting) return;
+    acting = dance;
+    setTimeout(() => (acting = ''), 2500);
+  };
   const nextIndex = $derived(nextMixedIndex(map.levels, map.firstUndone, attempts, prefs));
   const next = $derived(map.levels[nextIndex]);
 
@@ -133,7 +143,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
-<section class="world" class:solid class:leaving onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onpointerleave={up} onclickcapture={guard} class:still={reduced} class:photo={have.bg} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
+<section class="world" class:solid class:leaving onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onpointerleave={up} onclickcapture={guard} class:still={reduced} class:photo={have.bg} data-theme={theme} style:background-image={have.bg ? 'url(/world/bg.webp)' : undefined} aria-label={t('world.title')}>
   <i class="sun" aria-hidden="true"></i>
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
   <i class="cloud c1" aria-hidden="true"></i>
@@ -187,7 +197,8 @@
   {#if season}<img class="season" src="/clay/deco-{season}.webp" alt="" width="96" height="96" draggable="false" />{/if}
 
   <div class="hero">
-    <span class="mascot" aria-hidden="true"><Mascot level={petLevel} size={84} {girl} {worn} happy /></span>
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <span class="mascot" onclick={perform}><Mascot level={petLevel} size={84} {girl} {worn} action={acting} happy /></span>
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
     {/if}
@@ -199,6 +210,12 @@
   .world { position: relative; width: 100%; aspect-ratio: 4 / 3.4; max-height: 82vh; overflow: hidden; border-radius: 1.6rem; margin-block: 0.6rem;
     background: linear-gradient(180deg, #4aa8ff 0%, #8fd3ff 55%, #d9f3ff 100%); background-size: cover; background-position: center;
     box-shadow: inset 0 -30px 60px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(40, 90, 160, 0.25); }
+  .world::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  .world[data-theme]::before { opacity: 1; }
+  .world[data-theme='theme-night']::before { background: rgb(20 24 90 / 0.45); }
+  .world[data-theme='theme-ice']::before { background: rgb(190 235 255 / 0.4); }
+  .world[data-theme='theme-candy']::before { background: rgb(255 160 220 / 0.32); }
+  .world[data-theme='theme-gold']::before { background: rgb(255 205 80 / 0.32); }
   .sun { position: absolute; left: 50%; top: -12%; width: 55%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(circle, rgba(255, 244, 180, 0.95), rgba(255, 244, 180, 0) 65%); pointer-events: none; }
   .cloud { position: absolute; width: 22%; height: 9%; border-radius: 999px; background: radial-gradient(ellipse at 50% 40%, #fff, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0)); opacity: 0.9; filter: blur(1px); pointer-events: none; animation: drift 60s linear infinite; }
   .c1 { top: 8%; left: -25%; }

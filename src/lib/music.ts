@@ -22,6 +22,16 @@ export const TRACKS: Track[] = [
   // Espace
   { notes: [440, 659, 988, 0, 831, 659, 494, 0, 370, 554, 831, 0, 740, 554, 440, 0], beat: 480, wave: 'sine', volume: 0.05 }
 ];
+/** Airs à acheter à la boutique : un par identifiant d'objet. */
+export const SHOP_TRACKS: Record<string, Track> = {
+  'music-lofi': { notes: [440, 0, 523, 0, 659, 0, 587, 523, 440, 0, 392, 0, 440, 523, 0, 0], beat: 600, wave: 'sine', volume: 0.05 },
+  'music-disco': { notes: [330, 330, 659, 330, 330, 659, 330, 659, 392, 392, 784, 392, 392, 784, 392, 784], beat: 230, wave: 'square', volume: 0.012 },
+  'music-jazz': { notes: [392, 0, 466, 587, 0, 523, 466, 0, 349, 0, 440, 523, 0, 466, 440, 0], beat: 380, wave: 'triangle', volume: 0.04 },
+  'music-adventure': { notes: [262, 330, 392, 523, 392, 330, 392, 523, 587, 523, 440, 392, 440, 523, 392, 262], beat: 260, wave: 'triangle', volume: 0.035 },
+  'music-cosmos': { notes: [220, 0, 330, 0, 494, 0, 659, 0, 988, 0, 659, 0, 494, 0, 330, 0], beat: 700, wave: 'sine', volume: 0.055 }
+};
+/** Air choisi par l'enfant : il remplace celui du niveau tant qu'il est actif. */
+let custom: Track | undefined;
 const KEY = 'learnnest-music';
 
 let audio: AudioContext | undefined;
@@ -71,6 +81,7 @@ function run() {
 
 /** Change d'air, par exemple quand l'enfant entre dans un autre niveau. */
 export function setTrack(n: number) {
+  if (custom) return;
   const next = TRACKS[Math.max(0, n) % TRACKS.length];
   if (next === track) return;
   track = next;
@@ -99,3 +110,29 @@ export function setMusic(on: boolean) {
 
 /** Coupe provisoirement la musique, par exemple pendant la pause. */
 export const holdMusic = (value: boolean) => (held = value);
+
+/** Choisit (ou retire) l'air acheté à la boutique. */
+export function setCustomTrack(id?: string) {
+  const next = id ? SHOP_TRACKS[id] : undefined;
+  if (next === custom) return;
+  custom = next;
+  if (custom) {
+    track = custom;
+    step = 0;
+    if (timer) run();
+  }
+}
+
+/** Écoute rapide d'un air avant de l'acheter ; l'air précédent revient ensuite. */
+export function previewTrack(id: string, ms = 5000) {
+  const before = { custom, track };
+  setCustomTrack(id);
+  startMusic();
+  if (!timer) return;
+  setTimeout(() => {
+    custom = before.custom;
+    track = before.track;
+    step = 0;
+    if (timer) run();
+  }, ms);
+}

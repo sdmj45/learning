@@ -5,7 +5,7 @@
    * Couyaya, le canard du nid (béret rouge, lunettes de soleil, cœur turquoise). Niveaux 0 à 4 : œuf → éclosion →
    * caneton → béret → lunettes de soleil ; ensuite écharpe, cape, couronne et ballon, puis le béret change de couleur sans limite.
    */
-  let { level, size = 120, happy = false, girl = false, worn = [], levelUp = false }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[]; levelUp?: boolean } = $props();
+  let { level, size = 120, happy = false, girl = false, worn = [], levelUp = false, action = '' }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[]; levelUp?: boolean; action?: string } = $props();
 
   const stage = $derived(Math.min(level, 4));
   const BERET = ['#e63946', '#b77cf0', '#2ea8e0', '#46c28e', '#ffb22e'];
@@ -19,13 +19,15 @@
   const items = $derived(worn.flatMap((id) => { const x = accessory(id); return x ? [x] : []; }));
   const aura = $derived(items.find((x) => x.kind === 'aura'));
   const scene = $derived(items.find((x) => x.kind === 'scene'));
+  const frame = $derived(items.find((x) => x.kind === 'frame'));
   const buddy = $derived(items.find((x) => x.kind === 'pet'));
   const px = $derived(size * growth(level));
   const tier = $derived(tierOf(level));
 </script>
 
 {#if !broken}
-  <span class="clay" class:happy class:levelup={levelUp} class:spin={aura?.spin} class:halo={!!aura} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+  <span class="clay" class:happy class:levelup={levelUp} class:act-dance={action === 'move-dance'} class:act-flip={action === 'move-flip'} class:act-spin={action === 'move-spin'} class:act-jump={action === 'move-jump'} class:spin={aura?.spin} class:halo={!!aura} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+    {#if frame}<i class="ring" style:background={frame.bg}></i>{/if}
     {#if scene}<i class="scene" style:background={scene.bg}></i>{/if}
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
@@ -112,6 +114,14 @@
   @keyframes twink { 50% { transform: scale(1.4) rotate(20deg); opacity: 0.55; } }
   .levelup { animation: levelup 2.2s ease-out 1; }
   @keyframes levelup { 0% { transform: scale(0.6); filter: brightness(2); } 40% { transform: scale(1.25); filter: drop-shadow(0 0 22px #ffd23f) brightness(1.4); } 70% { transform: scale(0.95); } 100% { transform: scale(1); } }
+  .ring { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.8)); }
+  .act-dance { animation: dance 0.6s ease-in-out 4; }
+  .act-flip { animation: flip 1s ease-in-out 2; }
+  .act-spin { animation: spin 0.8s linear 3; }
+  .act-jump { animation: jump 0.5s ease-out 4; }
+  @keyframes dance { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(12deg) translateY(-8px); } }
+  @keyframes flip { to { transform: rotate(360deg) translateY(-10px); } }
+  @keyframes spin { to { transform: rotateY(360deg); } }
   .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
   .clay > :not(.scene) { position: relative; z-index: 1; }
   .clay > .gear { position: absolute; }

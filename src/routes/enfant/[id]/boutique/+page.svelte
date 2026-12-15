@@ -7,7 +7,10 @@
   import { level } from '$lib/fun';
   import { t } from '$lib/i18n';
   import { childRewards } from '$lib/stars';
-  import { CATALOG, CHEST_PRICE, SETS, applyOutfit, available, balance, buy, canBuy, chestsOf, collectionCount, gift, nextChest, rarity, setProgress, titlesOf, toggleWorn, tryOn, wornNow, type Accessory } from '../../../../engine/shop';
+  import { CATALOG, CHEST_PRICE, GIFTS, GIFT_PRICE, SETS, ROOM_ICONS, applyOutfit, available, balance, buy, canBuy, chestsOf, chosen, collectionCount, gift, nextChest, nextGiftSent, nextRoom, rarity, roomPrice, roomsOf, setProgress, titlesOf, toggleWorn, tryOn, wornNow, type Accessory } from '../../../../engine/shop';
+  import FxBurst from '$lib/components/FxBurst.svelte';
+  import { playSfx } from '$lib/fun';
+  import { previewTrack, setCustomTrack } from '$lib/music';
 
   const childId = page.params.id!;
   let child = $state<Child>();
@@ -16,7 +19,10 @@
   let owned = $state<string[]>([]);
   let paid = $state<Record<string, number>>({});
   let outfits = $state<string[][]>([]);
-  let tab = $state<'all' | 'gear' | 'aura' | 'scene' | 'collect' | 'closet' | 'sets'>('all');
+  let tab = $state<'all' | 'gear' | 'aura' | 'scene' | 'collect' | 'sound' | 'style' | 'home' | 'gifts' | 'closet' | 'sets'>('all');
+  let siblings = $state<Child[]>([]);
+  let demoFx = $state<{ emoji: string; n: number }>();
+  let acting = $state('');
   let worn = $state<string[]>([]);
   /** Objet en essai (pas encore acheté) : on voit Couyaya le porter. */
   let trying = $state<string>();
@@ -35,12 +41,17 @@
     owned = child?.owned ?? [];
     paid = child?.paid ?? {};
     outfits = child?.outfits ?? [];
+    siblings = (await db.children.toArray()).filter((c) => c.id !== childId);
     worn = wornNow(owned, child?.worn);
   });
+
+  /** L'air choisi remplace tout de suite la musique de fond. */
+  const applyMusic = () => setCustomTrack(chosen(wornNow(owned, worn), 'music')?.id);
 
   async function save() {
     // Les états Svelte sont des proxys : IndexedDB ne sait pas les copier, on enregistre des copies simples.
     await db.children.update(childId, { owned: $state.snapshot(owned), worn: $state.snapshot(worn), paid: $state.snapshot(paid), outfits: $state.snapshot(outfits) });
+    applyMusic();
   }
   async function purchase(id: string) {
     const r = buy(id, earned, owned, paid);
@@ -62,17 +73,50 @@
     }
   }
   const buyChest = () => purchase(nextChest(owned));
+  const KINDS: Record<string, string[]> = {
+    gear: ['gear', 'pet'], aura: ['aura'], scene: ['scene'], collect: ['collect'],
+    sound: ['music', 'sfx', 'fx'], style: ['theme', 'move', 'frame'], home: ['home']
+  };
   const shown = $derived(
-    CATALOG.filter((i) => available(i, owned) && (tab === 'all' || i.kind === tab || (tab === 'gear' && i.kind === 'pet'))).sort(
+    CATALOG.filter((i) => available(i, owned) && (tab === 'all' || (KINDS[tab] ?? []).includes(i.kind))).sort(
       (a, b) => Number(owned.includes(a.id)) - Number(owned.includes(b.id)) || a.price - b.price
     )
   );
-  const tabs = ['all', 'gear', 'aura', 'scene', 'collect', 'closet', 'sets'] as const;
-  const treasures = $derived([...CATALOG.filter((i) => i.kind === 'collect' && owned.includes(i.id)).map((i) => i.emoji!), ...chestsOf(owned).map((id) => gift(id))]);
+  const tabs = ['all', 'gear', 'aura', 'scene', 'collect', 'sound', 'style', 'home', 'gifts', 'closet', 'sets'] as const;
+  const received = $derived(child?.received ?? []);
+  const treasures = $derived([...CATALOG.filter((i) => i.kind === 'collect' && owned.includes(i.id)).map((i) => i.emoji!), ...chestsOf(owned).map((id) => gift(id)), ...received.map((r) => r.emoji)]);
   const icon = (i: Accessory) => i.emoji ?? '';
   /** Objets possédés qu'on peut porter (les trésors se rangent dans la collection). */
   const wardrobe = $derived(CATALOG.filter((i) => owned.includes(i.id) && i.slot !== 'none'));
-  const tryable = (i: Accessory) => i.slot !== 'none';
+  /** Se voit sur Couyaya (essai) : habits, auras, décors, compagnons, cadres. */
+  const tryable = (i: Accessory) => i.slot !== 'none' && !['music', 'sfx', 'fx', 'move', 'theme'].includes(i.kind);
+  /** Se goûte en une démonstration : un air, un bruitage, un effet, un mouvement. */
+  const demoable = (i: Accessory) => ['music', 'sfx', 'fx', 'move'].includes(i.kind);
+  function demo(i: Accessory) {
+    if (i.kind === 'music') previewTrack(i.id);
+    else if (i.kind === 'sfx') playSfx(i.id);
+    else if (i.kind === 'fx') demoFx = { emoji: i.emoji!, n: (demoFx?.n ?? 0) + 1 };
+    else if (i.kind === 'move') {
+      acting = i.id;
+      setTimeout(() => (acting = ''), 2500);
+    }
+  }
+  /** Maison : meubles possédés, répartis dans les pièces (une de départ + celles qu'on achète). */
+  const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)).map((i) => i.emoji!));
+  const roomCount = $derived(1 + roomsOf(owned).length);
+  const rooms = $derived(Array.from({ length: roomCount }, (_, r) => ({ icon: r === 0 ? '🛋️' : ROOM_ICONS[(r - 1) % ROOM_ICONS.length], things: furniture.filter((_, i) => i % roomCount === r) })));
+  const buyRoom = () => purchase(nextRoom(owned));
+  /** Cadeau pour un frère ou une sœur : il le trouve dans sa collection, sans rien payer. */
+  async function giveTo(sibling: Child) {
+    const id = nextGiftSent(owned);
+    if (!canBuy(id, earned, owned, paid)) return;
+    const emoji = GIFTS[(Number(id.slice(9)) * 5 + sibling.displayName.length) % GIFTS.length];
+    await purchase(id);
+    if (!owned.includes(id)) return;
+    await db.children.update(sibling.id, { received: [...(sibling.received ?? []), { from: child?.displayName ?? '', emoji }] });
+    siblings = (await db.children.toArray()).filter((c) => c.id !== childId);
+    message = t('shop.giftSent', { name: sibling.displayName, emoji });
+  }
   async function wear(id: string) {
     worn = toggleWorn(id, owned, worn);
     message = '';
@@ -103,7 +147,8 @@
 <h1>🛍️ {t('shop.title')}</h1>
 {#if child}
   <div class="card shop-head">
-    <Mascot level={level(best)} size={170} {girl} worn={shownOn} />
+    <Mascot level={level(best)} size={170} {girl} worn={shownOn} action={acting} />
+    {#key demoFx?.n}{#if demoFx}<FxBurst emoji={demoFx.emoji} />{/if}{/key}
     <div>
       <p class="coins"><E t="⭐" /> <strong>{left}</strong> <small>{t('shop.balance')}</small></p>
       <p class="small">{t('shop.hint')}</p>
@@ -149,6 +194,16 @@
         {/each}
       </div>
     </div>
+  {:else if tab === 'gifts'}
+    <div class="card">
+      <h2>🎁 {t('shop.tab.gifts')}</h2>
+      <p>{t('shop.giftHint', { n: GIFT_PRICE })}</p>
+      {#if siblings.length === 0}<p>{t('shop.giftNone')}</p>{/if}
+      {#each siblings as sib (sib.id)}
+        <p><button class="primary" disabled={left < GIFT_PRICE} onclick={() => giveTo(sib)}>🎁 {t('shop.giftTo', { name: sib.displayName })} · <E t="⭐" /> {GIFT_PRICE}</button></p>
+      {/each}
+      {#if received.length}<h3>{t('shop.giftsReceived')}</h3><p class="treasures">{received.map((r) => `${r.emoji} (${r.from})`).join('  ')}</p>{/if}
+    </div>
   {:else if tab === 'sets'}
     <div class="sets">
       {#each SETS as set (set.id)}
@@ -161,7 +216,16 @@
       {/each}
     </div>
   {:else}
+    {#if tab === 'home'}
+      <div class="rooms">
+        {#each rooms as room, r (r)}
+          <div class="card room"><span class="big">{room.icon}</span><span class="things">{room.things.join(' ') || '…'}</span></div>
+        {/each}
+        <button disabled={!canBuy(nextRoom(owned), earned, owned, paid)} onclick={() => purchase(nextRoom(owned))}>🏠 {t('shop.addRoom')} · <E t="⭐" /> {roomPrice(nextRoom(owned))}</button>
+      </div>
+    {/if}
     <div class="shop">
+      {#if tab === 'all' || tab === 'collect'}
       <div class="card item rare chest" class:locked={left < CHEST_PRICE}>
         <span class="big">🎁</span>
         <strong>{t('shop.chest')}</strong>
@@ -169,6 +233,7 @@
         <button disabled={left < CHEST_PRICE} onclick={buyChest}><E t="⭐" /> {CHEST_PRICE}</button>
         {#if left < CHEST_PRICE}<small class="missing">{t('shop.missing', { n: CHEST_PRICE - left })}</small>{/if}
       </div>
+      {/if}
       {#each shown as item (item.id)}
         {@const have = owned.includes(item.id)}
         {@const ok = canBuy(item.id, earned, owned, paid)}
@@ -180,6 +245,7 @@
             {#if item.slot === 'none'}<span class="owned">✓ {t('shop.owned')}</span>
             {:else}<button class="primary" onclick={() => wear(item.id)}>{worn.includes(item.id) ? t('shop.unwear') : t('shop.wear')}</button>{/if}
           {:else}
+            {#if demoable(item)}<button class="try" onclick={() => demo(item)}>▶ {t('shop.demo')}</button>{/if}
             {#if tryable(item)}<button class="try" onclick={() => (trying = trying === item.id ? undefined : item.id)}>👀 {t('shop.try')}</button>{/if}
             <button disabled={!ok} onclick={() => purchase(item.id)}><E t="⭐" /> {item.price}</button>
             {#if !ok}<small class="missing">{t('shop.missing', { n: item.price - left })}</small>{/if}
@@ -194,11 +260,17 @@
   {#if item.kind === 'collect'}<span class="big">{icon(item)}</span>
   {:else if item.kind === 'aura'}<span class="big orb" style:--glow={item.glow} class:spin={item.spin}></span>
   {:else if item.kind === 'scene'}<span class="big orb" style:background={item.bg}></span>
+  {:else if ['music', 'sfx', 'fx', 'move', 'home', 'room'].includes(item.kind)}<span class="big">{icon(item)}</span>
+  {:else if item.kind === 'theme' || item.kind === 'frame'}<span class="big orb" style:background={item.bg}><span class="in">{icon(item)}</span></span>
   {:else if item.kind === 'pet'}<img src="/clay/{item.emoji}.webp" alt="" width="96" height="96" loading="lazy" draggable="false" />
   {:else}<img src="/clay/acc-{item.base ?? item.id}.webp" style:filter={item.filter} alt="" width="96" height="96" loading="lazy" draggable="false" />{/if}
 {/snippet}
 
 <style>
+  .rooms { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.8rem; }
+  .room { display: grid; justify-items: center; min-width: 7rem; }
+  .things { font-size: 1.4rem; word-break: break-all; }
+  .orb .in { display: grid; place-items: center; height: 100%; font-size: 2rem; }
   .shop-head { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; }
   .coins { font-size: 1.6rem; margin: 0; }
   .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.8rem; }

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ANCHORS, CATALOG, CHEST_PRICE, SETS, applyOutfit, available, collectionCount, seasonOf, titlesOf, tryOn, balance, buy, canBuy, chestsOf, gift, nextChest, placement, rarity, spent, toggleWorn, wornNow } from '../src/engine/shop';
+import { ANCHORS, nextGiftSent, nextRoom, roomPrice, CATALOG, CHEST_PRICE, SETS, applyOutfit, available, collectionCount, seasonOf, titlesOf, tryOn, balance, buy, canBuy, chestsOf, gift, nextChest, placement, rarity, spent, toggleWorn, wornNow } from '../src/engine/shop';
 
 it('solde = étoiles gagnées − prix payés ; les anciens achats gardent leur ancien prix', () => {
   expect(balance(100, [])).toBe(100);
@@ -104,4 +104,17 @@ it('collections : titres quand un ensemble est complet ; ensembles faits d’obj
 
 it('tenues : seuls les objets encore possédés sont portés, un par emplacement', () => {
   expect(applyOutfit(['hat-pirate', 'bowtie', 'hat-wizard'], ['hat-pirate', 'bowtie']).sort()).toEqual(['bowtie', 'hat-pirate']);
+});
+
+it('boutique étendue : ids uniques, musiques connues, pièces et cadeaux répétables', async () => {
+  const ids = CATALOG.map((a) => a.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  const { SHOP_TRACKS } = await import('../src/lib/music');
+  for (const a of CATALOG.filter((i) => i.kind === 'music')) expect(SHOP_TRACKS[a.id]).toBeDefined();
+  for (const k of ['music', 'sfx', 'fx', 'theme', 'move', 'frame', 'home']) expect(CATALOG.some((a) => a.kind === k)).toBe(true);
+  expect(canBuy('room:2', 99999, [], {})).toBe(true);
+  expect(canBuy('room:2', 99999, ['room:2'], {})).toBe(false);
+  expect(canBuy('giftsent:1', 99999, ['giftsent:1'], {})).toBe(false);
+  expect(canBuy(nextGiftSent(['giftsent:1']), 99999, ['giftsent:1'], {})).toBe(true);
+  expect(roomPrice(nextRoom(['room:2']))).toBeGreaterThan(roomPrice('room:2'));
 });
