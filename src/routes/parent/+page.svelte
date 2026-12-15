@@ -17,6 +17,7 @@
   let delError = $state('');
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
+  import Pose from '$lib/components/Pose.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
   import ProgressPanel from '$lib/components/ProgressPanel.svelte';
   import { SUBJECT_ICON, subjectOf } from '$lib/subjectOf';
@@ -342,6 +343,7 @@
 
 {#if !unlocked && family}
   {#if forgot === ''}
+  <p style="text-align:center"><Pose pose="parent-gate" size={170} /></p>
   <form onsubmit={unlock} class="row">
     <PinPad bind:value={pin} label={t('p.pin')} />
     <button class="primary">{t('p.enter')}</button>

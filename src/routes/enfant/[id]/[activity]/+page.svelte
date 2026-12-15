@@ -354,6 +354,9 @@
   }
 </script>
 
+{#if activity}<div class="subjectbg" aria-hidden="true" style:background-image="url(/bg/{activity.subject === 'emc' ? 'civics' : activity.subject}.webp)"></div>{/if}
+{#if !ready}<p style="text-align:center"><Pose pose="loading" size={150} /></p>{/if}
+
 <!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
 <div class="row head">
   <a class="button" href={back}>← {tr('back')}</a>
@@ -390,7 +393,8 @@
         {/key}
       </div>
       {#key `${feedback}:${hints > 0}`}
-        {#if feedback === 'correct'}<Pose pose="happy" size={78} level={level(best)} {girl} />
+        {#if young}<Pose pose={feedback === 'correct' ? 'baby-clap' : feedback ? 'baby-wave' : 'baby-point'} size={88} level={level(best)} {girl} />
+        {:else if feedback === 'correct'}<Pose pose="happy" size={78} level={level(best)} {girl} />
         {:else if feedback}<Pose pose="oops" size={78} level={level(best)} {girl} />
         {:else if hints > 0}<Pose pose="thinking" size={78} level={level(best)} {girl} />
         {:else}<Mascot {girl} level={level(best)} size={64} />{/if}
@@ -502,6 +506,7 @@
 {/if}
 
 <style>
+  .subjectbg { position: fixed; inset: 0; z-index: -1; opacity: 0.32; background-size: cover; background-position: center; pointer-events: none; }
   .head { margin-bottom: 0.25rem; }
   .head h1 { margin: 0; font-size: 1.7rem; }
   .card p, .card + p, p.small, p[aria-hidden] { margin-block: 0.35rem; }

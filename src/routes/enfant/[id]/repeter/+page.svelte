@@ -10,6 +10,7 @@
   import { t as tt } from '$lib/i18n';
   import { activeMode, canRecognize, listen, modelError, type Status } from '$lib/recognition';
   import { speak } from '$lib/speech';
+  import Pose from '$lib/components/Pose.svelte';
 
   const t = (key: string, vars?: Record<string, string | number>) => tt(key, vars, 'en');
   const childId = page.params.id!;
@@ -124,7 +125,7 @@
         {#if status === 'loading'}⏬ {t('repeat.loading')} {detail}{:else if status === 'thinking'}🧠 {t('repeat.thinking')}{:else}🎙️ {t('repeat.recording')}{/if}
       </p>
     {/if}
-    {#if error}<p class="notice">{error}</p>{/if}
+    {#if error}<p class="notice">{#if error === t('repeat.offline')}<Pose pose="offline" size={140} /><br />{/if}{error}</p>{/if}
     <details class="small">
       <summary>{t('repeat.diag')}</summary>
       <p>{activeMode() === 'local' ? t('repeat.diag.local') : t('repeat.diag.web')}{#if lastError}<br />⚠️ {lastError}{/if}{#if modelError}<br />⚠️ {modelError}{/if}</p>

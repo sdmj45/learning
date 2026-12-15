@@ -4,6 +4,7 @@
   import { mistakeBook, type Mistake } from '../../../../engine/errors';
   import { childAttempts } from '$lib/db';
   import { t } from '$lib/i18n';
+  import Pose from '$lib/components/Pose.svelte';
 
   let book = $state.raw<Mistake[]>([]);
   onMount(async () => (book = mistakeBook(await childAttempts(page.params.id!)).filter((m) => !m.resolved)));
@@ -12,7 +13,7 @@
 <p><a href="/enfant/{page.params.id}">← {t('back')}</a></p>
 <h1>📒 {t('mistakes.title')}</h1>
 {#if book.length === 0}
-  <p class="card">{t('mistakes.empty')}</p>
+  <div class="card" style="text-align:center"><Pose pose="empty-state" size={200} /><p>{t('mistakes.empty')}</p></div>
 {:else}
   <div class="grid">
     {#each book as m (m.instanceId)}

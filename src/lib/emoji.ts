@@ -23,4 +23,8 @@ export function pieces(value: string): Piece[] {
 }
 
 /** Icônes d'argile 3D (static/clay) qui remplacent l'emoji correspondant. */
-export const CLAY: Record<string, string> = { '2b50': 'star', '1f3c6': 'trophy', '1f381': 'gift', '1f512': 'lock', '1f3c5': 'medal' };
+export const CLAY: Record<string, string> = {
+  '2b50': 'icon-star', '1f3c6': 'icon-trophy', '1f381': 'icon-gift', '1f512': 'icon-lock', '1f3c5': 'icon-medal',
+  // objets des exercices pour les tout-petits
+  '1f34e': 'obj-apple', '1f41f': 'obj-fish', '1f388': 'obj-balloon', '1f697': 'obj-car', '26bd': 'obj-ball', '1f338': 'obj-flower'
+};

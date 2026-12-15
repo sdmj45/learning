@@ -31,7 +31,7 @@
 
 <div class="lock" role="dialog" aria-modal="true">
   <p class="moon"><E t="🌙" /> 💤</p>
-  <Pose pose="sleep" size={190} level={1} girl={child.gender === 'girl'} />
+  <Pose pose="time-limit" size={220} level={1} girl={child.gender === 'girl'} />
   <h1>{t('break.title', { pet: petName(child) })}</h1>
   <p>{t('break.text')}</p>
   <p class="clock"><E t="⏳" /> {clock}</p>
