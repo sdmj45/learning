@@ -12,7 +12,7 @@
   let { children } = $props();
 
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
-  const PUBLIC = ['/', '/decouvrir', '/connexion', '/mentions-legales', '/confidentialite', '/conditions'];
+  const PUBLIC = ['/', '/decouvrir', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
   const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
   onMount(refresh);
   $effect(() => {

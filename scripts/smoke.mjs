@@ -16,6 +16,7 @@ const CHECKS = [
   ['/', 'text/html', 60, '<title>'],
   ['/decouvrir', 'text/html', 60, ''],
   ['/mentions-legales', 'text/html', 60, ''],
+  ['/contact', 'text/html', 60, ''],
   ['/connexion', 'text/html', 60, ''],
   ['/manifest.webmanifest', 'application/manifest+json|application/json', 8, '"Couyaya"'],
   ['/logo.svg', 'image/svg+xml', 12, '<svg'],

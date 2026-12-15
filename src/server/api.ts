@@ -21,6 +21,8 @@ export interface Env {
   ADMIN_EMAILS?: string;
   /** Phrase secrète de l'administrateur : permet d'entrer sans e-mail (tant que Resend n'est pas configuré, ou en secours). */
   ADMIN_SECRET?: string;
+  /** Destinataire du formulaire de contact (par défaut contact@couyaya.com). */
+  CONTACT_TO?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_DAILY_LIMIT?: string;
@@ -274,10 +276,47 @@ async function deleteAccount(db: D1, env: Env, user: User, request: Request): Pr
   return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
 }
 
+const TOPICS: Record<string, string> = { question: 'Question', invite: "Demande de code d'invitation", bug: 'Problème', autre: 'Autre' };
+/** Anti-abus simple : 5 messages par heure et par adresse IP (mémoire de l'instance, suffisant contre un envoi répété). */
+const contactLog = new Map<string, number[]>();
+
+/** Formulaire de contact : e-mail envoyé via Resend à l'éditeur ; sans Resend, la page retombe sur mailto. */
+async function contact(env: Env, request: Request, now: number): Promise<Response> {
+  if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+  const data = await body(request);
+  if (!data) return fail(400, 'Requête invalide');
+  // Champ piège : un humain ne le remplit pas. On répond « ok » pour ne rien apprendre aux robots.
+  if (String(data.website ?? '') !== '') return json({ ok: true });
+  const email = normEmail(data.email);
+  const message = String(data.message ?? '').trim();
+  const name = String(data.name ?? '').trim().slice(0, 80);
+  const topic = TOPICS[String(data.topic ?? '')] ?? TOPICS.question;
+  if (!validEmail(email)) return fail(400, 'E-mail invalide');
+  if (message.length < 10 || message.length > 2000) return fail(400, 'Le message doit faire entre 10 et 2000 caractères');
+  if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
+  const ip = request.headers.get('cf-connecting-ip') ?? 'inconnu';
+  const recent = (contactLog.get(ip) ?? []).filter((t) => now - t < 3_600_000);
+  if (recent.length >= 5) return fail(429, 'Trop de messages, réessayez plus tard');
+  contactLog.set(ip, [...recent, now]);
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: env.MAIL_FROM,
+      to: [env.CONTACT_TO || 'contact@couyaya.com'],
+      reply_to: email,
+      subject: `[Couyaya] ${topic}`,
+      text: `${name ? `De : ${name} <${email}>` : `De : ${email}`}\nSujet : ${topic}\n\n${message}`
+    })
+  });
+  return response.ok ? json({ ok: true }) : json({ error: "L'envoi a échoué", mailto: true }, 502);
+}
+
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const db = env.DB;
   if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env) });
+  if (path === '/api/contact') return contact(env, request, now);
   if (!db) return fail(503, 'Comptes non configurés');
   if (path === '/api/auth/request' || path === '/api/auth/verify') {
     if (request.method !== 'POST') return fail(405, 'Méthode non permise');

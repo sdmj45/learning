@@ -15,6 +15,7 @@
   let delAsk = $state(false);
   let delEmail = $state('');
   let delError = $state('');
+  import Share from '$lib/components/Share.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import Pose from '$lib/components/Pose.svelte';
@@ -598,6 +599,7 @@
   {/if}
 {/if}
 
+<Share />
 <LegalLinks />
 
 <style>
