@@ -180,7 +180,10 @@ export function mazeTemplate(promptKey: string): Template {
   };
 }
 
-const PICTURES = ['🐶', '🐱', '🐘', '🦆', '🍎', '🏠', '🚗', '🐟', '🐸', '🌻', '🚀', '🐢'];
+const PICTURES = [
+  '🐶', '🐱', '🐘', '🦆', '🐰', '🐵', '🐻', '🐴', '🐷', '🐮', '🦁', '🐯', '🐼', '🦊', '🦋', '🐝', '🐞', '🐙', '🐳', '🐬', '🦒', '🐔', '🐧', '🦉',
+  '🍎', '🍌', '🍓', '🍇', '🍊', '🍉', '🍍', '🥕', '🌻', '🌳', '🌸', '🏠', '🚗', '🚲', '🚂', '✈️', '🚀', '⛵', '🐟', '🐸', '🐢', '⭐', '🌈', '🎈'
+];
 
 /** Puzzle : une image coupée en morceaux à remettre à leur place. `cols` × `rows` selon la difficulté. */
 export function puzzleTemplate(promptKey: string): Template {
