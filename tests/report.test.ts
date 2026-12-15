@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { dailyGoal, weeklyReport } from '../src/engine/report';
+import { weeklyReport } from '../src/engine/report';
 import { DAY } from '../src/engine/time';
 import { attempt } from './helpers';
 
@@ -7,11 +7,6 @@ const now = new Date(2026, 11, 14, 12).getTime();
 const at = (daysAgo: number) => now - daysAgo * DAY;
 const many = (n: number, daysAgo: number, conceptId: string, correct: boolean) =>
   Array.from({ length: n }, () => attempt({ conceptId, correct, at: at(daysAgo), errorType: correct ? null : 'calculation' }));
-
-it('objectif quotidien : minutes, pourcentage plafonné, atteint', () => {
-  expect(dailyGoal(5 * 60_000, 20)).toEqual({ minutes: 5, goal: 20, reached: false, percent: 25 });
-  expect(dailyGoal(30 * 60_000, 20)).toMatchObject({ reached: true, percent: 100 });
-});
 
 it('rapport : semaine glissante, précision, jours actifs, temps de jeu', () => {
   const attempts = [...many(4, 0, 'a', true), ...many(1, 0, 'a', false), ...many(3, 2, 'b', false), ...many(5, 10, 'a', false)];
@@ -31,18 +26,11 @@ it('rapport : concepts à reprendre et progrès', () => {
   expect(r.progress).toEqual(['a']); // 25 % → 100 %
 });
 
-it('suggestions : concepts faibles, régularité, objectif ; sinon « ok »', async () => {
+it('suggestions : concepts faibles, régularité ; sinon « ok »', async () => {
   const { suggestions } = await import('../src/engine/report');
   const week = weeklyReport([...many(4, 1, 'b', false)], [{ startedAt: at(1), durationMs: 5 * 60_000 }], now);
-  expect(suggestions(week, 20).map((s) => s.key)).toEqual(['focus', 'days', 'goal']);
+  expect(suggestions(week).map((s) => s.key)).toEqual(['focus', 'days']);
   const good = [0, 1, 2].flatMap((d) => many(4, d, 'a', true));
   const sessions = [0, 1, 2].map((d) => ({ startedAt: at(d), durationMs: 25 * 60_000 }));
-  expect(suggestions(weeklyReport(good, sessions, now), 20)).toEqual([{ key: 'ok' }]);
-});
-
-it("l'objectif du jour avance en continu (pas seulement par minute entière)", async () => {
-  const { dailyGoal } = await import('../src/engine/report');
-  expect(dailyGoal(30_000, 20).percent).toBe(3);
-  expect(dailyGoal(30_000, 20).reached).toBe(false);
-  expect(dailyGoal(20 * 60_000, 20)).toMatchObject({ reached: true, percent: 100 });
+  expect(suggestions(weeklyReport(good, sessions, now))).toEqual([{ key: 'ok' }]);
 });

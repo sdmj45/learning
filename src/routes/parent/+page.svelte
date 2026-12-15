@@ -8,7 +8,7 @@
   import { dayKey } from '../../engine/time';
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
-  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
+  import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { PARENT_LANGS, parentLang, setParentLang, t, type Locale } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
   import { account, logout, deleteAccount, FEATURE_FLAGS } from '$lib/account.svelte';
@@ -464,7 +464,7 @@
     {#each reward.badges as b (b.id)} · 🏅 {t(`reward.${b.recognizes}`)}{/each}</p>
 
   <div class="twocol">
-  <WeeklyReport {attempts} {sessions} goal={goalMin(current)} />
+  <WeeklyReport {attempts} {sessions} />
 
   <div class="side">
   <h2>{t('p.watch')}</h2>
@@ -553,7 +553,6 @@
       <label>{t('p.voice', { n: voiceShare(current) })} <input type="range" min="0" max="60" step="5" value={voiceShare(current)} onchange={(e) => change({ voiceShare: e.currentTarget.valueAsNumber })} /></label>
       <small>{t('p.voice.stats', voiceStats(current.id))}</small>
       <label><input type="checkbox" checked={!!current.reduceMotion} onchange={(e) => change({ reduceMotion: e.currentTarget.checked })} /> {t('p.motion')}</label>
-      <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
     </p>
     <div class="card">

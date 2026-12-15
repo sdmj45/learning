@@ -3,11 +3,6 @@ import { categoryOf, type ErrorCategory } from './errors';
 import type { Attempt } from './types';
 
 /** Objectif quotidien : un repère doux, il ne bloque jamais le jeu (la pause s'en charge). */
-export function dailyGoal(playedMs: number, goalMin: number) {
-  const minutes = Math.floor(playedMs / 60_000);
-  return { minutes, goal: goalMin, reached: minutes >= goalMin, percent: Math.min(100, Math.round((playedMs / 60_000 / goalMin) * 100)) };
-}
-
 export interface TimedSession {
   startedAt: number;
   durationMs: number;
@@ -75,13 +70,11 @@ export function weeklyReport(attempts: Attempt[], sessions: TimedSession[], now:
   };
 }
 
-export type Suggestion = { key: 'focus'; conceptId: string } | { key: 'days'; n: number } | { key: 'goal' } | { key: 'ok' };
+export type Suggestion = { key: 'focus'; conceptId: string } | { key: 'days'; n: number } | { key: 'ok' };
 
 /** Suggestions pour la semaine suivante, déduites du rapport (sans IA, sans changer le plan). */
-export function suggestions(report: WeeklyReport, goalMin: number): Suggestion[] {
+export function suggestions(report: WeeklyReport): Suggestion[] {
   const list: Suggestion[] = report.focus.slice(0, 3).map((conceptId) => ({ key: 'focus', conceptId }));
   if (report.activeDays < 3) list.push({ key: 'days', n: report.activeDays });
-  const active = report.days.filter((d) => d.attempts > 0);
-  if (active.length && active.reduce((s, d) => s + d.minutes, 0) / active.length < goalMin) list.push({ key: 'goal' });
   return list.length ? list : [{ key: 'ok' }];
 }

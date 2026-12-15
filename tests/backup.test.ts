@@ -13,17 +13,17 @@ beforeEach(async () => {
 
 it('fusionne deux appareils : union des essais, idempotente, sans toucher aux réglages locaux', async () => {
   const [a] = await db.children.toArray();
-  await db.children.update(a.id, { dailyGoalMin: 30 });
+  await db.children.update(a.id, { breakMin: 30 });
   const shared = attempt({ childId: a.id });
   await db.attempts.add(shared);
   await db.sessions.add({ id: 's1', childId: a.id, startedAt: 1, durationMs: 1000 });
   const base = JSON.parse(await exportData());
   // L'autre appareil : même enfant (réglage différent), un essai de plus, une session plus longue, un nouvel enfant.
-  const other = { ...base, children: [{ ...base.children[0], dailyGoalMin: 5 }, { id: 'c2', displayName: 'B', birthYear: 2020, schoolLevel: '' }], attempts: [shared, attempt({ childId: a.id }), attempt({ childId: 'c2' })], sessions: [{ id: 's1', childId: a.id, startedAt: 1, durationMs: 9000 }] };
+  const other = { ...base, children: [{ ...base.children[0], breakMin: 5 }, { id: 'c2', displayName: 'B', birthYear: 2020, schoolLevel: '' }], attempts: [shared, attempt({ childId: a.id }), attempt({ childId: 'c2' })], sessions: [{ id: 's1', childId: a.id, startedAt: 1, durationMs: 9000 }] };
   expect(await mergeData(JSON.stringify(other))).toEqual({ attempts: 2, children: 1 });
   expect(await mergeData(JSON.stringify(other))).toEqual({ attempts: 0, children: 0 });
   expect(await childAttempts(a.id)).toHaveLength(2);
-  expect((await db.children.get(a.id))!.dailyGoalMin).toBe(30);
+  expect((await db.children.get(a.id))!.breakMin).toBe(30);
   expect(await db.children.count()).toBe(2);
   expect((await db.sessions.get('s1'))!.durationMs).toBe(9000);
   await expect(mergeData('{"app":"x"}')).rejects.toThrow();

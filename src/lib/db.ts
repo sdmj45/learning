@@ -51,8 +51,6 @@ export interface Child {
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;
   breakMin?: number;
-  /** Objectif de jeu du jour (min) : un repère, jamais un blocage. */
-  dailyGoalMin?: number;
   playMs?: number;
   lastPlayAt?: number;
   lockedUntil?: number;
@@ -64,7 +62,6 @@ export interface Child {
 
 export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
 export const voiceShare = (child: Child) => Math.min(60, Math.max(0, child.voiceShare ?? 20));
-export const goalMin = (child: Child) => child.dailyGoalMin ?? 20;
 export interface Session {
   id: string;
   childId: string;

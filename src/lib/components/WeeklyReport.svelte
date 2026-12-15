@@ -5,9 +5,9 @@
   import type { Session } from '$lib/db';
   import { t } from '$lib/i18n';
 
-  let { attempts, sessions, goal }: { attempts: Attempt[]; sessions: Session[]; goal: number } = $props();
+  let { attempts, sessions }: { attempts: Attempt[]; sessions: Session[] } = $props();
   const report = $derived(weeklyReport(attempts, sessions, Date.now()));
-  const next = $derived(suggestions(report, goal));
+  const next = $derived(suggestions(report));
   const enough = $derived(report.attempts >= MIN_FOR_PERCENT);
   /** Une séance courte compte au moins 1 min : « 0 min » avec des réponses n'aurait pas de sens. */
   const minutes = $derived(report.attempts > 0 ? Math.max(1, report.minutes) : 0);
@@ -36,7 +36,7 @@
     <h3>{t('report.next')}</h3>
     <ul>
       {#each next as s (s.key + ('conceptId' in s ? s.conceptId : ''))}
-        <li>{s.key === 'focus' ? t('report.next.focus', { name: name(s.conceptId) }) : s.key === 'days' ? t('report.next.days', { n: s.n }) : s.key === 'goal' ? t('report.next.goal', { goal }) : t('report.next.ok')}</li>
+        <li>{s.key === 'focus' ? t('report.next.focus', { name: name(s.conceptId) }) : s.key === 'days' ? t('report.next.days', { n: s.n }) : t('report.next.ok')}</li>
       {/each}
     </ul>
     <button class="noprint" onclick={() => window.print()}>🖨️ {t('report.print')}</button>
