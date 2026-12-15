@@ -21,23 +21,23 @@
 </section>
 
 <section class="grid pillars">
-  <div class="card tile">
-    <span class="big" aria-hidden="true">🏝️</span>
+  <div class="card feature">
+    <img class="pic" src="/world/island-math.webp" alt="" width="512" height="512" loading="lazy" />
     <h2>On joue, on apprend</h2>
     <p>Une carte du monde avec une île par matière : on touche, on s'entraîne, on gagne des étoiles. La mascotte évolue de l'œuf à la couronne à chaque niveau franchi : l'envie de continuer vient du jeu, pas de la pression.</p>
   </div>
-  <div class="card tile">
-    <span class="big" aria-hidden="true">⏳</span>
+  <div class="card feature">
+    <img class="pic" src="/clay/time-limit.webp" alt="" width="512" height="512" loading="lazy" />
     <h2>Du temps, pas de la dépendance</h2>
     <p>Les parents règlent le temps de jeu et la durée de la pause. Quand le temps est écoulé, l'écran se met en pause tout seul. Un objectif quotidien doux remplace le « encore un niveau ! ».</p>
   </div>
-  <div class="card tile">
-    <span class="big" aria-hidden="true">👀</span>
+  <div class="card feature">
+    <img class="pic" src="/clay/couyaya-sleep.webp" alt="" width="512" height="512" loading="lazy" />
     <h2>Des yeux qui se reposent</h2>
     <p>Entre deux questions, des « moments voix » éteignent l'écran : l'enfant écoute, répond à voix haute, et peut toujours regarder s'il en a besoin. Les parents choisissent la part de ces moments.</p>
   </div>
-  <div class="card tile">
-    <span class="big" aria-hidden="true">📈</span>
+  <div class="card feature">
+    <img class="pic" src="/clay/parent-progress.webp" alt="" width="512" height="512" loading="lazy" />
     <h2>Des progrès visibles</h2>
     <p>Un bilan par matière montre les points forts et ce qu'il faut retravailler, avec l'évolution des erreurs d'une semaine à l'autre. Les notions souvent ratées reviennent plus souvent, les réussies s'espacent.</p>
   </div>
@@ -73,6 +73,9 @@
   .big { font-size: 1.3rem; padding: 0.8rem 2rem; }
   .pillars { margin-bottom: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   .pillars p { text-align: left; font-size: 1rem; }
-  .pillars h2 { margin: 0.2rem 0; }
+  .pillars h2 { margin: 0.2rem 0; text-align: left; }
+  .feature { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .feature :global(.pic) { width: min(11rem, 60%); height: auto; filter: drop-shadow(0 6px 8px rgb(27 58 92 / 0.2)); }
+  .feature h2, .feature p { align-self: stretch; }
   section.card { margin-bottom: 1rem; }
 </style>
