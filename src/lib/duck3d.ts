@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { duckModel } from './duckModel';
 
 /** La mascotte Couyaya en 3D, construite avec des formes simples : aucun modèle à télécharger. */
-export function createDuck(canvas: HTMLCanvasElement, onSlow: () => void) {
+export function createDuck(canvas: HTMLCanvasElement, onSlow: () => void, level?: number) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
@@ -40,7 +40,7 @@ export function createDuck(canvas: HTMLCanvasElement, onSlow: () => void) {
     add(isle, ball(0.1), color, Math.cos(a) * 1.55, -0.92, Math.sin(a) * 1.55);
   });
 
-  const model = duckModel();
+  const model = duckModel(level);
   const { duck } = model;
   scene.add(duck);
 

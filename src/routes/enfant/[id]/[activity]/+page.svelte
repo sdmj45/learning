@@ -25,6 +25,8 @@
   import { t, themedKey } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
   import { isVoiceTurn, matchSpoken } from '../../../../engine/voiceTurn';
+  import { pickTemplate } from '../../../../engine/weakTemplate';
+  import { firstAttempts } from '../../../../engine/instances';
   import { canRecognize, listen } from '$lib/recognition';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
@@ -85,12 +87,15 @@
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}`;
   let girl = $state(false);
-  let pet = $state('Pip');
+  let pet = $state('Couyaya');
   /** Questions réussies dans cette activité, pour savoir si le niveau est passé. */
   let good = $state(0);
   let correctIds = new Set<string>();
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
   let history: string[] = [];
+  /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
+  let outcomes: { templateId: string; correct: boolean }[] = [];
+  const seen = new Set<string>();
 
   function read() {
     const current = view(exercise!);
@@ -107,14 +112,37 @@
     return !!c.choices?.length && c.interaction !== 'drag' && c.choices.every((x) => x.label && !BODY_PARTS[x.label]);
   };
 
+  /** L'enfant a besoin de voir l'écran : c'est toujours permis. Deux fois de suite, plus de questions à la voix pour cette séance. */
+  function peek(message?: string) {
+    voiceTurn = false;
+    countVoice('peeks');
+    if (++peeks >= 2 && peeks * 2 >= turns) share = 0;
+    if (message) speak(tr(message), undefined, young, lang);
+  }
+  let turns = 0;
+  let peeks = 0;
+  /** Compteurs gardés sur l'appareil (pas dans les données de l'enfant) pour que le parent voie si l'enfant regarde souvent. */
+  function countVoice(key: 'turns' | 'peeks') {
+    try {
+      const name = `couyaya.voice.${childId}`;
+      const stats = JSON.parse(localStorage.getItem(name) ?? '{}');
+      stats[key] = (stats[key] ?? 0) + 1;
+      localStorage.setItem(name, JSON.stringify(stats));
+    } catch {
+      /* stockage indisponible */
+    }
+  }
+
   async function holdToSpeak() {
     if (!v?.choices || listening || saving || feedback === 'correct') return;
     globalThis.speechSynthesis?.cancel();
     listening = true;
     const session = listen(lang === 'en' ? 'en-GB' : 'fr-FR');
     stopListen = session.stop;
-    const { text } = await session.result;
+    const { text, error } = await session.result;
     listening = false;
+    // Le micro ne marche pas : on ne bloque pas l'enfant, l'écran revient tout de suite.
+    if (error && error !== 'no-speech' && error !== 'aborted') return peek(error === 'switched' ? 'voice.switched' : 'voice.screen');
     const i = matchSpoken(text, v.choices.map((c) => tr(c.label!)));
     if (i === null) {
       // Après deux essais, l'écran revient pour ne pas bloquer l'enfant.
@@ -130,7 +158,7 @@
 
   function load() {
     if (!activity || index >= activity.count) return;
-    const id = activity.templates[index % activity.templates.length];
+    const id = pickTemplate(activity.templates, index, outcomes, Math.random());
     const template = templates.find((c) => c.id === id)!;
     const draw = () => {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
@@ -140,6 +168,10 @@
     history.push(view(next).key);
     exercise = next;
     voiceTurn = share > 0 && speakable(next) && isVoiceTurn(index, share);
+    if (voiceTurn) {
+      turns++;
+      countVoice('turns');
+    }
     misheard = 0;
     instanceId = crypto.randomUUID();
     shownAt = Date.now();
@@ -181,6 +213,10 @@
       correctIds = new Set(past.filter((a) => a.activityId === activity.id && a.correct).map((a) => a.instanceId));
       good = correctIds.size;
       solved = new Set(past.filter((a) => a.correct).map((a) => exerciseKey(a.exercise)));
+      for (const a of firstAttempts(past)) {
+        seen.add(a.instanceId);
+        outcomes.push({ templateId: a.exercise.templateId, correct: a.correct });
+      }
       history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
       addEventListener('pointerdown', touch);
@@ -227,6 +263,10 @@
       explanationScore: null,
       at: Date.now()
     });
+    if (!seen.has(instanceId)) {
+      seen.add(instanceId);
+      outcomes.push({ templateId: exercise.templateId, correct: verdict.correct });
+    }
     feedback = verdict.correct ? 'correct' : verdict.errorType;
     const before = score;
     if (!verdict.correct) score = Math.max(0, score - pointRule.wrong);
@@ -354,7 +394,7 @@
             onpointercancel={() => stopListen?.()}
           >{listening ? `🎙️ ${tr('voice.listening')}` : `🎤 ${tr('voice.hold')}`}</button>
         </p>
-        <button class="peek" onclick={() => (voiceTurn = false)}><E t="👀" /> {tr('voice.show')}</button>
+        <button class="peek" onclick={() => peek()}><E t="👀" /> {tr('voice.need')}</button>
       </div>
     {/if}
     {#key exercise}
@@ -452,6 +492,7 @@
   .foot { justify-content: center; margin-block: 0.6rem; }
   /* Écran de repos : sombre, fixe, sans animation. */
   .rest { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #0e1226; color: #aab3d6; text-align: center; padding: 1rem; }
+  .rest .peek { font-size: 1.15rem; padding: 0.9rem 1.6rem; margin-top: 0.8rem; background: #2c3560; color: #fff; }
   .rest button { background: #1b2140; color: #cfd6f5; border-color: #2c3560; box-shadow: none; }
   .moon { font-size: 6rem; opacity: 0.55; margin: 0; }
   .peek { font-size: 0.9rem; opacity: 0.8; }

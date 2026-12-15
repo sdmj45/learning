@@ -60,7 +60,7 @@
     }
     // Vide ou nom d'origine : la mascotte suit le choix garçon ou fille.
     const typed = form.petName.trim();
-    const custom = typed === 'Pip' || typed === 'Pia' ? '' : typed;
+    const custom = typed === 'Couyaya' || typed === 'Pip' || typed === 'Pia' ? '' : typed;
     const values = { displayName, petName: custom, birthYear: year - form.age, schoolLevel: form.schoolLevel.trim(), gender: form.gender };
     await db.children.update(childId, values);
     child = { ...child!, ...values };
