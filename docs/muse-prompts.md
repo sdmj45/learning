@@ -1,0 +1,43 @@
+# Prompts Muse (images et animations Couyaya)
+
+Règles communes à tous les prompts : style **clay / pâte à modeler 3D**, doux et arrondi, lumière studio chaude, ombres douces ; fond **transparent** ; même personnage que les images existantes de `static/clay/` (le canard Couyaya jaune) ; aucun texte, aucune marque ; format **WebP avec alpha** ; livrer dans `static/clay/` avec le nom indiqué. Ne jamais redessiner `static/couyaya-logo.png`.
+
+## 1. Formes de croissance de Couyaya
+```
+Four growth stages of the same cute clay-style yellow duck mascot "Couyaya", seen from the front, standing, same face and same colours in all four. Stage 1 "baby": tiny, very round, big head, short legs. Stage 2 "kid": slightly taller, small tuft of feathers. Stage 3 "young": taller, confident pose, slightly longer wings. Stage 4 "legend": majestic, tall, small golden sparkle feathers on the head, proud pose. Soft 3D plasticine/clay look, smooth rounded shapes, warm studio light, subtle fingerprint texture. Transparent background, no text. Output 4 separate images, 768x768 px, WebP with alpha: growth-baby.webp, growth-kid.webp, growth-young.webp, growth-legend.webp.
+```
+
+## 2. Animations d'actions de Couyaya
+```
+Sprite sheet of the same clay-style yellow duck mascot "Couyaya" performing four actions, one sheet per action, 8 frames each laid out in a single horizontal row, every frame 384x384 px, transparent background, consistent character and scale, smooth loopable motion, soft clay look, warm studio light, no text. Sheets: action-dance.webp (joyful dance, side-to-side wiggle with raised wings), action-flip.webp (backflip, full rotation), action-spin.webp (spinning like a top with motion blur on the wings only), action-jump.webp (big jump, squash and stretch, landing bounce). Output WebP with alpha, 3072x384 px per sheet.
+```
+
+## 3. Effets visuels de bonne réponse
+```
+Four celebration particle sprites for a children's learning game, clay / plasticine 3D style, soft glossy pastel colours, transparent background, no text, each on a 512x512 px canvas, centred, WebP with alpha: fx-stars.webp (a burst of 9 small golden clay stars of different sizes), fx-rainbow.webp (a thick smooth clay rainbow arc with two small white clouds at the ends), fx-fireworks.webp (three clay-style firework bursts in red, blue and gold, radial sparks), fx-hearts.webp (a bunch of 8 pink and red glossy clay hearts of different sizes). Warm studio light, subtle fingerprint texture.
+```
+
+## 4. Thèmes de carte (arrière-plans de l'île)
+```
+Four seamless-feeling top-down-ish world map backgrounds for a children's learning game, clay / plasticine 3D diorama style, soft rounded hills, winding path from bottom to top, empty central area so level buttons stay readable, no text, no characters. Themes: map-night.webp (deep indigo night, moon, tiny glowing stars, fireflies), map-ice.webp (pale blue snowy hills, ice crystals, igloo), map-candy.webp (pink and mint candy land, lollipop trees, cookie rocks), map-gold.webp (luxurious warm gold and cream, sparkling gold coins and crystals). Size 1600x2400 px portrait, WebP, fully opaque, slightly lower contrast in the centre.
+```
+
+## 5. Maison de Couyaya : meubles et pièces
+```
+Set of clay / plasticine 3D furniture icons for a duck's house in a children's game, soft rounded shapes, pastel colours, warm studio light, transparent background, no text, each 512x512 px centred, WebP with alpha: home-bed.webp (cosy bed with a duvet), home-plant.webp (potted green plant), home-sofa.webp (yellow sofa), home-picture.webp (framed landscape painting), home-books.webp (small bookcase), home-piano.webp (little piano), home-mirror.webp (round magic mirror with sparkles), home-fountain.webp (small garden fountain), home-carousel.webp (mini carousel with ponies), home-pool.webp (tiny swimming pool with a ring), home-wheel.webp (miniature Ferris wheel), home-castle.webp (small fairy-tale castle). Also 4 room backgrounds 1200x800 px opaque WebP: room-living.webp, room-garden.webp, room-sky.webp, room-space.webp, same clay diorama style, empty floor space in the foreground.
+```
+
+## 6. Objets premium (prix élevés)
+```
+Four premium cosmetic items for the clay-style yellow duck mascot "Couyaya", each shown alone, clay / plasticine 3D, glossy precious materials, glowing details, transparent background, no text, 768x768 px, WebP with alpha: acc-wings-gem.webp (a pair of crystal gem wings that attach to the back), acc-cape-stars.webp (a deep blue cape covered in tiny golden stars), pet-throne.webp (a golden royal throne with red velvet cushion, front view), pet-mount.webp (a small mythical winged unicorn companion, standing, three-quarter view). Same art direction as the existing diamond crown, baby dragon and magic castle images.
+```
+
+## 7. Décors et auras de saison
+```
+Four seasonal scene backgrounds and four matching aura glows for a children's game, clay / plasticine 3D diorama style, soft warm light, no text, no characters. Scenes (opaque WebP, 1200x800 px): scene-spring.webp (cherry blossom trees, petals falling), scene-summer.webp (sunny beach, turquoise sea, palm tree), scene-autumn.webp (orange and red leaves, pumpkins, mushrooms), scene-winter.webp (snow-covered pine trees, snowman, soft snowfall). Auras (transparent WebP with alpha, 768x768 px, a soft ring of particles meant to sit behind a mascot, empty centre): aura-spring.webp (pink petals), aura-summer.webp (golden sun sparkles), aura-autumn.webp (swirling leaves), aura-winter.webp (snowflakes).
+```
+
+## 8. Cadres d'avatar
+```
+Five circular avatar frames for a children's game, clay / plasticine 3D style, empty transparent centre so a portrait shows through, transparent outside, no text, 512x512 px, WebP with alpha: frame-bronze.webp (warm bronze braided rope ring), frame-silver.webp (polished silver ring with tiny stars), frame-gold.webp (shiny gold ring with small leaves), frame-rainbow.webp (smooth rainbow-coloured ring with a soft glow), frame-diamond.webp (faceted diamond-studded ring with sparkles). Increasing richness from bronze to diamond, same ring thickness (about 12% of the width) so they can be swapped.
+```
