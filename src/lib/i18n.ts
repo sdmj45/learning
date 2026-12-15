@@ -18,8 +18,11 @@ export const locales = {
 };
 export type Locale = keyof typeof locales;
 
+/** `{n}` insère une valeur ; `{n|réponse|réponses}` choisit le singulier pour 0 et 1 (règle française : « 0 réponse », « 1 réponse »). */
 export function format(text: string, vars: Record<string, string | number> = {}): string {
-  return text.replace(/\{(\w+)\}/g, (all, name) => String(vars[name] ?? all));
+  return text
+    .replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (all, name, one, many) => (name in vars ? (Number(vars[name]) < 2 ? one : many) : all))
+    .replace(/\{(\w+)\}/g, (all, name) => String(vars[name] ?? all));
 }
 
 /** Charge à la demande les chaînes de l'espace parents (anglais/chinois) : les pages enfant n'en paient pas le poids. */

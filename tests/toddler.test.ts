@@ -9,7 +9,7 @@ const make = (id: string, seed: number) => generate(config(id), 1, seed, 'test')
 
 describe('mode selon l’âge', () => {
   it('bascule en mode tout-petits jusqu’à 6 ans', () => {
-    expect([ageMode(2021, 2026), ageMode(2020, 2026), ageMode(2019, 2026), ageMode(2016, 2026)]).toEqual(['toddler', 'toddler', 'school', 'school']);
+    expect([ageMode(2021, 2026), ageMode(2020, 2026), ageMode(2019, 2026), ageMode(2016, 2026)]).toEqual(['toddler', 'school', 'school', 'school']);
   });
   it('un enfant de 5 ans a les niveaux tout-petits dans son parcours, pas celui de 11 ans', () => {
     const ids = (year: number) => forAge(year).map((a) => a.id);
@@ -81,4 +81,15 @@ describe('modèles tout-petits', () => {
   it('les niveaux tout-petits existent dans le contenu', () => {
     expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-color', 'toddler-compare', 'toddler-count', 'toddler-match']);
   });
+});
+
+it('un enfant de CP (6 ans) est en mode scolaire : pas de niveaux tout-petits, « Jouer » démarre à sa classe', () => {
+  const year = new Date().getFullYear();
+  const ids = forAge(year - 6, 'CP');
+  expect(ids.some((a) => a.templates.some((t) => t.startsWith('toddler-')) && a.wave === 0)).toBe(false);
+  const first = childJourney(year - 6, [], 'CP').levels.find((l) => l.open && !l.activity.optional)!;
+  expect(first.activity.templates[0]).not.toMatch(/^toddler-/);
+  const math = childJourney(year - 6, [], 'CP').levels.filter((l) => l.activity.subject === 'math');
+  expect(math.find((l) => l.activity.id === 'e1-formes')?.activity.optional).toBe(true);
+  expect(forAge(year - 8).some((a) => a.templates.some((t) => t.startsWith('toddler-')))).toBe(false);
 });

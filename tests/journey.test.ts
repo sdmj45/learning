@@ -25,3 +25,15 @@ it('demande de vraies réussites', () => {
   const wrong = [attempt({ activityId: 'easy1', instanceId: 'easy1', correct: false })];
   expect(journey(stops, wrong).current).toBe(0);
 });
+
+it('niveaux facultatifs : restent ouverts mais ne bloquent pas, « Jouer » démarre plus haut', async () => {
+  const { subjectJourney } = await import('../src/engine/journey');
+  const list = [
+    { id: 'low', subject: 'm', count: 1, difficulty: 1, step: 1, optional: true },
+    { id: 'grade', subject: 'm', count: 1, difficulty: 1, step: 2, optional: false },
+    { id: 'next', subject: 'm', count: 1, difficulty: 2, step: 3, optional: false }
+  ];
+  const j = subjectJourney(list, [], (a) => a.optional);
+  expect(j.levels.map((l) => `${l.activity.id}:${l.open}`)).toEqual(['low:true', 'grade:true', 'next:false']);
+  expect(j.current).toBe(1);
+});

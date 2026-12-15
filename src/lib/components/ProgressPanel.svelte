@@ -1,7 +1,7 @@
 <script lang="ts">
   import Pose from './Pose.svelte';
   /** Évolution et bilan par matière : montre au parent ce qui va bien, ce qui est à retravailler, et si les erreurs diminuent. */
-  import { change, dailyStats, subjectStats } from '../../engine/subjectReport';
+  import { MIN_FOR_PERCENT, change, dailyStats, subjectStats } from '../../engine/subjectReport';
   import type { Attempt } from '../../engine/types';
   import { SUBJECT_ICON, subjectOf } from '$lib/subjectOf';
   import { t } from '$lib/i18n';
@@ -12,6 +12,7 @@
   const stats = $derived(dailyStats(attempts, days, now));
   const diff = $derived(change(stats));
   const subjects = $derived(subjectStats(attempts, subjectOf, now).sort((a, b) => a.accuracy - b.accuracy));
+  const enough = $derived(attempts.length >= MIN_FOR_PERCENT);
   const peak = $derived(Math.max(1, ...stats.map((d) => d.attempts)));
   const pct = (v: number | null) => (v === null ? '–' : `${Math.round(v * 100)} %`);
   const num = (v: number | null) => (v === null ? '–' : v.toFixed(1));
@@ -20,6 +21,7 @@
   /** Verdict en une phrase pour le parent. */
   const verdict = $derived.by(() => {
     const { before, after } = diff;
+    if (!enough) return 'none';
     if (before.wrongPerDay === null || after.wrongPerDay === null) return 'none';
     if (after.wrongPerDay < before.wrongPerDay - 0.3) return 'better';
     if (after.wrongPerDay > before.wrongPerDay + 0.3) return 'worse';
@@ -37,7 +39,15 @@
     <p>{t('prog.none')}</p>
   {:else}
     <p class="verdict {verdict}"><strong>{t(`prog.verdict.${verdict}`)}</strong></p>
-    <p>{t('prog.wrongPerDay', { a: num(diff.before.wrongPerDay), b: num(diff.after.wrongPerDay) })}<br />{t('prog.accuracy', { a: pct(diff.before.accuracy), b: pct(diff.after.accuracy) })}</p>
+    {#if enough}
+      {#if diff.before.wrongPerDay !== null && diff.after.wrongPerDay !== null}
+        <p>{t('prog.wrongPerDay', { a: num(diff.before.wrongPerDay), b: num(diff.after.wrongPerDay) })}<br />{t('prog.accuracy', { a: pct(diff.before.accuracy), b: pct(diff.after.accuracy) })}</p>
+      {:else}
+        <p>{t('prog.accuracyNow', { a: pct(diff.after.accuracy ?? diff.before.accuracy) })}</p>
+      {/if}
+    {:else}
+      <p class="small">{t('prog.fewTotal', { n: attempts.length, min: MIN_FOR_PERCENT })}</p>
+    {/if}
     <svg viewBox="0 0 {stats.length * 14} 70" class="chart" role="img" aria-label={t('prog.chart')}>
       {#each stats as d, i (d.day)}
         {@const h = (d.attempts / peak) * 54}
@@ -59,16 +69,20 @@
     {#each subjects as s (s.subject)}
       <section class="card subject">
         <h3>{SUBJECT_ICON[s.subject] ?? '📚'} {t(`subject.${s.subject}`)} <span class="small">· {t('prog.tries', { n: s.attempts })}</span></h3>
-        <div class="bar" aria-label={pct(s.accuracy)}><i style="width:{Math.round(s.accuracy * 100)}%; background:{color(s.accuracy)}"></i></div>
-        <p>
-          <strong style="color:{color(s.accuracy)}">{pct(s.accuracy)}</strong>
-          {#if s.recent !== null && s.earlier !== null}
-            · {t('prog.vs', { a: pct(s.earlier), b: pct(s.recent) })} {s.recent > s.earlier + 0.05 ? '▲' : s.recent < s.earlier - 0.05 ? '▼' : '＝'}
-          {/if}
-        </p>
+        {#if s.attempts >= MIN_FOR_PERCENT}
+          <div class="bar" aria-label={pct(s.accuracy)}><i style="width:{Math.round(s.accuracy * 100)}%; background:{color(s.accuracy)}"></i></div>
+          <p>
+            <strong style="color:{color(s.accuracy)}">{pct(s.accuracy)}</strong>
+            {#if s.recent !== null && s.earlier !== null}
+              · {t('prog.vs', { a: pct(s.earlier), b: pct(s.recent) })} {s.recent > s.earlier + 0.05 ? '▲' : s.recent < s.earlier - 0.05 ? '▼' : '＝'}
+            {/if}
+          </p>
+        {:else}
+          <p class="small">{t('prog.fewSubject', { min: MIN_FOR_PERCENT })}</p>
+        {/if}
         {#if s.strong.length}<p>✅ <strong>{t('prog.strong')}</strong> : {#each s.strong as c (c.conceptId)}<span class="chip good">{name(c.conceptId)} {pct(c.accuracy)}</span>{/each}</p>{/if}
         {#if s.weak.length}<p>🎯 <strong>{t('prog.weak')}</strong> : {#each s.weak as c (c.conceptId)}<span class="chip bad">{name(c.conceptId)} {pct(c.accuracy)}</span>{/each}</p>{/if}
-        {#if !s.strong.length && !s.weak.length}<p class="small">{t('prog.few')}</p>{/if}
+        {#if !s.strong.length && !s.weak.length}<p class="small">{t(s.concepts.some((c) => c.attempts >= 3) ? 'prog.middle' : 'prog.few')}</p>{/if}
       </section>
     {/each}
   </div>

@@ -5,7 +5,7 @@
   import Duck3D from '$lib/components/Duck3D.svelte';
   import InstallButton from '$lib/components/InstallButton.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
-  import { createFamily, db, hashPin, type Child } from '$lib/db';
+  import { createFamily, createRecoveryCode, db, hashPin, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
   import { AVATARS, avatarOf } from '$lib/avatar';
   import { currentChild, login } from '$lib/session';
@@ -26,7 +26,11 @@
   let chosen = $state.raw<Child>();
   let parentOk = $state(false);
   let pin = $state('');
+  let pin2 = $state('');
   let problem = $state(false);
+  let mismatch = $state(false);
+  /** Code de récupération montré une seule fois, juste après la création de la famille. */
+  let recovery = $state('');
   const year = new Date().getFullYear();
   const blank = (): Omit<Child, 'id'> => ({ displayName: '', birthYear: year - 7, schoolLevel: '', gender: 'boy' });
   /** Une famille commence avec un enfant et en ajoute autant qu'il faut. */
@@ -77,7 +81,10 @@
     event.preventDefault();
     problem = !/^\d{4}$/.test(pin) || forms.some((f) => !f.displayName.trim());
     if (problem) return;
+    if (pin !== pin2) return void ((mismatch = true), (pin2 = ''));
+    mismatch = false;
     await createFamily(pin, forms.map((f) => ({ ...f, displayName: f.displayName.trim() })));
+    recovery = await createRecoveryCode();
     navigator.storage?.persist?.();
     children = await db.children.toArray();
     go('login');
@@ -93,6 +100,13 @@
   <InviteGate />
 {:else if loaded && account.ready && account.gate && !account.me}
   <Landing onstart={() => goto('/connexion')} />
+{:else if recovery}
+  <section class="card">
+    <h2>{t('p.rec.make')}</h2>
+    <p>{t('p.rec.show')}</p>
+    <p><strong style="font-size:2rem;letter-spacing:0.2rem">{recovery}</strong></p>
+    <button class="primary" onclick={() => (recovery = '')}>{t('setup.recDone')}</button>
+  </section>
 {:else if loaded && children.length === 0 && !started}
   <Landing onstart={() => (started = true)} />
 {:else if loaded && children.length === 0}
@@ -120,8 +134,12 @@
       </fieldset>
     {/each}
     <p><button type="button" onclick={() => forms.push(blank())}>➕ {t('setup.add')}</button></p>
-    <PinPad bind:value={pin} label={t('setup.pin')} />
+    <div class="pins">
+      <PinPad bind:value={pin} label={t('setup.pin')} keyboard={pin.length < 4} />
+      <PinPad bind:value={pin2} label={t('setup.pin2')} keyboard={pin.length === 4} />
+    </div>
     {#if problem}<p class="notice">{t('setup.invalid')}</p>{/if}
+    {#if mismatch}<p class="notice" role="alert">{t('setup.mismatch')}</p>{/if}
     <button class="primary">{t('setup.start')}</button>
     <p class="small">En continuant, vous acceptez les <a href="/conditions">conditions d'utilisation</a> ; voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
   </form>
@@ -149,9 +167,12 @@
     {#if message}<p class="notice" role="status">{message}</p>{/if}
 
     {#if mode === 'login' && !chosen}
-      <a class="button" href="/parent"><E t="🔒" /> {t('login.parents')}</a>
-      <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
-      <InstallButton />
+      <details class="adult">
+        <summary>🔒 {t('login.parents')}</summary>
+        <a class="button" href="/parent"><E t="🔒" /> {t('login.parents')}</a>
+        <button onclick={() => go('forgot')}>{t('login.forgot')}</button>
+        <InstallButton />
+      </details>
     {:else}
       <button onclick={() => go('login')}>← {t('back')}</button>
     {/if}
@@ -159,6 +180,10 @@
 {/if}
 
 <style>
+  .pins { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .adult { text-align: center; }
+  .adult summary { cursor: pointer; padding: 0.5rem 1rem; }
+  .adult > :global(*) { margin: 0.4rem; }
   .login { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
   .who button { animation: hop 2.8s ease-in-out infinite; }
   .who button:nth-child(2n) { animation-delay: -1.4s; }

@@ -14,8 +14,8 @@
 </span>
 
 <style>
-  .tag { display: inline-flex; align-items: center; gap: 0.4em; max-width: 100%; padding: 0.15em 0.7em; border-radius: 999px; background: #fff; border: 5px solid #ffd23f; box-shadow: 0 6px 0 #e9a800, 0 10px 18px rgb(43 42 76 / 0.2); }
+  .tag { display: inline-flex; align-items: center; gap: 0.4em; max-width: 100%; padding: 0.15em 0.7em; border-radius: 999px; background: #fff; border: 5px solid #ffd23f; border-image: none; box-shadow: 0 6px 0 #e9a800, 0 10px 18px rgb(43 42 76 / 0.2); }
   .letters { display: inline-flex; flex-wrap: wrap; }
-  b { display: inline-block; text-shadow: 0 2px 0 rgb(43 42 76 / 0.18); animation: hop 2.4s ease-in-out infinite; }
+  b { display: inline-block; color: var(--navy, #1d3b6b) !important; text-shadow: none; animation: hop 2.4s ease-in-out infinite; }
   @keyframes hop { 8% { transform: translateY(-0.18em) rotate(-6deg); } 16% { transform: translateY(0); } }
 </style>

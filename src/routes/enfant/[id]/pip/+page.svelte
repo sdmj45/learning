@@ -36,7 +36,7 @@
   }
 </script>
 
-<p><a href="/enfant/{childId}">← {t('back')}</a></p>
+<p><a class="button" href="/enfant/{childId}">← {t('back')}</a></p>
 
 {#if child}
   <h1>{t('pet.house', { name: child.displayName, pet })}</h1>

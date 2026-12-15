@@ -4,6 +4,6 @@
 
 <svelte:head>
   <title>Couyaya — apprendre en jouant, sans abus d'écran</title>
-  <meta name="description" content="Couyaya : une application gratuite pour que les enfants révisent le programme de l'école en jouant, avec pauses automatiques, questions à voix haute et suivi des progrès pour les parents. Sans compte ni publicité." />
+  <meta name="description" content="Couyaya : une application gratuite pour que les enfants révisent le programme de l'école en jouant, avec pauses automatiques, questions à voix haute et suivi des progrès pour les parents. Sans publicité ; les données des enfants restent sur l'appareil." />
 </svelte:head>
 <Landing />

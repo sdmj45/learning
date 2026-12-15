@@ -5,5 +5,5 @@
 </footer>
 
 <style>
-  .legal-links { margin-top: 2rem; text-align: center; font-size: 0.9rem; }
+  .legal-links { margin: 2rem auto 0; max-width: 40rem; text-align: center; font-size: 1rem; line-height: 1.8; background: #fff; border-radius: 1.2rem; padding: 0.6rem 1rem; box-shadow: 0 3px 10px rgb(27 58 92 / 0.12); }
 </style>

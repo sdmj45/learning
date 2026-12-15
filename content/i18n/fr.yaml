@@ -5,13 +5,13 @@ strings:
   parent.space: Espace parents
   back: Retour
   setup.title: Bienvenue ! Préparons votre famille
-  setup.pin: Code parent (4 chiffres)
+  setup.pin: "Code parent (4 chiffres)"
   setup.child: Enfant {n}
   setup.name: Prénom ou surnom
   setup.year: Année de naissance
   setup.level: Classe
   setup.start: Commencer
-  setup.invalid: Choisissez un code à 4 chiffres et remplissez les deux profils.
+  setup.invalid: "Choisissez un code à 4 chiffres et donnez un prénom à chaque enfant."
   path.geometrie: Le parcours du géomètre
   path.eveil: Les formes et les nombres
   path.all: Voir toutes les activités
@@ -25,19 +25,19 @@ strings:
   syllabus.source: Source
   world.title: "Mon monde d'apprentissage"
   world.play: "Jouer"
-  world.stars: "{n} étoiles sur 3"
+  world.stars: "{n} {n|étoile|étoiles} sur 3"
   world.levels: "Tous les niveaux"
   p.forgot: "Code oublié ?"
   p.rec.label: "Code de récupération (XXXX-XXXX)"
   p.rec.check: "Vérifier"
   p.rec.bad: "Code de récupération incorrect."
   p.rec.none: "Aucun code de récupération n'a été créé sur cet appareil : le seul recours est d'effacer les données du site (les progrès sont perdus, sauf sauvegarde exportée)."
-  p.rec.new: "Choisis un nouveau code parent"
-  p.rec.done: "Code parent changé. Entre le nouveau code."
-  p.rec.cta: "Crée un code de récupération : sans lui, un code parent oublié ne peut pas être retrouvé."
+  p.rec.new: "Choisissez un nouveau code parent"
+  p.rec.done: "Code parent changé. Saisissez le nouveau code."
+  p.rec.cta: "Créez un code de récupération : sans lui, un code parent oublié ne peut pas être retrouvé."
   p.rec.make: "Créer le code de récupération"
   p.rec.remake: "Générer un nouveau code de récupération"
-  p.rec.show: "Note ce code sur papier et garde-le hors de portée des enfants. Il ne sera plus affiché :"
+  p.rec.show: "Notez ce code sur papier et gardez-le hors de portée des enfants. Il ne sera plus affiché :"
   p.pin.change: "Changer le code parent"
   p.pin.changed: "Code parent changé."
   p.questions: "Questions du contenu"
@@ -59,7 +59,7 @@ strings:
   prog.right: "justes"
   prog.wrong: "fausses"
   prog.bySubject: "Bilan par matière"
-  prog.tries: "{n} réponses"
+  prog.tries: "{n} {n|réponse|réponses}"
   prog.vs: "14 derniers jours : {a} → {b}"
   prog.strong: "Points forts"
   prog.weak: "À retravailler"
@@ -109,12 +109,12 @@ strings:
   p.asr.useAuto: "Revenir au mode automatique"
   p.asr.test: "Tester le micro"
   p.asr.ok: "Micro autorisé."
-  p.asr.denied: "Micro refusé : autorise-le dans les réglages du site (icône à gauche de l'adresse) ou de l'application."
+  p.asr.denied: "Micro refusé : autorisez-le dans les réglages du site (icône à gauche de l'adresse) ou de l'application."
   p.asr.nomic: "Aucun micro détecté."
   p.asr.unsupported: "Ce navigateur ne permet pas d'utiliser le micro."
   p.motion: "Animations réduites sur la carte du monde"
   subjects.title: "Matières"
-  subjects.hint: "Coche les matières à proposer. Le parcours « Jouer » mélange les matières cochées, plus souvent celles de priorité haute. Chaque matière garde ses propres niveaux."
+  subjects.hint: "Cochez les matières à proposer. Le parcours « Jouer » mélange les matières cochées, plus souvent celles de priorité haute. Chaque matière garde ses propres niveaux."
   subjects.priority: "Priorité"
   subjects.priority.high: "Haute"
   subjects.priority.mid: "Moyenne"
@@ -165,7 +165,7 @@ strings:
   mask.download: "Télécharger l'image"
   wish.sent: Proposition envoyée ! Un parent doit la valider.
   offline.card: Fiche à faire sans écran
-  stars: "{n} étoiles"
+  stars: "{n} {n|étoile|étoiles}"
   mode.training: Entraînement
   mode.mission: Mission
   mode.challenge: Défi
@@ -422,7 +422,7 @@ strings:
   missions.title: Missions à la maison
   missions.button: "🧭 Missions à la maison"
   pet.hello: "Coucou ! Moi c'est {pet}. On apprend ensemble ?"
-  pet.grow: "Encore {n} points pour que {pet} évolue !"
+  pet.grow: "Continue à jouer : {pet} va bientôt évoluer !"
   pet.full: "Grâce à toi, je suis un grand explorateur !"
   album.title: "Mon album ({n} sur {total})"
   album.next: "Un nouvel autocollant toutes les {n} étoiles."
@@ -461,7 +461,7 @@ strings:
   goal.reached: "Bravo ! Tu as atteint ton objectif du jour. {pet} est fier de toi !"
   p.goal: "Objectif de jeu du jour (min)"
   report.title: "Rapport de la semaine"
-  report.summary: "{min} min de jeu sur {days} jours · {n} réponses · {rate} de réussite"
+  report.summary: "{min} min de jeu sur {days} {days|jour|jours} · {n} {n|réponse|réponses} · {rate} de réussite"
   report.before: "Semaine précédente : {rate}"
   report.none: "Pas encore d'activité cette semaine."
   report.progress: "En progrès"
@@ -469,7 +469,7 @@ strings:
   report.causes: "Erreurs : notion {concept} · inattention {careless} · lecture {reading}"
   report.next: "Suggestions pour la semaine prochaine"
   report.next.focus: "Refaire quelques exercices sur « {name} » avec le cahier d'erreurs."
-  report.next.days: "Jouer au moins 3 jours : cette semaine, {n} jour(s) seulement."
+  report.next.days: "Jouer au moins 3 jours : cette semaine, {n} {n|jour|jours} seulement."
   report.next.goal: "Les journées courtes : viser l'objectif de {goal} min par jour."
   report.next.ok: "Bonne régularité : continuer comme cela et passer au niveau suivant."
   report.print: "Imprimer le rapport"
@@ -644,7 +644,7 @@ strings:
   profile.age: "Âge"
   profile.save: "Enregistrer"
   profile.saved: "C'est enregistré !"
-  profile.invalid: "Écris un prénom et un âge entre 3 et 15 ans."
+  profile.invalid: "Saisissez un prénom et un âge entre 3 et 15 ans."
   profile.level: "Niveau sur la carte"
   profile.pet: "Stade de {pet}"
   profile.points: "Points"
@@ -661,7 +661,7 @@ strings:
   shop.wear: "Mettre"
   shop.unwear: "Enlever"
   shop.bought: "Bravo, tu l'as acheté !"
-  shop.missing: "Encore {n} étoiles"
+  shop.missing: "Encore {n} {n|étoile|étoiles}"
   shop.acc.glasses-star: "Lunettes étoiles"
   shop.acc.bowtie: "Nœud papillon"
   shop.acc.headphones: "Casque doux"
@@ -707,7 +707,7 @@ strings:
   login.choose: "{name}, choisis 4 chiffres"
   login.again: "{name}, tape-les encore une fois"
   login.mismatch: "Ce ne sont pas les mêmes chiffres. Recommence."
-  login.taken: "Choisis un autre code."
+  login.taken: "Choisissez un autre code."
   login.parentpin: "Parent : code parent"
   login.nocode: "pas encore de code"
   login.switch: "Changer de joueur"
@@ -947,3 +947,18 @@ strings:
   share.more: "Autres moyens"
   share.email: "E-mail"
   share.prompt: "Copiez ce lien :"
+  world.soon: "Bientôt"
+  home.more: "Plus de choses à faire"
+  stars.count: "{n} {n|étoile|étoiles}"
+  profile.ask: "Pour changer ton prénom, ton âge ou ton code, demande à un parent."
+  setup.pin2: "Confirmez le code parent"
+  setup.mismatch: "Les deux codes ne sont pas identiques. Saisissez-les à nouveau."
+  setup.recDone: "J'ai noté le code"
+  p.sum: "{n} {n|notion suivie|notions suivies} · {done} {done|maîtrisée|maîtrisées}"
+  p.sum.row: "{n} {n|réponse|réponses} · prochaine révision : {date}"
+  report.summary.few: "{min} min de jeu sur {days} {days|jour|jours} · {n} {n|réponse|réponses}. Pas encore assez de réponses pour un taux de réussite fiable."
+  prog.fewTotal: "Pour l'instant {n} {n|réponse|réponses} : les pourcentages apparaîtront à partir de {min} réponses."
+  prog.fewSubject: "Pas encore assez de réponses (moins de {min}) pour un pourcentage fiable."
+  p.alerts: "{n} {n|rappel|rappels} à lire"
+  prog.accuracyNow: "Réussite sur la période : {a}"
+  prog.middle: "Niveau correct : aucun point fort ni point faible marqué pour l'instant."
