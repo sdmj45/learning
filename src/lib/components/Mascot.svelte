@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { placement } from '../../engine/shop';
   /**
    * Couyaya, le canard du nid (béret rouge, lunettes de soleil, cœur turquoise). Niveaux 0 à 4 : œuf → éclosion →
    * caneton → béret → lunettes de soleil ; ensuite écharpe, cape, couronne et ballon, puis le béret change de couleur sans limite.
    */
-  let { level, size = 120, happy = false, girl = false }: { level: number; size?: number; happy?: boolean; girl?: boolean } = $props();
+  let { level, size = 120, happy = false, girl = false, worn = [] }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[] } = $props();
 
   const stage = $derived(Math.min(level, 4));
   const BERET = ['#e63946', '#b77cf0', '#2ea8e0', '#46c28e', '#ffb22e'];
@@ -13,12 +14,15 @@
   const STAGE = [1, 2, 2, 3, 4, 5, 6, 7];
   const art = $derived(STAGE[Math.min(level, 7)]);
   let broken = $state(false);
+  const dress = $derived(worn.flatMap((id) => { const p = placement(id, art); return p ? [{ id, ...p }] : []; }));
   const px = $derived(size * (1 + Math.min(level, 10) * 0.025));
 </script>
 
 {#if !broken}
   <span class="clay" class:happy style:width="{px}px" style:height="{px}px">
+    {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.id}.webp" alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
+    {#each dress.filter((d) => !d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.id}.webp" alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     {#if level >= 8}<b class="lv">{level}</b>{/if}
   </span>
 {:else}
@@ -90,6 +94,7 @@
 
 <style>
   .clay { position: relative; display: inline-block; }
+  .gear { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.2)); }
   .art { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.18)); }
   .lv { position: absolute; right: 0; bottom: 4%; min-width: 1.5em; padding: 0 0.35em; border-radius: 999px; background: #ffd23f; border: 2px solid #e09b00; color: #2b2a4c; font-size: 0.8rem; text-align: center; }
   .mascot { animation: float 3s ease-in-out infinite; overflow: visible; }

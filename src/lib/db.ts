@@ -45,6 +45,9 @@ export interface Child {
   subjects?: SubjectPrefs;
   /** Part des questions (en %) faites à la voix seule, écran au repos ; 20 par défaut. */
   voiceShare?: number;
+  /** Boutique : accessoires achetés avec les étoiles, et ceux que Couyaya porte (voir engine/shop.ts). */
+  owned?: string[];
+  worn?: string[];
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;
   breakMin?: number;

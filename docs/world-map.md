@@ -38,3 +38,8 @@
 - 成就系统：`src/engine/achievements.ts`（纯函数 + `tests/achievements.test.ts`），规则见文件：首星、10 连对（首答）、连续 3/7/30 天、数学/法语各 50 题、3 门科目、全部科目、语音答题 10 次；孩子「我的资料」页「Mes trophées」展示，未解锁灰显。徽章图 `static/clay/badge-*.webp`。数据只由已有作答记录推算，不新增存储。
 - 幼儿模式：答题页右上宠物换为 `couyaya-baby-{point,clap,wave}`（提问/答对/答错）；点数题的物品 emoji 经 `emoji.ts` 的 `CLAY` 换成 `obj-*.webp`（苹果、鱼、气球、车、球、花）。尚无「认颜色」题型，所以没有用到颜色识别场景。
 - 插图（`Pose.svelte`）：empty-state（错题本为空）、loading（练习页加载）、offline（跟读页需联网提示）、time-limit（休息屏，替换 sleep）、parent-gate（家长密码页）。
+
+## 第五批素材（2026-12-15）
+- 装扮商店：`/enfant/[id]/boutique`；纯函数 `src/engine/shop.ts`（目录、价格、购买、穿戴、各成长阶段的锚点）+ `tests/shop.test.ts`。价格（星星）：星星眼镜 15、蝴蝶结 20、耳罩 30、书包 40、海盗帽 50、魔法帽 60，总计 215。星星 = 一道不同的题做对（重复做同一题不再给星），所以不能刷；可用星星 = 获得的星星 − 已买价格，已获得的星星总数、贴纸、等级不受影响。数据存在 `Child.owned / Child.worn`（可选字段，无需迁移，随备份导出）。每个部位只能戴一件（三件头部物品互斥）。显示由 `Mascot.svelte` 的 `worn` 叠加，位置按 7 张成长图的眼睛位置计算；帽子会盖住贝雷帽/皇冠。
+- 季节装饰：`src/engine/season.ts`（12/1–1/6 圣诞，1/7–2/28 雪人，复活节前后 10 天，10/15–11/3 南瓜，6/21–8/31 夏天），显示在首页地图左上角。
+- `gate-private` 门禁页、`parent-progress/strong/improve/settings`（家长页进度、优缺点图例、设置）、`og-share.jpg`（已加文字，`app.html` 的 og/twitter 标签）。
