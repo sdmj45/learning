@@ -29,9 +29,9 @@ export interface Child {
   schoolLevel: string;
   /** Cours d'anglais entièrement en anglais (par défaut) ou avec consignes en français. */
   englishImmersion?: boolean;
-  /** Choisit la mascotte : Pip pour un garçon, Pia pour une fille. */
+  /** Choisit la mascotte : Couyaya par défaut. */
   gender?: 'boy' | 'girl';
-  /** Nom donné à la mascotte ; sinon Pip ou Pia. */
+  /** Nom donné à la mascotte ; sinon Couyaya. */
   petName?: string;
   /** Thème des énoncés (football, animaux, espace) ; choisi par un parent, absent = énoncés neutres. */
   interest?: Interest;

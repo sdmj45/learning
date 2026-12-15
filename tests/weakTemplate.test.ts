@@ -1,0 +1,23 @@
+import { expect, it } from 'vitest';
+import { pickTemplate, type Outcome } from '../src/engine/weakTemplate';
+
+const ids = ['a', 'b', 'c'];
+const o = (templateId: string, correct: boolean): Outcome => ({ templateId, correct });
+
+it('sans erreurs répétées : rotation habituelle', () => {
+  expect(pickTemplate(ids, 4, [o('a', true), o('b', false)], 0)).toBe('b');
+});
+
+it('un type souvent raté revient plus souvent, mais pas à chaque fois', () => {
+  const recent = [o('b', false), o('b', false), o('b', true), o('a', true), o('a', true)];
+  expect(pickTemplate(ids, 0, recent, 0.1)).toBe('b');
+  expect(pickTemplate(ids, 0, recent, 0.9)).toBe('a');
+  const share = Array.from({ length: 100 }, (_, i) => pickTemplate(ids, 0, recent, i / 100)).filter((x) => x === 'b').length;
+  expect(share).toBe(40);
+});
+
+it('un seul modèle, ou ancien problème noyé dans les réussites : pas de changement', () => {
+  expect(pickTemplate(['a'], 3, [o('a', false), o('a', false)], 0)).toBe('a');
+  const many = [o('b', false), o('b', false), ...Array.from({ length: 8 }, () => o('b', true))];
+  expect(pickTemplate(ids, 1, many, 0)).toBe('b');
+});

@@ -13,6 +13,8 @@
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
   import PinPad from '$lib/components/PinPad.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
+  import ProgressPanel from '$lib/components/ProgressPanel.svelte';
+  import { SUBJECT_ICON, subjectOf } from '$lib/subjectOf';
   import WeeklyReport from '$lib/components/WeeklyReport.svelte';
   import PlanPanel from '$lib/components/PlanPanel.svelte';
   import UploadMask from '$lib/components/UploadMask.svelte';
@@ -22,7 +24,7 @@
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
   let family = $state.raw<Family>();
-  const TABS = ['overview', 'plan', 'settings', 'advanced'] as const;
+  const TABS = ['overview', 'progress', 'plan', 'settings', 'advanced'] as const;
   let tab = $state<(typeof TABS)[number]>('overview');
   let unlocked = $state(false);
   let pin = $state('');
@@ -140,6 +142,19 @@
       .map((c) => ({ m: computeMastery(c.id, attempts), manual: overrides.find((o) => o.conceptId === c.id) }))
       .filter((r) => r.m.evidenceCount > 0 || r.manual)
   );
+  const voiceStats = (id: string) => {
+    try {
+      const s = JSON.parse(localStorage.getItem(`couyaya.voice.${id}`) ?? '{}');
+      return { turns: s.turns ?? 0, peeks: s.peeks ?? 0 };
+    } catch {
+      return { turns: 0, peeks: 0 };
+    }
+  };
+  const rowsBySubject = $derived.by(() => {
+    const groups = new Map<string, typeof rows>();
+    for (const r of rows) groups.set(subjectOf(r.m.conceptId) ?? '?', [...(groups.get(subjectOf(r.m.conceptId) ?? '?') ?? []), r]);
+    return [...groups].sort(([a], [b]) => (a === '?' ? 1 : b === '?' ? -1 : a.localeCompare(b)));
+  });
   const book = $derived(mistakeBook(attempts));
   const causes = $derived(categoryCounts(book));
   const errors = $derived(errorPatterns(attempts).filter((e) => e.count >= 2));
@@ -387,19 +402,34 @@
     {/each}
   </ul>
 
+
   <details class="card">
-  <summary><strong>{t('p.concepts')}</strong></summary>
-  {#if rows.length === 0}<p>{t('p.none')}</p>{:else}
+  <summary><strong>{t('p.recent')}</strong></summary>
+  {#if recent.length === 0}<p>{t('p.none')}</p>{/if}
+  <ul>
+    {#each recent as a (a.id)}
+      <li>{date(a.at)} · {t(`act.${a.activityId}`)} · {a.correct ? '✅' : '↻'} {a.inputMethod === 'parent' ? '(parent)' : ''}</li>
+    {/each}
+  </ul>
+  </details>
+
+  {:else if tab === 'progress'}
+  <ProgressPanel {attempts} />
+  <h2>{t('p.concepts.bySubject')}</h2>
+  {#if rows.length === 0}<p>{t('p.none')}</p>{/if}
+  {#each rowsBySubject as [subject, list] (subject)}
+  <details class="card" open>
+    <summary><strong>{SUBJECT_ICON[subject] ?? '📚'} {subject === '?' ? t('p.other') : t(`subject.${subject}`)}</strong> <span class="small">· {list.length}</span></summary>
     <div class="scroll">
       <table>
         <thead>
           <tr><th>{t('p.concepts')}</th><th>{t('p.state')}</th><th>Compréh.</th><th>Méthode</th><th>Aisance</th><th>Applic.</th><th>Raisonn.</th><th>{t('p.evidence')}</th><th>{t('p.confidence')}</th><th>{t('p.review')}</th><th>{t('p.override')}</th></tr>
         </thead>
         <tbody>
-          {#each rows as { m, manual } (m.conceptId)}
+          {#each list as { m, manual } (m.conceptId)}
             <tr>
               <td>{t(`concept.${m.conceptId}`)}</td>
-              <td>{t(`state.${manual?.state ?? m.state}`)}{manual ? ' ✎' : ''}</td>
+              <td><span class="state {manual?.state ?? m.state}">{t(`state.${manual?.state ?? m.state}`)}</span>{manual ? ' ✎' : ''}</td>
               {#each [m.dims.understanding, m.dims.method, m.dims.fluency, m.dims.application, m.dims.reasoning] as d, i (i)}<td>{percent(d)}</td>{/each}
               <td>{m.evidenceCount}</td>
               <td>{t(`conf.${m.confidence}`)}</td>
@@ -415,18 +445,8 @@
         </tbody>
       </table>
     </div>
-  {/if}
   </details>
-
-  <details class="card">
-  <summary><strong>{t('p.recent')}</strong></summary>
-  {#if recent.length === 0}<p>{t('p.none')}</p>{/if}
-  <ul>
-    {#each recent as a (a.id)}
-      <li>{date(a.at)} · {t(`act.${a.activityId}`)} · {a.correct ? '✅' : '↻'} {a.inputMethod === 'parent' ? '(parent)' : ''}</li>
-    {/each}
-  </ul>
-  </details>
+  {/each}
 
   {:else if tab === 'plan'}
   <PlanPanel child={current} save={change} {attempts} />
@@ -446,6 +466,7 @@
       </label>
       <label>{t('p.play')} <input type="number" min="1" max="240" value={playRule(current).playMin} onchange={(e) => setMinutes('playMin', e.currentTarget.valueAsNumber)} /></label>
       <label>{t('p.voice', { n: voiceShare(current) })} <input type="range" min="0" max="60" step="5" value={voiceShare(current)} onchange={(e) => change({ voiceShare: e.currentTarget.valueAsNumber })} /></label>
+      <small>{t('p.voice.stats', voiceStats(current.id))}</small>
       <label><input type="checkbox" checked={!!current.reduceMotion} onchange={(e) => change({ reduceMotion: e.currentTarget.checked })} /> {t('p.motion')}</label>
       <label>{t('p.goal')} <input type="number" min="5" max="240" value={goalMin(current)} onchange={(e) => e.currentTarget.valueAsNumber >= 5 && e.currentTarget.valueAsNumber <= 240 && change({ dailyGoalMin: e.currentTarget.valueAsNumber })} /></label>
       <label>{t('p.break')} <input type="number" min="1" max="240" value={playRule(current).breakMin} onchange={(e) => setMinutes('breakMin', e.currentTarget.valueAsNumber)} /></label>
@@ -551,4 +572,8 @@
   .grid span { font-size: 3.5rem; line-height: 1.2; }
   .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-block: 0.6rem; position: sticky; top: 0; background: var(--bg, #fff); z-index: 5; padding-block: 0.3rem; }
   .tabs button { flex: 1; min-width: 7rem; }
+  .state { padding: 0.1rem 0.5rem; border-radius: 1rem; background: #e8edf5; white-space: nowrap; }
+  .state.discovering { background: #fde3e1; }
+  .state.practising { background: #fff1c9; }
+  .state.mastered, .state.consolidated { background: #def5e6; }
 </style>

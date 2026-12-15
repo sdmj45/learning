@@ -2,6 +2,7 @@
   import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
+  import Duck3D from '$lib/components/Duck3D.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import { childAttempts, db, type Child } from '$lib/db';
   import { chime, level, levelPoints } from '$lib/fun';
@@ -17,6 +18,7 @@
   let best = $state(0);
   let taps = $state(0);
   const petLevel = $derived(level(best));
+  let duck3d = $state<Duck3D>();
   const pet = $derived(petName(child));
   const girl = $derived(child?.gender === 'girl');
 
@@ -28,6 +30,7 @@
   /** Toucher Pip le fait sauter, chanter et parler. */
   function play() {
     taps++;
+    duck3d?.jump();
     chime();
     speak(t(`pet.say.${taps % 4}`, { pet }), undefined, !!child && new Date().getFullYear() - child.birthYear < 7);
   }
@@ -39,7 +42,11 @@
   <h1>{t('pet.house', { name: child.displayName, pet })}</h1>
   <div class="house">
     <button class="pet" onclick={play} aria-label={t('pet.touch', { pet })}>
-      {#key taps}<Mascot level={petLevel} size={240} happy={taps > 0} {girl} />{/key}
+      {#key petLevel}
+        <Duck3D bind:this={duck3d} level={petLevel} height="min(46vh, 20rem)">
+          {#snippet fallback()}{#key taps}<Mascot level={petLevel} size={240} happy={taps > 0} {girl} />{/key}{/snippet}
+        </Duck3D>
+      {/key}
     </button>
     {#key taps}
       {#if taps > 0}
@@ -65,7 +72,7 @@
 
 <style>
   .house { position: relative; display: flex; justify-content: center; }
-  .pet { background: radial-gradient(circle, #fff 45%, #fff0 72%); border: 0; box-shadow: none; padding: 2rem; }
+  .pet { background: radial-gradient(circle, #fff 45%, #fff0 72%); border: 0; box-shadow: none; padding: 1rem; width: min(92vw, 28rem); }
   .locked { filter: grayscale(1); opacity: 0.55; }
   .burst { position: absolute; left: 50%; top: 45%; pointer-events: none; }
   .burst i { position: absolute; font-size: 2.5rem; font-style: normal; animation: fly 1.1s ease-out forwards; }
