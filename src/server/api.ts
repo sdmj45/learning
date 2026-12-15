@@ -23,6 +23,9 @@ export interface Env {
   ADMIN_SECRET?: string;
   /** Secret de la tâche planifiée (GitHub Actions) qui déclenche l'envoi des rapports hebdomadaires. */
   CRON_SECRET?: string;
+  /** Cloudflare Access (facultatif) : domaine d'équipe (xxx.cloudflareaccess.com) et AUD de l'application qui protège /admin. Les deux ensemble activent la connexion admin par Access. */
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
   /** Destinataire du formulaire de contact (par défaut contact@couyaya.com). */
   CONTACT_TO?: string;
   GEMINI_API_KEY?: string;
@@ -226,6 +229,54 @@ async function direct(db: D1, env: Env, data: Record<string, unknown>, now: numb
     if (!used.meta.changes) return fail(403, "Code d'invitation invalide ou épuisé");
     await db.prepare('INSERT INTO users (email, created_at, ai_enabled, invite_code) VALUES (?, ?, 0, ?)').bind(email, now, invite).run();
     user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+  }
+  if (!user || user.disabled) return fail(403, 'Compte désactivé');
+  return startSession(db, env, user, now);
+}
+
+const b64url = (text: string) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const jsonPart = (text: string) => JSON.parse(new TextDecoder().decode(b64url(text))) as Record<string, any>;
+const accessKeys = new Map<string, { at: number; keys: JsonWebKey[] }>();
+
+/** Vérifie le jeton Cloudflare Access (RS256, émetteur, AUD, expiration) et renvoie l'e-mail authentifié, sinon null. */
+async function accessEmail(env: Env, request: Request, now: number): Promise<string | null> {
+  const team = (env.ACCESS_TEAM_DOMAIN ?? '').trim().toLowerCase();
+  const aud = (env.ACCESS_AUD ?? '').trim();
+  const token = request.headers.get('cf-access-jwt-assertion') ?? '';
+  const parts = token.split('.');
+  if (!team || !aud || parts.length !== 3) return null;
+  try {
+    const header = jsonPart(parts[0]);
+    const payload = jsonPart(parts[1]);
+    if (header.alg !== 'RS256' || payload.iss !== `https://${team}`) return null;
+    if (!(Array.isArray(payload.aud) ? payload.aud : [payload.aud]).includes(aud)) return null;
+    if (typeof payload.exp !== 'number' || payload.exp * 1000 <= now) return null;
+    let cached = accessKeys.get(team);
+    if (!cached || now - cached.at > 3_600_000 || !cached.keys.some((k) => (k as { kid?: string }).kid === header.kid)) {
+      const response = await fetch(`https://${team}/cdn-cgi/access/certs`);
+      if (!response.ok) return null;
+      cached = { at: now, keys: ((await response.json()) as { keys: JsonWebKey[] }).keys ?? [] };
+      accessKeys.set(team, cached);
+    }
+    const jwk = cached.keys.find((k) => (k as { kid?: string }).kid === header.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64url(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+    return valid && typeof payload.email === 'string' ? normEmail(payload.email) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Connexion administrateur par Cloudflare Access : l'accès à /admin prouve l'e-mail ; seuls les e-mails de ADMIN_EMAILS obtiennent une session. */
+async function accessLogin(db: D1, env: Env, request: Request, now: number) {
+  if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return fail(404, 'Introuvable');
+  const email = await accessEmail(env, request, now);
+  if (!email || !admins(env).includes(email)) return fail(403, 'Accès administrateur refusé');
+  let user = await db.prepare('SELECT id, email, ai_enabled, disabled FROM users WHERE email = ?').bind(email).first<User>();
+  if (!user) {
+    await db.prepare('INSERT INTO users (email, created_at, ai_enabled) VALUES (?, ?, 1)').bind(email, now).run();
+    user = await db.prepare('SELECT id, email, ai_enabled, disabled FROM users WHERE email = ?').bind(email).first<User>();
   }
   if (!user || user.disabled) return fail(403, 'Compte désactivé');
   return startSession(db, env, user, now);
@@ -689,6 +740,11 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
     if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
     const data = await body(request);
     return data ? direct(db, env, data, now) : fail(400, 'Requête invalide');
+  }
+  if (path === '/api/admin/session') {
+    if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+    if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
+    return accessLogin(db, env, request, now);
   }
   if (path === '/api/logout' && request.method === 'POST') {
     const token = cookieOf(request, COOKIE);

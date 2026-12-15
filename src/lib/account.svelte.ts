@@ -113,6 +113,7 @@ export const betaApi = {
 };
 
 export const adminApi = {
+  session: () => api<Me>('/api/admin/session', {}),
   feedback: () => api<{ feedback: { id: number; created_at: number; email: string; rating: number; message: string; image: string | null }[] }>('/api/admin/feedback'),
   deleteFeedback: (id: number) => api('/api/admin/feedback/delete', { id }),
   overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number; plan?: string; extra_tokens?: number; tokens_in?: number; tokens_out?: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[]; plans?: { id: string; name: string; monthly_tokens: number; price_note?: string; public?: number; active?: number; stripe_price_id?: string | null; features?: string }[] }>('/api/admin/overview'),

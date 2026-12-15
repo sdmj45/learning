@@ -86,3 +86,8 @@ Colonnes ajoutées à `plans` : `price_note`, `public`, `active`, `stripe_price_
 
 ## Alertes de quota (migration 0006)
 `ai_tokens.warned` (bits 1 = 80 %, 2 = 100 %, remis à zéro chaque mois puisque la ligne est par mois) et `users.quota_mail` (1 par défaut). Après chaque appel IA, `quotaAlert` envoie l'e-mail de seuil si Resend est prêt. `/api/me` renvoie `quota.remainingCalls` (jetons restants ÷ moyenne par appel du mois, 3000 par défaut), `resetAt` (1er du mois suivant, UTC) et `mail`. `PUT /api/me/prefs {quotaMail}` active/désactive les alertes.
+
+## Connexion admin par Cloudflare Access (facultatif)
+Si `/admin` et `/api/admin` sont protégés par une application Access, ouvrir `/admin` suffit : le serveur vérifie le jeton `Cf-Access-Jwt-Assertion` (RS256, émetteur, AUD, expiration) et, si l'e-mail est dans `ADMIN_EMAILS`, crée la session (`POST /api/admin/session`).
+- Variables (Pages → secrets) : `ACCESS_TEAM_DOMAIN` (ex. `xxx.cloudflareaccess.com`) et `ACCESS_AUD` (étiquette AUD de l'application Access). Sans les deux, l'endpoint répond 404 et rien ne change.
+- Secours : `/admin` propose aussi la connexion par phrase secrète (déroulant « Connexion de secours »).

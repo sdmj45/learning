@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { adminApi, account, FEATURE_FLAGS, type Features } from '$lib/account.svelte';
+  import { adminApi, account, directLogin, refresh, FEATURE_FLAGS, type Features } from '$lib/account.svelte';
   import { t } from '$lib/i18n';
 
   type Overview = Awaited<ReturnType<typeof adminApi.overview>>['body'];
@@ -22,10 +22,33 @@
     const r = await adminApi.feedback();
     if (r.ok) feedback = r.body.feedback;
   }
-  onMount(() => {
-    void load();
-    void loadFeedback();
-  });
+  let checking = $state(true);
+  let adminEmail = $state('');
+  let adminSecret = $state('');
+  let loginError = $state('');
+  async function start() {
+    if (!account.me?.admin) {
+      await refresh();
+      if (!account.me?.admin) {
+        // Cloudflare Access a déjà vérifié l'e-mail : le serveur échange son jeton contre une session.
+        const r = await adminApi.session().catch(() => null);
+        if (r?.ok) await refresh();
+      }
+    }
+    checking = false;
+    if (account.me?.admin) {
+      void load();
+      void loadFeedback();
+    }
+  }
+  async function passLogin(e: SubmitEvent) {
+    e.preventDefault();
+    loginError = '';
+    const r = await directLogin(adminEmail, '', adminSecret).catch(() => null);
+    if (r?.ok) void start();
+    else loginError = r?.body.error ?? 'Connexion impossible.';
+  }
+  onMount(() => void start());
 
   async function create() {
     const r = await adminApi.invites(count, maxUses, note);
@@ -55,8 +78,19 @@
 
 <p><a href="/parent">← {t('p.title')}</a></p>
 <h1>🛠️ Administration</h1>
-{#if !account.me?.admin}
-  <p class="notice">Réservé aux administrateurs.</p>
+{#if checking}
+  <p>…</p>
+{:else if !account.me?.admin}
+  <p class="notice">Accès refusé : cette page est réservée aux administrateurs.</p>
+  <details>
+    <summary>Connexion de secours (phrase secrète)</summary>
+    <form class="row" onsubmit={passLogin}>
+      <label>E-mail <input type="email" bind:value={adminEmail} required autocomplete="email" /></label>
+      <label>Phrase secrète <input type="password" bind:value={adminSecret} required autocomplete="current-password" /></label>
+      <button class="primary">Entrer</button>
+    </form>
+    {#if loginError}<p class="notice" role="alert">{loginError}</p>{/if}
+  </details>
 {:else}
   {#if error}<p class="notice" role="alert">{error}</p>{/if}
   <section class="card">
