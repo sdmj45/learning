@@ -25,7 +25,7 @@
   import { t, themedKey } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
   import { isVoiceTurn, matchSpoken } from '../../../../engine/voiceTurn';
-  import { pickTemplate } from '../../../../engine/weakTemplate';
+  import { pickTemplate, weakKeys, WEAK_ITEM_SHARE } from '../../../../engine/weakTemplate';
   import { firstAttempts } from '../../../../engine/instances';
   import { canRecognize, listen } from '$lib/recognition';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
@@ -96,6 +96,7 @@
   let history: string[] = [];
   /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
   let outcomes: { templateId: string; correct: boolean }[] = [];
+  let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
 
   function read() {
@@ -166,7 +167,17 @@
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
       return generate(template, activity.difficulty, seed, template.version);
     };
-    const next = freshest(draw, (e) => view(e).key, history);
+    // Une question précise souvent ratée revient de temps en temps (hors question vue juste avant).
+    const weak = new Set(weakKeys(keyed));
+    let next: ReturnType<typeof draw> | undefined;
+    if (weak.size && Math.random() < WEAK_ITEM_SHARE) {
+      for (let i = 0; i < 80 && !next; i++) {
+        const c = draw();
+        const k = exerciseKey(c);
+        if (weak.has(k) && k !== history[history.length - 1]) next = c;
+      }
+    }
+    next ??= freshest(draw, (e) => view(e).key, history);
     history.push(view(next).key);
     exercise = next;
     voiceTurn = share > 0 && speakable(next) && isVoiceTurn(index, share);
@@ -218,6 +229,7 @@
       for (const a of firstAttempts(past)) {
         seen.add(a.instanceId);
         outcomes.push({ templateId: a.exercise.templateId, correct: a.correct });
+        keyed.push({ key: exerciseKey(a.exercise), correct: a.correct });
       }
       history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
@@ -268,6 +280,7 @@
     if (!seen.has(instanceId)) {
       seen.add(instanceId);
       outcomes.push({ templateId: exercise.templateId, correct: verdict.correct });
+      keyed.push({ key: exerciseKey(exercise), correct: verdict.correct });
     }
     feedback = verdict.correct ? 'correct' : verdict.errorType;
     const before = score;

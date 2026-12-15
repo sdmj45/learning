@@ -262,6 +262,18 @@ async function diagnose(db: D1, env: Env, user: User, request: Request, now: num
   return json({ text: result.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '' });
 }
 
+/** Suppression du compte à la demande de l'intéressé (RGPD art. 17) : e-mail à retaper, administrateurs exclus. */
+async function deleteAccount(db: D1, env: Env, user: User, request: Request): Promise<Response> {
+  const data = await body(request);
+  if (!data || String(data.email ?? '').trim().toLowerCase() !== user.email) return fail(400, 'Retapez votre adresse e-mail pour confirmer');
+  if (admins(env).includes(user.email)) return fail(403, 'Un compte administrateur ne se supprime pas ici');
+  await db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id).run();
+  await db.prepare('DELETE FROM ai_usage WHERE user_id = ?').bind(user.id).run();
+  await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(user.email).run();
+  await db.prepare('DELETE FROM users WHERE id = ?').bind(user.id).run();
+  return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
+}
+
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const db = env.DB;
@@ -286,6 +298,7 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
   const user = await sessionUser(db, request, now);
   if (!user) return fail(401, 'Non connecté');
   if (path === '/api/me') return json({ email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email) });
+  if (path === '/api/account/delete' && request.method === 'POST') return deleteAccount(db, env, user, request);
   if (path === '/api/ai/diagnose' && request.method === 'POST') return diagnose(db, env, user, request, now);
   if (path.startsWith('/api/admin/')) return admin(db, env, user, path, request, now);
   return fail(404, 'Introuvable');

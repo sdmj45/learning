@@ -25,3 +25,15 @@ export function pickTemplate(ids: string[], index: number, recent: Outcome[], ro
   for (const s of weak) if ((pick -= s.wrong) < 0) return s.id;
   return weak[weak.length - 1].id;
 }
+
+/** Questions précises ratées : celles dont la dernière première réponse était fausse (les plus anciennes d'abord). */
+export function weakKeys(recent: { key: string; correct: boolean }[], limit = 12): string[] {
+  const last = new Map<string, boolean>();
+  for (const o of recent) {
+    last.delete(o.key);
+    last.set(o.key, o.correct);
+  }
+  return [...last].filter(([, ok]) => !ok).map(([key]) => key).slice(-limit);
+}
+
+export const WEAK_ITEM_SHARE = 0.3;

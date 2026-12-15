@@ -45,6 +45,16 @@ Resend (gratuit) : créer un compte → *Domains* → ajouter `couyaya.com` → 
 
 ## Limites connues / à faire
 - Pas de synchronisation des progrès entre appareils (prévu plus tard) ; changer d'appareil = exporter/importer une sauvegarde.
-- Pas de suppression de compte en libre-service (désactivation par l'administrateur seulement) : à ajouter avec l'ouverture au public (RGPD).
+- Suppression de compte en libre-service : Parent → « Supprimer mon compte » (`POST /api/account/delete`, e-mail à retaper, administrateurs exclus). Registre : `docs/rgpd-registre.md`.
 - Paiement (Stripe) non fait ; l'IA est pour l'instant réservée par l'administrateur.
 - Testé : logique de l'API contre un faux D1 (SQLite) et le flux de connexion dans le navigateur avec un serveur simulé ; **non testé** : vrai D1, envoi Resend, vrai Gemini.
+
+## Dépannage de `scripts/setup-accounts.sh`
+Le script peut être relancé sans risque (il réutilise la base existante, ne recrée rien).
+- `wrangler` demande de se connecter → `npx wrangler login`, puis relancez.
+- « Identifiant de base introuvable » → `npx wrangler d1 list` ; si `couyaya` n'apparaît pas : `npx wrangler d1 create couyaya`, copiez l'`id`, collez-le dans `wrangler.toml` (bloc `[[d1_databases]]` décommenté), relancez.
+- Erreur à l'étape migration → `npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql` (idempotent : `CREATE TABLE IF NOT EXISTS`).
+- Erreur sur `pages secret put` → vérifiez `--project-name learnnest` ; ajoutez les secrets dans Cloudflare → Pages → learnnest → Settings → Variables and Secrets.
+- Après le push, le déploiement échoue avec « Unknown internal error » → relancez le job dans GitHub Actions (erreur Cloudflare passagère).
+- Le site reste ouvert après le script → `GATE` n'est pas `on` en production, ou le déploiement n'est pas terminé : ouvrez `/api/status` (doit répondre `"gate":true`).
+- Connexion impossible sans Resend → utilisez le mode sans e-mail (secret `ADMIN_SECRET`, voir plus haut).

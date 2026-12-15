@@ -14,6 +14,11 @@
   const settings = aiSettings();
   let on = $state(settings.enabled());
   let key = $state('');
+  let consent = $state(typeof localStorage !== 'undefined' && localStorage.getItem('couyaya.ai.consent') === '1');
+  function setConsent(v: boolean) {
+    consent = v;
+    localStorage.setItem('couyaya.ai.consent', v ? '1' : '0');
+  }
   let busy = $state(false);
   let error = $state('');
   let result = $state<UploadResult>();
@@ -67,7 +72,8 @@
     <label>{t('ai.key')} <input type="password" bind:value={key} autocomplete="off" placeholder={settings.key() ? '••••••••' : ''} /></label>
   {/if}
   {#if account.accounts ? account.me?.ai : on}
-    <button class="primary" disabled={!image || busy} onclick={run}>{busy ? t('ai.busy') : t('ai.run')}</button>
+    <label class="small"><input type="checkbox" checked={consent} onchange={(e) => setConsent(e.currentTarget.checked)} /> {t('ai.consent')}</label>
+    <button class="primary" disabled={!image || busy || !consent} onclick={run}>{busy ? t('ai.busy') : t('ai.run')}</button>
     {#if !image}<p class="small">{t('ai.needmask')}</p>{/if}
   {/if}
   {#if error}<p class="notice" role="alert">{error}</p>{/if}
