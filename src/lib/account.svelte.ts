@@ -7,7 +7,7 @@ export interface Me {
 const CACHE = 'couyaya.acct';
 const GRACE = 30 * 86_400_000;
 
-export const account = $state({ ready: false, accounts: false, gate: false, me: null as Me | null });
+export const account = $state({ ready: false, accounts: false, gate: false, mail: true, me: null as Me | null });
 
 async function api<T>(path: string, data?: unknown): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const response = await fetch(path, {
@@ -22,10 +22,11 @@ async function api<T>(path: string, data?: unknown): Promise<{ ok: boolean; stat
 /** Interroge le serveur ; hors connexion, un compte connu reste valable 30 jours, sinon l'application reste ouverte. */
 export async function refresh() {
   try {
-    const status = await api<{ accounts: boolean; gate: boolean }>('/api/status');
+    const status = await api<{ accounts: boolean; gate: boolean; mail: boolean }>('/api/status');
     if (!status.ok) throw new Error('status');
     account.accounts = !!status.body.accounts;
     account.gate = !!status.body.gate;
+    account.mail = status.body.mail !== false;
     account.me = null;
     if (account.accounts) {
       const me = await api<Me>('/api/me');
@@ -56,6 +57,11 @@ export async function refresh() {
   account.ready = true;
 }
 
+export const directLogin = async (email: string, invite: string, secret: string) => {
+  const r = await api<Me>('/api/auth/direct', { email, invite, secret });
+  if (r.ok) await refresh();
+  return r;
+};
 export const requestCode = (email: string, invite: string) => api<{ code?: string }>('/api/auth/request', { email, invite });
 export async function verifyCode(email: string, code: string, invite: string) {
   const r = await api<Me>('/api/auth/verify', { email, code, invite });

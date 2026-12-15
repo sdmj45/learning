@@ -2,9 +2,12 @@
   /** Page de présentation : ce que fait Couyaya, pour qui, et pourquoi c'est sain pour les enfants. */
   import Duck3D from './Duck3D.svelte';
   import LegalLinks from './LegalLinks.svelte';
+  import { account } from '$lib/account.svelte';
+  import { t } from '$lib/i18n';
   let { onstart }: { onstart?: () => void } = $props();
 </script>
 
+{#if account.gate}<p class="notice invite" role="status"><strong>{t('acctlogin.gate')}</strong> <a href="/connexion">Se connecter</a></p>{/if}
 <section class="hero">
   <Duck3D />
   <h1>Apprendre en jouant, sans passer sa vie devant l'écran</h1>
@@ -63,6 +66,7 @@
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin: 1rem 0 1.5rem; }
   .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
   .lead { max-width: 40rem; margin: 0; }
+  .invite { text-align: center; margin-top: 0.5rem; }
   .big { font-size: 1.3rem; padding: 0.8rem 2rem; }
   .pillars { margin-bottom: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   .pillars p { text-align: left; font-size: 1rem; }

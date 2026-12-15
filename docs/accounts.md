@@ -8,6 +8,12 @@
 - **Portail** (`GATE=on`) : sans compte, l'application redirige vers `/connexion` ; la présentation et les pages légales restent publiques. C'est un portail d'interface : l'application est une page statique, il ne protège pas son code, mais il contrôle l'accès pratique, la gestion des utilisateurs et l'IA (protégée côté serveur, elle).
 - **Tant que rien n'est configuré** (pas de D1, pas de `GATE`), l'application reste ouverte et se comporte comme avant (IA : clé saisie dans l'espace parents).
 
+## Fermer l'accès tout de suite (sans Resend)
+Tant que `RESEND_API_KEY` / `MAIL_FROM` ne sont pas définis, l'application fonctionne en **mode invitation seule** : on entre avec son e-mail + son **code d'invitation** (qui sert aussi à se reconnecter). L'administrateur entre avec son e-mail (dans `ADMIN_EMAILS`) + la **phrase secrète** `ADMIN_SECRET` (liste « Administrateur » sur `/connexion`), puis crée les invitations dans `/admin`. Dès que Resend est configuré, la connexion passe automatiquement au code reçu par e-mail.
+
+## En une commande
+`bash scripts/setup-accounts.sh` (sur votre ordinateur, connecté à Cloudflare) fait les étapes 1 à 4 ci-dessous puis pousse sur `main`, ce qui déploie. Il demande votre e-mail d'administrateur et votre phrase secrète.
+
 ## Mise en route (commandes pour le propriétaire)
 ```bash
 # 1. Base de données
@@ -21,6 +27,7 @@ npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql
 npx wrangler pages secret put ADMIN_EMAILS   --project-name learnnest   # votre e-mail (plusieurs : séparés par des virgules)
 npx wrangler pages secret put MAIL_FROM      --project-name learnnest   # ex. Couyaya <no-reply@couyaya.com>
 npx wrangler pages secret put RESEND_API_KEY --project-name learnnest
+npx wrangler pages secret put ADMIN_SECRET   --project-name learnnest   # phrase secrète admin (sans e-mail)
 npx wrangler pages secret put GEMINI_API_KEY --project-name learnnest
 npx wrangler pages secret put GATE           --project-name learnnest   # « on » quand vous voulez fermer l'accès (invitation)
 

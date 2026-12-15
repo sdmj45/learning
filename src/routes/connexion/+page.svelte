@@ -1,13 +1,14 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { account, requestCode, verifyCode } from '$lib/account.svelte';
+  import { account, directLogin, requestCode, verifyCode } from '$lib/account.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import { t } from '$lib/i18n';
 
   let email = $state('');
   let invite = $state(page.url.searchParams.get('invite') ?? '');
   let code = $state('');
+  let secret = $state('');
   let step = $state<'email' | 'code'>('email');
   let busy = $state(false);
   let message = $state('');
@@ -20,6 +21,20 @@
       const r = await requestCode(email, invite);
       if (r.ok) step = 'code';
       else message = r.body.error ?? t('acctlogin.offline');
+    } catch {
+      message = t('acctlogin.offline');
+    }
+    busy = false;
+  }
+
+  async function enter(event: SubmitEvent) {
+    event.preventDefault();
+    busy = true;
+    message = '';
+    try {
+      const r = await directLogin(email, invite, secret);
+      if (r.ok) return goto(page.url.searchParams.get('next') || '/?start=1', { replaceState: true });
+      message = r.body.error ?? t('acctlogin.offline');
     } catch {
       message = t('acctlogin.offline');
     }
@@ -47,6 +62,14 @@
   <h1>{t('acctlogin.title')}</h1>
   {#if account.ready && account.me}
     <p>✅ {account.me.email} · <a href="/">Couyaya</a></p>
+  {:else if account.ready && !account.mail}
+    <p>{t('acctlogin.private')}</p>
+    <form onsubmit={enter} class="row">
+      <label>{t('acctlogin.email')} <input type="email" bind:value={email} required autocomplete="email" /></label>
+      <label>{t('acctlogin.invite')} <input bind:value={invite} autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="XXXX-XXXX" /></label>
+      <details><summary>{t('acctlogin.admin')}</summary><label>{t('acctlogin.secret')} <input type="password" bind:value={secret} autocomplete="current-password" /></label></details>
+      <button class="primary" disabled={busy}>{t('acctlogin.enter')}</button>
+    </form>
   {:else if step === 'email'}
     <p>{t('acctlogin.intro')}</p>
     <form onsubmit={send} class="row">
