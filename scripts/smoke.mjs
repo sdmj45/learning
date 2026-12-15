@@ -19,7 +19,7 @@ const CHECKS = [
   ['/contact', 'text/html', 60, ''],
   ['/connexion', 'text/html', 60, ''],
   ['/manifest.webmanifest', 'application/manifest+json|application/json', 8, '"Couyaya"'],
-  ['/logo.svg', 'image/svg+xml', 12, '<svg'],
+  ['/couyaya-logo.png', 'image/png', 200, ''],
   ['/fonts/baloo2-800.woff2', 'font/woff2|application/font-woff2|application/octet-stream', 30, ''],
   ['/icon-192.png', 'image/png', 80, ''],
   ['/apple-touch-icon.png', 'image/png', 80, ''],
