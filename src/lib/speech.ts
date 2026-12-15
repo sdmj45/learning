@@ -54,14 +54,24 @@ export function spoken(text: string): string {
  * (les synthèses de tablette lisent mal les longs textes et ignorent la ponctuation interne).
  */
 export function prepare(text: string): string[] {
+  // Un blanc (_ ou ___) est une coupure : jamais lu « tiret bas » ni « points de suspension ».
+  const segments = text.split(/_+|\.{3,}|…/);
+  const out: string[] = [];
+  for (const segment of segments) out.push(...prepareSegment(segment));
+  return out;
+}
+
+function prepareSegment(text: string): string[] {
   const clean = text
-    .replace(/\p{Extended_Pictographic}|️/gu, ' ')
-    .replace(/_{2,}/g, ' … ')
-    .replace(/\s*[()[\]«»"]\s*/g, ', ')
+    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s*[«»"]\s*/g, ', ')
     .replace(/\s*[→>]\s*/g, ', ')
+    .replace(/[*#|\\~^<>{}[\]]+/g, ' ')
+    .replace(/\s+\/\s+|\/+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  const parts = clean.match(/[^.!?;:…]+[.!?;:…]*/g) ?? [clean];
+  const parts = clean.match(/[^.!?;:]+[.!?;:]*/g) ?? [clean];
   const out: string[] = [];
   for (const raw of parts) {
     const part = raw.replace(/^[,\s]+|[,\s]+$/g, '').trim();
@@ -71,7 +81,7 @@ export function prepare(text: string): string[] {
     else if (part.length > 160) out.push(...part.split(/(?<=,) /).reduce<string[]>((acc, w) => (acc.length && acc[acc.length - 1].length + w.length < 150 ? ((acc[acc.length - 1] += ` ${w}`), acc) : [...acc, w]), []));
     else out.push(part);
   }
-  return out.length ? out : [clean];
+  return out;
 }
 
 // Chrome charge la liste des voix en différé : on la demande dès l'ouverture.
@@ -111,6 +121,7 @@ export async function speak(text: string, english?: string, slow = false, lang: 
   if (english) queue.push(...prepare(english).map((piece) => utterance(piece, 'en', slow)));
   // La musique se tait le temps de la lecture, avec une durée maximale au cas où la fin ne soit pas signalée.
   quietFor(Math.min(12_000, 1500 + queue.reduce((n, u) => n + u.text.length, 0) * 110));
+  if (!queue.length) return;
   const last = queue[queue.length - 1];
   last.onend = last.onerror = () => quietFor(300);
   for (const u of queue) speechSynthesis.speak(u);
