@@ -127,6 +127,9 @@
         <thead><tr><th>E-mail</th><th>Depuis</th><th>IA</th><th>Forfait</th><th>Jetons ce mois</th><th>Accès</th></tr></thead>
         <tbody>
           {#each data.users as u (u.id)}
+            {@const used = (u.tokens_in ?? 0) + (u.tokens_out ?? 0)}
+            {@const limit = (data.plans?.find((p) => p.id === u.plan)?.monthly_tokens ?? 0) + (u.extra_tokens ?? 0)}
+            {@const pct = limit ? Math.round((used / limit) * 100) : used ? 100 : 0}
             <tr>
               <td>{u.email}</td>
               <td>{date(u.created_at)}</td>
@@ -139,7 +142,7 @@
                   <label>+ <input type="number" min="0" step="10000" style="width:7rem" value={u.extra_tokens ?? 0} onchange={async (e) => { await adminApi.plan(u.id, u.plan ?? 'beta', Number(e.currentTarget.value) || 0); await load(); }} /></label>
                 {/if}
               </td>
-              <td>{((u.tokens_in ?? 0) + (u.tokens_out ?? 0)).toLocaleString('fr-FR')}</td>
+              <td>{used.toLocaleString('fr-FR')}{#if u.ai_enabled && limit}{' '}/ {limit.toLocaleString('fr-FR')}{/if}{#if pct >= 100} <strong style="color:#b00020">⛔ {pct} %</strong>{:else if pct >= 80} <strong style="color:#a15c00">⚠️ {pct} %</strong>{/if}</td>
               <td><label><input type="checkbox" checked={!u.disabled} onchange={async (e) => { await adminApi.disable(u.id, !e.currentTarget.checked); await load(); }} /> actif</label></td>
             </tr>
           {/each}

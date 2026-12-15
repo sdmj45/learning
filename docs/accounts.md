@@ -83,3 +83,6 @@ Tables `plans`, `ai_tokens` + colonnes `users.plan` (défaut `beta`) et `users.e
 
 ## Forfaits et avantages (migration 0005)
 Colonnes ajoutées à `plans` : `price_note`, `public`, `active`, `stripe_price_id` (réservé), `features` (JSON : `max_children`, `weekly_email`, `cloud_backup`, `multi_device_sync`, `ai_explain`, `ai_generate`, `export_pdf`, `exclusive_skins`, `priority_support`). Forfaits : `free`, `beta` (défaut des comptes existants : tout l'existant), `pro` (désactivé), `admin`, `premium`, `famille`, `ultimate`. Les administrateurs ont tous les avantages. Appliqués maintenant : sauvegarde en ligne (403 sinon), rapport hebdomadaire (403 sinon), nombre d'enfants (côté appareil, via `/api/me`). Sans la migration, les comptes gardent les fonctions existantes. Les autres avantages sont des interrupteurs prêts à l'emploi (voir docs/backlog.md).
+
+## Alertes de quota (migration 0006)
+`ai_tokens.warned` (bits 1 = 80 %, 2 = 100 %, remis à zéro chaque mois puisque la ligne est par mois) et `users.quota_mail` (1 par défaut). Après chaque appel IA, `quotaAlert` envoie l'e-mail de seuil si Resend est prêt. `/api/me` renvoie `quota.remainingCalls` (jetons restants ÷ moyenne par appel du mois, 3000 par défaut), `resetAt` (1er du mois suivant, UTC) et `mail`. `PUT /api/me/prefs {quotaMail}` active/désactive les alertes.

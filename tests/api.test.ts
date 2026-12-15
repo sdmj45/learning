@@ -11,6 +11,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0003_security.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0004_tokens.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0005_plans.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0006_quota_alerts.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -336,4 +337,40 @@ it('avantages : forfaits prédéfinis, sauvegarde/rapport refusés au forfait Gr
   await env.DB!.prepare("UPDATE users SET plan = 'premium' WHERE email = 'mom@example.com'").run();
   expect((await call('/api/backup', { data: 'cyb1.abc' }, 'PUT')).status).toBe(200);
   expect((await call('/api/report', { weekly: true }, 'PUT')).status).toBe(200);
+});
+
+it('alertes de quota : e-mail à 80 % puis 100 %, une fois par seuil, désactivable', async () => {
+  env = { ...env, RESEND_API_KEY: 'r', MAIL_FROM: 'a@b.co', AI_DAILY_LIMIT: '50' };
+  await env.DB!.prepare("INSERT INTO users (email, created_at, ai_enabled, plan, extra_tokens) VALUES ('mom@example.com', 1, 1, 'free', 1000)").run();
+  const mails: { to: string[]; subject: string }[] = [];
+  let used = 0;
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init: { body: string }) => {
+    if (String(url).includes('resend')) {
+      mails.push(JSON.parse(init.body));
+      return new Response('{}', { status: 200 });
+    }
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{}' }] } }], usageMetadata: { promptTokenCount: used, candidatesTokenCount: 0 } }), { status: 200 });
+  }) as never);
+  const r = await call('/api/auth/request', { email: 'mom@example.com' });
+  expect(r.status).toBe(200);
+  await call('/api/auth/verify', { email: 'mom@example.com', code: r.body.code });
+  const req = { image: 'aaaa', mime: 'image/png', concepts: [{ id: 'a', name: 'b' }] };
+  used = 300;
+  await call('/api/ai/diagnose', req);
+  expect(mails).toHaveLength(0);
+  used = 550;
+  await call('/api/ai/diagnose', req);
+  expect(mails.map((m) => m.subject)).toEqual(['Couyaya : 80 % du quota IA utilisé']);
+  used = 10;
+  await call('/api/ai/diagnose', req);
+  expect(mails).toHaveLength(1);
+  used = 200;
+  await call('/api/ai/diagnose', req);
+  expect(mails.map((m) => m.subject)[1]).toBe('Couyaya : quota IA épuisé');
+  const me = (await call('/api/me')).body.quota;
+  expect(me).toMatchObject({ used: 1060, limit: 1000, percent: 100, remainingCalls: 0, mail: true });
+  expect(new Date(me.resetAt).getUTCDate()).toBe(1);
+  expect((await call('/api/me/prefs', { quotaMail: false }, 'PUT')).status).toBe(200);
+  expect((await call('/api/me')).body.quota.mail).toBe(false);
+  vi.unstubAllGlobals();
 });

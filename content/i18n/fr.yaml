@@ -976,3 +976,6 @@ strings:
   plan.f.export_pdf: "rapport PDF"
   plan.f.exclusive_skins: "tenues et thèmes exclusifs"
   plan.f.priority_support: "support prioritaire"
+  ai.quota.left: "il reste environ {n} {n|analyse|analyses}"
+  ai.quota.reset: "renouvellement le {d}"
+  ai.quota.mail: "Me prévenir par e-mail à 80 % et à 100 % du quota"

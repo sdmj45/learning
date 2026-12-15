@@ -357,6 +357,60 @@ async function tokenQuota(db: D1, env: Env, user: User, now: number): Promise<{ 
   }
 }
 
+const AVG_CALL_TOKENS = 3000;
+
+async function quotaMailOn(db: D1, user: User): Promise<boolean> {
+  try {
+    return !!(await db.prepare('SELECT quota_mail AS m FROM users WHERE id = ?').bind(user.id).first<{ m: number }>())?.m;
+  } catch {
+    return true;
+  }
+}
+
+/** Prochain renouvellement du quota : le 1er du mois suivant (UTC). */
+const nextReset = (at: number) => {
+  const d = new Date(at);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+};
+
+/** Appels restants estimés d'après la consommation moyenne du mois (3000 jetons par défaut). */
+async function remainingCalls(db: D1, user: User, q: { limit: number; used: number }, now: number): Promise<number> {
+  let avg = AVG_CALL_TOKENS;
+  try {
+    const row = await db.prepare('SELECT COALESCE(SUM(count), 0) AS n FROM ai_usage WHERE user_id = ? AND day LIKE ?').bind(user.id, `${monthKey(now)}%`).first<{ n: number }>();
+    if (row && row.n > 0 && q.used > 0) avg = Math.max(500, q.used / row.n);
+  } catch {
+    /* valeur par défaut */
+  }
+  return Math.max(0, Math.floor((q.limit - q.used) / avg));
+}
+
+/** E-mail d'alerte quand le quota atteint 80 % puis 100 % (une fois par seuil et par mois, si le parent ne l'a pas désactivé). */
+async function quotaAlert(db: D1, env: Env, user: User, limit: number, used: number, now: number) {
+  if (!limit || !mailReady(env)) return;
+  try {
+    const percent = (used / limit) * 100;
+    const bit = percent >= 100 ? 3 : percent >= 80 ? 1 : 0;
+    if (!bit) return;
+    const row = await db.prepare('SELECT t.warned AS warned, u.quota_mail AS on_ FROM ai_tokens t JOIN users u ON u.id = t.user_id WHERE t.user_id = ? AND t.month = ?').bind(user.id, monthKey(now)).first<{ warned: number; on_: number }>();
+    if (!row || !row.on_ || (row.warned & bit) === bit) return;
+    const full = bit === 3;
+    const reset = new Date(nextReset(now)).toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+    const left = Math.max(0, limit - used);
+    const text = full
+      ? `Bonjour,\n\nVotre quota d'analyses par IA est épuisé pour ce mois-ci. Il sera renouvelé le ${reset}.\n\nPour continuer plus tôt ou obtenir plus de capacité, écrivez-nous : https://learn.couyaya.com/contact\n\nVous pouvez désactiver ces alertes dans l'espace parents (section IA).`
+      : `Bonjour,\n\nVous avez utilisé 80 % de votre quota d'analyses par IA ce mois-ci : il reste environ ${left.toLocaleString('fr-FR')} jetons. Il sera renouvelé le ${reset}.\n\nPour obtenir plus de capacité, écrivez-nous : https://learn.couyaya.com/contact\n\nVous pouvez désactiver ces alertes dans l'espace parents (section IA).`;
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [user.email], subject: full ? 'Couyaya : quota IA épuisé' : 'Couyaya : 80 % du quota IA utilisé', text })
+    });
+    if (response.ok) await db.prepare('UPDATE ai_tokens SET warned = warned | ? WHERE user_id = ? AND month = ?').bind(bit, user.id, monthKey(now)).run();
+  } catch {
+    /* migration 0006 absente ou mail en échec : on ne bloque pas l'analyse */
+  }
+}
+
 const MAX_IMAGE = 2_000_000;
 const MAX_OUTPUT_TOKENS = 2048;
 
@@ -394,6 +448,7 @@ async function diagnose(db: D1, env: Env, user: User, request: Request, now: num
     const input = Math.max(0, Math.floor(result.usageMetadata?.promptTokenCount ?? 0));
     const output = Math.max(0, Math.floor((result.usageMetadata?.candidatesTokenCount ?? 0) + (result.usageMetadata?.thoughtsTokenCount ?? 0)));
     await db.prepare('INSERT INTO ai_tokens (user_id, month, input, output) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, month) DO UPDATE SET input = input + excluded.input, output = output + excluded.output').bind(user.id, monthKey(now), input, output).run();
+    await quotaAlert(db, env, user, quota.limit, quota.used + input + output, now);
   }
   return json({ text: result.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '' });
 }
@@ -642,7 +697,17 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
   if (path === '/api/me') {
     const q = await tokenQuota(db, env, user, now);
     const ent = await entitlements(db, env, user);
-    return json({ ...ent, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100 } } : {}) });
+    return json({ ...ent, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100, remainingCalls: await remainingCalls(db, user, q, now), resetAt: nextReset(now), mail: await quotaMailOn(db, user) } } : {}) });
+  }
+  if (path === '/api/me/prefs' && request.method === 'PUT') {
+    const data = await body(request);
+    if (!data) return fail(400, 'Requête invalide');
+    try {
+      await db.prepare('UPDATE users SET quota_mail = ? WHERE id = ?').bind(data.quotaMail ? 1 : 0, user.id).run();
+    } catch {
+      return fail(503, 'Migration manquante');
+    }
+    return json({ ok: true });
   }
   if (path === '/api/account/delete' && request.method === 'POST') return deleteAccount(db, env, user, request);
   if (path === '/api/ai/diagnose' && request.method === 'POST') return diagnose(db, env, user, request, now);
