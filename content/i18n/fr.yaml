@@ -1193,3 +1193,5 @@ strings:
   shop.acc.pet-throne: "Trône royal"
   shop.acc.wings-gem: "Ailes de cristal"
   shop.acc.cape-stars: "Cape étoilée"
+  repeat.manual: "Écoute la phrase, puis lis-la à voix haute. Quand tu as fini, touche « J'ai bien lu »."
+  repeat.done: "J'ai bien lu !"

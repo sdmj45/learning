@@ -25,6 +25,9 @@
   let lastError = $state('');
   let stop: (() => void) | undefined;
   const supported = canRecognize();
+  /** Sans reconnaissance qui marche (ou après une panne), l'enfant lit à voix haute et s'auto-évalue : jamais de blocage. */
+  let fallback = $state(false);
+  const manual = $derived(!supported || fallback);
   const sentence = $derived(list[index]);
   const young = $derived(!!child && new Date().getFullYear() - child.birthYear < 7);
 
@@ -56,6 +59,10 @@
       error = t('repeat.switched');
       return;
     }
+    if (err && err !== 'no-speech' && err !== 'aborted' && err !== 'not-allowed' && err !== 'audio-capture' && err !== 'switched') {
+      fallback = true;
+      return;
+    }
     if (err && err !== 'no-speech' && err !== 'aborted') {
       error = t(err === 'not-allowed' ? 'repeat.denied' : err === 'audio-capture' ? 'repeat.nomic' : err === 'local-failed' && !modelError ? 'repeat.failed' : 'repeat.offline');
       return;
@@ -65,6 +72,16 @@
       error = t('repeat.nothing');
       return;
     }
+    await finish(result, text);
+  }
+
+  /** L'enfant dit « j'ai bien lu » : trois étoiles, sans reconnaissance. */
+  async function selfRated() {
+    const words = sentence.text.split(/\s+/).map((word) => ({ word, ok: true }));
+    await finish({ stars: 3, words } as Reading, '');
+  }
+
+  async function finish(result: Reading, text: string) {
     reading = result;
     if (result.stars === 3) chime();
     await db.attempts.add({
@@ -78,7 +95,7 @@
       stage: 'practise',
       difficulty: 2,
       answer: text,
-      inputMethod: 'voice',
+      inputMethod: manual ? 'tap' : 'voice',
       correct: result.stars >= 2,
       hintsUsed: 0,
       timeMs: 0,
@@ -99,8 +116,8 @@
 <p><a class="button" href="/enfant/{childId}?matiere=english">← {t('back')}</a></p>
 <h1>🎤 {t('repeat.title')}</h1>
 
-{#if !supported}
-  <p class="card notice">{t('repeat.unsupported')}</p>
+{#if manual}
+  <p class="card notice">{t('repeat.manual')}</p>
 {/if}
 
 {#if sentence}
@@ -132,7 +149,11 @@
     </details>
     <p class="row">
       <button onclick={() => hear()}>🔊 {t('repeat.listen')}</button>
-      <button class="primary" disabled={!supported} onclick={start}>{recording ? `⏹️ ${t('repeat.stop')}` : `🎤 ${t('repeat.tap')}`}</button>
+      {#if manual}
+        <button class="primary" disabled={!!reading} onclick={selfRated}>✅ {t('repeat.done')}</button>
+      {:else}
+        <button class="primary" onclick={start}>{recording ? `⏹️ ${t('repeat.stop')}` : `🎤 ${t('repeat.tap')}`}</button>
+      {/if}
       <button onclick={next}>{t('repeat.next')} ➡️</button>
     </p>
   </div>

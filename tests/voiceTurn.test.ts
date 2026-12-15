@@ -50,3 +50,19 @@ describe('reconnaissance selon la langue', () => {
     expect(r.canRecognizeLang('fr-FR')).toBe(false);
   });
 });
+
+describe('modèle local : jamais de plantage', () => {
+  it('bloque le chargement après un plantage ou sur un appareil à peu de mémoire', async () => {
+    const store: Record<string, string> = {};
+    (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v), removeItem: (k: string) => delete store[k] };
+    Object.defineProperty(globalThis, 'navigator', { value: { deviceMemory: 8 }, configurable: true });
+    const { localAllowed } = await import('../src/lib/localRecognition');
+    expect(localAllowed()).toBe(true);
+    store['couyaya.asr.loading'] = '1'; // l'onglet a planté pendant le chargement
+    expect(localAllowed()).toBe(false);
+    expect(localAllowed()).toBe(false); // et reste bloqué
+    delete store['couyaya.asr.localblocked'];
+    Object.defineProperty(globalThis, 'navigator', { value: { deviceMemory: 2 }, configurable: true });
+    expect(localAllowed()).toBe(false);
+  });
+});

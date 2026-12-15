@@ -14,7 +14,32 @@ let sink: OnStatus | undefined;
 /** Dernière erreur de chargement du modèle (pour l'affichage de diagnostic). */
 export let modelError = '';
 
-export const canRecordLocal = () => typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioContext !== 'undefined';
+const LOADING = 'couyaya.asr.loading';
+const BLOCKED = 'couyaya.asr.localblocked';
+const store = (op: 'get' | 'set' | 'del', key: string) => {
+  try {
+    if (op === 'get') return localStorage.getItem(key);
+    if (op === 'set') localStorage.setItem(key, '1');
+    else localStorage.removeItem(key);
+  } catch {
+    /* stockage indisponible */
+  }
+  return null;
+};
+/** Le modèle ne se charge jamais sur un appareil trop juste (mémoire < 4 Go) ni après un plantage au chargement : l'onglet planterait de nouveau. */
+export function localAllowed(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  // Le marqueur « chargement en cours » trouvé au démarrage = l'onglet a planté pendant le chargement la dernière fois.
+  if (store('get', LOADING)) {
+    store('set', BLOCKED);
+    store('del', LOADING);
+  }
+  if (store('get', BLOCKED)) return false;
+  const mem = (navigator as { deviceMemory?: number }).deviceMemory;
+  if (mem !== undefined && mem < 4) return false;
+  return typeof WebAssembly === 'object';
+}
+export const canRecordLocal = () => typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioContext !== 'undefined' && localAllowed();
 
 /** Vérifie le micro : 'ok', 'denied' (permission), 'nomic' (aucun micro) ou 'unsupported'. */
 export async function checkMic(): Promise<'ok' | 'denied' | 'nomic' | 'unsupported'> {
@@ -32,11 +57,18 @@ export async function checkMic(): Promise<'ok' | 'denied' | 'nomic' | 'unsupport
 function model(onStatus?: OnStatus) {
   if (onStatus) sink = onStatus;
   if (!loading) {
+    if (!localAllowed()) return Promise.reject(new Error('device-too-small'));
+    store('set', LOADING);
     sink?.('loading', '0 %');
     const files = new Map<string, { loaded: number; total: number }>();
     loading = import('@huggingface/transformers')
       .then(({ env, pipeline }) => {
-        if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = WASM_CDN;
+        if (env.backends.onnx.wasm) {
+          env.backends.onnx.wasm.wasmPaths = WASM_CDN;
+          // Un seul fil, sans worker de proxy : moins de mémoire et pas besoin de SharedArrayBuffer.
+          env.backends.onnx.wasm.numThreads = 1;
+          env.backends.onnx.wasm.proxy = false;
+        }
         return pipeline('automatic-speech-recognition', MODEL, {
           dtype: 'q8',
           progress_callback: (p: { status: string; file?: string; loaded?: number; total?: number }) => {
@@ -49,11 +81,13 @@ function model(onStatus?: OnStatus) {
         });
       })
       .then((asr) => {
+        store('del', LOADING);
         modelError = '';
         sink?.('ready');
         return asr;
       })
       .catch((e) => {
+        store('del', LOADING);
         loading = undefined;
         modelError = String((e as Error)?.message ?? e).slice(0, 160);
         throw e;
