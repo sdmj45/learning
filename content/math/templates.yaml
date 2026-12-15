@@ -299,3 +299,5 @@ templates:
       - id: repas
         pick: 3
         pairs: [["🐰", "🥕"], ["🐵", "🍌"], ["🐱", "🐟"], ["🐶", "🦴"], ["🐻", "🍯"], ["🐭", "🧀"]]
+  - { id: toddler-maze, conceptId: eveil.labyrinthe, range: [3, 3], grow: 1, hints: 2 }
+  - { id: toddler-puzzle, conceptId: eveil.puzzle, range: [4, 4], grow: 2, hints: 2 }

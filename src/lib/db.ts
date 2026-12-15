@@ -43,7 +43,7 @@ export interface Child {
   playMin?: number;
   /** Par matière : activée ou non, priorité dans le mélange du jour (absent = tout activé, priorité moyenne). */
   subjects?: SubjectPrefs;
-  /** Part des questions (en %) faites à la voix seule, écran au repos ; 20 par défaut. */
+  /** Part des questions (en %) faites à la voix seule, écran au repos ; 0 par défaut (la reconnaissance vocale et la voix de lecture ne sont pas assez fiables pour les enfants), réglable par le parent. */
   voiceShare?: number;
   /** Boutique : accessoires achetés avec les étoiles, et ceux que Couyaya porte (voir engine/shop.ts). */
   owned?: string[];
@@ -61,7 +61,7 @@ export interface Child {
 }
 
 export const playRule = (child: Child) => ({ playMin: child.playMin ?? 15, breakMin: child.breakMin ?? 10 });
-export const voiceShare = (child: Child) => Math.min(60, Math.max(0, child.voiceShare ?? 20));
+export const voiceShare = (child: Child) => Math.min(60, Math.max(0, child.voiceShare ?? 0));
 export interface Session {
   id: string;
   childId: string;

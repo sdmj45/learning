@@ -129,4 +129,4 @@
 ## Questions à glisser-déposer (fait)
 - Types : `sort` (remettre dans l'ordre), `classify` (ranger dans des paniers), `match` (associer une à une, option « ombres »), déclarés en YAML (`sort:` / `classify:` / `match:` dans `templates.yaml`) ou en code (`src/modules/toddler.ts`). Moteur : `src/modules/drag.ts` ; composant : `DragBoard.svelte` (glisser, ou toucher puis toucher la case).
 - Réponse = chaîne (ordre `a,b,c` ou `carte:panier`), jugée par le validateur déterministe.
-- Pour 5 ans : niveaux `e14`–`e18` (maths), `sc-habitat`/`sc-repas`/`sc-croissance`, `en-match-*`/`en-order-numbers`. Idées suivantes : labyrinthe, puzzle à pièces, motifs à compléter par glisser.
+- Pour 5 ans : niveaux `e14`–`e20` (dont puzzle `e19` et labyrinthe `e20`, `MazeBoard.svelte`) (maths), `sc-habitat`/`sc-repas`/`sc-croissance`, `en-match-*`/`en-order-numbers`. Idées suivantes : labyrinthe, puzzle à pièces, motifs à compléter par glisser.

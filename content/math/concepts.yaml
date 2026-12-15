@@ -28,6 +28,8 @@ concepts:
   - { id: eveil.comparer, topicId: formes-nombres, kind: comprehension, grade: GS }
   - { id: eveil.trier-formes, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.trier-couleurs, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.labyrinthe, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.puzzle, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.couleurs, topicId: formes-nombres, kind: skill, grade: PS }
   - { id: eveil.associer, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.suites, topicId: formes-nombres, kind: skill, grade: GS }

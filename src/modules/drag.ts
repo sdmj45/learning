@@ -1,5 +1,5 @@
 import type { Rng } from './math-geometry/rng';
-import type { Choice, Template } from './math-geometry/templates';
+import type { Choice, MazeSpec, Template } from './math-geometry/templates';
 
 /**
  * Questions à glisser-déposer.
@@ -106,5 +106,98 @@ export function matchQuiz(templateId: string, items: MatchItem[]): Template {
     promptKey: (p) => item(p).q ?? `q.${templateId}`,
     cards: (p) => picked(p).map((i) => cardOf(String(i), item(p).pairs[i][1])),
     bins: (p) => String(p.bins).split(',').map((i) => ({ ...cardOf(i, item(p).pairs[Number(i)][0]), shadow: item(p).shadow }))
+  };
+}
+
+/** Labyrinthe parfait (un seul chemin entre deux cases) par parcours en profondeur, déterministe selon la graine. */
+export function buildMaze(r: Rng, cols: number, rows: number): MazeSpec {
+  const open = new Array<number>(cols * rows).fill(0);
+  const seen = new Set<number>([0]);
+  const stack = [0];
+  while (stack.length) {
+    const at = stack[stack.length - 1];
+    const x = at % cols;
+    const y = Math.floor(at / cols);
+    const next = r
+      .shuffle([
+        x + 1 < cols ? ([at + 1, at, 1] as const) : undefined,
+        x > 0 ? ([at - 1, at - 1, 1] as const) : undefined,
+        y + 1 < rows ? ([at + cols, at, 2] as const) : undefined,
+        y > 0 ? ([at - cols, at - cols, 2] as const) : undefined
+      ])
+      .find((n) => n && !seen.has(n[0]));
+    if (!next) {
+      stack.pop();
+      continue;
+    }
+    open[next[1]] |= next[2];
+    seen.add(next[0]);
+    stack.push(next[0]);
+  }
+  return { cols, rows, open };
+}
+
+/** Cases voisines accessibles depuis `at`. */
+export function mazeMoves(m: MazeSpec, at: number): number[] {
+  const x = at % m.cols;
+  const out: number[] = [];
+  if (m.open[at] & 1) out.push(at + 1);
+  if (m.open[at] & 2) out.push(at + m.cols);
+  if (x > 0 && m.open[at - 1] & 1) out.push(at - 1);
+  if (at >= m.cols && m.open[at - m.cols] & 2) out.push(at - m.cols);
+  return out;
+}
+
+/** Le chemin le plus court de la case 0 à la dernière (unique dans un labyrinthe parfait). */
+export function mazePath(m: MazeSpec): number[] {
+  const goal = m.cols * m.rows - 1;
+  const from = new Map<number, number>([[0, -1]]);
+  const queue = [0];
+  for (let i = 0; i < queue.length; i++)
+    for (const n of mazeMoves(m, queue[i])) if (!from.has(n)) (from.set(n, queue[i]), queue.push(n));
+  const path = [goal];
+  while (path[0] !== 0) path.unshift(from.get(path[0])!);
+  return path;
+}
+
+/** Labyrinthe : taille entre `min` et `max` cases de côté, parcours à tracer du doigt. */
+export function mazeTemplate(promptKey: string): Template {
+  const spec = (p: Record<string, number | string>) => {
+    const open = String(p.walls).split('').map(Number);
+    return { cols: Number(p.cols), rows: Number(p.rows), open };
+  };
+  return {
+    interaction: 'maze',
+    sample: (r, min, max) => {
+      const cols = r.int(min, max);
+      const rows = cols;
+      return { cols, rows, walls: buildMaze(r, cols, rows).open.join('') };
+    },
+    solve: (p) => ({ choice: mazePath(spec(p)).join(',') }),
+    key: (p) => String(p.walls),
+    promptKey: () => promptKey,
+    maze: spec
+  };
+}
+
+const PICTURES = ['🐶', '🐱', '🐘', '🦆', '🍎', '🏠', '🚗', '🐟', '🐸', '🌻', '🚀', '🐢'];
+
+/** Puzzle : une image coupée en morceaux à remettre à leur place. `cols` × `rows` selon la difficulté. */
+export function puzzleTemplate(promptKey: string): Template {
+  return {
+    interaction: 'match',
+    sample: (r, min, max) => {
+      const cols = max >= 6 ? 3 : 2;
+      const rows = 2;
+      const picture = r.pick(PICTURES);
+      void min;
+      return { pic: picture, cols, rows, order: scramble(r, Array.from({ length: cols * rows }, (_, i) => String(i))).join(',') };
+    },
+    solve: (p) => ({ choice: classifyAnswer(String(p.order).split(',').map((i) => [i, i])) }),
+    key: (p) => `${p.pic}:${p.rows}:${p.order}`,
+    promptKey: () => promptKey,
+    cards: (p) => String(p.order).split(',').map((i) => ({ id: i, tile: { pic: String(p.pic), cols: Number(p.cols), rows: Number(p.rows), index: Number(i) } })),
+    bins: (p) =>
+      Array.from({ length: Number(p.cols) * Number(p.rows) }, (_, i) => ({ id: String(i), tile: { pic: String(p.pic), cols: Number(p.cols), rows: Number(p.rows), index: i }, shadow: true }))
   };
 }

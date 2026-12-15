@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { templates } from '../src/lib/content';
 import { generate, validate, view } from '../src/modules';
+import { mazeMoves } from '../src/modules/drag';
 
 const DRAG = templates.filter((t) => ['toddler-order', 'toddler-size-order', 'toddler-sort-shapes', 'toddler-sort-colors', 'toddler-shadow', 'toddler-who-eats', 'sc-habitat', 'sc-repas', 'sc-croissance', 'en-match-animals', 'en-match-fruits', 'en-order-numbers'].includes(t.id));
 
@@ -62,3 +63,53 @@ describe('questions à glisser-déposer', () => {
     }
   });
 });
+
+describe('labyrinthe et puzzle', () => {
+  const make = (id: string, difficulty: number, seed: number) => generate(templates.find((t) => t.id === id)!, difficulty, seed, 't');
+
+  it('le labyrinthe est parfait : toutes les cases sont reliées, un seul chemin, et seul ce chemin est accepté', () => {
+    for (let d = 1; d <= 3; d++)
+      for (let s = 1; s <= 30; s++) {
+        const ex = make('toddler-maze', d, s);
+        const m = view(ex).maze!;
+        const n = m.cols * m.rows;
+        // Arbre couvrant : n - 1 passages et tout est atteignable.
+        expect(m.open.reduce((sum, o) => sum + (o & 1 ? 1 : 0) + (o & 2 ? 1 : 0), 0)).toBe(n - 1);
+        const seen = new Set([0]);
+        const todo = [0];
+        while (todo.length) for (const c of mazeMoves(m, todo.pop()!)) if (!seen.has(c)) (seen.add(c), todo.push(c));
+        expect(seen.size).toBe(n);
+        // Chemin juste, puis chemin tronqué ou qui traverse un mur : refusés.
+        const path: number[] = [0];
+        while (path[path.length - 1] !== n - 1) path.push(mazeMoves(m, path[path.length - 1]).find((c) => !path.includes(c) && (c === n - 1 || reaches(m, c, n - 1, path)))!);
+        expect(validate(ex, path.join(',')).correct).toBe(true);
+        expect(validate(ex, path.slice(0, -1).join(',')).correct).toBe(false);
+        expect(validate(ex, `0,${n - 1}`).correct).toBe(false);
+      }
+  });
+
+  it('le puzzle : 4 morceaux (6 au niveau 2), jamais déjà remis en place, une seule bonne association', () => {
+    for (const [d, pieces] of [[1, 4], [2, 6]] as const)
+      for (let s = 1; s <= 30; s++) {
+        const ex = make('toddler-puzzle', d, s);
+        const v = view(ex);
+        expect(v.cards).toHaveLength(pieces);
+        expect(v.bins).toHaveLength(pieces);
+        expect(v.cards!.every((c, i) => c.id === String(i))).toBe(false);
+        expect(validate(ex, v.cards!.map((c) => `${c.id}:${c.id}`).join(',')).correct).toBe(true);
+        expect(validate(ex, v.cards!.map((c, i) => `${c.id}:${v.cards![(i + 1) % pieces].id}`).join(',')).correct).toBe(false);
+      }
+  });
+});
+
+/** Y a-t-il un chemin de `from` à `to` sans repasser par `used` ? (aide du test pour suivre la bonne branche) */
+function reaches(m: { cols: number; rows: number; open: number[] }, from: number, to: number, used: number[]): boolean {
+  const seen = new Set([...used, from]);
+  const todo = [from];
+  while (todo.length) {
+    const at = todo.pop()!;
+    if (at === to) return true;
+    for (const c of mazeMoves(m, at)) if (!seen.has(c)) (seen.add(c), todo.push(c));
+  }
+  return false;
+}

@@ -15,6 +15,7 @@
     label?: string;
     pic?: string;
     shadow?: boolean;
+    tile?: { pic: string; cols: number; rows: number; index: number };
   }
   let {
     mode,
@@ -121,7 +122,8 @@
 </script>
 
 {#snippet face(c: Card)}
-  {#if c.shape}<span class="shape"><ShapeIcon shape={c.shape} color={c.color ?? '#9aa7b5'} /></span>
+  {#if c.tile}<span class="tile" class:ghost={c.shadow} style:--cols={c.tile.cols} style:--rows={c.tile.rows} style:--x={c.tile.index % c.tile.cols} style:--y={Math.floor(c.tile.index / c.tile.cols)}><span class="whole"><span class="glyph"><E t={c.tile.pic} /></span></span></span>
+  {:else if c.shape}<span class="shape"><ShapeIcon shape={c.shape} color={c.color ?? '#9aa7b5'} /></span>
   {:else if c.apples}<span class="apples"><E t={'🍎'.repeat(c.apples)} /></span>
   {:else if c.pic}<span class="pic" class:shadow={c.shadow}><E t={c.pic} /></span>
   {:else}<span class="word">{c.label ? tr(c.label) : ''}</span>{/if}
@@ -148,7 +150,7 @@
 {/snippet}
 
 <div class="board" class:young class:wrong={!!feedback && feedback !== 'correct'}>
-  <div class="zones" class:sort={mode === 'sort'}>
+  <div class="zones" class:sort={mode === 'sort'} class:puzzle={!!bins[0]?.tile} style:--cols={bins[0]?.tile?.cols}>
     {#each zones as z, i (z.id)}
       <div class="zone" class:over={hover === z.id} class:target={!!selected} data-zone={z.id} role="button" aria-label={mode === 'sort' ? String(i + 1) : z.label ? tr(z.label) : (z.pic ?? z.shape ?? z.id)} onclick={() => drop(z.id)} onkeydown={(e) => e.key === 'Enter' && drop(z.id)} tabindex="-1">
         {#if mode === 'sort'}<span class="num">{i + 1}</span>{:else}<span class="head">{@render face(z)}</span>{/if}
@@ -172,6 +174,8 @@
   .zone { min-width: 7.5rem; min-height: 7.5rem; padding: 0.6rem; border: 5px dashed #9fc3ee; border-radius: 1.4rem; background: #f4f9ff; display: grid; justify-items: center; align-content: start; gap: 0.4rem; }
   .zone.target, .tray.over { border-color: #ffb199; }
   .zone.over { background: #fff1ea; border-color: #ff7a59; }
+  .zones.puzzle { display: grid; grid-template-columns: repeat(var(--cols), auto); gap: 0.3rem; }
+  .puzzle .zone { min-width: 0; min-height: 0; padding: 0.2rem; border-width: 3px; }
   .zones.sort .zone { min-width: 6.5rem; }
   .num { font: 700 1.1rem system-ui; color: #5b86b8; }
   .head { opacity: 0.9; }
@@ -182,6 +186,13 @@
   .piece.selected { outline: 5px solid #ff7a59; }
   .piece.dragging { z-index: 20; box-shadow: 0 12px 24px rgb(0 0 0 / 0.3); transition: none; cursor: grabbing; }
   .piece :global(svg) { width: 64px; height: 64px; }
+  .tile { display: block; width: 4rem; height: calc(4rem * var(--cols) / var(--rows)); overflow: hidden; position: relative; border-radius: 0.5rem; }
+  .young .tile { width: 4.8rem; height: calc(4.8rem * var(--cols) / var(--rows)); }
+  .tile.ghost { opacity: 0.3; }
+  .whole { position: absolute; width: calc(100% * var(--cols)); height: calc(100% * var(--rows)); left: calc(-100% * var(--x)); top: calc(-100% * var(--y)); }
+  .whole { container-type: size; }
+  .glyph { display: grid; place-items: center; width: 100%; height: 100%; font-size: 78cqmin; line-height: 1; }
+  .whole :global(img) { width: 100%; height: 100%; object-fit: contain; }
   .pic { font-size: 3rem; }
   .pic.shadow { filter: brightness(0) opacity(0.55); }
   .apples { font-size: 1.6rem; max-width: 9rem; display: inline-block; }
