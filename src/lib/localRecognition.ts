@@ -1,14 +1,20 @@
 /** Reconnaissance vocale locale et gratuite (Whisper tiny.en via transformers.js). Le modèle (~40 Mo) est téléchargé
- *  à la première utilisation puis mis en cache : ensuite, plus aucun envoi d'audio, même hors connexion. Anglais seulement. */
+ *  à la première utilisation puis mis en cache : ensuite, plus aucun envoi d'audio. Anglais seulement.
+ *  L'enregistrement s'arrête tout seul après un silence ; on lit le micro directement (pas de MediaRecorder). */
 export type Status = 'loading' | 'ready' | 'listening' | 'thinking';
-export type Outcome = { text: string; error?: string };
+export type Outcome = { text: string; error?: string; detail?: string };
+export type OnStatus = (s: Status, detail?: string) => void;
 
 const MODEL = 'Xenova/whisper-tiny.en';
+/** Version d'ONNX Runtime dont on charge le .wasm (trop gros pour Cloudflare Pages) depuis un CDN. */
+const WASM_CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let loading: Promise<any> | undefined;
+let sink: OnStatus | undefined;
+/** Dernière erreur de chargement du modèle (pour l'affichage de diagnostic). */
+export let modelError = '';
 
-export const canRecordLocal = () =>
-  typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
+export const canRecordLocal = () => typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioContext !== 'undefined';
 
 /** Vérifie le micro : 'ok', 'denied' (permission), 'nomic' (aucun micro) ou 'unsupported'. */
 export async function checkMic(): Promise<'ok' | 'denied' | 'nomic' | 'unsupported'> {
@@ -23,29 +29,62 @@ export async function checkMic(): Promise<'ok' | 'denied' | 'nomic' | 'unsupport
   }
 }
 
-function model(onStatus?: (s: Status) => void) {
+function model(onStatus?: OnStatus) {
+  if (onStatus) sink = onStatus;
   if (!loading) {
-    onStatus?.('loading');
+    sink?.('loading', '0 %');
+    const files = new Map<string, { loaded: number; total: number }>();
     loading = import('@huggingface/transformers')
       .then(({ env, pipeline }) => {
-        // Le .wasm d'ONNX (~27 Mo) dépasse la limite de 25 Mo de Cloudflare Pages : on le charge depuis un CDN (retiré du build, voir « postbuild »).
-        if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
-        return pipeline('automatic-speech-recognition', MODEL, { dtype: 'q8' });
+        if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = WASM_CDN;
+        return pipeline('automatic-speech-recognition', MODEL, {
+          dtype: 'q8',
+          progress_callback: (p: { status: string; file?: string; loaded?: number; total?: number }) => {
+            if (p.status !== 'progress' || !p.file) return;
+            files.set(p.file, { loaded: p.loaded ?? 0, total: p.total ?? 0 });
+            const all = [...files.values()];
+            const total = all.reduce((s, f) => s + f.total, 0);
+            if (total) sink?.('loading', `${Math.round((all.reduce((s, f) => s + f.loaded, 0) / total) * 100)} %`);
+          }
+        });
+      })
+      .then((asr) => {
+        modelError = '';
+        sink?.('ready');
+        return asr;
       })
       .catch((e) => {
         loading = undefined;
+        modelError = String((e as Error)?.message ?? e).slice(0, 160);
         throw e;
       });
   }
   return loading;
 }
 
-/** Précharge le modèle (appelé quand on bascule en mode local). */
-export const preload = (onStatus?: (s: Status) => void) => model(onStatus).then(() => onStatus?.('ready'));
+/** Précharge le modèle pour que la première phrase ne doive pas attendre. */
+export const preload = (onStatus?: OnStatus) => model(onStatus);
 
 export const clean = (raw: string) => raw.replace(/[\[(][^\])]*[\])]/g, ' ').replace(/\s+/g, ' ').trim();
 
-export function listenLocal(onStatus?: (s: Status) => void): { stop: () => void; result: Promise<Outcome> } {
+/** Ramène des échantillons de `from` Hz à 16 000 Hz (interpolation linéaire). */
+export function resample16k(samples: Float32Array, from: number): Float32Array {
+  if (from === 16000) return samples;
+  const ratio = from / 16000;
+  const out = new Float32Array(Math.floor(samples.length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const pos = i * ratio;
+    const a = Math.floor(pos);
+    out[i] = samples[a] + ((samples[a + 1] ?? samples[a]) - samples[a]) * (pos - a);
+  }
+  return out;
+}
+
+const SILENCE_MS = 1300;
+const NO_SPEECH_MS = 7000;
+const MAX_MS = 12000;
+
+export function listenLocal(onStatus?: OnStatus): { stop: () => void; result: Promise<Outcome> } {
   let stopFn = () => {};
   const result = (async (): Promise<Outcome> => {
     if (!canRecordLocal()) return { text: '', error: 'unsupported' };
@@ -54,30 +93,69 @@ export function listenLocal(onStatus?: (s: Status) => void): { stop: () => void;
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (e) {
       const n = (e as DOMException).name;
-      return { text: '', error: n === 'NotFoundError' ? 'audio-capture' : 'not-allowed' };
+      return { text: '', error: n === 'NotFoundError' ? 'audio-capture' : 'not-allowed', detail: n };
     }
-    const rec = new MediaRecorder(stream);
-    const chunks: Blob[] = [];
-    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-    const ended = new Promise<void>((r) => (rec.onstop = () => r()));
-    stopFn = () => rec.state !== 'inactive' && rec.stop();
-    rec.start();
+    const ctx = new AudioContext();
+    await ctx.resume().catch(() => {});
+    const source = ctx.createMediaStreamSource(stream);
+    const tap = ctx.createScriptProcessor(4096, 1, 1);
+    const chunks: Float32Array[] = [];
+    const began = performance.now();
+    let floor = Infinity;
+    let spoke = 0;
+    let lastLoud = 0;
+    let stopped = false;
+    tap.onaudioprocess = (e) => {
+      const data = e.inputBuffer.getChannelData(0);
+      chunks.push(new Float32Array(data));
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
+      const rms = Math.sqrt(sum / data.length);
+      const now = performance.now();
+      if (now - began < 500) floor = Math.min(floor, rms);
+      else if (rms > Math.max(0.02, floor * 3)) {
+        spoke ||= now;
+        lastLoud = now;
+      }
+    };
+    source.connect(tap);
+    tap.connect(ctx.destination);
     onStatus?.('listening');
-    void model(onStatus).catch(() => {}); // charge en arrière-plan pendant que l'enfant parle
-    await ended;
+    void model(onStatus).catch(() => {}); // le modèle se charge pendant que l'enfant parle
+    const done = new Promise<void>((resolve) => {
+      const timer = setInterval(() => {
+        const now = performance.now();
+        if (stopped || (spoke && now - lastLoud > SILENCE_MS) || (!spoke && now - began > NO_SPEECH_MS) || now - began > MAX_MS) {
+          clearInterval(timer);
+          resolve();
+        }
+      }, 100);
+      stopFn = () => {
+        stopped = true;
+      };
+    });
+    await done;
+    tap.onaudioprocess = null;
+    source.disconnect();
+    tap.disconnect();
     stream.getTracks().forEach((t) => t.stop());
+    const rate = ctx.sampleRate;
+    void ctx.close();
+    if (!spoke) return { text: '', error: 'no-speech' };
     onStatus?.('thinking');
     try {
-      const ctx = new AudioContext({ sampleRate: 16000 });
-      const audio = (await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer())).getChannelData(0);
-      void ctx.close();
-      if (audio.length < 4000) return { text: '', error: 'no-speech' };
+      const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
+      let at = 0;
+      for (const c of chunks) {
+        all.set(c, at);
+        at += c.length;
+      }
       const asr = await model(onStatus);
-      const out = await asr(audio);
+      const out = await asr(resample16k(all, rate));
       onStatus?.('ready');
       return { text: clean((Array.isArray(out) ? out[0] : out).text ?? '') };
-    } catch {
-      return { text: '', error: 'local-failed' };
+    } catch (e) {
+      return { text: '', error: 'local-failed', detail: modelError || String((e as Error)?.message ?? e).slice(0, 160) };
     }
   })();
   return { stop: () => stopFn(), result };

@@ -8,7 +8,7 @@
   import { sentencesFor } from '$lib/content/repeat';
   import { chime } from '$lib/fun';
   import { t as tt } from '$lib/i18n';
-  import { canRecognize, listen, type Status } from '$lib/recognition';
+  import { activeMode, canRecognize, listen, modelError, type Status } from '$lib/recognition';
   import { speak } from '$lib/speech';
 
   const t = (key: string, vars?: Record<string, string | number>) => tt(key, vars, 'en');
@@ -20,6 +20,8 @@
   let recording = $state(false);
   let error = $state('');
   let status = $state<Status>();
+  let detail = $state('');
+  let lastError = $state('');
   let stop: (() => void) | undefined;
   const supported = canRecognize();
   const sentence = $derived(list[index]);
@@ -32,15 +34,21 @@
 
   const hear = (text = sentence.text) => speak(text, undefined, young, 'en');
 
+  /** Un seul toucher : commence à écouter ; l'écoute s'arrête toute seule après un silence (ou en retouchant). */
   async function start() {
-    if (!sentence || recording) return;
+    if (recording) return stop?.();
+    if (!sentence) return;
     globalThis.speechSynthesis?.cancel();
     error = '';
     reading = undefined;
     recording = true;
-    const session = listen('en-GB', (s) => (status = s));
+    const session = listen('en-GB', (s, d) => {
+      status = s;
+      detail = d ?? '';
+    });
     stop = session.stop;
-    const { text, error: err } = await session.result;
+    const { text, error: err, detail: why } = await session.result;
+    lastError = err ? `${err}${why ? ` — ${why}` : ''}` : '';
     recording = false;
     status = undefined;
     if (err === 'switched') {
@@ -48,7 +56,7 @@
       return;
     }
     if (err && err !== 'no-speech' && err !== 'aborted') {
-      error = t(err === 'not-allowed' ? 'repeat.denied' : err === 'audio-capture' ? 'repeat.nomic' : err === 'local-failed' ? 'repeat.failed' : 'repeat.offline');
+      error = t(err === 'not-allowed' ? 'repeat.denied' : err === 'audio-capture' ? 'repeat.nomic' : err === 'local-failed' && !modelError ? 'repeat.failed' : 'repeat.offline');
       return;
     }
     const result = scoreReading(sentence.text, text);
@@ -79,7 +87,6 @@
     });
   }
 
-  const release = () => stop?.();
   function next() {
     reading = undefined;
     error = '';
@@ -112,20 +119,19 @@
       {#if reading.stars < 3}<p class="small">{t('repeat.tap-red')}</p>{/if}
       {#if reading.stars === 3}<Confetti />{/if}
     {/if}
-    {#if status === 'loading'}<p class="notice">{t('repeat.loading')}</p>{:else if status === 'thinking'}<p class="notice">{t('repeat.thinking')}</p>{/if}
+    {#if recording}
+      <p class="notice live" role="status">
+        {#if status === 'loading'}⏬ {t('repeat.loading')} {detail}{:else if status === 'thinking'}🧠 {t('repeat.thinking')}{:else}🎙️ {t('repeat.recording')}{/if}
+      </p>
+    {/if}
     {#if error}<p class="notice">{error}</p>{/if}
+    <details class="small">
+      <summary>{t('repeat.diag')}</summary>
+      <p>{activeMode() === 'local' ? t('repeat.diag.local') : t('repeat.diag.web')}{#if lastError}<br />⚠️ {lastError}{/if}{#if modelError}<br />⚠️ {modelError}{/if}</p>
+    </details>
     <p class="row">
       <button onclick={() => hear()}>🔊 {t('repeat.listen')}</button>
-      <button
-        class="primary"
-        disabled={!supported}
-        onpointerdown={start}
-        onpointerup={release}
-        onpointerleave={release}
-        onpointercancel={release}
-        onkeydown={(e) => e.key === ' ' && !e.repeat && start()}
-        onkeyup={(e) => e.key === ' ' && release()}
-      >{recording ? `🎙️ ${t('repeat.recording')}` : `🎤 ${t('repeat.hold')}`}</button>
+      <button class="primary" disabled={!supported} onclick={start}>{recording ? `⏹️ ${t('repeat.stop')}` : `🎤 ${t('repeat.tap')}`}</button>
       <button onclick={next}>{t('repeat.next')} ➡️</button>
     </p>
   </div>

@@ -66,6 +66,7 @@
   let voiceTurn = $state(false);
   let listening = $state(false);
   let misheard = $state(0);
+  let vstatus = $state('');
   let byVoice = false;
   let stopListen: (() => void) | undefined;
   let saving = $state(false);
@@ -137,10 +138,11 @@
     if (!v?.choices || listening || saving || feedback === 'correct') return;
     globalThis.speechSynthesis?.cancel();
     listening = true;
-    const session = listen(lang === 'en' ? 'en-GB' : 'fr-FR');
+    const session = listen(lang === 'en' ? 'en-GB' : 'fr-FR', (st, d) => (vstatus = st === 'loading' ? `⏬ ${d ?? ''}` : st === 'thinking' ? '🧠…' : ''));
     stopListen = session.stop;
     const { text, error } = await session.result;
     listening = false;
+    vstatus = '';
     // Le micro ne marche pas : on ne bloque pas l'enfant, l'écran revient tout de suite.
     if (error && error !== 'no-speech' && error !== 'aborted') return peek(error === 'switched' ? 'voice.switched' : 'voice.screen');
     const i = matchSpoken(text, v.choices.map((c) => tr(c.label!)));
@@ -386,14 +388,10 @@
         <p>{tr('voice.rest')}</p>
         <p class="row">
           <button onclick={read}><E t="🔊" /> {tr('play.listen')}</button>
-          <button
-            class="primary"
-            onpointerdown={holdToSpeak}
-            onpointerup={() => stopListen?.()}
-            onpointerleave={() => stopListen?.()}
-            onpointercancel={() => stopListen?.()}
-          >{listening ? `🎙️ ${tr('voice.listening')}` : `🎤 ${tr('voice.hold')}`}</button>
+          <button class="primary" onclick={() => (listening ? stopListen?.() : holdToSpeak())}
+          >{listening ? `⏹️ ${tr('voice.listening')}` : `🎤 ${tr('voice.hold')}`}</button>
         </p>
+        {#if vstatus}<p role="status">{vstatus}</p>{/if}
         <button class="peek" onclick={() => peek()}><E t="👀" /> {tr('voice.need')}</button>
       </div>
     {/if}
