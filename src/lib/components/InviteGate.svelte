@@ -2,6 +2,7 @@
   import { useInvite } from '$lib/account.svelte';
   import Landing from './Landing.svelte';
   import Pose from './Pose.svelte';
+  import { formatInvite } from '$lib/softGate';
   import { t } from '$lib/i18n';
 
   let code = $state('');
@@ -21,7 +22,7 @@
   <h2>🔒 {t('gate.title')}</h2>
   <p>{t('gate.text')}</p>
   <form onsubmit={submit} class="row">
-    <label>{t('acctlogin.invite')} <input bind:value={code} autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX" maxlength="12" /></label>
+    <label>{t('acctlogin.invite')} <input value={code} oninput={(e) => (code = e.currentTarget.value = formatInvite(e.currentTarget.value))} autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" maxlength="11" /></label>
     <button class="primary" disabled={busy || !code.trim()}>{t('gate.go')}</button>
   </form>
   {#if wrong}<p class="notice" role="alert">{t('gate.wrong')}</p>{/if}

@@ -50,7 +50,7 @@ export async function sha256(text: string): Promise<string> {
 }
 const randomFrom = (alphabet: string, n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => alphabet[b % alphabet.length]).join('');
 export const newInviteCode = () => `${randomFrom(ALPHABET, 4)}-${randomFrom(ALPHABET, 4)}`;
-const normInvite = (code: unknown) => String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.{4})(.{4})$/, '$1-$2');
+const normInvite = (code: unknown) => String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.{4})(.{4})$/, '$1-$2').replace(/^(.{5})(.{5})$/, '$1-$2');
 const normEmail = (email: unknown) => String(email ?? '').trim().toLowerCase();
 const validEmail = (email: string) => email.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 const mailReady = (env: Env) => !!env.RESEND_API_KEY && !!env.MAIL_FROM;
