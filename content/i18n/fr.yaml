@@ -1189,3 +1189,7 @@ strings:
   q.grand-masses-ordre: "Range les masses de la plus légère à la plus lourde."
   hint.grand-masses-ordre.1: "Un kilo, c'est 1000 grammes."
   hint.grand-masses-ordre.2: "Une tonne, c'est 1000 kilos."
+  shop.acc.pet-mount: "Licorne ailée"
+  shop.acc.pet-throne: "Trône royal"
+  shop.acc.wings-gem: "Ailes de cristal"
+  shop.acc.cape-stars: "Cape étoilée"

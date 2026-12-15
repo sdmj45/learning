@@ -211,11 +211,11 @@
     background: linear-gradient(180deg, #4aa8ff 0%, #8fd3ff 55%, #d9f3ff 100%); background-size: cover; background-position: center;
     box-shadow: inset 0 -30px 60px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(40, 90, 160, 0.25); }
   .world::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-  .world[data-theme]::before { opacity: 1; }
-  .world[data-theme='theme-night']::before { background: rgb(20 24 90 / 0.45); }
-  .world[data-theme='theme-ice']::before { background: rgb(190 235 255 / 0.4); }
-  .world[data-theme='theme-candy']::before { background: rgb(255 160 220 / 0.32); }
-  .world[data-theme='theme-gold']::before { background: rgb(255 205 80 / 0.32); }
+  .world[data-theme]::before { opacity: 0.8; background: center / cover no-repeat; }
+  .world[data-theme='theme-night']::before { background-image: url(/clay/map-night.webp); }
+  .world[data-theme='theme-ice']::before { background-image: url(/clay/map-ice.webp); }
+  .world[data-theme='theme-candy']::before { background-image: url(/clay/map-candy.webp); }
+  .world[data-theme='theme-gold']::before { background-image: url(/clay/map-gold.webp); }
   .sun { position: absolute; left: 50%; top: -12%; width: 55%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(circle, rgba(255, 244, 180, 0.95), rgba(255, 244, 180, 0) 65%); pointer-events: none; }
   .cloud { position: absolute; width: 22%; height: 9%; border-radius: 999px; background: radial-gradient(ellipse at 50% 40%, #fff, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0)); opacity: 0.9; filter: blur(1px); pointer-events: none; animation: drift 60s linear infinite; }
   .c1 { top: 8%; left: -25%; }

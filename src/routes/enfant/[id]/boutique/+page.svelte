@@ -21,7 +21,7 @@
   let outfits = $state<string[][]>([]);
   let tab = $state<'all' | 'gear' | 'aura' | 'scene' | 'collect' | 'sound' | 'style' | 'home' | 'gifts' | 'closet' | 'sets'>('all');
   let siblings = $state<Child[]>([]);
-  let demoFx = $state<{ emoji: string; n: number }>();
+  let demoFx = $state<{ emoji: string; img?: string; n: number }>();
   let acting = $state('');
   let worn = $state<string[]>([]);
   /** Objet en essai (pas encore acheté) : on voit Couyaya le porter. */
@@ -95,16 +95,17 @@
   function demo(i: Accessory) {
     if (i.kind === 'music') previewTrack(i.id);
     else if (i.kind === 'sfx') playSfx(i.id);
-    else if (i.kind === 'fx') demoFx = { emoji: i.emoji!, n: (demoFx?.n ?? 0) + 1 };
+    else if (i.kind === 'fx') demoFx = { emoji: i.emoji!, img: i.img, n: (demoFx?.n ?? 0) + 1 };
     else if (i.kind === 'move') {
       acting = i.id;
       setTimeout(() => (acting = ''), 2500);
     }
   }
   /** Maison : meubles possédés, répartis dans les pièces (une de départ + celles qu'on achète). */
-  const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)).map((i) => i.emoji!));
+  const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)));
+  const ROOM_BGS = ['room-living', 'room-garden', 'room-sky', 'room-space'];
   const roomCount = $derived(1 + roomsOf(owned).length);
-  const rooms = $derived(Array.from({ length: roomCount }, (_, r) => ({ icon: r === 0 ? '🛋️' : ROOM_ICONS[(r - 1) % ROOM_ICONS.length], things: furniture.filter((_, i) => i % roomCount === r) })));
+  const rooms = $derived(Array.from({ length: roomCount }, (_, r) => ({ icon: r === 0 ? '🛋️' : ROOM_ICONS[(r - 1) % ROOM_ICONS.length], bg: ROOM_BGS[r % ROOM_BGS.length], things: furniture.filter((_, i) => i % roomCount === r) })));
   const buyRoom = () => purchase(nextRoom(owned));
   /** Cadeau pour un frère ou une sœur : il le trouve dans sa collection, sans rien payer. */
   async function giveTo(sibling: Child) {
@@ -148,7 +149,7 @@
 {#if child}
   <div class="card shop-head">
     <Mascot level={level(best)} size={170} {girl} worn={shownOn} action={acting} />
-    {#key demoFx?.n}{#if demoFx}<FxBurst emoji={demoFx.emoji} />{/if}{/key}
+    {#key demoFx?.n}{#if demoFx}<FxBurst emoji={demoFx.emoji} img={demoFx.img} />{/if}{/key}
     <div>
       <p class="coins"><E t="⭐" /> <strong>{left}</strong> <small>{t('shop.balance')}</small></p>
       <p class="small">{t('shop.hint')}</p>
@@ -219,7 +220,7 @@
     {#if tab === 'home'}
       <div class="rooms">
         {#each rooms as room, r (r)}
-          <div class="card room"><span class="big">{room.icon}</span><span class="things">{room.things.join(' ') || '…'}</span></div>
+          <div class="card room" style:background-image="url(/clay/{room.bg}.webp)"><span class="things">{#each room.things as f (f.id)}<img src="/clay/{f.img}.webp" alt={f.emoji} width="64" height="64" loading="lazy" draggable="false" />{:else}<span class="big">{room.icon}</span>{/each}</span></div>
         {/each}
         <button disabled={!canBuy(nextRoom(owned), earned, owned, paid)} onclick={() => purchase(nextRoom(owned))}>🏠 {t('shop.addRoom')} · <E t="⭐" /> {roomPrice(nextRoom(owned))}</button>
       </div>
@@ -257,9 +258,10 @@
 {/if}
 
 {#snippet art(item: Accessory)}
-  {#if item.kind === 'collect'}<span class="big">{icon(item)}</span>
-  {:else if item.kind === 'aura'}<span class="big orb" style:--glow={item.glow} class:spin={item.spin}></span>
+  {#if item.kind === 'collect' && !item.img}<span class="big">{icon(item)}</span>
+  {:else if item.kind === 'aura' && !item.img}<span class="big orb" style:--glow={item.glow} class:spin={item.spin}></span>
   {:else if item.kind === 'scene'}<span class="big orb" style:background={item.bg}></span>
+  {:else if item.img && item.kind !== 'theme' && item.kind !== 'pet'}<img src="/clay/{item.img}.webp" alt="" width="96" height="96" loading="lazy" draggable="false" />
   {:else if ['music', 'sfx', 'fx', 'move', 'home', 'room'].includes(item.kind)}<span class="big">{icon(item)}</span>
   {:else if item.kind === 'theme' || item.kind === 'frame'}<span class="big orb" style:background={item.bg}><span class="in">{icon(item)}</span></span>
   {:else if item.kind === 'pet'}<img src="/clay/{item.emoji}.webp" alt="" width="96" height="96" loading="lazy" draggable="false" />
@@ -268,8 +270,9 @@
 
 <style>
   .rooms { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.8rem; }
-  .room { display: grid; justify-items: center; min-width: 7rem; }
-  .things { font-size: 1.4rem; word-break: break-all; }
+  .room { display: grid; align-content: end; min-width: 11rem; min-height: 7.5rem; background: center / cover; border-radius: 1rem; }
+  .things { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1rem; }
+  .things img { width: 3.2rem; height: auto; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
   .orb .in { display: grid; place-items: center; height: 100%; font-size: 2rem; }
   .shop-head { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; }
   .coins { font-size: 1.6rem; margin: 0; }

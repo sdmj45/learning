@@ -118,3 +118,10 @@ it('boutique étendue : ids uniques, musiques connues, pièces et cadeaux répé
   expect(canBuy(nextGiftSent(['giftsent:1']), 99999, ['giftsent:1'], {})).toBe(true);
   expect(roomPrice(nextRoom(['room:2']))).toBeGreaterThan(roomPrice('room:2'));
 });
+
+it('images 3D : chaque image déclarée existe dans static/clay', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const a of CATALOG) {
+    for (const f of [a.img, a.kind === 'pet' ? a.emoji : undefined, a.kind === 'home' ? a.id : undefined]) if (f) expect(existsSync(`static/clay/${f}.webp`), f).toBe(true);
+  }
+});

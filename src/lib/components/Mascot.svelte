@@ -26,8 +26,9 @@
 </script>
 
 {#if !broken}
-  <span class="clay" class:happy class:levelup={levelUp} class:act-dance={action === 'move-dance'} class:act-flip={action === 'move-flip'} class:act-spin={action === 'move-spin'} class:act-jump={action === 'move-jump'} class:spin={aura?.spin} class:halo={!!aura} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
-    {#if frame}<i class="ring" style:background={frame.bg}></i>{/if}
+  <span class="clay" class:happy class:levelup={levelUp} class:act-dance={action === 'move-dance'} class:act-flip={action === 'move-flip'} class:act-spin={action === 'move-spin'} class:act-jump={action === 'move-jump'} class:spin={aura?.spin && !aura.img} class:halo={!!aura && !aura.img} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+    {#if frame?.img}<img class="frame" src="/clay/{frame.img}.webp" alt="" draggable="false" />{:else if frame}<i class="ring" style:background={frame.bg}></i>{/if}
+    {#if aura?.img}<img class="aurimg" src="/clay/{aura.img}.webp" alt="" draggable="false" />{/if}
     {#if scene}<i class="scene" style:background={scene.bg}></i>{/if}
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
@@ -125,6 +126,10 @@
   .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
   .clay > :not(.scene) { position: relative; z-index: 1; }
   .clay > .gear { position: absolute; }
+  .clay > .frame, .clay > .aurimg { position: absolute; z-index: 0; pointer-events: none; height: auto; }
+  .clay > .frame { left: -8%; top: -8%; width: 116%; }
+  .clay > .aurimg { left: -16%; top: -16%; width: 132%; opacity: 0.9; }
+
   .clay > .buddy { position: absolute; left: -24%; bottom: 2%; width: 38%; height: auto; z-index: 2; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.25)); }
   .halo { filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 16px var(--glow)); }
   .spin { animation: glowcycle 4s linear infinite; }
