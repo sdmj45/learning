@@ -11,9 +11,9 @@ objectives:
   - { id: o.ge-littoraux, conceptId: ge.littoraux, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.ge-monde, conceptId: ge.monde, band: core, ageRange: [11, 13], minutes: 6 }
 activities:
-  - { id: ge-plan, step: 1, objectiveId: o.ge-plan, mode: mission, stage: practise, difficulty: 2, templates: [ge-plan], count: 6 }
-  - { id: ge-continents, step: 2, objectiveId: o.ge-continents, mode: mission, stage: practise, difficulty: 2, templates: [ge-continents], count: 6 }
-  - { id: ge-france, step: 3, objectiveId: o.ge-france, mode: mission, stage: practise, difficulty: 3, templates: [ge-france], count: 6 }
+  - { id: ge-plan, step: 1, objectiveId: o.ge-plan, mode: mission, stage: practise, difficulty: 2, templates: [ge-plan, ge-plan-tri], count: 6 }
+  - { id: ge-continents, step: 2, objectiveId: o.ge-continents, mode: mission, stage: practise, difficulty: 2, templates: [ge-continents, ge-continents-tri], count: 6 }
+  - { id: ge-france, step: 3, objectiveId: o.ge-france, mode: mission, stage: practise, difficulty: 3, templates: [ge-france, ge-capitales-assoc], count: 6 }
   - { id: ge-habiter, step: 4, objectiveId: o.ge-habiter, mode: mission, stage: practise, difficulty: 3, templates: [ge-habiter], count: 6 }
   - { id: ge-consommer, step: 5, objectiveId: o.ge-consommer, mode: mission, stage: practise, difficulty: 3, templates: [ge-consommer], count: 6 }
   - { id: ge-deplacer, step: 6, objectiveId: o.ge-deplacer, mode: mission, stage: practise, difficulty: 3, templates: [ge-deplacer], count: 6 }

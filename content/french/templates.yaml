@@ -320,3 +320,63 @@ templates:
       - { id: d21, say: "Papa lit un livre.", options: ["Papa lit un livre.", "Papa li un livre.", "Papa lit un lyvre."] }
       - { id: d22, say: "Nous mangeons des pommes.", options: ["Nous mangeons des pommes.", "Nous mangons des pommes.", "Nous mangeons des pomes."] }
       - { id: d23, say: "Il fait beau aujourd'hui.", options: ["Il fait beau aujourd'hui.", "Il fait bo aujourd'hui.", "Il fé beau aujourd'hui."] }
+  - id: fr-ordre-phrase
+    conceptId: fr.phrase
+    hints: 2
+    sort:
+      - { id: chat, cards: ["Le", "chat", "dort"] }
+      - { id: gateau, cards: ["Maman", "prépare", "un", "gâteau"] }
+      - { id: pluie, cards: ["Il", "pleut", "beaucoup"] }
+  - id: fr-tri-nature
+    conceptId: fr.nature-mots
+    hints: 2
+    classify:
+      - id: nom-verbe
+        bins: ["Nom", "Verbe"]
+        pick: 4
+        cards: [["chat", 0], ["table", 0], ["maison", 0], ["livre", 0], ["courir", 1], ["manger", 1], ["dormir", 1], ["chanter", 1]]
+  - id: fr-contraires
+    conceptId: fr.syn-ant
+    hints: 2
+    match:
+      - id: contraires
+        pick: 3
+        pairs: [["grand", "petit"], ["chaud", "froid"], ["joyeux", "triste"], ["jour", "nuit"], ["lent", "rapide"], ["haut", "bas"]]
+  - id: fr-sujet-verbe-assoc
+    conceptId: fr.sujet-verbe
+    hints: 2
+    match:
+      - id: sujet-verbe
+        pick: 3
+        pairs: [["Le chien", "aboie"], ["L'oiseau", "vole"], ["Les enfants", "jouent"], ["Le chat", "miaule"], ["La vache", "meugle"], ["Le cheval", "galope"]]
+  - id: fr-pluriels-tri
+    conceptId: fr.pluriels
+    hints: 2
+    classify:
+      - id: s-x
+        bins: ["s", "x"]
+        pick: 4
+        cards: [["chat", 0], ["table", 0], ["livre", 0], ["chien", 0], ["chapeau", 1], ["bateau", 1], ["cheveu", 1], ["gâteau", 1]]
+  - id: fr-infinitif-tri
+    conceptId: fr.infinitif
+    hints: 2
+    classify:
+      - id: er-ir
+        bins: ["-er", "-ir"]
+        pick: 4
+        cards: [["chanter", 0], ["jouer", 0], ["parler", 0], ["manger", 0], ["finir", 1], ["choisir", 1], ["grandir", 1], ["réussir", 1]]
+  - id: fr-accord-sv-assoc
+    conceptId: fr.accord-sv
+    hints: 2
+    match:
+      - id: accord
+        pick: 4
+        pairs: [["Je", "mange"], ["Tu", "manges"], ["Nous", "mangeons"], ["Vous", "mangez"], ["Ils", "mangent"]]
+  - id: fr-compl-tri
+    conceptId: fr.compl-circ
+    hints: 2
+    classify:
+      - id: lieu-temps
+        bins: ["Où ?", "Quand ?"]
+        pick: 4
+        cards: [["à l'école", 0], ["dans le jardin", 0], ["sur la table", 0], ["en ville", 0], ["hier soir", 1], ["ce matin", 1], ["demain", 1], ["en hiver", 1]]

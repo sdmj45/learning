@@ -153,3 +153,26 @@ templates:
       - { id: q8, q: ge-monde.q8, options: ["le nombre d'habitants par km²", "la hauteur des montagnes", "la longueur des fleuves"] }
       - { id: q9, q: ge-monde.q9, options: ["une ville de plus de dix millions d'habitants", "un village isolé", "un port de pêche"] }
       - { id: q10, q: ge-monde.q10, options: ["un désert", "le centre de Paris", "une capitale"] }
+  - id: ge-plan-tri
+    conceptId: ge.plan
+    hints: 2
+    classify:
+      - id: ville-campagne
+        bins: ["🏙️", "🌾"]
+        pick: 4
+        cards: [["🏢", 0], ["🚇", 0], ["🚦", 0], ["🚌", 0], ["🚜", 1], ["🐄", 1], ["🌻", 1], ["🏡", 1]]
+  - id: ge-continents-tri
+    conceptId: ge.continents
+    hints: 2
+    classify:
+      - id: ocean-continent
+        bins: ["🌊", "🌍"]
+        pick: 4
+        cards: [["Pacifique", 0], ["Atlantique", 0], ["Indien", 0], ["Arctique", 0], ["Afrique", 1], ["Asie", 1], ["Europe", 1], ["Amérique", 1]]
+  - id: ge-capitales-assoc
+    conceptId: ge.france
+    hints: 2
+    match:
+      - id: capitales
+        pick: 3
+        pairs: [["Paris", "France"], ["Rome", "Italie"], ["Madrid", "Espagne"], ["Berlin", "Allemagne"], ["Londres", "Royaume-Uni"], ["Lisbonne", "Portugal"]]

@@ -25,7 +25,7 @@ objectives:
   - { id: o.en-prepositions, conceptId: en.prepositions, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.en-listening, conceptId: en.listening, band: core, ageRange: [6, 13], minutes: 6 }
 activities:
-  - { id: en1-colours, step: 1, objectiveId: o.en-colours, mode: training, stage: discover, difficulty: 1, templates: [en-colours], count: 5 }
+  - { id: en1-colours, step: 1, objectiveId: o.en-colours, mode: training, stage: discover, difficulty: 1, templates: [en-colours, en-match-colours], count: 5 }
   - { id: en2-animals, step: 2, objectiveId: o.en-animals, mode: mission, stage: practise, difficulty: 1, templates: [en-animals], count: 5 }
   - { id: en3-numbers, step: 3, objectiveId: o.en-numbers, mode: challenge, stage: apply, difficulty: 2, templates: [en-numbers], count: 5 }
   - { id: en4-words, step: 1, objectiveId: o.en-words, mode: training, stage: discover, difficulty: 1, templates: [en-words], count: 6 }
@@ -34,17 +34,17 @@ activities:
   - { id: en7-sentences, step: 4, objectiveId: o.en-sentences, mode: challenge, stage: challenge, difficulty: 4, templates: [en-sentences], count: 5 }
   - { id: en-fruits, step: 4, objectiveId: o.en-fruits, mode: mission, stage: practise, difficulty: 1, templates: [en-fruits], count: 5 }
   - { id: en-body, step: 5, objectiveId: o.en-body, mode: mission, stage: practise, difficulty: 2, templates: [en-body], count: 5 }
-  - { id: en-clothes, step: 1, wave: 2, objectiveId: o.en-clothes, mode: mission, stage: practise, difficulty: 2, templates: [en-clothes], count: 6 }
+  - { id: en-clothes, step: 1, wave: 2, objectiveId: o.en-clothes, mode: mission, stage: practise, difficulty: 2, templates: [en-clothes, en-match-clothes], count: 6 }
   - { id: en-family, step: 2, wave: 2, objectiveId: o.en-family, mode: mission, stage: practise, difficulty: 3, templates: [en-family], count: 6 }
   - { id: en-weather, step: 3, wave: 2, objectiveId: o.en-weather, mode: mission, stage: practise, difficulty: 3, templates: [en-weather], count: 6 }
-  - { id: en-days, step: 4, wave: 2, objectiveId: o.en-days, mode: mission, stage: practise, difficulty: 2, templates: [en-days], count: 6 }
-  - { id: en-opposites, step: 5, wave: 2, objectiveId: o.en-opposites, mode: mission, stage: practise, difficulty: 3, templates: [en-opposites], count: 6 }
+  - { id: en-days, step: 4, wave: 2, objectiveId: o.en-days, mode: mission, stage: practise, difficulty: 2, templates: [en-days, en-days-order], count: 6 }
+  - { id: en-opposites, step: 5, wave: 2, objectiveId: o.en-opposites, mode: mission, stage: practise, difficulty: 3, templates: [en-opposites, en-opposites-match], count: 6 }
   - { id: en-verbs, step: 6, wave: 2, objectiveId: o.en-verbs, mode: mission, stage: practise, difficulty: 4, templates: [en-verbs], count: 6 }
   - { id: en-greetings, step: 21, wave: 3, objectiveId: o.en-greetings, mode: mission, stage: practise, difficulty: 1, templates: [en-greetings], count: 6 }
   - { id: en-school, step: 22, wave: 3, objectiveId: o.en-school, mode: mission, stage: practise, difficulty: 2, templates: [en-school], count: 6 }
   - { id: en-food, step: 23, wave: 3, objectiveId: o.en-food, mode: mission, stage: practise, difficulty: 2, templates: [en-food], count: 6 }
   - { id: en-house, step: 24, wave: 3, objectiveId: o.en-house, mode: mission, stage: practise, difficulty: 2, templates: [en-house], count: 6 }
-  - { id: en-months, step: 25, wave: 3, objectiveId: o.en-months, mode: mission, stage: practise, difficulty: 2, templates: [en-months], count: 6 }
+  - { id: en-months, step: 25, wave: 3, objectiveId: o.en-months, mode: mission, stage: practise, difficulty: 2, templates: [en-months, en-months-order], count: 6 }
   - { id: en-have-got, step: 26, wave: 3, objectiveId: o.en-have-got, mode: mission, stage: practise, difficulty: 3, templates: [en-have-got], count: 6 }
   - { id: en-can, step: 27, wave: 3, objectiveId: o.en-can, mode: mission, stage: practise, difficulty: 3, templates: [en-can], count: 6 }
   - { id: en-questions, step: 28, wave: 3, objectiveId: o.en-questions, mode: mission, stage: practise, difficulty: 3, templates: [en-questions], count: 6 }
