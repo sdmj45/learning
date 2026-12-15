@@ -3,6 +3,12 @@ import type { Edge } from './select';
 /** Niveaux du programme officiel français ; le rang sert à ordonner. */
 export const GRADES = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e'] as const;
 export type Grade = (typeof GRADES)[number];
+/** Niveaux proposés dans les listes : le collège n'a pas encore de contenu, il est donc ramené à CM2. */
+export const PICKABLE = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2'] as const;
+export const pickable = (level: string | undefined) => {
+  const g = GRADES.find((x) => x.toLowerCase() === (level ?? '').trim().toLowerCase());
+  return g ? (PICKABLE as readonly string[]).includes(g) ? g : 'CM2' : '';
+};
 export type Cycle = 1 | 2 | 3 | 4;
 
 export const gradeRank = (g: Grade) => GRADES.indexOf(g);
@@ -17,7 +23,7 @@ export function cycleOf(g: Grade): Cycle {
 export function gradeOf(child: { birthYear: number; schoolLevel?: string; grade?: Grade }, year = new Date().getFullYear()): Grade {
   if (child.grade) return child.grade;
   const typed = GRADES.find((g) => g.toLowerCase() === (child.schoolLevel ?? '').trim().toLowerCase());
-  if (typed) return typed;
+  if (typed) return (PICKABLE as readonly string[]).includes(typed) ? typed : 'CM2';
   const age = year - child.birthYear;
   return GRADES[Math.min(Math.max(age - 3, 0), GRADES.length - 1)];
 }
