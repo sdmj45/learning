@@ -25,3 +25,12 @@ describe('lecture à voix haute', () => {
     for (const s of sentences) expect(words(s.text).length).toBeGreaterThan(1);
   });
 });
+
+import { resample16k } from '../src/lib/localRecognition';
+it('resample16k : 48 kHz → 16 kHz garde la forme du signal', () => {
+  const src = Float32Array.from({ length: 4800 }, (_, i) => Math.sin((i / 48000) * 2 * Math.PI * 100));
+  const out = resample16k(src, 48000);
+  expect(out.length).toBe(1600);
+  expect(Math.abs(out[40] - Math.sin((40 / 16000) * 2 * Math.PI * 100))).toBeLessThan(0.02);
+  expect(resample16k(src, 16000)).toBe(src);
+});
