@@ -32,17 +32,25 @@
   });
 
   async function save() {
-    await db.children.update(childId, { owned, worn, paid });
+    // Les états Svelte sont des proxys : IndexedDB ne sait pas les copier, on enregistre des copies simples.
+    await db.children.update(childId, { owned: $state.snapshot(owned), worn: $state.snapshot(worn), paid: $state.snapshot(paid) });
   }
   async function purchase(id: string) {
     const r = buy(id, earned, owned, paid);
     if (r.owned === owned) return;
+    const before = { owned, paid, worn };
     owned = r.owned;
     paid = r.paid;
     // Habits, auras et décors se portent tout de suite ; les trésors rejoignent la collection.
     worn = toggleWorn(id, owned, worn);
-    message = id.startsWith('chest:') ? t('shop.chestOpen', { gift: gift(id) }) : t('shop.bought');
-    await save();
+    try {
+      await save();
+      message = id.startsWith('chest:') ? t('shop.chestOpen', { gift: gift(id) }) : t('shop.bought');
+    } catch {
+      // Rien n'a été enregistré : on annule l'achat plutôt que de le perdre en silence.
+      ({ owned, paid, worn } = before);
+      message = t('shop.saveError');
+    }
   }
   const buyChest = () => purchase(nextChest(owned));
   const shown = $derived(
