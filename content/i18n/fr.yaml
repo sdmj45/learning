@@ -1083,3 +1083,6 @@ strings:
   shop.acc.toy-diamond: "Diamant"
   shop.acc.toy-world-star: "Étoile du monde"
   shop.saveError: "Oups, l'achat n'a pas pu être enregistré. Réessaie !"
+  shop.acc.crown-diamond: "Couronne de diamants"
+  shop.acc.pet-dragon: "Bébé dragon"
+  shop.acc.scene-magic-castle: "Château dans les nuages"

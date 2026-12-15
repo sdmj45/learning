@@ -1,6 +1,6 @@
 /** Boutique : les étoiles gagnées s'échangent contre des objets (habits, auras, décors, collection). Tout est dérivé : les étoiles gagnées ne baissent jamais, seul le solde disponible diminue. */
-export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'none';
-export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest';
+export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'pet' | 'none';
+export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest' | 'pet';
 export interface Accessory {
   id: string;
   kind: Kind;
@@ -22,6 +22,7 @@ export interface Accessory {
 const gear = (id: string, slot: Slot, price: number, aspect: number, base?: string, filter?: string): Accessory => ({ id, kind: 'gear', slot, price, aspect, base, filter });
 const aura = (id: string, price: number, glow: string, spin = false): Accessory => ({ id, kind: 'aura', slot: 'aura', price, aspect: 1, glow, spin });
 const scene = (id: string, price: number, bg: string): Accessory => ({ id, kind: 'scene', slot: 'scene', price, aspect: 1, bg });
+const pet = (id: string, price: number, img: string, aspect: number): Accessory => ({ id, kind: 'pet', slot: 'pet', price, aspect, emoji: img });
 const collect = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'collect', slot: 'none', price, aspect: 1, emoji });
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
@@ -41,6 +42,9 @@ export const CATALOG: Accessory[] = [
   gear('hat-galaxy', 'head', 2500, 251 / 256, 'hat-wizard', 'hue-rotate(125deg) saturate(1.8) brightness(0.85)'),
   gear('glasses-diamond', 'face', 4000, 108 / 256, 'glasses-star', 'hue-rotate(150deg) saturate(2) brightness(1.3)'),
   gear('hat-legend', 'head', 8000, 251 / 256, 'hat-wizard', 'sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.25)'),
+  gear('crown-diamond', 'head', 12000, 223 / 300),
+  // Compagnon : un ami qui se tient à côté de Couyaya.
+  pet('pet-dragon', 6000, 'pet-dragon', 360 / 306),
   // Auras : une lueur autour de Couyaya.
   aura('aura-sun', 300, '#ffd23f'),
   aura('aura-ice', 600, '#6fd3ff'),
@@ -54,6 +58,7 @@ export const CATALOG: Accessory[] = [
   scene('scene-night', 550, 'radial-gradient(circle at 50% 40%, #4b4f9c, #1b1f4a 75%)'),
   scene('scene-candy', 900, 'radial-gradient(circle at 50% 50%, #ffd1ec, #c9a6ff 75%)'),
   scene('scene-ocean', 1400, 'radial-gradient(circle at 50% 35%, #9be7ff, #1f7ac9 78%)'),
+  scene('scene-magic-castle', 5000, 'url(/clay/scene-magic-castle.webp) center / cover'),
   scene('scene-castle', 3000, 'radial-gradient(circle at 50% 40%, #fff2b8, #d99bff 55%, #5d6bd6 90%)'),
   scene('scene-cosmos', 6000, 'radial-gradient(circle at 30% 30%, #7b3fe4, #1a0b3d 70%)'),
   // Collection : des trésors à garder.
@@ -166,6 +171,10 @@ export function placement(id: string, stage: number): Placement | undefined {
     }
     case 'hat-pirate': {
       const w = a.hw * 1.12;
+      return at(w, a.ex, a.ey - a.hw * 0.3 - (w * item.aspect) / 2);
+    }
+    case 'crown-diamond': {
+      const w = a.hw * 0.85;
       return at(w, a.ex, a.ey - a.hw * 0.3 - (w * item.aspect) / 2);
     }
     case 'hat-wizard': {

@@ -18,6 +18,7 @@
   const items = $derived(worn.flatMap((id) => { const x = accessory(id); return x ? [x] : []; }));
   const aura = $derived(items.find((x) => x.kind === 'aura'));
   const scene = $derived(items.find((x) => x.kind === 'scene'));
+  const buddy = $derived(items.find((x) => x.kind === 'pet'));
   const px = $derived(size * (1 + Math.min(level, 10) * 0.025));
 </script>
 
@@ -27,6 +28,7 @@
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
     {#each dress.filter((d) => !d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
+    {#if buddy}<img class="buddy" src="/clay/{buddy.emoji}.webp" alt="" draggable="false" />{/if}
     {#if level >= 8}<b class="lv">{level}</b>{/if}
   </span>
 {:else}
@@ -101,6 +103,7 @@
   .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
   .clay > :not(.scene) { position: relative; z-index: 1; }
   .clay > .gear { position: absolute; }
+  .clay > .buddy { position: absolute; left: -24%; bottom: 2%; width: 38%; height: auto; z-index: 2; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.25)); }
   .halo { filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 16px var(--glow)); }
   .spin { animation: glowcycle 4s linear infinite; }
   @keyframes glowcycle {
