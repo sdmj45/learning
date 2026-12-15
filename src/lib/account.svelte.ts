@@ -41,6 +41,7 @@ export async function refresh() {
     if (account.accounts) {
       const me = await api<Me>('/api/me');
       if (me.ok) account.me = me.body;
+      else if (me.status >= 500) account.accounts = account.gate = false; // base non prête : on retombe sur le code d'invitation local
     }
     try {
       if (account.gate || account.accounts) localStorage.setItem(CACHE, JSON.stringify({ gate: account.gate, me: account.me, at: Date.now() }));

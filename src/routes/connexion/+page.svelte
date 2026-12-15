@@ -21,7 +21,7 @@
     try {
       const r = await requestCode(email, invite);
       if (r.ok) step = 'code';
-      else message = r.body.error ?? t('acctlogin.offline');
+      else message = r.body.error ?? (r.status >= 500 ? t('acctlogin.notready') : t('acctlogin.offline'));
     } catch {
       message = t('acctlogin.offline');
     }
@@ -35,7 +35,7 @@
     try {
       const r = await directLogin(email, invite, secret);
       if (r.ok) return goto(page.url.searchParams.get('next') || '/?start=1', { replaceState: true });
-      message = r.body.error ?? t('acctlogin.offline');
+      message = r.body.error ?? (r.status >= 500 ? t('acctlogin.notready') : t('acctlogin.offline'));
     } catch {
       message = t('acctlogin.offline');
     }
@@ -49,7 +49,7 @@
     try {
       const r = await verifyCode(email, code, invite);
       if (r.ok) return goto(page.url.searchParams.get('next') || '/?start=1', { replaceState: true });
-      message = r.body.error ?? t('acctlogin.offline');
+      message = r.body.error ?? (r.status >= 500 ? t('acctlogin.notready') : t('acctlogin.offline'));
     } catch {
       message = t('acctlogin.offline');
     }
@@ -63,6 +63,9 @@
   <h1>{t('acctlogin.title')}</h1>
   {#if account.ready && account.me}
     <p>✅ {account.me.email} · <a href="/">Couyaya</a></p>
+  {:else if account.ready && !account.accounts}
+    <p>{t('acctlogin.nobackend')}</p>
+    <p><a class="primary" href="/">{t('acctlogin.home')}</a></p>
   {:else if account.ready && !account.mail}
     <p>{t('acctlogin.private')}</p>
     <form onsubmit={enter} class="row">

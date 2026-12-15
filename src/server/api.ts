@@ -660,6 +660,14 @@ async function unsubscribe(db: D1, request: Request): Promise<Response> {
 }
 
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
+  try {
+    return await handleInner(request, env, now);
+  } catch {
+    return fail(500, 'Le service de comptes n’est pas prêt (base de données non initialisée ?).');
+  }
+}
+
+async function handleInner(request: Request, env: Env, now: number): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
   const db = env.DB;
   if (request.method !== 'GET' && request.method !== 'HEAD') {

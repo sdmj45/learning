@@ -990,3 +990,6 @@ strings:
   endless.passed: "Niveau réussi ! Tu passes au niveau {n}."
   endless.retry: "Rejouer ce niveau"
   subjects.optional: "(facultatif, désactivé par défaut : cochez pour proposer le chinois à cet enfant)"
+  acctlogin.notready: "Le service de comptes n'est pas encore prêt. Réessayez plus tard."
+  acctlogin.nobackend: "Les comptes ne sont pas encore activés. Saisissez votre code d'invitation sur la page d'accueil (format XXXXX-XXXXX)."
+  acctlogin.home: "Aller à la page d'accueil"
