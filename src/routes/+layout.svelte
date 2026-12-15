@@ -5,7 +5,19 @@
   import MusicButton from '$lib/components/MusicButton.svelte';
   import '$lib/install.svelte';
   import UpdateBanner from '$lib/components/UpdateBanner.svelte';
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import { account, refresh } from '$lib/account.svelte';
+  import { onMount } from 'svelte';
   let { children } = $props();
+
+  /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
+  const PUBLIC = ['/', '/decouvrir', '/connexion', '/mentions-legales', '/confidentialite', '/conditions'];
+  const blocked = $derived(account.ready && account.gate && !account.me);
+  onMount(refresh);
+  $effect(() => {
+    if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(`/connexion?next=${encodeURIComponent(page.url.pathname)}`, { replaceState: true });
+  });
 </script>
 
 <Scenery />
@@ -15,5 +27,9 @@
 
 <main>
   <UpdateBanner />
-  {@render children()}
+  {#if blocked && !PUBLIC.includes(page.url.pathname)}
+    <p class="notice">…</p>
+  {:else}
+    {@render children()}
+  {/if}
 </main>

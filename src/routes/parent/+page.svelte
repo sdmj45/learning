@@ -11,6 +11,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
+  import { account, logout } from '$lib/account.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
@@ -366,6 +367,9 @@
   {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
   {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
 
+  {#if !view && account.accounts && account.me}
+    <p class="small">👤 {account.me.email} · <button onclick={logout}>{t('acct.logout')}</button>{#if account.me.admin} · <a href="/admin">🛠️ {t('acct.admin')}</a>{/if}</p>
+  {/if}
   {#if !view && !guideHidden}
     <section class="card guide">
       <h2>🚀 {t('guide.title')}</h2>

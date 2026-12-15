@@ -1,0 +1,40 @@
+# Comptes, invitations et IA gérée par le serveur
+
+## Principe
+- Les **progrès des enfants restent sur l'appareil**. Le serveur ne stocke que : e-mail du parent, invitations, sessions, usage de l'IA (`migrations/0001_init.sql`, tables nouvelles, rien n'est modifié ni supprimé).
+- Serveur = Cloudflare **Pages Functions** (`functions/api/[[path]].ts` → `src/server/api.ts`) + **D1**, dans le projet Pages existant `learnnest`. Gratuit pour une bêta.
+- Connexion par **code à 6 chiffres envoyé par e-mail** (Resend), sans mot de passe. Première inscription : **code d'invitation** obligatoire (sauf e-mails dans `ADMIN_EMAILS`).
+- **IA** : la clé Gemini n'existe que côté serveur (`GEMINI_API_KEY`). Seuls les comptes avec « IA » activée (case dans `/admin`) peuvent appeler `/api/ai/diagnose` ; plafond de 30 appels/jour/compte (`AI_DAILY_LIMIT`). Les administrateurs ont l'IA d'office.
+- **Portail** (`GATE=on`) : sans compte, l'application redirige vers `/connexion` ; la présentation et les pages légales restent publiques. C'est un portail d'interface : l'application est une page statique, il ne protège pas son code, mais il contrôle l'accès pratique, la gestion des utilisateurs et l'IA (protégée côté serveur, elle).
+- **Tant que rien n'est configuré** (pas de D1, pas de `GATE`), l'application reste ouverte et se comporte comme avant (IA : clé saisie dans l'espace parents).
+
+## Mise en route (commandes pour le propriétaire)
+```bash
+# 1. Base de données
+npx wrangler d1 create couyaya            # note le database_id affiché
+#    puis, dans wrangler.toml, décommentez le bloc [[d1_databases]] et collez l'identifiant (commit + push)
+
+# 2. Schéma (création de tables uniquement)
+npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql
+
+# 3. Secrets du projet Pages (chaque commande demande la valeur)
+npx wrangler pages secret put ADMIN_EMAILS   --project-name learnnest   # votre e-mail (plusieurs : séparés par des virgules)
+npx wrangler pages secret put MAIL_FROM      --project-name learnnest   # ex. Couyaya <no-reply@couyaya.com>
+npx wrangler pages secret put RESEND_API_KEY --project-name learnnest
+npx wrangler pages secret put GEMINI_API_KEY --project-name learnnest
+npx wrangler pages secret put GATE           --project-name learnnest   # « on » quand vous voulez fermer l'accès (invitation)
+
+# 4. Déployer : push sur main (GitHub Actions) ou `npm run deploy`
+```
+Resend (gratuit) : créer un compte → *Domains* → ajouter `couyaya.com` → ajouter les enregistrements DNS demandés (SPF, DKIM) dans Cloudflare DNS → créer une clé API.
+
+## Premier usage
+1. Allez sur `/connexion`, entrez votre e-mail d'administrateur (pas d'invitation nécessaire), saisissez le code reçu.
+2. Espace parents → « Administration » (`/admin`) : créez des invitations (nombre, utilisations par code, note) et activez l'IA par utilisateur. Vos propres comptes familiaux : donnez-leur l'IA depuis cette page.
+3. Transmettez le code d'invitation ; la personne l'entre sur `/connexion` (ou `/connexion?invite=XXXX-XXXX`).
+
+## Limites connues / à faire
+- Pas de synchronisation des progrès entre appareils (prévu plus tard) ; changer d'appareil = exporter/importer une sauvegarde.
+- Pas de suppression de compte en libre-service (désactivation par l'administrateur seulement) : à ajouter avec l'ouverture au public (RGPD).
+- Paiement (Stripe) non fait ; l'IA est pour l'instant réservée par l'administrateur.
+- Testé : logique de l'API contre un faux D1 (SQLite) et le flux de connexion dans le navigateur avec un serveur simulé ; **non testé** : vrai D1, envoi Resend, vrai Gemini.

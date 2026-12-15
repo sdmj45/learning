@@ -11,6 +11,7 @@
   import { currentChild, login } from '$lib/session';
   import { page } from '$app/state';
   import Landing from '$lib/components/Landing.svelte';
+  import { account } from '$lib/account.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
 
   /** « login » : toucher son image (puis son code, s'il en a un) ; « forgot » : un parent retrouve les codes. */
@@ -87,7 +88,9 @@
   <p class="chip">{t('app.tagline')}</p>
 </header>
 
-{#if loaded && children.length === 0 && !started}
+{#if loaded && account.ready && account.gate && !account.me}
+  <Landing onstart={() => goto('/connexion')} />
+{:else if loaded && children.length === 0 && !started}
   <Landing onstart={() => (started = true)} />
 {:else if loaded && children.length === 0}
   <form onsubmit={setup}>

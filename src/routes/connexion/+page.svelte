@@ -1,0 +1,67 @@
+<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import { account, requestCode, verifyCode } from '$lib/account.svelte';
+  import LegalLinks from '$lib/components/LegalLinks.svelte';
+  import { t } from '$lib/i18n';
+
+  let email = $state('');
+  let invite = $state(page.url.searchParams.get('invite') ?? '');
+  let code = $state('');
+  let step = $state<'email' | 'code'>('email');
+  let busy = $state(false);
+  let message = $state('');
+
+  async function send(event: SubmitEvent) {
+    event.preventDefault();
+    busy = true;
+    message = '';
+    try {
+      const r = await requestCode(email, invite);
+      if (r.ok) step = 'code';
+      else message = r.body.error ?? t('acctlogin.offline');
+    } catch {
+      message = t('acctlogin.offline');
+    }
+    busy = false;
+  }
+
+  async function verify(event: SubmitEvent) {
+    event.preventDefault();
+    busy = true;
+    message = '';
+    try {
+      const r = await verifyCode(email, code, invite);
+      if (r.ok) return goto(page.url.searchParams.get('next') || '/?start=1', { replaceState: true });
+      message = r.body.error ?? t('acctlogin.offline');
+    } catch {
+      message = t('acctlogin.offline');
+    }
+    busy = false;
+  }
+</script>
+
+<svelte:head><title>Connexion — Couyaya</title></svelte:head>
+<p><a href="/decouvrir">← Couyaya</a></p>
+<section class="card">
+  <h1>{t('acctlogin.title')}</h1>
+  {#if account.ready && account.me}
+    <p>✅ {account.me.email} · <a href="/">Couyaya</a></p>
+  {:else if step === 'email'}
+    <p>{t('acctlogin.intro')}</p>
+    <form onsubmit={send} class="row">
+      <label>{t('acctlogin.email')} <input type="email" bind:value={email} required autocomplete="email" /></label>
+      <label>{t('acctlogin.invite')} <input bind:value={invite} autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="XXXX-XXXX" /></label>
+      <button class="primary" disabled={busy}>{t('acctlogin.send')}</button>
+    </form>
+  {:else}
+    <p>{t('acctlogin.codeSent', { email })}</p>
+    <form onsubmit={verify} class="row">
+      <label>{t('acctlogin.code')} <input bind:value={code} inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /></label>
+      <button class="primary" disabled={busy}>{t('acctlogin.verify')}</button>
+      <button type="button" onclick={() => ((step = 'email'), (code = ''), (message = ''))}>{t('acctlogin.change')}</button>
+    </form>
+  {/if}
+  {#if message}<p class="notice" role="alert">{message}</p>{/if}
+</section>
+<LegalLinks />

@@ -1,0 +1,130 @@
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { handle, type D1, type Env } from '../src/server/api';
+
+/** Petit D1 de test au-dessus de node:sqlite. */
+function fakeD1(): D1 {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec(readFileSync('migrations/0001_init.sql', 'utf8'));
+  const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
+    bind: (...v: unknown[]) => statement(sql, v),
+    first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
+    all: async <T>() => ({ results: sqlite.prepare(sql).all(...(values as never[])) as T[] }),
+    run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...(values as never[])).changes) } })
+  });
+  return { prepare: (sql: string) => statement(sql) };
+}
+
+let env: Env;
+let now = 1_800_000_000_000;
+beforeEach(() => {
+  env = { DB: fakeD1(), GATE: 'on', ECHO_CODES: '1', ADMIN_EMAILS: 'boss@example.com', GEMINI_API_KEY: 'k', AI_DAILY_LIMIT: '2' };
+});
+
+let cookie = '';
+async function call(path: string, data?: unknown, method = data === undefined ? 'GET' : 'POST') {
+  const request = new Request(`https://x.test${path}`, {
+    method,
+    headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) },
+    body: data === undefined ? undefined : JSON.stringify(data)
+  });
+  const response = await handle(request, env, now);
+  const set = response.headers.get('set-cookie');
+  if (set) cookie = set.split(';')[0].endsWith('=') ? '' : set.split(';')[0];
+  return { status: response.status, body: (await response.json()) as Record<string, any> };
+}
+async function login(email: string, invite?: string) {
+  const r = await call('/api/auth/request', { email, invite });
+  if (r.status !== 200) return r;
+  return call('/api/auth/verify', { email, code: r.body.code, invite });
+}
+
+it('statut : sans base, pas de portail ; avec base et GATE=on, portail actif', async () => {
+  expect((await call('/api/status')).body).toEqual({ accounts: true, gate: true });
+  env = { ...env, DB: undefined };
+  expect((await call('/api/status')).body).toEqual({ accounts: false, gate: false });
+  expect((await call('/api/me')).status).toBe(503);
+});
+
+it('refuse l’inscription sans invitation valide ; l’admin entre sans invitation et a l’IA', async () => {
+  expect((await call('/api/auth/request', { email: 'a@example.com' })).status).toBe(403);
+  expect((await call('/api/auth/request', { email: 'a@example.com', invite: 'AAAA-AAAA' })).status).toBe(403);
+  expect((await login('boss@example.com')).body).toMatchObject({ ok: true, admin: true, ai: true });
+  expect((await call('/api/me')).body).toMatchObject({ email: 'boss@example.com', admin: true });
+});
+
+it('invitation à usage unique : un seul inscrit, IA fermée par défaut', async () => {
+  await login('boss@example.com');
+  const { body } = await call('/api/admin/invites', { count: 1, maxUses: 1, note: 'test' });
+  const [invite] = body.codes as string[];
+  cookie = '';
+  const first = await login('mum@example.com', invite.toLowerCase());
+  expect(first.body).toMatchObject({ ok: true, ai: false, admin: false });
+  cookie = '';
+  expect((await call('/api/auth/request', { email: 'dad@example.com', invite })).status).toBe(403);
+  // un utilisateur déjà inscrit se reconnecte sans invitation
+  expect((await login('mum@example.com')).status).toBe(200);
+});
+
+it('mauvais code : refusé, puis bloqué après 5 essais ; limite de 3 demandes', async () => {
+  const r = await call('/api/auth/request', { email: 'boss@example.com' });
+  for (let i = 0; i < 5; i++) expect((await call('/api/auth/verify', { email: 'boss@example.com', code: '000000' })).status).toBe(400);
+  expect((await call('/api/auth/verify', { email: 'boss@example.com', code: r.body.code })).status).toBe(400);
+  await call('/api/auth/request', { email: 'boss@example.com' });
+  await call('/api/auth/request', { email: 'boss@example.com' });
+  expect((await call('/api/auth/request', { email: 'boss@example.com' })).status).toBe(429);
+});
+
+it('code expiré après 10 minutes', async () => {
+  const r = await call('/api/auth/request', { email: 'boss@example.com' });
+  now += 11 * 60_000;
+  expect((await call('/api/auth/verify', { email: 'boss@example.com', code: r.body.code })).status).toBe(400);
+});
+
+it('l’admin ouvre l’IA par utilisateur ; l’IA transmet à Gemini avec la clé du serveur et plafonne par jour', async () => {
+  await login('boss@example.com');
+  const invite = ((await call('/api/admin/invites', { count: 1 })).body.codes as string[])[0];
+  cookie = '';
+  await login('kid@example.com', invite);
+  const diag = { image: 'AAAA', mime: 'image/png', concepts: [{ id: 'a.b', name: 'Notion' }] };
+  expect((await call('/api/ai/diagnose', diag)).status).toBe(403);
+  expect((await call('/api/admin/overview')).status).toBe(403);
+
+  cookie = '';
+  await login('boss@example.com');
+  const users = (await call('/api/admin/overview')).body.users as { id: number; email: string }[];
+  const kid = users.find((u) => u.email === 'kid@example.com')!;
+  await call('/api/admin/users/ai', { userId: kid.id, enabled: true });
+
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '[]' }] } }] })));
+  vi.stubGlobal('fetch', fetchMock);
+  cookie = '';
+  await login('kid@example.com');
+  expect((await call('/api/ai/diagnose', diag)).body).toEqual({ text: '[]' });
+  const sent = fetchMock.mock.calls[0] as unknown as [string, { headers: Record<string, string>; body: string }];
+  expect(sent[1].headers['x-goog-api-key']).toBe('k');
+  expect(sent[1].body).toContain('a.b : Notion');
+  expect((await call('/api/ai/diagnose', diag)).status).toBe(200);
+  expect((await call('/api/ai/diagnose', diag)).status).toBe(429);
+  expect((await call('/api/ai/diagnose', { ...diag, mime: 'text/html' })).status).toBe(400);
+  vi.unstubAllGlobals();
+});
+
+it('désactiver un compte coupe sa session ; déconnexion', async () => {
+  await login('boss@example.com');
+  const invite = ((await call('/api/admin/invites', {})).body.codes as string[])[0];
+  cookie = '';
+  await login('kid@example.com', invite);
+  const kidCookie = cookie;
+  cookie = '';
+  await login('boss@example.com');
+  const kid = ((await call('/api/admin/overview')).body.users as { id: number; email: string }[]).find((u) => u.email === 'kid@example.com')!;
+  await call('/api/admin/users/disable', { userId: kid.id, disabled: true });
+  cookie = kidCookie;
+  expect((await call('/api/me')).status).toBe(401);
+  cookie = '';
+  await login('boss@example.com');
+  await call('/api/logout', {});
+  expect((await call('/api/me')).status).toBe(401);
+});

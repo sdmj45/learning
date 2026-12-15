@@ -17,8 +17,8 @@
 6. Si un statut commercial est prévu : auto-entrepreneur / TVA / CGV (autre étape, avec les options payantes).
 
 ## Décisions en attente (voir échange avec le propriétaire)
-- Comptes, récupération du code par e-mail, invitations par code, offre payante pour l'IA avec clé gérée côté serveur : demandent un serveur ; non commencé.
-- Clé Gemini : la version publiée ne contient aucune clé (le build la vide). La saisie par les familles reste le comportement actuel jusqu'à décision.
+- Comptes, invitations, connexion par e-mail et IA gérée côté serveur : code écrit, à configurer par le propriétaire (voir `docs/accounts.md`). Offre payante : plus tard.
+- Clé Gemini : la version publiée ne contient aucune clé ; avec les comptes configurés, l'IA passe par le serveur.
 
 ## Désactiver l'ancienne adresse learnnest.pages.dev
 Les deux adresses servent le même projet Cloudflare Pages `learnnest` ; ni le code ni ce dépôt ne peuvent la retirer. Dans le tableau de bord Cloudflare :

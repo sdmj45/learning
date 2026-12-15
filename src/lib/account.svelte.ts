@@ -1,0 +1,74 @@
+/** Compte du parent (facultatif tant que le serveur n'est pas configuré). Les progrès des enfants restent sur l'appareil. */
+export interface Me {
+  email: string;
+  ai: boolean;
+  admin: boolean;
+}
+const CACHE = 'couyaya.acct';
+const GRACE = 30 * 86_400_000;
+
+export const account = $state({ ready: false, accounts: false, gate: false, me: null as Me | null });
+
+async function api<T>(path: string, data?: unknown): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
+  const response = await fetch(path, {
+    method: data === undefined ? 'GET' : 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: data === undefined ? undefined : JSON.stringify(data),
+    signal: AbortSignal.timeout(6000)
+  });
+  return { ok: response.ok, status: response.status, body: (await response.json().catch(() => ({}))) as T & { error?: string } };
+}
+
+/** Interroge le serveur ; hors connexion, un compte connu reste valable 30 jours, sinon l'application reste ouverte. */
+export async function refresh() {
+  try {
+    const status = await api<{ accounts: boolean; gate: boolean }>('/api/status');
+    if (!status.ok) throw new Error('status');
+    account.accounts = !!status.body.accounts;
+    account.gate = !!status.body.gate;
+    account.me = null;
+    if (account.accounts) {
+      const me = await api<Me>('/api/me');
+      if (me.ok) account.me = me.body;
+    }
+    try {
+      if (account.gate || account.accounts) localStorage.setItem(CACHE, JSON.stringify({ gate: account.gate, me: account.me, at: Date.now() }));
+      else localStorage.removeItem(CACHE);
+    } catch {
+      /* stockage indisponible */
+    }
+  } catch {
+    // Serveur injoignable (hors connexion) : on se fie à la dernière réponse connue.
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE) ?? 'null') as { gate: boolean; me: Me | null; at: number } | null;
+      if (cached && Date.now() - cached.at < GRACE) {
+        account.accounts = true;
+        account.gate = cached.gate;
+        account.me = cached.me;
+      } else {
+        account.accounts = account.gate = false;
+        account.me = null;
+      }
+    } catch {
+      account.accounts = account.gate = false;
+    }
+  }
+  account.ready = true;
+}
+
+export const requestCode = (email: string, invite: string) => api<{ code?: string }>('/api/auth/request', { email, invite });
+export async function verifyCode(email: string, code: string, invite: string) {
+  const r = await api<Me>('/api/auth/verify', { email, code, invite });
+  if (r.ok) await refresh();
+  return r;
+}
+export async function logout() {
+  await api('/api/logout', {});
+  await refresh();
+}
+export const adminApi = {
+  overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[] }>('/api/admin/overview'),
+  invites: (count: number, maxUses: number, note: string) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note }),
+  ai: (userId: number, enabled: boolean) => api('/api/admin/users/ai', { userId, enabled }),
+  disable: (userId: number, disabled: boolean) => api('/api/admin/users/disable', { userId, disabled })
+};

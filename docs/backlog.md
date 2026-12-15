@@ -88,3 +88,7 @@
 - 已做：落地页 `/decouvrir`（新访客在 `/` 先看到介绍）、三份法律页、家长「Pour bien démarrer」引导、`docs/publication.md` / `a-verifier.md` / `licences.md`。
 - 待用户：补全 `src/lib/legal.ts` 的发布者信息；律师审阅法律页；核对 `a-verifier.md`；确认 logo/APK 来源；多设备实测。
 - 待决定（需后端）：账户、邮箱找回、邀请码访问控制、AI 统一管理 key 并收费；AI key 目前保持现状（构建不含 key，家长在设备上自填，默认关闭）。
+
+## 十五、账户后端（2026-12-15）
+- 已做：Pages Functions + D1 API（邀请码、邮箱验证码登录、会话 cookie、管理接口、AI 转发与每日限额）、`/connexion`、`/admin`、门禁（`GATE=on` 才生效）、AI 在有账户后端时走服务器。说明与用户命令见 `docs/accounts.md`。
+- 未做/待办：云同步、账户自助删除、支付、真机/真 D1/Resend/Gemini 联调。
