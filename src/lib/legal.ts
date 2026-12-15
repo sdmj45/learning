@@ -1,9 +1,8 @@
-/** Informations de l'éditeur, à compléter AVANT toute ouverture au public (voir docs/publication.md). */
+/** Informations de l'éditeur (éditeur non professionnel : identité communiquée à l'hébergeur, art. 6 III-2 de la LCEN).
+ *  À remplacer par l'identité complète dès que le service devient payant / professionnel (voir docs/publication.md). */
 export const PUBLISHER = {
-  name: '[À COMPLÉTER : nom et prénom ou raison sociale]',
-  status: '[À COMPLÉTER : particulier / auto-entrepreneur (SIRET) / société]',
-  address: '[À COMPLÉTER : adresse postale]',
-  email: '[À COMPLÉTER : adresse e-mail de contact]',
-  director: '[À COMPLÉTER : directeur de la publication]',
+  name: 'Couyaya',
+  status: 'Éditeur non professionnel (particulier)',
+  email: 'contact@couyaya.com',
   updated: '15 décembre 2026'
 };

@@ -9,7 +9,7 @@
 - Listes de contrôle : `docs/a-verifier.md` (contenu), `docs/licences.md` (licences).
 
 ## À faire par l'éditeur avant d'ouvrir
-1. **Compléter `src/lib/legal.ts`** (nom/raison sociale, statut, adresse, e-mail, directeur de publication). Tant que les `[À COMPLÉTER]` y sont, les pages légales sont incomplètes.
+1. `src/lib/legal.ts` est rempli en mode **éditeur non professionnel** (marque Couyaya + contact@couyaya.com, identité communiquée à l'hébergeur — LCEN art. 6 III-2). **Vérifiez que votre identité est bien enregistrée dans votre compte Cloudflare.** Dès qu'il y a une activité commerciale (offre payante, auto-entrepreneur), il faudra afficher l'identité complète (nom, adresse, SIRET) et mettre à jour ce fichier.
 2. **Faire relire les pages légales** par un juriste (textes rédigés par l'assistant, version de départ, non validée).
 3. Contrôler `docs/a-verifier.md` (programmes, niveaux) et faire relire un échantillon de questions.
 4. Confirmer l'origine/licence du logo et de l'APK (`docs/licences.md`).
