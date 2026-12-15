@@ -1,6 +1,8 @@
 <script lang="ts">
   import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
+  import PackDownload from '$lib/components/PackDownload.svelte';
+  import { ensureTemplates } from '$lib/content/packs.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
@@ -237,6 +239,18 @@
 
   let left = false;
 
+  /** Les questions de ce niveau sont dans un paquet téléchargé à la demande ; si le réseau échoue, on attend que l'enfant (ou le parent) réessaie. */
+  let retryNow: (() => void) | undefined;
+  async function fetchPacks() {
+    for (;;) {
+      try {
+        return await ensureTemplates(activity.templates);
+      } catch {
+        await new Promise<void>((r) => (retryNow = r));
+      }
+    }
+  }
+
   onMount(() => {
     let timer: ReturnType<typeof setInterval>;
     let gone = false;
@@ -254,6 +268,8 @@
       immersion = child.englishImmersion ?? new Date().getFullYear() - child.birthYear >= 8;
       interest = child.interest;
       share = canRecognizeLang(lang === 'en' ? 'en-GB' : 'fr-FR') && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;
+      await fetchPacks();
+      if (gone) return;
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
@@ -418,7 +434,7 @@
 </script>
 
 {#if activity}<div class="subjectbg" aria-hidden="true" style:background-image="url(/bg/{activity.subject === 'emc' ? 'civics' : activity.subject}.webp)"></div>{/if}
-{#if !ready}<p style="text-align:center"><Pose pose="loading" size={150} /></p>{/if}
+{#if !ready}<p style="text-align:center"><Pose pose="loading" size={150} /></p><PackDownload onretry={() => retryNow?.()} />{/if}
 
 <!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
 <div class="row head">

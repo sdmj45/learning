@@ -4,17 +4,25 @@
   import { t } from '$lib/i18n';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
+  import PackDownload from '$lib/components/PackDownload.svelte';
+  import { ensureAll, packStatus } from '$lib/content/packs.svelte';
 
   // Les réponses sont visibles : réservé aux parents (déverrouillés dans cette session).
   let allowed = $state(false);
   onMount(() => {
     allowed = !!sessionStorage.getItem('couyaya.parent');
     if (!allowed) void goto('/parent');
+    else load();
   });
+  // Les questions sont dans des paquets téléchargés à la demande : on les prend tous pour cette liste.
+  let loaded = $state(false);
+  function load() {
+    ensureAll().then(() => (loaded = true), () => {});
+  }
 
   const text = (key: string) => t(key, undefined, 'en');
   const label = (s: string) => (s.includes('.') || s.includes('-') ? text(s) : s);
-  const rows = templates.flatMap((tpl) =>
+  const rows = $derived(!loaded ? [] : templates.flatMap((tpl) =>
     (tpl.items ?? []).map((it) => ({
       key: `${tpl.id}/${it.id}`,
       concept: tpl.conceptId,
@@ -24,8 +32,8 @@
       ok: label(it.options[0]),
       others: it.options.slice(1).map(label)
     }))
-  );
-  const groups = [...new Set(rows.map((r) => r.group))];
+  ));
+  const groups = $derived([...new Set(rows.map((r) => r.group))]);
   let group = $state('');
   let search = $state('');
   const shown = $derived(rows.filter((r) => (!group || r.group === group) && (!search || `${r.q} ${r.ok} ${r.concept}`.toLowerCase().includes(search.toLowerCase()))));
@@ -34,6 +42,7 @@
 {#if allowed}
 <p><a href="/parent">← {t('back')}</a></p>
 <h1>🔎 {t('p.questions')}</h1>
+<PackDownload onretry={load} />
 <p class="small">{t('p.questions.help', { n: rows.length })}</p>
 <p class="row">
   <select bind:value={group}>

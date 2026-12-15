@@ -319,3 +319,7 @@ strings:
   p.asr.reset: "Retry speech recognition"
   p.asr.reset.done: "Done: speech recognition will be tried again next time."
   setup.levelAuto: "By age"
+  packs.loading: "Downloading questions…"
+  packs.wait: "One moment…"
+  packs.error: "Could not download the questions. Check the connection and try again."
+  packs.retry: "Try again"

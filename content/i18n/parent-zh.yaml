@@ -319,3 +319,7 @@ strings:
   p.asr.reset: "重新尝试语音识别"
   p.asr.reset.done: "已重置：下次跟读会重新尝试语音识别。"
   setup.levelAuto: "按年龄"
+  packs.loading: "正在下载题库…"
+  packs.wait: "请稍等…"
+  packs.error: "无法下载题库，请检查网络后重试。"
+  packs.retry: "重试"
