@@ -7,6 +7,7 @@ import { handle, type D1, type Env } from '../src/server/api';
 function fakeD1(): D1 {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync('migrations/0001_init.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0002_beta.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -182,5 +183,67 @@ it('contact : validation, piège anti-robot, repli sans Resend, envoi et limite'
   let last = 200;
   for (let i = 0; i < 6; i++) last = (await call('/api/contact', good)).status;
   expect(last).toBe(429);
+  vi.unstubAllGlobals();
+});
+
+/** Crée une invitation en tant qu'admin puis se déconnecte. */
+async function adminInvite() {
+  cookie = '';
+  await login('boss@example.com');
+  const code = (await call('/api/admin/invites', { count: 1, maxUses: 1, note: 't' })).body.codes[0] as string;
+  cookie = '';
+  return code;
+}
+
+it('avis : anonyme ou connecté, validation, visible seulement par l\'admin', async () => {
+  expect((await call('/api/feedback', { rating: 9, message: 'x' })).status).toBe(400);
+  expect((await call('/api/feedback', { rating: 4 })).status).toBe(400);
+  expect((await call('/api/feedback', { rating: 4, message: 'bien', image: 'data:text/html;base64,AAA' })).status).toBe(400);
+  expect((await call('/api/feedback', { rating: 4, message: 'Très bien', image: 'data:image/jpeg;base64,AAAA' })).body.ok).toBe(true);
+  expect((await call('/api/feedback', { rating: 1, message: 'robot', website: 'x' })).body.ok).toBe(true);
+  expect((await call('/api/admin/feedback')).status).toBe(401);
+  await login('parent@example.com', await adminInvite());
+  expect((await call('/api/admin/feedback')).status).toBe(403);
+  cookie = '';
+  await login('boss@example.com');
+  const list = await call('/api/admin/feedback');
+  expect(list.body.feedback).toHaveLength(1);
+  expect(list.body.feedback[0].rating).toBe(4);
+});
+
+it('sauvegarde en ligne : un blob chiffré par compte, restauration, suppression avec le compte', async () => {
+  expect((await call('/api/backup')).status).toBe(401);
+  await login('parent@example.com', await adminInvite());
+  expect((await call('/api/backup')).status).toBe(404);
+  expect((await call('/api/backup', { data: 'clair' }, 'PUT')).status).toBe(400);
+  expect((await call('/api/backup', { data: 'cyb1.abc' }, 'PUT')).body.ok).toBe(true);
+  expect((await call('/api/backup')).body.data).toBe('cyb1.abc');
+  expect((await call('/api/account/delete', { email: 'parent@example.com' })).body.ok).toBe(true);
+  cookie = '';
+  await login('boss@example.com');
+  expect((await call('/api/backup')).status).toBe(404);
+});
+
+it('rapport hebdomadaire : désactivé par défaut, cron protégé, envoi une fois, désabonnement', async () => {
+  await login('parent@example.com', await adminInvite());
+  expect((await call('/api/report')).body.weekly).toBe(false);
+  const summary = { week: '2026-12-14', children: [{ name: 'Léa', questions: 20, correct: 15, days: 3, strong: ['Fractions'], weak: ['Conjugaison'], stars: 9 }] };
+  expect((await call('/api/report', { weekly: true, summary }, 'PUT')).body.weekly).toBe(true);
+  const cron = (secret?: string) => handle(new Request('https://x.test/api/cron/weekly', { method: 'POST', headers: secret ? { 'x-cron-secret': secret } : {} }), env, now);
+  env.CRON_SECRET = 's3cret';
+  expect((await cron()).status).toBe(403);
+  expect((await (await cron('s3cret')).json()).skipped).toMatch(/mail/);
+  env.RESEND_API_KEY = 'r';
+  env.MAIL_FROM = 'Couyaya <no@couyaya.com>';
+  const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
+  vi.stubGlobal('fetch', fetchMock);
+  expect((await (await cron('s3cret')).json()).sent).toBe(1);
+  const mail = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+  expect(mail.to).toEqual(['parent@example.com']);
+  expect(mail.text).toContain('Léa');
+  const link = mail.text.match(/https:\/\/x\.test\/api\/report\/unsubscribe\?t=\w+/)[0];
+  expect((await (await cron('s3cret')).json()).sent).toBe(0);
+  expect((await handle(new Request(link), env, now)).status).toBe(200);
+  expect((await call('/api/report')).body.weekly).toBe(false);
   vi.unstubAllGlobals();
 });

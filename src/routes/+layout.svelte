@@ -14,7 +14,20 @@
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
   const PUBLIC = ['/', '/decouvrir', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
   const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
-  onMount(refresh);
+  onMount(async () => {
+    // Mesure d'audience sans cookie (Cloudflare Web Analytics) : seulement sur les pages publiques, jamais dans l'espace enfant ni parents.
+    const beacon = import.meta.env.VITE_CF_BEACON as string | undefined;
+    if (beacon && PUBLIC.includes(page.url.pathname)) {
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      script.dataset.cfBeacon = JSON.stringify({ token: beacon, spa: false });
+      document.head.append(script);
+    }
+    await refresh();
+    // Rapport hebdomadaire (si le parent l'a activé) : met le résumé à jour en arrière-plan.
+    if (account.me) void import('$lib/weeklyPush').then((m) => m.pushWeeklyIfDue());
+  });
   $effect(() => {
     if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
   });

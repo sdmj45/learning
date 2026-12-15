@@ -16,7 +16,16 @@
     if (r.ok) data = r.body;
     else error = r.body.error ?? String(r.status);
   }
-  onMount(load);
+  type Fb = Awaited<ReturnType<typeof adminApi.feedback>>['body']['feedback'];
+  let feedback = $state<Fb>([]);
+  async function loadFeedback() {
+    const r = await adminApi.feedback();
+    if (r.ok) feedback = r.body.feedback;
+  }
+  onMount(() => {
+    void load();
+    void loadFeedback();
+  });
 
   async function create() {
     const r = await adminApi.invites(count, maxUses, note);
@@ -70,4 +79,21 @@
       </table>
     {/if}
   </section>
+  <section class="card">
+    <h2>Avis des testeurs ({feedback.length})</h2>
+    {#each feedback as f (f.id)}
+      <article class="fb">
+        <p><strong>{'★'.repeat(f.rating)}{'☆'.repeat(5 - f.rating)}</strong> · {f.email || 'anonyme'} · {new Date(f.created_at).toLocaleString('fr-FR')}
+          <button onclick={async () => { await adminApi.deleteFeedback(f.id); await loadFeedback(); }}>Supprimer</button></p>
+        {#if f.message}<p class="msg">{f.message}</p>{/if}
+        {#if f.image}<a href={f.image} target="_blank" rel="noopener"><img src={f.image} alt="Capture jointe" width="240" /></a>{/if}
+      </article>
+    {:else}
+      <p>Aucun avis pour l'instant.</p>
+    {/each}
+  </section>
 {/if}
+<style>
+  .fb { border-top: 2px solid var(--line); padding-top: 0.5rem; }
+  .msg { white-space: pre-wrap; }
+</style>

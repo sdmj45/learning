@@ -1,5 +1,6 @@
 <script lang="ts">
   /** « Partager Couyaya » : partage du système si disponible, sinon liens simples (aucun script tiers). */
+  import { t } from '$lib/i18n';
   import { SHARE_TEXT, SHARE_TITLE, shareLinks } from '$lib/share';
   import { onMount } from 'svelte';
   let origin = $state('https://learn.couyaya.com');
@@ -27,23 +28,23 @@
       copied = true;
       setTimeout(() => (copied = false), 2500);
     } catch {
-      window.prompt('Copiez ce lien :', links.url);
+      window.prompt(t('share.prompt'), links.url);
     }
   }
 </script>
 
 <section class="card share noprint">
-  <h2>Partager Couyaya</h2>
-  <p>Vous aimez Couyaya ? Parlez-en à d'autres parents. Pour l'instant l'application est en test privé : le message partagé indique qu'il faut un code d'invitation, à demander via <a href="/contact">Nous contacter</a>.</p>
+  <h2>{t('share.title')}</h2>
+  <p>{t('share.intro')} <a href="/contact">{t('share.contact')}</a>.</p>
   <div class="row">
-    {#if native}<button class="primary" onclick={system}>📤 Partager…</button>{/if}
-    <button onclick={copy}>{copied ? '✅ Copié' : '🔗 Copier le lien'}</button>
-    {#if native && !more}<button onclick={() => (more = true)}>Autres moyens</button>{/if}
+    {#if native}<button class="primary" onclick={system}>{t('share.native')}</button>{/if}
+    <button onclick={copy}>{copied ? t('share.copied') : t('share.copy')}</button>
+    {#if native && !more}<button onclick={() => (more = true)}>{t('share.more')}</button>{/if}
   </div>
   {#if more}
     <div class="row">
       <a class="button" href={links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a class="button" href={links.email}>E-mail</a>
+      <a class="button" href={links.email}>{t('share.email')}</a>
       <a class="button" href={links.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
   {/if}

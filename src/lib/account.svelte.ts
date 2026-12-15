@@ -12,9 +12,9 @@ import { hasPass, isValidInvite, savePass, SOFT_GATE } from './softGate';
 
 export const account = $state({ passed: false, soft: false, ready: false, accounts: false, gate: false, mail: true, me: null as Me | null });
 
-async function api<T>(path: string, data?: unknown): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
+async function api<T>(path: string, data?: unknown, method?: string): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const response = await fetch(path, {
-    method: data === undefined ? 'GET' : 'POST',
+    method: method ?? (data === undefined ? 'GET' : 'POST'),
     headers: { 'content-type': 'application/json' },
     body: data === undefined ? undefined : JSON.stringify(data),
     signal: AbortSignal.timeout(6000)
@@ -93,7 +93,19 @@ export async function deleteAccount(email: string): Promise<string | null> {
   await refresh();
   return null;
 }
+/** Services réservés au test privé : avis, sauvegarde chiffrée, rapport hebdomadaire. */
+export const betaApi = {
+  feedback: (rating: number, message: string, image?: string) => api('/api/feedback', { rating, message, image }),
+  backupGet: () => api<{ data: string; updatedAt: number }>('/api/backup'),
+  backupPut: (data: string) => api<{ updatedAt: number }>('/api/backup', { data }, 'PUT'),
+  backupDelete: () => api('/api/backup', undefined, 'DELETE'),
+  reportGet: () => api<{ weekly: boolean }>('/api/report'),
+  reportPut: (weekly: boolean, summary?: unknown) => api<{ weekly: boolean }>('/api/report', { weekly, summary }, 'PUT')
+};
+
 export const adminApi = {
+  feedback: () => api<{ feedback: { id: number; created_at: number; email: string; rating: number; message: string; image: string | null }[] }>('/api/admin/feedback'),
+  deleteFeedback: (id: number) => api('/api/admin/feedback/delete', { id }),
   overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[] }>('/api/admin/overview'),
   invites: (count: number, maxUses: number, note: string) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note }),
   ai: (userId: number, enabled: boolean) => api('/api/admin/users/ai', { userId, enabled }),

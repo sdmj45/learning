@@ -21,6 +21,8 @@ export interface Env {
   ADMIN_EMAILS?: string;
   /** Phrase secrète de l'administrateur : permet d'entrer sans e-mail (tant que Resend n'est pas configuré, ou en secours). */
   ADMIN_SECRET?: string;
+  /** Secret de la tâche planifiée (GitHub Actions) qui déclenche l'envoi des rapports hebdomadaires. */
+  CRON_SECRET?: string;
   /** Destinataire du formulaire de contact (par défaut contact@couyaya.com). */
   CONTACT_TO?: string;
   GEMINI_API_KEY?: string;
@@ -203,6 +205,15 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     const invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
     return json({ users: users.results, invites: invites.results });
   }
+  if (path === '/api/admin/feedback' && request.method === 'GET') {
+    const rows = await db.prepare('SELECT id, created_at, email, rating, message, image FROM feedback ORDER BY id DESC LIMIT 100').all();
+    return json({ feedback: rows.results });
+  }
+  if (path === '/api/admin/feedback/delete' && request.method === 'POST') {
+    const data = await body(request);
+    await db.prepare('DELETE FROM feedback WHERE id = ?').bind(Math.floor(Number(data?.id))).run();
+    return json({ ok: true });
+  }
   if (request.method !== 'POST') return fail(405, 'Méthode non permise');
   const data = await body(request);
   if (!data) return fail(400, 'Requête invalide');
@@ -272,6 +283,8 @@ async function deleteAccount(db: D1, env: Env, user: User, request: Request): Pr
   await db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id).run();
   await db.prepare('DELETE FROM ai_usage WHERE user_id = ?').bind(user.id).run();
   await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(user.email).run();
+  for (const table of ['backups', 'report_prefs']) await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(user.id).run();
+  await db.prepare('UPDATE feedback SET user_id = NULL, email = \'\' WHERE user_id = ?').bind(user.id).run();
   await db.prepare('DELETE FROM users WHERE id = ?').bind(user.id).run();
   return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
 }
@@ -294,10 +307,7 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   if (!validEmail(email)) return fail(400, 'E-mail invalide');
   if (message.length < 10 || message.length > 2000) return fail(400, 'Le message doit faire entre 10 et 2000 caractères');
   if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
-  const ip = request.headers.get('cf-connecting-ip') ?? 'inconnu';
-  const recent = (contactLog.get(ip) ?? []).filter((t) => now - t < 3_600_000);
-  if (recent.length >= 5) return fail(429, 'Trop de messages, réessayez plus tard');
-  contactLog.set(ip, [...recent, now]);
+  if (limited(request, 'contact', 5, now)) return fail(429, 'Trop de messages, réessayez plus tard');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
@@ -310,6 +320,158 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
     })
   });
   return response.ok ? json({ ok: true }) : json({ error: "L'envoi a échoué", mailto: true }, 502);
+}
+
+/** Limite simple par adresse IP (mémoire de l'instance) : `max` appels par heure et par service. */
+function limited(request: Request, service: string, max: number, now: number) {
+  const key = `${service}:${request.headers.get('cf-connecting-ip') ?? 'inconnu'}`;
+  const recent = (contactLog.get(key) ?? []).filter((t) => now - t < 3_600_000);
+  if (recent.length >= max) return true;
+  contactLog.set(key, [...recent, now]);
+  return false;
+}
+
+const MAX_SHOT = 450_000;
+const MAX_BACKUP = 1_500_000;
+
+/** Avis des testeurs : note, message, capture facultative (réduite sur l'appareil). Visible dans /admin. */
+async function feedback(db: D1, request: Request, user: User | null, now: number): Promise<Response> {
+  if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+  const data = await body(request);
+  if (!data) return fail(400, 'Requête invalide');
+  if (String(data.website ?? '') !== '') return json({ ok: true });
+  const rating = Math.floor(Number(data.rating));
+  const message = String(data.message ?? '').trim().slice(0, 2000);
+  const image = typeof data.image === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data.image) ? data.image : null;
+  if (!(rating >= 1 && rating <= 5)) return fail(400, 'Note invalide');
+  if (typeof data.image === 'string' && data.image && (!image || image.length > MAX_SHOT)) return fail(400, 'Capture invalide ou trop lourde');
+  if (!message && !image) return fail(400, 'Écrivez un message');
+  if (limited(request, 'feedback', 10, now)) return fail(429, 'Trop d’avis envoyés, réessayez plus tard');
+  await db.prepare('INSERT INTO feedback (created_at, user_id, email, rating, message, image) VALUES (?, ?, ?, ?, ?, ?)').bind(now, user?.id ?? null, user?.email ?? '', rating, message, image).run();
+  return json({ ok: true });
+}
+
+/** Sauvegarde en ligne : un seul blob par compte, déjà chiffré par l'appareil. */
+async function backup(db: D1, user: User, request: Request, now: number): Promise<Response> {
+  if (request.method === 'GET') {
+    const row = await db.prepare('SELECT updated_at, data FROM backups WHERE user_id = ?').bind(user.id).first<{ updated_at: number; data: string }>();
+    return row ? json({ updatedAt: row.updated_at, data: row.data }) : fail(404, 'Aucune sauvegarde');
+  }
+  if (request.method === 'DELETE') {
+    await db.prepare('DELETE FROM backups WHERE user_id = ?').bind(user.id).run();
+    return json({ ok: true });
+  }
+  if (request.method !== 'PUT') return fail(405, 'Méthode non permise');
+  const data = await body(request);
+  const blob = typeof data?.data === 'string' ? data.data : '';
+  if (!blob || !blob.startsWith('cyb1.')) return fail(400, 'Requête invalide');
+  if (blob.length > MAX_BACKUP) return fail(413, 'Sauvegarde trop volumineuse');
+  await db.prepare('INSERT INTO backups (user_id, updated_at, data) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET updated_at = excluded.updated_at, data = excluded.data').bind(user.id, now, blob).run();
+  return json({ ok: true, updatedAt: now });
+}
+
+interface Summary {
+  week: string;
+  children: { name: string; questions: number; correct: number; days: number; strong: string[]; weak: string[]; stars: number }[];
+}
+function cleanSummary(raw: unknown): Summary | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  if (!Array.isArray(r.children) || r.children.length > 8) return null;
+  const num = (v: unknown) => Math.max(0, Math.min(100_000, Math.floor(Number(v) || 0)));
+  const list = (v: unknown) => (Array.isArray(v) ? v.slice(0, 3).map((x) => String(x).slice(0, 40)) : []);
+  return {
+    week: String(r.week ?? '').slice(0, 10),
+    children: r.children.map((c: Record<string, unknown>) => ({
+      name: String(c.name ?? '').slice(0, 30),
+      questions: num(c.questions),
+      correct: num(c.correct),
+      days: Math.min(7, num(c.days)),
+      strong: list(c.strong),
+      weak: list(c.weak),
+      stars: num(c.stars)
+    }))
+  };
+}
+
+/** Préférence de rapport hebdomadaire (désactivée par défaut) et dernier résumé envoyé par l'appareil. */
+async function report(db: D1, user: User, request: Request, now: number): Promise<Response> {
+  if (request.method === 'GET') {
+    const row = await db.prepare('SELECT weekly FROM report_prefs WHERE user_id = ?').bind(user.id).first<{ weekly: number }>();
+    return json({ weekly: !!row?.weekly });
+  }
+  if (request.method !== 'PUT') return fail(405, 'Méthode non permise');
+  const data = await body(request);
+  if (!data) return fail(400, 'Requête invalide');
+  const weekly = data.weekly ? 1 : 0;
+  const summary = weekly ? cleanSummary(data.summary) : null;
+  await db.prepare('INSERT OR IGNORE INTO report_prefs (user_id, weekly, token) VALUES (?, 0, ?)').bind(user.id, randomFrom('abcdefghijklmnopqrstuvwxyz0123456789', 32)).run();
+  if (!weekly) await db.prepare('UPDATE report_prefs SET weekly = 0, summary = NULL, summary_at = NULL WHERE user_id = ?').bind(user.id).run();
+  else if (summary) await db.prepare('UPDATE report_prefs SET weekly = 1, summary = ?, summary_at = ? WHERE user_id = ?').bind(JSON.stringify(summary), now, user.id).run();
+  else await db.prepare('UPDATE report_prefs SET weekly = 1 WHERE user_id = ?').bind(user.id).run();
+  return json({ ok: true, weekly: !!weekly });
+}
+
+const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
+export function reportText(summary: Summary, unsubscribe: string): string {
+  const lines = ['Bonjour,', '', 'Voici la semaine de vos enfants sur Couyaya :', ''];
+  for (const c of summary.children) {
+    if (!c.questions) lines.push(`• ${c.name || 'Votre enfant'} : pas d'exercice cette semaine. Une petite séance de 10 minutes suffit pour reprendre le rythme !`);
+    else {
+      lines.push(`• ${c.name || 'Votre enfant'} : ${c.questions} questions sur ${c.days} jour${c.days > 1 ? 's' : ''}, ${pct(c.correct, c.questions)} % de réussite, ${c.stars} étoile${c.stars > 1 ? 's' : ''}.`);
+      if (c.strong.length) lines.push(`   Points forts : ${c.strong.join(', ')}.`);
+      if (c.weak.length) lines.push(`   À retravailler : ${c.weak.join(', ')}.`);
+    }
+  }
+  lines.push('', 'Bravo à tous : ce sont les petites séances régulières qui font les grands progrès. 🦆', '', `Se désabonner de ce rapport : ${unsubscribe}`);
+  return lines.join('\n');
+}
+
+/** Appelée chaque semaine par une tâche planifiée (en-tête x-cron-secret). N'envoie que si le parent l'a activé et que Resend est prêt. */
+async function weeklyReports(db: D1, env: Env, request: Request, now: number): Promise<Response> {
+  if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+  if (!env.CRON_SECRET || !same(await sha256(request.headers.get('x-cron-secret') ?? ''), await sha256(env.CRON_SECRET))) return fail(403, 'Interdit');
+  if (!mailReady(env)) return json({ sent: 0, skipped: 'mail non configuré' });
+  const rows = await db
+    .prepare('SELECT p.user_id, p.token, p.summary, u.email FROM report_prefs p JOIN users u ON u.id = p.user_id WHERE p.weekly = 1 AND u.disabled = 0 AND p.summary IS NOT NULL AND p.summary_at > ? AND p.last_sent < ? LIMIT 200')
+    .bind(now - 8 * 86_400_000, now - 6 * 86_400_000)
+    .all<{ user_id: number; token: string; summary: string; email: string }>();
+  const origin = new URL(request.url).origin;
+  let sent = 0;
+  for (const row of rows.results) {
+    let summary: Summary | null = null;
+    try {
+      summary = cleanSummary(JSON.parse(row.summary));
+    } catch {
+      /* résumé illisible : ignoré */
+    }
+    if (!summary) continue;
+    const unsubscribe = `${origin}/api/report/unsubscribe?t=${row.token}`;
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: env.MAIL_FROM,
+        to: [row.email],
+        subject: 'Couyaya : la semaine de vos enfants',
+        text: reportText(summary, unsubscribe),
+        headers: { 'List-Unsubscribe': `<${unsubscribe}>` }
+      })
+    });
+    if (response.ok) {
+      sent++;
+      await db.prepare('UPDATE report_prefs SET last_sent = ? WHERE user_id = ?').bind(now, row.user_id).run();
+    }
+  }
+  return json({ sent });
+}
+
+/** Lien de désabonnement du courriel : public, par jeton secret. */
+async function unsubscribe(db: D1, request: Request): Promise<Response> {
+  const token = new URL(request.url).searchParams.get('t') ?? '';
+  if (token.length >= 16) await db.prepare('UPDATE report_prefs SET weekly = 0, summary = NULL, summary_at = NULL WHERE token = ?').bind(token).run();
+  const page = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Couyaya</title><body style="font-family:sans-serif;max-width:30rem;margin:3rem auto;padding:0 1rem"><h1>Désabonnement effectué</h1><p>Vous ne recevrez plus le rapport hebdomadaire de Couyaya. Vous pouvez le réactiver à tout moment depuis l’espace parents.</p><p><a href="/">Retour à Couyaya</a></p>';
+  return new Response(page, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
 export async function handle(request: Request, env: Env, now = Date.now()): Promise<Response> {
@@ -334,8 +496,13 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
     if (token) await db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
     return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
   }
+  if (path === '/api/report/unsubscribe') return unsubscribe(db, request);
+  if (path === '/api/cron/weekly') return weeklyReports(db, env, request, now);
   const user = await sessionUser(db, request, now);
+  if (path === '/api/feedback') return feedback(db, request, user, now);
   if (!user) return fail(401, 'Non connecté');
+  if (path === '/api/backup') return backup(db, user, request, now);
+  if (path === '/api/report') return report(db, user, request, now);
   if (path === '/api/me') return json({ email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email) });
   if (path === '/api/account/delete' && request.method === 'POST') return deleteAccount(db, env, user, request);
   if (path === '/api/ai/diagnose' && request.method === 'POST') return diagnose(db, env, user, request, now);

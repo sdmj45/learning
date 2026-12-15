@@ -9,12 +9,13 @@
   import type { Attempt, MasteryState } from '../../engine/types';
   import { concepts } from '$lib/content';
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
-  import { t } from '$lib/i18n';
+  import { PARENT_LANGS, parentLang, setParentLang, t, type Locale } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
   import { account, logout, deleteAccount } from '$lib/account.svelte';
   let delAsk = $state(false);
   let delEmail = $state('');
   let delError = $state('');
+  import BetaTools from '$lib/components/BetaTools.svelte';
   import Share from '$lib/components/Share.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
@@ -329,6 +330,11 @@
     goto('/');
   }
 
+  let lang = $state<Locale>(parentLang());
+  function changeLang(code: Locale) {
+    setParentLang(code);
+    location.reload();
+  }
   const percent = (v: number | null) => (v === null ? '–' : `${Math.round(v * 100)} %`);
   const date = (at: number | null) => (at === null ? '–' : new Date(at).toLocaleDateString('fr-FR'));
 </script>
@@ -340,6 +346,13 @@
   <p><a href="/">← {t('p.leave')}</a></p>
   <h1>{t('p.title')}</h1>
 {/if}
+<p class="langbar noprint">
+  <label>🌐 {t('lang.label')}
+    <select value={lang} onchange={(e) => changeLang(e.currentTarget.value as Locale)}>
+      {#each PARENT_LANGS as l (l.code)}<option value={l.code}>{l.label}</option>{/each}
+    </select>
+  </label>
+</p>
 {#if message}<p class="notice" role="status">{message}</p>{/if}
 
 {#if !unlocked && family}
@@ -599,10 +612,15 @@
   {/if}
 {/if}
 
-<Share />
+{#if unlocked && family && !view}
+  <BetaTools />
+  <Share />
+{/if}
 <LegalLinks />
 
 <style>
+  .langbar { text-align: right; margin: 0; }
+  .langbar select { min-height: 2.4rem; }
   .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
   .grid span { font-size: 3.5rem; line-height: 1.2; }
   .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-block: 0.6rem; position: sticky; top: 0; background: var(--bg, #fff); z-index: 5; padding-block: 0.3rem; }

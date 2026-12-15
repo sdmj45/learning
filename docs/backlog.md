@@ -101,3 +101,10 @@
 - CI 冒烟：`scripts/smoke.mjs`，deploy 前对本地预览、deploy 后对线上各跑一次（13 项：页面、manifest、logo、字体、图标、og、webp、动画 JSON）。
 - 样式：`.chip`、家长页标签。更细的首页/家长页版式未做。
 - 未验证：真机朗读听写的发音质量；`say` 词表仅 23+47 项。
+
+## 十七、联系/分享与内测五项（2026-12-15）
+- 联系页 `/contact` + `POST /api/contact`（Resend，蜜罐 + 每 IP 每小时 5 条，未配置回退 mailto）；`Share` 组件（介绍页、家长页，系统分享/复制/WhatsApp/邮件/Facebook 纯链接）。
+- 内测反馈（家长页 → D1 `feedback` → `/admin`）、Cloudflare Web Analytics（`VITE_CF_BEACON`，仅公开页，`spa:false`）、加密云备份（`backups`，AES-GCM + PBKDF2，上限 1.5 MB，恢复=合并）、每周邮件报告（`report_prefs`，GitHub Actions 周一调 `/api/cron/weekly`，家长开关 + 退订链接）、家长界面 fr/en/zh（`parent-en.yaml`/`parent-zh.yaml` 懒加载，`/parent` 与 `/admin` 生效，孩子页恒为法语）。
+- 用户待办见 `docs/accounts.md` 末节：迁移 0002、`CRON_SECRET`（Pages + GitHub）、`CF_BEACON_TOKEN`、Resend。
+- 未做/限制：备份超过 1.5 MB 只能走文件导出（可改 R2）；周报只在应用打开时更新摘要（≥12 h 一次）；公开页与孩子页不翻译；concept/act 名称在 en/zh 下仍显示法语；周报邮件为法语。
+- 未验证：真 D1、Resend、Cron、Cloudflare 控制台。

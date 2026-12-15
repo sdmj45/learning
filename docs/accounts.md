@@ -25,6 +25,7 @@ npx wrangler d1 create couyaya            # note le database_id affiché
 
 # 2. Schéma (création de tables uniquement)
 npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql
+npx wrangler d1 execute couyaya --remote --file migrations/0002_beta.sql   # avis, sauvegarde chiffrée, rapport hebdomadaire
 
 # 3. Secrets du projet Pages (chaque commande demande la valeur)
 npx wrangler pages secret put ADMIN_EMAILS   --project-name learnnest   # votre e-mail (plusieurs : séparés par des virgules)
@@ -58,3 +59,13 @@ Le script peut être relancé sans risque (il réutilise la base existante, ne r
 - Après le push, le déploiement échoue avec « Unknown internal error » → relancez le job dans GitHub Actions (erreur Cloudflare passagère).
 - Le site reste ouvert après le script → `GATE` n'est pas `on` en production, ou le déploiement n'est pas terminé : ouvrez `/api/status` (doit répondre `"gate":true`).
 - Connexion impossible sans Resend → utilisez le mode sans e-mail (secret `ADMIN_SECRET`, voir plus haut).
+
+
+## Test privé : avis, sauvegarde en ligne, rapport hebdomadaire, audience, contact
+- **Migration** `migrations/0002_beta.sql` (tables `feedback`, `backups`, `report_prefs` ; création seule). Sans elle, ces trois fonctions répondent en erreur ; le reste fonctionne.
+- **Avis** : Parent → « Donner mon avis » (note, message, capture réduite) → `/admin` → « Avis des testeurs ».
+- **Sauvegarde en ligne** (compte requis) : le contenu est chiffré sur l'appareil (PBKDF2 250 000 itérations + AES-GCM) ; le serveur ne stocke qu'un blob ≤ 1,5 Mo (limite D1 ≈ 2 Mo par ligne ; au-delà, l'export fichier reste disponible). Restauration = **fusion** (`mergeData`), rien n'est effacé. Phrase perdue = sauvegarde perdue.
+- **Rapport hebdomadaire** : désactivé par défaut ; l'appareil envoie un résumé (prénoms saisis, totaux, matières) au plus toutes les 12 h. `.github/workflows/weekly-report.yml` (lundi 07:00 UTC) appelle `POST /api/cron/weekly` avec l'en-tête `x-cron-secret`. Nécessite Resend (`MAIL_FROM`, `RESEND_API_KEY`) ; sinon rien n'est envoyé. Chaque courriel contient un lien de désabonnement. (Pages Functions n'a pas de Cron Trigger : d'où GitHub Actions.)
+- **Secrets à ajouter** : `CRON_SECRET` à la fois dans Cloudflare Pages (`npx wrangler pages secret put CRON_SECRET --project-name learnnest`) et dans GitHub (Settings → Secrets and variables → Actions → *Secrets*), même valeur.
+- **Audience** : Cloudflare Web Analytics, sans cookie, chargée seulement sur les pages publiques. Cloudflare → *Analytics & Logs* → *Web Analytics* → *Add a site* → `learn.couyaya.com` (choisir l'installation manuelle) → copier le `token` du script → GitHub → Settings → Secrets and variables → Actions → onglet *Variables* → `CF_BEACON_TOKEN` = ce token → relancer le déploiement. Sans variable, aucun script n'est chargé.
+- **Contact** : `POST /api/contact` envoie à `contact@couyaya.com` (ou `CONTACT_TO`) via Resend ; sans Resend, la page propose un lien `mailto:`.
