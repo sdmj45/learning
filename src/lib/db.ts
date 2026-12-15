@@ -47,6 +47,8 @@ export interface Child {
   voiceShare?: number;
   /** Boutique : accessoires achetés avec les étoiles, et ceux que Couyaya porte (voir engine/shop.ts). */
   owned?: string[];
+  /** Prix payés à l'achat (étoiles) : une hausse de tarifs ne change pas le solde des objets déjà possédés. */
+  paid?: Record<string, number>;
   worn?: string[];
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;

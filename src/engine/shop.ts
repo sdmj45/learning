@@ -1,57 +1,125 @@
-/** Boutique d'accessoires : les étoiles gagnées s'échangent contre des objets que Couyaya porte. Tout est dérivé : les étoiles gagnées ne baissent jamais, seul le solde disponible diminue. */
-export type Slot = 'head' | 'face' | 'neck' | 'back';
+/** Boutique : les étoiles gagnées s'échangent contre des objets (habits, auras, décors, collection). Tout est dérivé : les étoiles gagnées ne baissent jamais, seul le solde disponible diminue. */
+export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'none';
+export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest';
 export interface Accessory {
   id: string;
+  kind: Kind;
   slot: Slot;
   price: number;
-  /** Hauteur / largeur de l'image. */
+  /** Hauteur / largeur de l'image (habits). */
   aspect: number;
   /** Variante de luxe : même dessin qu'un objet de base, teinte différente. */
   base?: string;
   filter?: string;
+  /** Aura : couleur de la lueur ; décor : fond ; collection : émoji. */
+  glow?: string;
+  bg?: string;
+  emoji?: string;
+  /** Aura animée (arc-en-ciel). */
+  spin?: boolean;
 }
+
+const gear = (id: string, slot: Slot, price: number, aspect: number, base?: string, filter?: string): Accessory => ({ id, kind: 'gear', slot, price, aspect, base, filter });
+const aura = (id: string, price: number, glow: string, spin = false): Accessory => ({ id, kind: 'aura', slot: 'aura', price, aspect: 1, glow, spin });
+const scene = (id: string, price: number, bg: string): Accessory => ({ id, kind: 'scene', slot: 'scene', price, aspect: 1, bg });
+const collect = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'collect', slot: 'none', price, aspect: 1, emoji });
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
 export const CATALOG: Accessory[] = [
-  { id: 'glasses-star', slot: 'face', price: 15, aspect: 108 / 256 },
-  { id: 'bowtie', slot: 'neck', price: 20, aspect: 180 / 256 },
-  { id: 'headphones', slot: 'head', price: 30, aspect: 256 / 251 },
-  { id: 'backpack', slot: 'back', price: 40, aspect: 256 / 218 },
-  { id: 'hat-pirate', slot: 'head', price: 50, aspect: 150 / 256 },
-  { id: 'hat-wizard', slot: 'head', price: 60, aspect: 251 / 256 },
-  // Objets de luxe : prix croissants pour les enfants qui ont beaucoup d'étoiles.
-  { id: 'glasses-gold', base: 'glasses-star', filter: 'hue-rotate(-35deg) saturate(1.7) brightness(1.1)', slot: 'face', price: 100, aspect: 108 / 256 },
-  { id: 'bowtie-night', base: 'bowtie', filter: 'hue-rotate(150deg) saturate(1.3)', slot: 'neck', price: 150, aspect: 180 / 256 },
-  { id: 'headphones-rainbow', base: 'headphones', filter: 'hue-rotate(95deg) saturate(1.6)', slot: 'head', price: 250, aspect: 256 / 251 },
-  { id: 'backpack-royal', base: 'backpack', filter: 'hue-rotate(190deg) saturate(1.4)', slot: 'back', price: 400, aspect: 256 / 218 },
-  { id: 'hat-pirate-gold', base: 'hat-pirate', filter: 'sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.15)', slot: 'head', price: 600, aspect: 150 / 256 },
-  { id: 'hat-galaxy', base: 'hat-wizard', filter: 'hue-rotate(125deg) saturate(1.8) brightness(0.85)', slot: 'head', price: 1000, aspect: 251 / 256 }
+  gear('glasses-star', 'face', 60, 108 / 256),
+  gear('bowtie', 'neck', 80, 180 / 256),
+  gear('headphones', 'head', 120, 256 / 251),
+  gear('backpack', 'back', 160, 256 / 218),
+  gear('hat-pirate', 'head', 200, 150 / 256),
+  gear('hat-wizard', 'head', 250, 251 / 256),
+  // Objets de luxe : variantes teintées des habits de base.
+  gear('glasses-gold', 'face', 400, 108 / 256, 'glasses-star', 'hue-rotate(-35deg) saturate(1.7) brightness(1.1)'),
+  gear('bowtie-night', 'neck', 500, 180 / 256, 'bowtie', 'hue-rotate(150deg) saturate(1.3)'),
+  gear('headphones-rainbow', 'head', 700, 256 / 251, 'headphones', 'hue-rotate(95deg) saturate(1.6)'),
+  gear('backpack-royal', 'back', 900, 256 / 218, 'backpack', 'hue-rotate(190deg) saturate(1.4)'),
+  gear('hat-pirate-gold', 'head', 1500, 150 / 256, 'hat-pirate', 'sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.15)'),
+  gear('hat-galaxy', 'head', 2500, 251 / 256, 'hat-wizard', 'hue-rotate(125deg) saturate(1.8) brightness(0.85)'),
+  gear('glasses-diamond', 'face', 4000, 108 / 256, 'glasses-star', 'hue-rotate(150deg) saturate(2) brightness(1.3)'),
+  gear('hat-legend', 'head', 8000, 251 / 256, 'hat-wizard', 'sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.25)'),
+  // Auras : une lueur autour de Couyaya.
+  aura('aura-sun', 300, '#ffd23f'),
+  aura('aura-ice', 600, '#6fd3ff'),
+  aura('aura-fire', 1000, '#ff6a2e'),
+  aura('aura-rainbow', 2000, '#ff5fa2', true),
+  aura('aura-galaxy', 4000, '#8a5cff'),
+  aura('aura-legend', 9000, '#fff3a0', true),
+  // Décors : le fond derrière Couyaya.
+  scene('scene-meadow', 180, 'radial-gradient(circle at 50% 70%, #b7f0a0, #6fcf7a 70%)'),
+  scene('scene-sunset', 350, 'radial-gradient(circle at 50% 80%, #ffd27a, #ff8a65 70%)'),
+  scene('scene-night', 550, 'radial-gradient(circle at 50% 40%, #4b4f9c, #1b1f4a 75%)'),
+  scene('scene-candy', 900, 'radial-gradient(circle at 50% 50%, #ffd1ec, #c9a6ff 75%)'),
+  scene('scene-ocean', 1400, 'radial-gradient(circle at 50% 35%, #9be7ff, #1f7ac9 78%)'),
+  scene('scene-castle', 3000, 'radial-gradient(circle at 50% 40%, #fff2b8, #d99bff 55%, #5d6bd6 90%)'),
+  scene('scene-cosmos', 6000, 'radial-gradient(circle at 30% 30%, #7b3fe4, #1a0b3d 70%)'),
+  // Collection : des trésors à garder.
+  collect('toy-bear', 100, '🧸'),
+  collect('toy-kite', 150, '🪁'),
+  collect('toy-palette', 220, '🎨'),
+  collect('toy-rocket', 400, '🚀'),
+  collect('toy-unicorn', 650, '🦄'),
+  collect('toy-dragon', 1000, '🐉'),
+  collect('toy-castle', 1600, '🏰'),
+  collect('toy-rainbow', 2200, '🌈'),
+  collect('toy-crown', 3500, '👑'),
+  collect('toy-trophy', 5000, '🏆'),
+  collect('toy-diamond', 7000, '💎'),
+  collect('toy-world-star', 10000, '🌟')
 ];
-export const accessory = (id: string) => CATALOG.find((a) => a.id === id);
 
-export const spent = (owned: string[]) => owned.reduce((sum, id) => sum + (accessory(id)?.price ?? 0), 0);
+/** Coffre surprise : on peut en acheter autant qu'on veut ; chaque coffre contient un trésor. */
+export const CHEST_PRICE = 250;
+export const GIFTS = ['🧁', '🎈', '🪀', '🎲', '🧩', '🎻', '🛼', '🦋', '🐠', '🍭', '🪅', '🎠', '🦖', '🐼', '🦁', '🐙', '🌻', '🍀', '🎸', '⚽'];
+export const isChest = (id: string) => id.startsWith('chest:');
+export const chestsOf = (owned: string[]) => owned.filter(isChest);
+export const nextChest = (owned: string[]) => `chest:${chestsOf(owned).length + 1}`;
+/** Contenu d'un coffre, toujours le même pour un numéro donné. */
+export const gift = (id: string) => GIFTS[(Number(id.slice(6)) * 7 + 3) % GIFTS.length];
+
+/** Rareté d'après le prix : plus c'est cher, plus c'est brillant. */
+export const rarity = (price: number): 'common' | 'rare' | 'epic' | 'legendary' => (price < 200 ? 'common' : price < 1000 ? 'rare' : price < 4000 ? 'epic' : 'legendary');
+
+/** Prix payés avant l'augmentation des tarifs : les objets déjà achetés ne changent pas le solde. */
+const LEGACY: Record<string, number> = {
+  'glasses-star': 15, bowtie: 20, headphones: 30, backpack: 40, 'hat-pirate': 50, 'hat-wizard': 60,
+  'glasses-gold': 100, 'bowtie-night': 150, 'headphones-rainbow': 250, 'backpack-royal': 400, 'hat-pirate-gold': 600, 'hat-galaxy': 1000
+};
+export const accessory = (id: string): Accessory | undefined =>
+  isChest(id) ? { id, kind: 'chest', slot: 'none', price: CHEST_PRICE, aspect: 1, emoji: gift(id) } : CATALOG.find((a) => a.id === id);
+
+/** `paid` : prix réellement payés (achats récents) ; sinon l'ancien tarif des six premiers objets, sinon le prix actuel. */
+export type Paid = Record<string, number>;
+export const price = (id: string, paid: Paid = {}) => paid[id] ?? LEGACY[id] ?? accessory(id)?.price ?? 0;
+export const spent = (owned: string[], paid: Paid = {}) => owned.reduce((sum, id) => sum + price(id, paid), 0);
 /** Étoiles disponibles : gagnées moins dépensées. */
-export const balance = (earned: number, owned: string[]) => Math.max(0, earned - spent(owned));
+export const balance = (earned: number, owned: string[], paid: Paid = {}) => Math.max(0, earned - spent(owned, paid));
 
-export function canBuy(id: string, earned: number, owned: string[]): boolean {
+export function canBuy(id: string, earned: number, owned: string[], paid: Paid = {}): boolean {
   const item = accessory(id);
-  return !!item && !owned.includes(id) && balance(earned, owned) >= item.price;
+  if (!item || (!isChest(id) && owned.includes(id)) || (isChest(id) && id !== nextChest(owned))) return false;
+  return balance(earned, owned, paid) >= item.price;
 }
 
-export function buy(id: string, earned: number, owned: string[]): string[] {
-  return canBuy(id, earned, owned) ? [...owned, id] : owned;
+/** Achat : renvoie la nouvelle liste et les prix payés ; rien ne change si le solde ne suffit pas. */
+export function buy(id: string, earned: number, owned: string[], paid: Paid = {}): { owned: string[]; paid: Paid } {
+  if (!canBuy(id, earned, owned, paid)) return { owned, paid };
+  return { owned: [...owned, id], paid: { ...paid, [id]: accessory(id)!.price } };
 }
 
-/** Porter ou retirer : un seul objet par emplacement (un chapeau remplace l'autre). Un objet non possédé est ignoré. */
+/** Porter ou retirer : un seul objet par emplacement (un chapeau remplace l'autre). Un objet non possédé ou non portable est ignoré. */
 export function toggleWorn(id: string, owned: string[], worn: string[]): string[] {
   const item = accessory(id);
-  if (!item || !owned.includes(id)) return worn;
+  if (!item || !owned.includes(id) || item.slot === 'none') return worn;
   if (worn.includes(id)) return worn.filter((w) => w !== id);
   return [...worn.filter((w) => accessory(w)?.slot !== item.slot), id];
 }
 
 /** Objets réellement portés (possédés, connus), pour afficher sans risque des données anciennes ou modifiées. */
-export const wornNow = (owned: string[] = [], worn: string[] = []) => worn.filter((id) => owned.includes(id) && accessory(id));
+export const wornNow = (owned: string[] = [], worn: string[] = []) => worn.filter((id) => owned.includes(id) && accessory(id) && accessory(id)!.slot !== 'none');
 
 /** Repères du visage sur chaque image de croissance (1 à 7), en fraction de l'image : centre des yeux, largeur de la tête, écart entre les yeux. */
 export const ANCHORS: Record<number, { ex: number; ey: number; hw: number; sp: number }> = {
@@ -79,7 +147,7 @@ export interface Placement {
 export function placement(id: string, stage: number): Placement | undefined {
   const item = accessory(id);
   const a = ANCHORS[stage];
-  if (!item || !a) return undefined;
+  if (!item || item.kind !== 'gear' || !a) return undefined;
   const at = (width: number, cx: number, cy: number, behind = false): Placement => ({
     width: width * 100,
     left: (cx - width / 2) * 100,
@@ -92,8 +160,9 @@ export function placement(id: string, stage: number): Placement | undefined {
     case 'glasses-star': return at(a.sp * 2.3, a.ex, a.ey);
     case 'bowtie': return at(a.hw * 0.5, a.ex, a.ey + a.hw * 0.6);
     case 'headphones': {
-      const w = a.hw * 1.2;
-      return at(w, a.ex, a.ey + a.hw * 0.02 - w * item.aspect * 0.18);
+      // Derrière la tête : on ne voit que l'arceau au-dessus et les coussinets de chaque côté, jamais devant le visage.
+      const w = a.hw * 1.75;
+      return at(w, a.ex, a.ey + w * item.aspect * 0.05, true);
     }
     case 'hat-pirate': {
       const w = a.hw * 1.12;
@@ -103,6 +172,6 @@ export function placement(id: string, stage: number): Placement | undefined {
       const w = a.hw * 0.95;
       return at(w, a.ex, a.ey - a.hw * 0.28 - (w * item.aspect) / 2);
     }
-    case 'backpack': return at(a.hw * 0.46, a.ex + a.hw * 0.46, a.ey + a.hw * 0.95, true);
+    case 'backpack': return at(a.hw * 0.62, a.ex + a.hw * 0.5, a.ey + a.hw * 0.9, true);
   }
 }

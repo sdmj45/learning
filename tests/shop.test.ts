@@ -1,20 +1,34 @@
 import { expect, it } from 'vitest';
-import { ANCHORS, CATALOG, balance, buy, canBuy, placement, toggleWorn, wornNow } from '../src/engine/shop';
+import { ANCHORS, CATALOG, CHEST_PRICE, balance, buy, canBuy, chestsOf, gift, nextChest, placement, rarity, spent, toggleWorn, wornNow } from '../src/engine/shop';
 
-it('solde = étoiles gagnées − prix des objets possédés', () => {
+it('solde = étoiles gagnées − prix payés ; les anciens achats gardent leur ancien prix', () => {
   expect(balance(100, [])).toBe(100);
-  expect(balance(100, ['glasses-star', 'bowtie'])).toBe(65);
+  expect(balance(100, ['glasses-star', 'bowtie'])).toBe(65); // payés 15 + 20 avant la hausse
   expect(balance(10, ['hat-wizard'])).toBe(0);
+  expect(balance(500, ['glasses-star'], { 'glasses-star': 60 })).toBe(440); // achat récent au nouveau prix
 });
 
 it('achat : seulement si le solde suffit, une seule fois', () => {
-  expect(canBuy('glasses-star', 14, [])).toBe(false);
-  expect(canBuy('glasses-star', 15, [])).toBe(true);
-  expect(buy('glasses-star', 15, [])).toEqual(['glasses-star']);
-  expect(buy('glasses-star', 99, ['glasses-star'])).toEqual(['glasses-star']);
-  expect(buy('inconnu', 999, [])).toEqual([]);
-  // le solde se calcule sur ce qui est déjà acheté
-  expect(canBuy('hat-wizard', 70, ['hat-pirate'])).toBe(false);
+  const price = CATALOG.find((a) => a.id === 'glasses-star')!.price;
+  expect(canBuy('glasses-star', price - 1, [])).toBe(false);
+  expect(canBuy('glasses-star', price, [])).toBe(true);
+  expect(buy('glasses-star', price, []).owned).toEqual(['glasses-star']);
+  expect(buy('glasses-star', price, []).paid).toEqual({ 'glasses-star': price });
+  expect(buy('glasses-star', 9999, ['glasses-star']).owned).toEqual(['glasses-star']);
+  expect(buy('inconnu', 9999, []).owned).toEqual([]);
+});
+
+it('coffres surprise : achetables sans fin, chacun au numéro suivant', () => {
+  let owned: string[] = [];
+  let paid = {};
+  for (let i = 1; i <= 5; i++) {
+    expect(canBuy(`chest:${i + 1}`, 99999, owned, paid)).toBe(false);
+    expect(canBuy(nextChest(owned), 99999, owned, paid)).toBe(true);
+    ({ owned, paid } = buy(nextChest(owned), 99999, owned, paid));
+  }
+  expect(chestsOf(owned)).toHaveLength(5);
+  expect(spent(owned, paid)).toBe(5 * CHEST_PRICE);
+  expect(owned.every((id) => gift(id).length > 0)).toBe(true);
 });
 
 it('un seul objet par emplacement ; objet non possédé ignoré', () => {
@@ -33,21 +47,35 @@ it('affichage : ignore les objets non possédés ou inconnus', () => {
 });
 
 it('catalogue cohérent : chaque objet est placé sur chacun des 7 stades', () => {
-  for (const item of CATALOG) for (let stage = 1; stage <= 7; stage++) {
+  for (const item of CATALOG.filter((i) => i.kind === 'gear')) for (let stage = 1; stage <= 7; stage++) {
     const p = placement(item.id, stage)!;
     expect(p.width).toBeGreaterThan(5);
     expect(p.left).toBeGreaterThan(-30);
     expect(p.left + p.width).toBeLessThan(130);
   }
   expect(Object.keys(ANCHORS)).toHaveLength(7);
-  expect(CATALOG.filter((a) => !a.base).reduce((s, a) => s + a.price, 0)).toBe(215);
 });
 
-it('catalogue : prix croissants jusqu’à 1000, variantes de luxe valides et placées', () => {
-  const prices = CATALOG.map((a) => a.price);
-  expect(Math.max(...prices)).toBeGreaterThanOrEqual(1000);
+it('catalogue : de nombreuses catégories, prix jusqu’à 10 000, identifiants uniques', () => {
+  const ids = CATALOG.map((a) => a.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(Math.max(...CATALOG.map((a) => a.price))).toBeGreaterThanOrEqual(10000);
+  expect(Math.min(...CATALOG.map((a) => a.price))).toBeGreaterThanOrEqual(60);
+  for (const kind of ['gear', 'aura', 'scene', 'collect']) expect(CATALOG.filter((a) => a.kind === kind).length).toBeGreaterThanOrEqual(6);
+  expect(rarity(60)).toBe('common');
+  expect(rarity(10000)).toBe('legendary');
   for (const a of CATALOG) {
     if (a.base) expect(CATALOG.some((b) => b.id === a.base && b.slot === a.slot)).toBe(true);
-    for (const stage of Object.keys(ANCHORS)) expect(placement(a.id, Number(stage))).toBeTruthy();
+    if (a.kind === 'gear') for (const stage of Object.keys(ANCHORS)) expect(placement(a.id, Number(stage))).toBeTruthy();
+    else expect(placement(a.id, 1)).toBeUndefined();
   }
+});
+
+it('auras et décors : un seul de chaque, les trésors ne se portent pas', () => {
+  const owned = ['aura-sun', 'aura-ice', 'scene-meadow', 'toy-bear'];
+  let worn = toggleWorn('aura-sun', owned, []);
+  worn = toggleWorn('scene-meadow', owned, worn);
+  worn = toggleWorn('aura-ice', owned, worn);
+  expect(worn.sort()).toEqual(['aura-ice', 'scene-meadow']);
+  expect(toggleWorn('toy-bear', owned, worn)).toEqual(worn);
 });

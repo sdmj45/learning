@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { placement } from '../../engine/shop';
+  import { accessory, placement } from '../../engine/shop';
   /**
    * Couyaya, le canard du nid (béret rouge, lunettes de soleil, cœur turquoise). Niveaux 0 à 4 : œuf → éclosion →
    * caneton → béret → lunettes de soleil ; ensuite écharpe, cape, couronne et ballon, puis le béret change de couleur sans limite.
@@ -15,11 +15,15 @@
   const art = $derived(STAGE[Math.min(level, 7)]);
   let broken = $state(false);
   const dress = $derived(worn.flatMap((id) => { const p = placement(id, art); return p ? [{ id, ...p }] : []; }));
+  const items = $derived(worn.flatMap((id) => { const x = accessory(id); return x ? [x] : []; }));
+  const aura = $derived(items.find((x) => x.kind === 'aura'));
+  const scene = $derived(items.find((x) => x.kind === 'scene'));
   const px = $derived(size * (1 + Math.min(level, 10) * 0.025));
 </script>
 
 {#if !broken}
-  <span class="clay" class:happy style:width="{px}px" style:height="{px}px">
+  <span class="clay" class:happy class:spin={aura?.spin} class:halo={!!aura} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+    {#if scene}<i class="scene" style:background={scene.bg}></i>{/if}
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
     {#each dress.filter((d) => !d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
@@ -94,6 +98,17 @@
 
 <style>
   .clay { position: relative; display: inline-block; }
+  .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
+  .clay > :not(.scene) { position: relative; z-index: 1; }
+  .clay > .gear { position: absolute; }
+  .halo { filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 16px var(--glow)); }
+  .spin { animation: glowcycle 4s linear infinite; }
+  @keyframes glowcycle {
+    0%, 100% { filter: drop-shadow(0 0 6px #ff5fa2) drop-shadow(0 0 16px #ff5fa2); }
+    25% { filter: drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 16px #ffd23f); }
+    50% { filter: drop-shadow(0 0 6px #46c28e) drop-shadow(0 0 16px #46c28e); }
+    75% { filter: drop-shadow(0 0 6px #4aa8ff) drop-shadow(0 0 16px #4aa8ff); }
+  }
   .gear { position: absolute; height: auto; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.2)); }
   .art { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.18)); }
   .lv { position: absolute; right: 0; bottom: 4%; min-width: 1.5em; padding: 0 0.35em; border-radius: 999px; background: #ffd23f; border: 2px solid #e09b00; color: #2b2a4c; font-size: 0.8rem; text-align: center; }
