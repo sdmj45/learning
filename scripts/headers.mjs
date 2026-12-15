@@ -9,13 +9,14 @@ if (!inline.length) throw new Error('script d’amorçage introuvable dans build
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${inline.join(' ')} 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://cdn.jsdelivr.net`,
+  `script-src 'self' ${inline.join(' ')} 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "media-src 'self' blob: data:",
   "worker-src 'self' blob:",
-  "connect-src 'self' https://cloudflareinsights.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://huggingface.co https://*.huggingface.co https://*.hf.co",
+  "frame-src https://challenges.cloudflare.com",
+  "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://huggingface.co https://*.huggingface.co https://*.hf.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -65,3 +65,6 @@ Généré le 2026-12-15 depuis `content/`. Cocher / corriger directement dans le
 
 ## 4. Questions rédigées par l'assistant
 Les 1 371 questions à choix sont relisibles dans l'espace parents → Réglages → « Parcourir les questions ». Premier élément = bonne réponse dans le YAML (`content/*/templates.yaml`).
+
+## Turnstile (anti-robots)
+Si Cloudflare Turnstile est activé, les pages `/connexion` et `/contact` chargent un script et un cadre de `challenges.cloudflare.com` (sous-traitant technique, sans cookie publicitaire). À mentionner dans la politique de confidentialité et à faire relire.

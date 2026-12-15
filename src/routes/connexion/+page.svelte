@@ -4,6 +4,7 @@
   import { account, directLogin, requestCode, verifyCode } from '$lib/account.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import { formatInvite } from '$lib/softGate';
+  import Turnstile from '$lib/components/Turnstile.svelte';
   import { t } from '$lib/i18n';
 
   let email = $state('');
@@ -13,18 +14,26 @@
   let step = $state<'email' | 'code'>('email');
   let busy = $state(false);
   let message = $state('');
+  let captcha = $state('');
+  let captchaReset = $state(0);
 
   async function send(event: SubmitEvent) {
     event.preventDefault();
     busy = true;
     message = '';
+    if (account.captcha && !captcha) {
+      message = 'Vérification anti-robot en cours : patientez un instant puis réessayez.';
+      busy = false;
+      return;
+    }
     try {
-      const r = await requestCode(email, invite);
+      const r = await requestCode(email, invite, captcha);
       if (r.ok) step = 'code';
       else message = r.body.error ?? (r.status >= 500 ? t('acctlogin.notready') : t('acctlogin.offline'));
     } catch {
       message = t('acctlogin.offline');
     }
+    captchaReset++;
     busy = false;
   }
 
@@ -79,6 +88,7 @@
     <form onsubmit={send} class="row">
       <label>{t('acctlogin.email')} <input type="email" bind:value={email} required autocomplete="email" /></label>
       <label>{t('acctlogin.invite')} <input value={invite} oninput={(e) => (invite = e.currentTarget.value = formatInvite(e.currentTarget.value))} autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="XXXXX-XXXXX" /></label>
+      <Turnstile sitekey={account.captcha} bind:token={captcha} reset={captchaReset} />
       <button class="primary" disabled={busy}>{t('acctlogin.send')}</button>
     </form>
   {:else}

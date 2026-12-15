@@ -46,9 +46,9 @@ async function login(email: string, invite?: string) {
 }
 
 it('statut : sans base, pas de portail ; avec base et GATE=on, portail actif', async () => {
-  expect((await call('/api/status')).body).toEqual({ accounts: true, gate: true, mail: false });
+  expect((await call('/api/status')).body).toEqual({ accounts: true, gate: true, mail: false, captcha: '' });
   env = { ...env, DB: undefined };
-  expect((await call('/api/status')).body).toEqual({ accounts: false, gate: false, mail: false });
+  expect((await call('/api/status')).body).toEqual({ accounts: false, gate: false, mail: false, captcha: '' });
   expect((await call('/api/me')).status).toBe(503);
 });
 

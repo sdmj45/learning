@@ -17,7 +17,7 @@ const GRACE = 30 * 86_400_000;
 import { db } from './db';
 import { hasPass, isValidInvite, savePass, SOFT_GATE } from './softGate';
 
-export const account = $state({ passed: false, soft: false, ready: false, accounts: false, gate: false, mail: true, me: null as Me | null });
+export const account = $state({ passed: false, soft: false, ready: false, accounts: false, gate: false, mail: true, captcha: '', me: null as Me | null });
 
 async function api<T>(path: string, data?: unknown, method?: string): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const response = await fetch(path, {
@@ -32,11 +32,12 @@ async function api<T>(path: string, data?: unknown, method?: string): Promise<{ 
 /** Interroge le serveur ; hors connexion, un compte connu reste valable 30 jours, sinon l'application reste ouverte. */
 export async function refresh() {
   try {
-    const status = await api<{ accounts: boolean; gate: boolean; mail: boolean }>('/api/status');
+    const status = await api<{ accounts: boolean; gate: boolean; mail: boolean; captcha?: string }>('/api/status');
     if (!status.ok) throw new Error('status');
     account.accounts = !!status.body.accounts;
     account.gate = !!status.body.gate;
     account.mail = status.body.mail !== false;
+    account.captcha = status.body.captcha ?? '';
     account.me = null;
     if (account.accounts) {
       const me = await api<Me>('/api/me');
@@ -85,7 +86,7 @@ export const directLogin = async (email: string, invite: string, secret: string)
   if (r.ok) await refresh();
   return r;
 };
-export const requestCode = (email: string, invite: string) => api<{ code?: string }>('/api/auth/request', { email, invite });
+export const requestCode = (email: string, invite: string, captcha = '') => api<{ code?: string }>('/api/auth/request', { email, invite, captcha });
 export async function verifyCode(email: string, code: string, invite: string) {
   const r = await api<Me>('/api/auth/verify', { email, code, invite });
   if (r.ok) await refresh();

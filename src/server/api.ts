@@ -26,6 +26,9 @@ export interface Env {
   /** Cloudflare Access (facultatif) : domaine d'équipe (xxx.cloudflareaccess.com) et AUD de l'application qui protège /admin. Les deux ensemble activent la connexion admin par Access. */
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;
+  /** Cloudflare Turnstile (facultatif) : clé publique de site et clé secrète. Les deux ensemble activent le contrôle anti-robots sur la demande de code et le formulaire de contact. */
+  TURNSTILE_SITEKEY?: string;
+  TURNSTILE_SECRET?: string;
   /** Destinataire du formulaire de contact (par défaut contact@couyaya.com). */
   CONTACT_TO?: string;
   GEMINI_API_KEY?: string;
@@ -232,6 +235,24 @@ async function direct(db: D1, env: Env, data: Record<string, unknown>, now: numb
   }
   if (!user || user.disabled) return fail(403, 'Compte désactivé');
   return startSession(db, env, user, now);
+}
+
+const captchaOn = (env: Env) => !!env.TURNSTILE_SITEKEY && !!env.TURNSTILE_SECRET;
+
+/** Vérifie le jeton Turnstile auprès de Cloudflare. Sans configuration : toujours vrai (fonction désactivée). */
+async function captchaOk(env: Env, request: Request, token: unknown): Promise<boolean> {
+  if (!captchaOn(env)) return true;
+  const response = String(token ?? '');
+  if (!response || response.length > 2048) return false;
+  try {
+    const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET!, response });
+    const ip = request.headers.get('cf-connecting-ip');
+    if (ip) form.set('remoteip', ip);
+    const result = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+    return result.ok && ((await result.json()) as { success?: boolean }).success === true;
+  } catch {
+    return false;
+  }
 }
 
 const b64url = (text: string) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
@@ -541,6 +562,7 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   if (!validEmail(email)) return fail(400, 'E-mail invalide');
   if (message.length < 10 || message.length > 2000) return fail(400, 'Le message doit faire entre 10 et 2000 caractères');
   if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
+  if (!(await captchaOk(env, request, data.captcha))) return fail(400, 'Vérification anti-robot échouée : rechargez la page et réessayez');
   if (limited(request, 'contact', 5, now) || (env.DB && ((await hit(env.DB, `contact:${ipOf(request)}`, 5, 3_600_000, now)) || (await hit(env.DB, 'contact:all', 100, DAY, now))))) return fail(429, 'Trop de messages, réessayez plus tard');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -725,7 +747,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
     const origin = request.headers.get('origin');
     if (origin && originHost(origin) !== new URL(request.url).host) return fail(403, 'Origine refusée');
   }
-  if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env) });
+  if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env), captcha: captchaOn(env) ? env.TURNSTILE_SITEKEY : '' });
   if (path === '/api/contact') return contact(env, request, now);
   if (!db) return fail(503, 'Comptes non configurés');
   if (path === '/api/auth/request' || path === '/api/auth/verify') {
@@ -733,6 +755,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
     if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
     const data = await body(request);
     if (!data) return fail(400, 'Requête invalide');
+    if (path.endsWith('request') && !(await captchaOk(env, request, data.captcha))) return fail(400, 'Vérification anti-robot échouée : rechargez la page et réessayez');
     return path.endsWith('request') ? requestCode(db, env, data, now) : verifyCode(db, env, data, now);
   }
   if (path === '/api/auth/direct') {

@@ -1,6 +1,8 @@
 <script lang="ts">
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import { page } from '$app/state';
+  import { onMount } from 'svelte';
+  import Turnstile from '$lib/components/Turnstile.svelte';
 
   const EMAIL = 'contact@couyaya.com';
   const TOPICS: [string, string][] = [
@@ -18,6 +20,16 @@
   let state_ = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
   let error = $state('');
   let fallback = $state(false);
+  let sitekey = $state('');
+  let captcha = $state('');
+  let captchaReset = $state(0);
+  onMount(async () => {
+    try {
+      sitekey = ((await (await fetch('/api/status')).json()) as { captcha?: string }).captcha ?? '';
+    } catch {
+      /* hors connexion : pas de contrôle */
+    }
+  });
 
   const mailto = $derived(
     `mailto:${EMAIL}?subject=${encodeURIComponent('[Couyaya] ' + (TOPICS.find(([k]) => k === topic)?.[1] ?? ''))}&body=${encodeURIComponent(message)}`
@@ -25,13 +37,18 @@
 
   async function send(event: SubmitEvent) {
     event.preventDefault();
+    if (sitekey && !captcha) {
+      error = 'Vérification anti-robot en cours : patientez un instant puis réessayez.';
+      state_ = 'error';
+      return;
+    }
     state_ = 'sending';
     error = '';
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ topic, name, email, message, website })
+        body: JSON.stringify({ topic, name, email, message, website, captcha })
       });
       const body = (await response.json().catch(() => ({}))) as { error?: string; mailto?: boolean };
       if (response.ok) return void (state_ = 'sent');
@@ -41,6 +58,7 @@
       fallback = true;
       error = "Impossible d'envoyer (hors connexion ?). Vous pouvez écrire directement par e-mail.";
     }
+    captchaReset++;
     state_ = 'error';
   }
 </script>
@@ -64,6 +82,7 @@
       <p class="small">Votre e-mail ne sert qu'à vous répondre (voir la <a href="/confidentialite">confidentialité</a>). Ne nous écrivez pas les prénoms ou données de vos enfants.</p>
       {#if error}<p class="notice" role="alert">{error}</p>{/if}
       <div class="row">
+        <Turnstile {sitekey} bind:token={captcha} reset={captchaReset} />
         <button class="primary" disabled={state_ === 'sending'}>{state_ === 'sending' ? 'Envoi…' : 'Envoyer'}</button>
         {#if fallback}<a class="button" href={mailto}>Écrire par e-mail</a>{/if}
       </div>

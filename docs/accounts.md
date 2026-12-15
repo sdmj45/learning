@@ -91,3 +91,9 @@ Colonnes ajoutées à `plans` : `price_note`, `public`, `active`, `stripe_price_
 Si `/admin` et `/api/admin` sont protégés par une application Access, ouvrir `/admin` suffit : le serveur vérifie le jeton `Cf-Access-Jwt-Assertion` (RS256, émetteur, AUD, expiration) et, si l'e-mail est dans `ADMIN_EMAILS`, crée la session (`POST /api/admin/session`).
 - Variables (Pages → secrets) : `ACCESS_TEAM_DOMAIN` (ex. `xxx.cloudflareaccess.com`) et `ACCESS_AUD` (étiquette AUD de l'application Access). Sans les deux, l'endpoint répond 404 et rien ne change.
 - Secours : `/admin` propose aussi la connexion par phrase secrète (déroulant « Connexion de secours »).
+
+## Anti-robots : Cloudflare Turnstile (facultatif)
+Contrôle sur la demande de code (`/api/auth/request`) et le formulaire de contact (`/api/contact`). Désactivé tant que les deux variables ne sont pas définies.
+- `TURNSTILE_SITEKEY` (clé publique, renvoyée par `/api/status` dans `captcha`) et `TURNSTILE_SECRET` (secret Pages).
+- Le serveur vérifie le jeton via `siteverify` ; échec → 400 sans lire la base ni envoyer d'e-mail. Les limites de débit restent actives.
+- Le navigateur charge `challenges.cloudflare.com` (CSP : script, frame, connect) uniquement sur `/connexion` et `/contact`.
