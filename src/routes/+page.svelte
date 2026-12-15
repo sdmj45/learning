@@ -9,10 +9,15 @@
   import { t } from '$lib/i18n';
   import { AVATARS, avatarOf } from '$lib/avatar';
   import { currentChild, login } from '$lib/session';
+  import { page } from '$app/state';
+  import Landing from '$lib/components/Landing.svelte';
+  import LegalLinks from '$lib/components/LegalLinks.svelte';
 
   /** « login » : toucher son image (puis son code, s'il en a un) ; « forgot » : un parent retrouve les codes. */
   let mode = $state<'login' | 'forgot'>('login');
   let loaded = $state(false);
+  /** Un nouveau visiteur voit d'abord la présentation ; « Créer mon espace famille » ouvre le formulaire. */
+  let started = $state(false);
   let children = $state.raw<Child[]>([]);
   let code = $state('');
   let message = $state('');
@@ -29,6 +34,7 @@
     children = await db.children.toArray();
     const id = currentChild();
     if (id && children.some((c) => c.id === id)) return goto(`/enfant/${id}`, { replaceState: true });
+    started = page.url.searchParams.has('start');
     loaded = true;
   });
 
@@ -81,7 +87,9 @@
   <p class="chip">{t('app.tagline')}</p>
 </header>
 
-{#if loaded && children.length === 0}
+{#if loaded && children.length === 0 && !started}
+  <Landing onstart={() => (started = true)} />
+{:else if loaded && children.length === 0}
   <form onsubmit={setup}>
     <h2>{t('setup.title')}</h2>
     {#each forms as form, i (i)}
@@ -109,7 +117,9 @@
     <PinPad bind:value={pin} label={t('setup.pin')} />
     {#if problem}<p class="notice">{t('setup.invalid')}</p>{/if}
     <button class="primary">{t('setup.start')}</button>
+    <p class="small">En continuant, vous acceptez les <a href="/conditions">conditions d'utilisation</a> ; voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
   </form>
+  <LegalLinks />
 {:else if loaded}
   <div class="login">
     {#if mode === 'login' && !chosen}<Duck3D />{/if}

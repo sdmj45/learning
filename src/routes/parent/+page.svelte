@@ -11,6 +11,7 @@
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, goalMin, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { t } from '$lib/i18n';
   import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
+  import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import AiDiagnose from '$lib/components/AiDiagnose.svelte';
   import ProgressPanel from '$lib/components/ProgressPanel.svelte';
@@ -29,6 +30,7 @@
   let unlocked = $state(false);
   let pin = $state('');
   let asr = $state(asrMode());
+  let guideHidden = $state(typeof localStorage !== 'undefined' && localStorage.getItem('couyaya.guide') === '1');
   let forgot = $state<'' | 'code' | 'new'>('');
   let recCode = $state('');
   let recNew = $state('');
@@ -364,6 +366,19 @@
   {#if backupDue}<p class="notice">{t('p.backupDue')}</p>{/if}
   {#if !persisted}<p class="notice">{t('p.persistNo')}</p>{/if}
 
+  {#if !view && !guideHidden}
+    <section class="card guide">
+      <h2>🚀 {t('guide.title')}</h2>
+      <ol>
+        <li>{t('guide.1')}</li>
+        <li>{t('guide.2')}</li>
+        <li>{t('guide.3')}</li>
+        <li>{t('guide.4')}</li>
+        <li>{t('guide.5')}</li>
+      </ol>
+      <button onclick={() => { guideHidden = true; localStorage.setItem('couyaya.guide', '1'); }}>{t('guide.ok')}</button>
+    </section>
+  {/if}
   {#if !view}
     <div class="grid">
       {#each children as c (c.id)}
@@ -566,6 +581,8 @@
   </details>
   {/if}
 {/if}
+
+<LegalLinks />
 
 <style>
   .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
