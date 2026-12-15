@@ -1,10 +1,11 @@
 <script lang="ts">
   import { accessory, placement } from '../../engine/shop';
+  import { growth, tierOf } from '$lib/fun';
   /**
    * Couyaya, le canard du nid (béret rouge, lunettes de soleil, cœur turquoise). Niveaux 0 à 4 : œuf → éclosion →
    * caneton → béret → lunettes de soleil ; ensuite écharpe, cape, couronne et ballon, puis le béret change de couleur sans limite.
    */
-  let { level, size = 120, happy = false, girl = false, worn = [] }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[] } = $props();
+  let { level, size = 120, happy = false, girl = false, worn = [], levelUp = false }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[]; levelUp?: boolean } = $props();
 
   const stage = $derived(Math.min(level, 4));
   const BERET = ['#e63946', '#b77cf0', '#2ea8e0', '#46c28e', '#ffb22e'];
@@ -19,15 +20,17 @@
   const aura = $derived(items.find((x) => x.kind === 'aura'));
   const scene = $derived(items.find((x) => x.kind === 'scene'));
   const buddy = $derived(items.find((x) => x.kind === 'pet'));
-  const px = $derived(size * (1 + Math.min(level, 10) * 0.025));
+  const px = $derived(size * growth(level));
+  const tier = $derived(tierOf(level));
 </script>
 
 {#if !broken}
-  <span class="clay" class:happy class:spin={aura?.spin} class:halo={!!aura} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
+  <span class="clay" class:happy class:levelup={levelUp} class:spin={aura?.spin} class:halo={!!aura} class:tier1={!aura && tier === 1} class:tier2={!aura && tier === 2} class:tier3={!aura && tier === 3} style:width="{px}px" style:height="{px}px" style:--glow={aura?.glow}>
     {#if scene}<i class="scene" style:background={scene.bg}></i>{/if}
     {#each dress.filter((d) => d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
     <img class="mascot art" src="/clay/couyaya-{art}.webp" alt="" width={px} height={px} draggable="false" onerror={() => (broken = true)} />
     {#each dress.filter((d) => !d.behind) as d (d.id)}<img class="gear" src="/clay/acc-{d.art}.webp" style:filter={d.filter} alt="" style:left="{d.left}%" style:top="{d.top}%" style:width="{d.width}%" draggable="false" />{/each}
+    {#if tier >= 2 && !aura}<b class="spark s1" aria-hidden="true">✨</b><b class="spark s2" aria-hidden="true">✨</b>{/if}
     {#if buddy}<img class="buddy" src="/clay/{buddy.emoji}.webp" alt="" draggable="false" />{/if}
     {#if level >= 8}<b class="lv">{level}</b>{/if}
   </span>
@@ -100,6 +103,15 @@
 
 <style>
   .clay { position: relative; display: inline-block; }
+  .tier1 { filter: drop-shadow(0 0 8px #ffd23f88); }
+  .tier2 { filter: drop-shadow(0 0 10px #ffd23fcc); }
+  .tier3 { animation: glowcycle 4s linear infinite; }
+  .clay > .spark { position: absolute; font-size: 1.1rem; z-index: 3; animation: twink 1.8s ease-in-out infinite; }
+  .s1 { left: -4%; top: 10%; }
+  .s2 { right: -4%; top: 30%; animation-delay: -0.9s; }
+  @keyframes twink { 50% { transform: scale(1.4) rotate(20deg); opacity: 0.55; } }
+  .levelup { animation: levelup 2.2s ease-out 1; }
+  @keyframes levelup { 0% { transform: scale(0.6); filter: brightness(2); } 40% { transform: scale(1.25); filter: drop-shadow(0 0 22px #ffd23f) brightness(1.4); } 70% { transform: scale(0.95); } 100% { transform: scale(1); } }
   .scene { position: absolute; inset: -6%; border-radius: 50%; z-index: 0; opacity: 0.9; }
   .clay > :not(.scene) { position: relative; z-index: 1; }
   .clay > .gear { position: absolute; }

@@ -179,3 +179,34 @@ describe('séries variées', () => {
     expect(diversePool(pool, 3)).toEqual(diversePool(pool, 3));
   });
 });
+
+describe('niveaux sans fin par île et croissance', () => {
+  it('identifiants par matière, niveau propre à chaque île', async () => {
+    const { endlessId, endlessLevel, endlessLevelOf, endlessSubject, isEndless, endlessProgress } = await import('../src/lib/endless');
+    const { needed } = await import('../src/engine/journey');
+    expect(endlessId(3)).toBe('inf-3');
+    expect(endlessId(3, 'math')).toBe('inf-math-3');
+    expect(isEndless('inf-math-3') && isEndless('inf-3') && !isEndless('e1-count') && !isEndless('inf-x-')).toBe(true);
+    expect(endlessLevelOf('inf-french-12')).toBe(12);
+    expect(endlessSubject('inf-french-12')).toBe('french');
+    expect(endlessSubject('inf-12')).toBeUndefined();
+    const mk = (activityId: string, i: number) => ({ activityId, instanceId: `${activityId}-${i}`, correct: true }) as never;
+    const done = Array.from({ length: needed(5) }, (_, i) => mk('inf-math-1', i));
+    expect(endlessLevel(done, 'math')).toBe(2);
+    expect(endlessLevel(done, 'french')).toBe(1);
+    expect(endlessLevel(done)).toBe(1);
+    expect(endlessProgress([mk('inf-math-1', 0)], 'math')).toBeGreaterThan(0);
+  });
+  it('Couyaya grandit à chaque niveau sans jamais rétrécir, avec un plafond', async () => {
+    const { growth, tierOf } = await import('../src/lib/fun');
+    let last = 0;
+    for (let l = 0; l <= 80; l++) {
+      expect(growth(l)).toBeGreaterThanOrEqual(last);
+      last = growth(l);
+    }
+    expect(growth(0)).toBeLessThan(0.75);
+    expect(growth(7)).toBeGreaterThanOrEqual(1.17);
+    expect(growth(500)).toBe(1.6);
+    expect([tierOf(5), tierOf(10), tierOf(15), tierOf(20)]).toEqual([0, 1, 2, 3]);
+  });
+});

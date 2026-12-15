@@ -1116,3 +1116,6 @@ strings:
   shop.acc.scene-autumn: "Décor automne"
   shop.acc.aura-leaf: "Aura feuilles"
   map.zone: "région {n}"
+  world.lvl: "Niv. {n}"
+  world.lvlProgress: "Progression vers le niveau suivant"
+  pet.grew: "{pet} a grandi ! Bravo !"
