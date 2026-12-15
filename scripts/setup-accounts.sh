@@ -8,9 +8,12 @@ DB=couyaya
 
 git pull --ff-only origin main
 
-read -r -p "Votre e-mail d'administrateur : " ADMIN_EMAIL
-read -r -s -p "Phrase secrète d'administrateur (à retenir, longue) : " ADMIN_SECRET
-echo
+# ADMIN_EMAIL et ADMIN_SECRET peuvent être fournis par l'environnement (sinon le script les demande).
+: "${ADMIN_EMAIL:=}"
+: "${ADMIN_SECRET:=}"
+[ -n "$ADMIN_EMAIL" ] || read -r -p "Votre e-mail d'administrateur : " ADMIN_EMAIL
+[ -n "$ADMIN_SECRET" ] || { read -r -s -p "Phrase secrète d'administrateur (à retenir, longue, 16 caractères minimum) : " ADMIN_SECRET; echo; }
+[ ${#ADMIN_SECRET} -ge 16 ] || { echo "Phrase secrète trop courte (16 caractères minimum)."; exit 1; }
 
 # 1. Base D1 : réutilise celle qui existe, sinon la crée.
 ID=$(npx wrangler d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const x=JSON.parse(s).find(d=>d.name==="'"$DB"'");console.log(x?x.uuid:"")}catch{console.log("")}})')
