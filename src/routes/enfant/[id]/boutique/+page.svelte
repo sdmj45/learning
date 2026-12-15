@@ -54,7 +54,7 @@
   }
   const buyChest = () => purchase(nextChest(owned));
   const shown = $derived(
-    CATALOG.filter((i) => tab === 'all' || i.kind === tab).sort((a, b) => Number(owned.includes(a.id)) - Number(owned.includes(b.id)) || a.price - b.price)
+    CATALOG.filter((i) => tab === 'all' || i.kind === tab || (tab === 'gear' && i.kind === 'pet')).sort((a, b) => Number(owned.includes(a.id)) - Number(owned.includes(b.id)) || a.price - b.price)
   );
   const tabs = ['all', 'gear', 'aura', 'scene', 'collect'] as const;
   const treasures = $derived([...CATALOG.filter((i) => i.kind === 'collect' && owned.includes(i.id)).map((i) => i.emoji!), ...chestsOf(owned).map((id) => gift(id))]);
@@ -96,6 +96,7 @@
         {#if item.kind === 'collect'}<span class="big">{icon(item)}</span>
         {:else if item.kind === 'aura'}<span class="big orb" style:--glow={item.glow} class:spin={item.spin}></span>
         {:else if item.kind === 'scene'}<span class="big orb" style:background={item.bg}></span>
+        {:else if item.kind === 'pet'}<img src="/clay/{item.emoji}.webp" alt="" width="96" height="96" loading="lazy" draggable="false" />
         {:else}<img src="/clay/acc-{item.base ?? item.id}.webp" style:filter={item.filter} alt="" width="96" height="96" loading="lazy" draggable="false" />{/if}
         <strong>{t(`shop.acc.${item.id}`)}</strong>
         <small class="tag">{t(`shop.rarity.${rarity(item.price)}`)}</small>
