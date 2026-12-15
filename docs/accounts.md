@@ -11,6 +11,9 @@
 ## Fermer l'accès tout de suite (sans Resend)
 Tant que `RESEND_API_KEY` / `MAIL_FROM` ne sont pas définis, l'application fonctionne en **mode invitation seule** : on entre avec son e-mail + son **code d'invitation** (qui sert aussi à se reconnecter). L'administrateur entre avec son e-mail (dans `ADMIN_EMAILS`) + la **phrase secrète** `ADMIN_SECRET` (liste « Administrateur » sur `/connexion`), puis crée les invitations dans `/admin`. Dès que Resend est configuré, la connexion passe automatiquement au code reçu par e-mail.
 
+## En une commande
+`bash scripts/setup-accounts.sh` (sur votre ordinateur, connecté à Cloudflare) fait les étapes 1 à 4 ci-dessous puis pousse sur `main`, ce qui déploie. Il demande votre e-mail d'administrateur et votre phrase secrète.
+
 ## Mise en route (commandes pour le propriétaire)
 ```bash
 # 1. Base de données
