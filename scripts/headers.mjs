@@ -32,5 +32,5 @@ const common = [
 writeFileSync('build/_headers', `/*\n${[...common, `Content-Security-Policy: ${csp}`].map((l) => `  ${l}`).join('\n')}\n`);
 
 // Les Functions ne servent que /api/* et la redirection pages.dev ; le reste reste statique (quota gratuit).
-writeFileSync('build/_routes.json', JSON.stringify({ version: 1, include: ['/*'], exclude: ['/_app/*', '/clay/*', '/fluent/*', '/world/*', '/bg/*', '/fonts/*', '/anim/*', '/download/*', '/service-worker.js', '/manifest.webmanifest', '/favicon-32.png', '/logo.svg', '/logo-symbol.svg', '/og-share.jpg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'] }, null, 2));
+writeFileSync('build/_routes.json', JSON.stringify({ version: 1, include: ['/*'], exclude: ['/_app/*', '/clay/*', '/fluent/*', '/world/*', '/bg/*', '/fonts/*', '/anim/*', '/download/*', '/service-worker.js', '/manifest.webmanifest', '/favicon-32.png', '/couyaya-logo.png', '/og-share.jpg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png'] }, null, 2));
 console.log('headers.mjs : _headers et _routes.json écrits');

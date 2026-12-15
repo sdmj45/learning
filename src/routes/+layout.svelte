@@ -36,7 +36,7 @@
 <Scenery />
 <MusicButton />
 <FullscreenButton />
-<img class="couyaya noprint" src="/logo.svg" alt="Couyaya" width="1120" height="400" />
+<img class="couyaya noprint" src="/couyaya-logo.png" alt="Couyaya" width="484" height="322" />
 
 <main>
   <UpdateBanner />

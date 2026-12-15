@@ -47,7 +47,7 @@
 ## 品牌与 UI 包（2026-12-15）
 - 色板写进 `src/app.css` 的 `--couyaya-*` CSS 变量（navy/turquoise/red/yellow/bg/sky/success/error），旧变量 `--ink/--green/--paper/--warm` 指向它们；主按钮为青绿色，标题为深蓝，卡片圆角 2rem。
 - 字体：Baloo 2 ExtraBold（SIL OFL，许可文件 `static/fonts/baloo2-OFL.txt`），自托管 woff2 拉丁子集（含法语重音，12 KB，`font-display: swap`），只用于标题和按钮；正文仍用原来的系统圆体栈。
-- Logo：`static/logo.svg`（横版，文字已转成路径，不依赖字体，3 KB）替换 180 KB 的 PNG；`static/logo-symbol.svg` 备用。
+- Logo：`static/couyaya-logo.png` 是网站（www.couyaya.com）使用的官方 logo，**不要替换或重绘**。
 - 动画：`LottieOnce.svelte` 只在触发时动态加载 lottie-web 的 light 版（SVG 渲染，约 46 KB gzip）和对应 JSON（`static/anim/`：correct、level-up、chest-open）。关闭动画、系统「减少动态效果」、或 3D 降级标记存在时完全不加载。未使用 anim-confetti（已有 CSS 彩带）。
 - emoji 图标：`static/fluent/*.png` 转为 128px WebP（1.3 MB → 0.26 MB）。
 - 营销图（invite-card、social-square、social-story）不进网站，已放到 `/mnt/project-files/marketing/`。
