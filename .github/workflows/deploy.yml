@@ -24,6 +24,9 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+        env:
+          # Jeton public de Cloudflare Web Analytics (variable du dépôt, facultative).
+          VITE_CF_BEACON: ${{ vars.CF_BEACON_TOKEN }}
       # Contrôle rapide du build avant de publier : pages clés, fichiers de marque, tailles.
       - name: Contrôle du build (aperçu local)
         run: |

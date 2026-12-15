@@ -1,0 +1,15 @@
+name: Rapport hebdomadaire
+on:
+  schedule:
+    - cron: '0 7 * * 1' # lundi 07:00 UTC
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher l'envoi
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET absent : rien à faire."; exit 0; fi
+          curl -fsS -X POST -H "x-cron-secret: $CRON_SECRET" https://learn.couyaya.com/api/cron/weekly

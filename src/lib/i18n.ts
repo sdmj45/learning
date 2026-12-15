@@ -22,9 +22,41 @@ export function format(text: string, vars: Record<string, string | number> = {})
   return text.replace(/\{(\w+)\}/g, (all, name) => String(vars[name] ?? all));
 }
 
+/** Charge à la demande les chaînes de l'espace parents (anglais/chinois) : les pages enfant n'en paient pas le poids. */
+export async function loadParentLang(): Promise<void> {
+  const code = parentLang();
+  if (code === 'fr' || locales[code]['p.title']) return;
+  const file = code === 'en' ? await import('../../content/i18n/parent-en.yaml') : await import('../../content/i18n/parent-zh.yaml');
+  Object.assign(locales[code], localeSchema.parse(file.default).strings);
+}
+
+export const PARENT_LANGS: { code: Locale; label: string }[] = [
+  { code: 'fr', label: 'Français' },
+  { code: 'en', label: 'English' },
+  { code: 'zh', label: '中文' }
+];
+const LANG_KEY = 'couyaya.parentLang';
+
+/** Langue choisie pour l'espace parents (français par défaut). Les pages enfant restent toujours en français. */
+export function parentLang(): Locale {
+  try {
+    const stored = localStorage.getItem(LANG_KEY);
+    return stored === 'en' || stored === 'zh' ? stored : 'fr';
+  } catch {
+    return 'fr';
+  }
+}
+export const setParentLang = (code: Locale) => localStorage.setItem(LANG_KEY, code);
+
+/** Langue par défaut de `t` : celle des parents sur les pages /parent et /admin, sinon le français. */
+function ambient(): Locale {
+  return typeof location !== 'undefined' && /^\/(parent|admin)(\/|$)/.test(location.pathname) ? parentLang() : 'fr';
+}
+
 /** Le français sert de repli pour les langues encore incomplètes. */
-export function t(key: string, vars?: Record<string, string | number>, locale: Locale = 'fr'): string {
-  return format(locales[locale][key] ?? locales.fr[key] ?? key, vars);
+export function t(key: string, vars?: Record<string, string | number>, locale?: Locale): string {
+  const l = locale ?? ambient();
+  return format(locales[l][key] ?? locales.fr[key] ?? key, vars);
 }
 
 /** Énoncé habillé selon l'intérêt de l'enfant (`q.x.football`) ; sans variante, l'énoncé neutre. */
