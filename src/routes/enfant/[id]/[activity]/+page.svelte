@@ -116,7 +116,8 @@
   let worn = $state<string[]>([]);
   /** Effet visuel de bonne réponse choisi à la boutique (un compteur relance l'animation). */
   let fxKey = $state(0);
-  const fxEmoji = $derived(chosen(worn, 'fx')?.emoji);
+  const fxItem = $derived(chosen(worn, 'fx'));
+  const fxEmoji = $derived(fxItem?.emoji);
   let calm = $state(false);
   let redo: Attempt | undefined;
   let redoId: string | undefined;
@@ -422,7 +423,7 @@
 <!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
 <div class="row head">
   <a class="button" href={back}>← {tr('back')}</a>
-  {#key fxKey}{#if fxKey && fxEmoji}<FxBurst emoji={fxEmoji} />{/if}{/key}
+  {#key fxKey}{#if fxKey && fxEmoji}<FxBurst emoji={fxEmoji} img={fxItem?.img} />{/if}{/key}
   {#if ready && activity}<h1>{endless ? `🚀 ${tr("endless.title")}` : tr(`act.${activity.id}`)}</h1>{/if}
 </div>
 

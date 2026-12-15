@@ -41,3 +41,7 @@ Four seasonal scene backgrounds and four matching aura glows for a children's ga
 ```
 Five circular avatar frames for a children's game, clay / plasticine 3D style, empty transparent centre so a portrait shows through, transparent outside, no text, 512x512 px, WebP with alpha: frame-bronze.webp (warm bronze braided rope ring), frame-silver.webp (polished silver ring with tiny stars), frame-gold.webp (shiny gold ring with small leaves), frame-rainbow.webp (smooth rainbow-coloured ring with a soft glow), frame-diamond.webp (faceted diamond-studded ring with sparkles). Increasing richness from bronze to diamond, same ring thickness (about 12% of the width) so they can be swapped.
 ```
+
+## Statut d'intégration (2026-12-15)
+Intégrés (redimensionnés, WebP) : fx-*, frame-*, map-* (thèmes), home-*, room-*, scene-* et aura-* (objets de saison), pet-mount, pet-throne (compagnons), acc-wings-gem et acc-cape-stars (trésors de collection : les images montrent un corps, elles ne se portent pas).
+Non intégrés : growth-* (Couyaya a déjà ses 7 étapes `couyaya-1..7` et les accessoires sont ancrés dessus ; les images ont aussi des bords découpés au sommet de la tête) et action-* (planches sans accessoires, cadrage irrégulier : les mouvements gardent l'animation CSS qui porte les accessoires).

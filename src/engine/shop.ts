@@ -15,6 +15,8 @@ export interface Accessory {
   glow?: string;
   bg?: string;
   emoji?: string;
+  /** Image 3D dans static/clay (sans extension) : remplace l'émoji ou le dégradé quand elle existe. */
+  img?: string;
   /** Aura animée (arc-en-ciel). */
   spin?: boolean;
   /** Objet de saison : on ne peut l'acheter qu'à cette saison (gardé pour toujours ensuite). */
@@ -33,7 +35,7 @@ const home = (id: string, price: number, emoji: string): Accessory => ({ id, kin
 const collect = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'collect', slot: 'none', price, aspect: 1, emoji });
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
-export const CATALOG: Accessory[] = [
+const BASE: Accessory[] = [
   gear('glasses-star', 'face', 60, 108 / 256),
   gear('bowtie', 'neck', 80, 180 / 256),
   gear('headphones', 'head', 120, 256 / 251),
@@ -52,6 +54,11 @@ export const CATALOG: Accessory[] = [
   gear('crown-diamond', 'head', 12000, 223 / 300),
   // Compagnon : un ami qui se tient à côté de Couyaya.
   pet('pet-dragon', 6000, 'pet-dragon', 360 / 306),
+  pet('pet-mount', 8000, 'pet-mount', 1),
+  pet('pet-throne', 10000, 'pet-throne', 1),
+  // Trésors de luxe pour la collection.
+  collect('wings-gem', 5500, '🪽'),
+  collect('cape-stars', 4800, '🧣'),
   // Auras : une lueur autour de Couyaya.
   aura('aura-sun', 300, '#ffd23f'),
   aura('aura-ice', 600, '#6fd3ff'),
@@ -136,6 +143,22 @@ export const CATALOG: Accessory[] = [
   collect('toy-diamond', 7000, '💎'),
   collect('toy-world-star', 10000, '🌟')
 ];
+
+/** Images 3D de Muse (static/clay) : seul l'id change, le reste de l'objet est inchangé. */
+const IMAGES: Record<string, string> = {
+  'wings-gem': 'acc-wings-gem', 'cape-stars': 'acc-cape-stars',
+  'fx-stars': 'fx-stars', 'fx-rainbow': 'fx-rainbow', 'fx-fireworks': 'fx-fireworks', 'fx-hearts': 'fx-hearts',
+  'frame-bronze': 'frame-bronze', 'frame-silver': 'frame-silver', 'frame-gold': 'frame-gold', 'frame-rainbow': 'frame-rainbow', 'frame-diamond': 'frame-diamond',
+  'theme-night': 'map-night', 'theme-ice': 'map-ice', 'theme-candy': 'map-candy', 'theme-gold': 'map-gold',
+  'scene-snow': 'scene-winter', 'scene-spring': 'scene-spring', 'scene-beach': 'scene-summer', 'scene-autumn': 'scene-autumn',
+  'aura-frost': 'aura-winter', 'aura-blossom': 'aura-spring', 'aura-sunny': 'aura-summer', 'aura-leaf': 'aura-autumn'
+};
+export const CATALOG: Accessory[] = BASE.map((a) => {
+  const img = IMAGES[a.id] ?? (a.kind === 'home' ? a.id : undefined);
+  if (!img) return a;
+  // Un décor ou un thème prend l'image en fond ; les autres la gardent dans `img`.
+  return a.kind === 'scene' || a.kind === 'theme' ? { ...a, img, bg: `url(/clay/${img}.webp) center / cover` } : { ...a, img };
+});
 
 /** Coffre surprise : on peut en acheter autant qu'on veut ; chaque coffre contient un trésor. */
 export const CHEST_PRICE = 250;
