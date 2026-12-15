@@ -301,3 +301,5 @@ templates:
         pairs: [["🐰", "🥕"], ["🐵", "🍌"], ["🐱", "🐟"], ["🐶", "🦴"], ["🐻", "🍯"], ["🐭", "🧀"]]
   - { id: toddler-maze, conceptId: eveil.labyrinthe, range: [3, 3], grow: 1, hints: 2 }
   - { id: toddler-puzzle, conceptId: eveil.puzzle, range: [4, 4], grow: 2, hints: 2 }
+  - { id: logic-maze, conceptId: logique.labyrinthe, range: [5, 5], grow: 1, hints: 2 }
+  - { id: logic-puzzle, conceptId: logique.puzzle, range: [6, 6], grow: 3, hints: 2 }

@@ -190,8 +190,8 @@ export function puzzleTemplate(promptKey: string, pictures: readonly string[] = 
   return {
     interaction: 'match',
     sample: (r, min, max) => {
-      const cols = max >= 6 ? 3 : 2;
-      const rows = 2;
+      // 4 morceaux (2×2), 6 (3×2), 9 (3×3) ou 12 (4×3) selon le maximum du niveau.
+      const [cols, rows] = max <= 4 ? [2, 2] : max <= 6 ? [3, 2] : max <= 9 ? [3, 3] : [4, 3];
       const picture = r.pick(pictures);
       void min;
       return { pic: picture, cols, rows, order: scramble(r, Array.from({ length: cols * rows }, (_, i) => String(i))).join(',') };
@@ -208,3 +208,6 @@ export function puzzleTemplate(promptKey: string, pictures: readonly string[] = 
 /** Images de puzzle par matière. */
 export const SCIENCE_PICTURES = ['🐶', '🐱', '🐘', '🐰', '🐵', '🐻', '🐴', '🐷', '🐮', '🦁', '🐯', '🐼', '🦊', '🦋', '🐝', '🐞', '🐙', '🐳', '🐬', '🦒', '🐔', '🐧', '🦉', '🐟', '🐸', '🐢', '🌻', '🌳', '🌸', '🌈', '⭐'];
 export const ENGLISH_PICTURES = ['🐶', '🐱', '🐦', '🐟', '🐮', '🐷', '🦆', '🐰', '🐴', '🐸', '🍎', '🍌', '🍇', '🍊', '🍓', '🍉', '🍐', '🍍'];
+
+export const SPACE_PICTURES = ['🌍', '🌙', '☀️', '🪐', '🚀', '🌋', '🌈', '⭐', '🌳', '🌊', '🐋', '🦅', '🦋', '🐘', '🦒', '🐙', '🐧', '🌵'];
+export const WORLD_PICTURES = ['🏠', '🏫', '🚲', '🚂', '✈️', '⛵', '🚁', '🏰', '🗼', '⛺', '📚', '🎸', '⚽', '🎨', '🔭', '⏰', '🎂', '🌉'];

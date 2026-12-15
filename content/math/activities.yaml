@@ -17,6 +17,8 @@ objectives:
   - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.labyrinthe, conceptId: eveil.labyrinthe, band: extension, ageRange: [4, 7], minutes: 5 }
   - { id: o.puzzle, conceptId: eveil.puzzle, band: extension, ageRange: [4, 7], minutes: 5 }
+  - { id: o.logique-labyrinthe, conceptId: logique.labyrinthe, band: extension, ageRange: [8, 12], minutes: 8 }
+  - { id: o.logique-puzzle, conceptId: logique.puzzle, band: extension, ageRange: [8, 12], minutes: 8 }
   - { id: o.trier-couleurs, conceptId: eveil.trier-couleurs, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.suites, conceptId: eveil.suites, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.additions, conceptId: eveil.addition, band: core, ageRange: [4, 7], minutes: 6 }
@@ -82,3 +84,6 @@ activities:
   - { id: fractions-simples, step: 7, wave: 3, objectiveId: o.fractions-simples, mode: mission, stage: practise, difficulty: 2, templates: [fractions-simples], count: 6 }
   - { id: decimaux, step: 8, wave: 3, objectiveId: o.decimaux, mode: mission, stage: practise, difficulty: 3, templates: [decimaux], count: 6 }
   - { id: unites-cm, step: 9, wave: 3, objectiveId: o.unites-cm, mode: mission, stage: practise, difficulty: 3, templates: [unites-cm], count: 6 }
+  # Logique, 8-12 ans
+  - { id: l1-labyrinthe, step: 30, wave: 2, objectiveId: o.logique-labyrinthe, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-maze], count: 5 }
+  - { id: l2-puzzle, step: 31, wave: 2, objectiveId: o.logique-puzzle, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-puzzle], count: 5 }

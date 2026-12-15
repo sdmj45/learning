@@ -186,8 +186,8 @@
   .piece.selected { outline: 5px solid #ff7a59; }
   .piece.dragging { z-index: 20; box-shadow: 0 12px 24px rgb(0 0 0 / 0.3); transition: none; cursor: grabbing; }
   .piece :global(svg) { width: 64px; height: 64px; }
-  .tile { display: block; width: 4rem; height: calc(4rem * var(--cols) / var(--rows)); overflow: hidden; position: relative; border-radius: 0.5rem; }
-  .young .tile { width: 4.8rem; height: calc(4.8rem * var(--cols) / var(--rows)); }
+  .tile { display: block; width: min(4rem, 12rem / var(--cols)); height: calc(min(4rem, 12rem / var(--cols)) * var(--cols) / var(--rows)); overflow: hidden; position: relative; border-radius: 0.5rem; }
+  .young .tile { width: min(4.8rem, 12rem / var(--cols)); height: calc(min(4.8rem, 12rem / var(--cols)) * var(--cols) / var(--rows)); }
   .tile.ghost { opacity: 0.3; }
   .whole { position: absolute; width: calc(100% * var(--cols)); height: calc(100% * var(--rows)); left: calc(-100% * var(--x)); top: calc(-100% * var(--y)); }
   .whole { container-type: size; }

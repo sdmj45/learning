@@ -55,3 +55,5 @@ activities:
   - { id: en-order-numbers, step: 5, objectiveId: o.en-numbers, mode: training, stage: practise, difficulty: 1, templates: [en-order-numbers], count: 5 }
   - { id: en-labyrinthe, step: 6, objectiveId: o.en-animals, mode: mission, stage: apply, difficulty: 2, templates: [en-maze], count: 5 }
   - { id: en-puzzle, step: 6, objectiveId: o.en-fruits, mode: mission, stage: apply, difficulty: 2, templates: [en-puzzle], count: 5 }
+  - { id: en-labyrinthe-cm, step: 7, objectiveId: o.en-words, mode: challenge, stage: challenge, difficulty: 3, templates: [en-maze-cm], count: 5 }
+  - { id: en-puzzle-cm, step: 8, objectiveId: o.en-words, mode: challenge, stage: challenge, difficulty: 3, templates: [en-puzzle-cm], count: 5 }

@@ -1032,3 +1032,13 @@ strings:
   shop.acc.backpack-royal: "Sac à dos royal"
   shop.acc.hat-pirate-gold: "Tricorne d'or"
   shop.acc.hat-galaxy: "Chapeau galaxie"
+  concept.logique.labyrinthe: Labyrinthes
+  concept.logique.puzzle: Puzzles
+  q.logic-maze: "Trouve la sortie : trace le chemin du bout du doigt, du départ jusqu'au trophée."
+  q.logic-puzzle: "Reconstitue l'image en remettant chaque morceau à sa place."
+  hint.logic-maze.1: "Si un chemin se termine en impasse, reviens en arrière."
+  hint.logic-maze.2: "Tu peux aussi repartir de l'arrivée dans ta tête, en remontant le chemin."
+  hint.logic-puzzle.1: "Commence par les morceaux des bords et des coins."
+  hint.logic-puzzle.2: "Regarde l'image pâle : elle montre où va chaque morceau."
+  act.l1-labyrinthe: "Grands labyrinthes"
+  act.l2-puzzle: "Puzzles"
