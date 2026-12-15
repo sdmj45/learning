@@ -37,7 +37,7 @@ npm ci && npm test && npm run build
 
 ## 2. Comptes, base D1, secrets de base, déploiement (`setup-accounts.sh`)
 
-Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les trois migrations** (`0001_init.sql`, `0002_beta.sql`, `0003_security.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
+Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les quatre migrations** (`0001_init.sql`, `0002_beta.sql`, `0003_security.sql`, `0004_tokens.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
 
 🌐 Demander à l'utilisateur : son **e-mail d'administrateur** et une **phrase secrète d'administrateur de 16 caractères minimum** (à noter dans son gestionnaire de mots de passe). Il peut les saisir à l'invite du script (recommandé : `! bash scripts/setup-accounts.sh` dans Claude Code) ou les passer par l'environnement `ADMIN_EMAIL=… ADMIN_SECRET=… bash scripts/setup-accounts.sh` (ne pas afficher la valeur).
 
@@ -222,3 +222,9 @@ Voir aussi : `docs/accounts.md` (comptes, D1), `docs/publication.md`, `docs/a-ve
 3. 🌐 Ouvrir le site, la reconnaissance vocale/OCR et l'import d'une photo : si quelque chose est bloqué, ouvrir la console (F12) et chercher « Content Security Policy » ; me donner l'hôte bloqué.
 4. 🖥️ Facultatif : `npx wrangler pages secret put AI_GLOBAL_DAILY_LIMIT` (500 par défaut) pour plafonner le coût total de l'IA.
 5. 🌐 Phrase secrète admin : au moins 16 caractères (non imposé par le serveur) ; protéger `/admin` et `/api/admin` avec Cloudflare Access (étape déjà listée).
+
+## Annexe quotas de jetons (IA)
+1. 🖥️ Si le script a déjà tourné sans cette migration : `npx wrangler d1 execute couyaya --remote --file migrations/0004_tokens.sql` (à lancer **une seule fois** : elle ajoute des colonnes).
+2. 🌐 `/admin` → Utilisateurs : choisir le forfait (Gratuit 0, Bêta 200 000, Avancé 1 000 000, Administrateur 5 000 000 jetons/mois) et un bonus « + » par compte. Les administrateurs ont au moins 5 000 000.
+3. 🌐 Google AI Studio / Cloud : fixer un plafond de dépense mensuel (garde-fou si le code échoue).
+4. Limite par appel : 2048 jetons en sortie, image ≤ 2 Mo. Les limites par nombre d'appels restent actives.

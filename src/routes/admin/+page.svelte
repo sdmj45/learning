@@ -65,13 +65,22 @@
     <h2>Utilisateurs</h2>
     {#if data}
       <table>
-        <thead><tr><th>E-mail</th><th>Depuis</th><th>IA</th><th>Accès</th></tr></thead>
+        <thead><tr><th>E-mail</th><th>Depuis</th><th>IA</th><th>Forfait</th><th>Jetons ce mois</th><th>Accès</th></tr></thead>
         <tbody>
           {#each data.users as u (u.id)}
             <tr>
               <td>{u.email}</td>
               <td>{date(u.created_at)}</td>
               <td><label><input type="checkbox" checked={!!u.ai_enabled} onchange={async (e) => { await adminApi.ai(u.id, e.currentTarget.checked); await load(); }} /> IA</label></td>
+              <td>
+                {#if data.plans?.length}
+                  <select aria-label="Forfait" value={u.plan} onchange={async (e) => { await adminApi.plan(u.id, e.currentTarget.value, u.extra_tokens ?? 0); await load(); }}>
+                    {#each data.plans as p (p.id)}<option value={p.id}>{p.name} ({p.monthly_tokens.toLocaleString('fr-FR')})</option>{/each}
+                  </select>
+                  <label>+ <input type="number" min="0" step="10000" style="width:7rem" value={u.extra_tokens ?? 0} onchange={async (e) => { await adminApi.plan(u.id, u.plan ?? 'beta', Number(e.currentTarget.value) || 0); await load(); }} /></label>
+                {/if}
+              </td>
+              <td>{((u.tokens_in ?? 0) + (u.tokens_out ?? 0)).toLocaleString('fr-FR')}</td>
               <td><label><input type="checkbox" checked={!u.disabled} onchange={async (e) => { await adminApi.disable(u.id, !e.currentTarget.checked); await load(); }} /> actif</label></td>
             </tr>
           {/each}

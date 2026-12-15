@@ -962,3 +962,6 @@ strings:
   p.alerts: "{n} {n|rappel|rappels} à lire"
   prog.accuracyNow: "Réussite sur la période : {a}"
   prog.middle: "Niveau correct : aucun point fort ni point faible marqué pour l'instant."
+  ai.quota: "Quota de l'IA : {n} % utilisé ce mois-ci."
+  ai.quota.warn: "Il en reste peu : contactez-nous pour une extension."
+  ai.quota.full: "Le quota est épuisé jusqu'au mois prochain."
