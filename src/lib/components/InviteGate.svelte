@@ -25,7 +25,7 @@
     <button class="primary" disabled={busy || !code.trim()}>{t('gate.go')}</button>
   </form>
   {#if wrong}<p class="notice" role="alert">{t('gate.wrong')}</p>{/if}
-  <p class="small">{t('gate.contact')}</p>
+  <p class="small">{t('gate.contact')} <a href="/contact?sujet=invite">Demander un code</a></p>
 </section>
 <Landing onstart={() => document.querySelector('.gate input')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />
 

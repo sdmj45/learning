@@ -160,3 +160,27 @@ it('suppression du compte : confirmation par e-mail, données effacées, adminis
   const rows = await (env.DB as D1).prepare('SELECT COUNT(*) AS n FROM users WHERE email = ?').bind('mum@example.com').first<{ n: number }>();
   expect(rows?.n).toBe(0);
 });
+
+it('contact : validation, piège anti-robot, repli sans Resend, envoi et limite', async () => {
+  const good = { email: 'a@b.fr', message: "Bonjour, je voudrais un code d'invitation.", topic: 'invite' };
+  expect((await call('/api/contact', good)).status).toBe(503);
+  expect((await call('/api/contact', good)).body.mailto).toBe(true);
+  env.RESEND_API_KEY = 'r';
+  env.MAIL_FROM = 'Couyaya <no@couyaya.com>';
+  expect((await call('/api/contact', { ...good, email: 'nope' })).status).toBe(400);
+  expect((await call('/api/contact', { ...good, message: 'court' })).status).toBe(400);
+  const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
+  vi.stubGlobal('fetch', fetchMock);
+  const bot = await call('/api/contact', { ...good, website: 'http://spam' });
+  expect(bot.body.ok).toBe(true);
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect((await call('/api/contact', good)).body.ok).toBe(true);
+  const sent = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+  expect(sent.to).toEqual(['contact@couyaya.com']);
+  expect(sent.reply_to).toBe('a@b.fr');
+  expect(sent.subject).toContain("code d'invitation");
+  let last = 200;
+  for (let i = 0; i < 6; i++) last = (await call('/api/contact', good)).status;
+  expect(last).toBe(429);
+  vi.unstubAllGlobals();
+});

@@ -86,5 +86,6 @@
     </form>
   {/if}
   {#if message}<p class="notice" role="alert">{message}</p>{/if}
+  <p class="small">Pas de code d'invitation ? <a href="/contact?sujet=invite">Demandez-en un</a>.</p>
 </section>
 <LegalLinks />

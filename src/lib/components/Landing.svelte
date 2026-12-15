@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Page de présentation : ce que fait Couyaya, pour qui, et pourquoi c'est sain pour les enfants. */
+  import Share from './Share.svelte';
   import LegalLinks from './LegalLinks.svelte';
   import { account } from '$lib/account.svelte';
   import { t } from '$lib/i18n';
@@ -59,6 +60,7 @@
     <a class="button primary big" href="/?start=1">Commencer avec mes enfants</a>
   {/if}
 </section>
+<Share />
 <LegalLinks />
 
 <style>
