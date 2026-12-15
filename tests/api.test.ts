@@ -374,3 +374,13 @@ it('alertes de quota : e-mail à 80 % puis 100 %, une fois par seuil, désactiva
   expect((await call('/api/me')).body.quota.mail).toBe(false);
   vi.unstubAllGlobals();
 });
+
+it('codes d’invitation : 4-4 ou 5-5, avec ou sans tiret, minuscules ou espaces', async () => {
+  await login('boss@example.com');
+  await env.DB!.prepare("INSERT INTO invites (code, note, max_uses, uses, created_at) VALUES ('XY37B-FWK5Z', '', 3, 0, 1)").run();
+  cookie = '';
+  for (const form of ['XY37B-FWK5Z', 'xy37bfwk5z', ' xy37b fwk5z ']) {
+    const r = await call('/api/auth/request', { email: `u${form.length}@example.com`, invite: form });
+    expect(r.status, form).toBe(200);
+  }
+});

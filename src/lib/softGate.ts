@@ -14,6 +14,16 @@ export const INVITE_HASHES = [
   "74147268211b5b369fb8d85d253449d3f33dc29621bc920eb00fc1fc2aab49a8"
 ];
 
+/** Mise en forme à la saisie : majuscules, sans espaces ni signes, tiret ajouté tout seul (XXXXX-XXXXX, ou XXXX-XXXX si le tiret est tapé après 4 caractères). */
+export function formatInvite(raw: string): string {
+  const clean = raw.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  const dash = clean.indexOf('-');
+  const letters = clean.replace(/-/g, '').slice(0, 10);
+  const cut = dash === 4 ? 4 : 5;
+  if (letters.length > cut) return `${letters.slice(0, cut)}-${letters.slice(cut)}`;
+  return dash === letters.length && dash > 0 ? `${letters}-` : letters;
+}
+
 export const normalizeInvite = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 export async function inviteHash(code: string): Promise<string> {

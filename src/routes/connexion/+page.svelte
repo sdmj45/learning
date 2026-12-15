@@ -3,10 +3,11 @@
   import { page } from '$app/state';
   import { account, directLogin, requestCode, verifyCode } from '$lib/account.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
+  import { formatInvite } from '$lib/softGate';
   import { t } from '$lib/i18n';
 
   let email = $state('');
-  let invite = $state(page.url.searchParams.get('invite') ?? '');
+  let invite = $state(formatInvite(page.url.searchParams.get('invite') ?? ''));
   let code = $state('');
   let secret = $state('');
   let step = $state<'email' | 'code'>('email');
@@ -66,7 +67,7 @@
     <p>{t('acctlogin.private')}</p>
     <form onsubmit={enter} class="row">
       <label>{t('acctlogin.email')} <input type="email" bind:value={email} required autocomplete="email" /></label>
-      <label>{t('acctlogin.invite')} <input bind:value={invite} autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="XXXX-XXXX" /></label>
+      <label>{t('acctlogin.invite')} <input value={invite} oninput={(e) => (invite = e.currentTarget.value = formatInvite(e.currentTarget.value))} autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="XXXXX-XXXXX" /></label>
       <details><summary>{t('acctlogin.admin')}</summary><label>{t('acctlogin.secret')} <input type="password" bind:value={secret} autocomplete="current-password" /></label></details>
       <button class="primary" disabled={busy}>{t('acctlogin.enter')}</button>
     </form>
@@ -74,7 +75,7 @@
     <p>{t('acctlogin.intro')}</p>
     <form onsubmit={send} class="row">
       <label>{t('acctlogin.email')} <input type="email" bind:value={email} required autocomplete="email" /></label>
-      <label>{t('acctlogin.invite')} <input bind:value={invite} autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="XXXX-XXXX" /></label>
+      <label>{t('acctlogin.invite')} <input value={invite} oninput={(e) => (invite = e.currentTarget.value = formatInvite(e.currentTarget.value))} autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="11" placeholder="XXXXX-XXXXX" /></label>
       <button class="primary" disabled={busy}>{t('acctlogin.send')}</button>
     </form>
   {:else}
