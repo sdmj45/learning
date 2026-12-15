@@ -238,7 +238,11 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     let plans: unknown[] = [];
     try {
       users = await db.prepare('SELECT u.id, u.email, u.created_at, u.ai_enabled, u.disabled, u.plan, u.extra_tokens, COALESCE(t.input, 0) AS tokens_in, COALESCE(t.output, 0) AS tokens_out FROM users u LEFT JOIN ai_tokens t ON t.user_id = u.id AND t.month = ? ORDER BY u.id').bind(monthKey(now)).all();
-      plans = (await db.prepare('SELECT id, name, monthly_tokens FROM plans ORDER BY monthly_tokens').all()).results;
+      try {
+        plans = (await db.prepare('SELECT id, name, monthly_tokens, price_note, public, active, stripe_price_id, features FROM plans ORDER BY monthly_tokens').all()).results;
+      } catch {
+        plans = (await db.prepare('SELECT id, name, monthly_tokens FROM plans ORDER BY monthly_tokens').all()).results;
+      }
     } catch {
       users = await db.prepare('SELECT id, email, created_at, ai_enabled, disabled FROM users ORDER BY id').all();
     }
@@ -269,6 +273,20 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     }
     return json({ codes });
   }
+  if (path === '/api/admin/plans') {
+    const planId = String(data.id ?? '').trim().toLowerCase();
+    const name = String(data.name ?? '').trim().slice(0, 60);
+    if (!/^[a-z0-9-]{2,24}$/.test(planId) || !name) return fail(400, 'Identifiant (2-24 lettres/chiffres/tirets) et nom requis');
+    const tokens = Math.min(1_000_000_000, Math.max(0, Math.floor(Number(data.monthlyTokens) || 0)));
+    const priceNote = String(data.priceNote ?? '').trim().slice(0, 120);
+    const features = JSON.stringify(cleanFeatures(data.features));
+    const stripe = String(data.stripePriceId ?? '').trim().slice(0, 80) || null;
+    const isPublic = data.public ? 1 : 0;
+    const active = data.active === false ? 0 : 1;
+    if (!active && (planId === 'beta' || planId === 'admin')) return fail(400, 'Ce forfait ne peut pas être désactivé');
+    await db.prepare('INSERT INTO plans (id, name, monthly_tokens, price_note, public, active, stripe_price_id, features) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, monthly_tokens = excluded.monthly_tokens, price_note = excluded.price_note, public = excluded.public, active = excluded.active, stripe_price_id = excluded.stripe_price_id, features = excluded.features').bind(planId, name, tokens, priceNote, isPublic, active, stripe, features).run();
+    return json({ ok: true });
+  }
   const id = Math.floor(Number(data.userId));
   if (!id) return fail(400, 'Utilisateur invalide');
   if (path === '/api/admin/users/ai') {
@@ -277,8 +295,14 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
   }
   if (path === '/api/admin/users/plan') {
     const plan = String(data.plan ?? '');
-    const known = await db.prepare('SELECT id FROM plans WHERE id = ?').bind(plan).first();
-    if (!known) return fail(400, 'Forfait inconnu');
+    const current = await db.prepare('SELECT plan FROM users WHERE id = ?').bind(id).first<{ plan: string }>();
+    let known: unknown;
+    try {
+      known = await db.prepare('SELECT id FROM plans WHERE id = ? AND (active = 1 OR id = ?)').bind(plan, current?.plan ?? '').first();
+    } catch {
+      known = await db.prepare('SELECT id FROM plans WHERE id = ?').bind(plan).first();
+    }
+    if (!known) return fail(400, 'Forfait inconnu ou désactivé');
     const extra = Math.min(100_000_000, Math.max(0, Math.floor(Number(data.extra) || 0)));
     await db.prepare('UPDATE users SET plan = ?, extra_tokens = ? WHERE id = ?').bind(plan, extra, id).run();
     return json({ ok: true });
@@ -291,6 +315,30 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     return json({ ok: true });
   }
   return fail(404, 'Introuvable');
+}
+
+export const FEATURE_FLAGS = ['weekly_email', 'cloud_backup', 'multi_device_sync', 'ai_explain', 'ai_generate', 'export_pdf', 'exclusive_skins', 'priority_support'] as const;
+export type Features = { max_children: number } & Record<(typeof FEATURE_FLAGS)[number], boolean>;
+const ALL_FEATURES: Features = { max_children: 99, weekly_email: true, cloud_backup: true, multi_device_sync: true, ai_explain: true, ai_generate: true, export_pdf: true, exclusive_skins: true, priority_support: true };
+
+/** Nettoie un objet d'avantages venant de la base ou de l'administrateur. */
+export function cleanFeatures(raw: unknown): Features {
+  const o = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const out = { max_children: Math.min(99, Math.max(1, Math.floor(Number(o.max_children) || 1))) } as Features;
+  for (const k of FEATURE_FLAGS) out[k] = !!o[k] && o[k] !== '0';
+  return out;
+}
+
+/** Forfait et avantages du compte. Les administrateurs ont tout ; sans la migration 0005, tout ce qui existait déjà reste permis. */
+async function entitlements(db: D1, env: Env, user: User): Promise<{ plan: string; planName: string; priceNote: string; features: Features }> {
+  if (admins(env).includes(user.email)) return { plan: 'admin', planName: 'Administrateur', priceNote: '', features: ALL_FEATURES };
+  try {
+    const row = await db.prepare('SELECT u.plan AS plan, p.name AS name, p.price_note AS note, p.features AS features FROM users u LEFT JOIN plans p ON p.id = u.plan WHERE u.id = ?').bind(user.id).first<{ plan: string; name: string | null; note: string | null; features: string | null }>();
+    if (row?.features) return { plan: row.plan, planName: row.name ?? row.plan, priceNote: row.note ?? '', features: cleanFeatures(JSON.parse(row.features)) };
+  } catch {
+    /* migration absente ou JSON invalide */
+  }
+  return { plan: 'beta', planName: 'Bêta', priceNote: '', features: { ...ALL_FEATURES, multi_device_sync: false, ai_explain: false, ai_generate: false, export_pdf: false, exclusive_skins: false, priority_support: false } };
 }
 
 const monthKey = (at: number) => new Date(at).toISOString().slice(0, 7);
@@ -432,7 +480,7 @@ async function feedback(db: D1, request: Request, user: User | null, now: number
 }
 
 /** Sauvegarde en ligne : un seul blob par compte, déjà chiffré par l'appareil. */
-async function backup(db: D1, user: User, request: Request, now: number): Promise<Response> {
+async function backup(db: D1, env: Env, user: User, request: Request, now: number): Promise<Response> {
   if (request.method === 'GET') {
     const row = await db.prepare('SELECT updated_at, data FROM backups WHERE user_id = ?').bind(user.id).first<{ updated_at: number; data: string }>();
     return row ? json({ updatedAt: row.updated_at, data: row.data }) : fail(404, 'Aucune sauvegarde');
@@ -441,6 +489,7 @@ async function backup(db: D1, user: User, request: Request, now: number): Promis
     await db.prepare('DELETE FROM backups WHERE user_id = ?').bind(user.id).run();
     return json({ ok: true });
   }
+  if (!(await entitlements(db, env, user)).features.cloud_backup) return fail(403, 'La sauvegarde en ligne n’est pas incluse dans votre forfait');
   if (request.method !== 'PUT') return fail(405, 'Méthode non permise');
   const data = await body(request);
   const blob = typeof data?.data === 'string' ? data.data : '';
@@ -475,7 +524,7 @@ function cleanSummary(raw: unknown): Summary | null {
 }
 
 /** Préférence de rapport hebdomadaire (désactivée par défaut) et dernier résumé envoyé par l'appareil. */
-async function report(db: D1, user: User, request: Request, now: number): Promise<Response> {
+async function report(db: D1, env: Env, user: User, request: Request, now: number): Promise<Response> {
   if (request.method === 'GET') {
     const row = await db.prepare('SELECT weekly FROM report_prefs WHERE user_id = ?').bind(user.id).first<{ weekly: number }>();
     return json({ weekly: !!row?.weekly });
@@ -484,6 +533,7 @@ async function report(db: D1, user: User, request: Request, now: number): Promis
   const data = await body(request);
   if (!data) return fail(400, 'Requête invalide');
   const weekly = data.weekly ? 1 : 0;
+  if (weekly && !(await entitlements(db, env, user)).features.weekly_email) return fail(403, 'Le rapport hebdomadaire n’est pas inclus dans votre forfait');
   const summary = weekly ? cleanSummary(data.summary) : null;
   await db.prepare('INSERT OR IGNORE INTO report_prefs (user_id, weekly, token) VALUES (?, 0, ?)').bind(user.id, randomFrom('abcdefghijklmnopqrstuvwxyz0123456789', 32)).run();
   if (!weekly) await db.prepare('UPDATE report_prefs SET weekly = 0, summary = NULL, summary_at = NULL WHERE user_id = ?').bind(user.id).run();
@@ -587,11 +637,12 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
   const user = await sessionUser(db, request, now);
   if (path === '/api/feedback') return feedback(db, request, user, now);
   if (!user) return fail(401, 'Non connecté');
-  if (path === '/api/backup') return backup(db, user, request, now);
-  if (path === '/api/report') return report(db, user, request, now);
+  if (path === '/api/backup') return backup(db, env, user, request, now);
+  if (path === '/api/report') return report(db, env, user, request, now);
   if (path === '/api/me') {
     const q = await tokenQuota(db, env, user, now);
-    return json({ email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100 } } : {}) });
+    const ent = await entitlements(db, env, user);
+    return json({ ...ent, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100 } } : {}) });
   }
   if (path === '/api/account/delete' && request.method === 'POST') return deleteAccount(db, env, user, request);
   if (path === '/api/ai/diagnose' && request.method === 'POST') return diagnose(db, env, user, request, now);

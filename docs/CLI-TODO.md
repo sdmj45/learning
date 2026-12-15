@@ -37,7 +37,7 @@ npm ci && npm test && npm run build
 
 ## 2. Comptes, base D1, secrets de base, déploiement (`setup-accounts.sh`)
 
-Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les quatre migrations** (`0001_init.sql`, `0002_beta.sql`, `0003_security.sql`, `0004_tokens.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
+Ce script crée la base D1 `couyaya` (ou réutilise l'existante), décommente la liaison dans `wrangler.toml`, applique **les cinq migrations** (`0001_init.sql` … `0005_plans.sql`), définit les secrets `ADMIN_EMAILS`, `ADMIN_SECRET`, `GATE=on`, puis **commit + push sur main** (ce qui déclenche le déploiement GitHub Actions).
 
 🌐 Demander à l'utilisateur : son **e-mail d'administrateur** et une **phrase secrète d'administrateur de 16 caractères minimum** (à noter dans son gestionnaire de mots de passe). Il peut les saisir à l'invite du script (recommandé : `! bash scripts/setup-accounts.sh` dans Claude Code) ou les passer par l'environnement `ADMIN_EMAIL=… ADMIN_SECRET=… bash scripts/setup-accounts.sh` (ne pas afficher la valeur).
 
@@ -228,3 +228,8 @@ Voir aussi : `docs/accounts.md` (comptes, D1), `docs/publication.md`, `docs/a-ve
 2. 🌐 `/admin` → Utilisateurs : choisir le forfait (Gratuit 0, Bêta 200 000, Avancé 1 000 000, Administrateur 5 000 000 jetons/mois) et un bonus « + » par compte. Les administrateurs ont au moins 5 000 000.
 3. 🌐 Google AI Studio / Cloud : fixer un plafond de dépense mensuel (garde-fou si le code échoue).
 4. Limite par appel : 2048 jetons en sortie, image ≤ 2 Mo. Les limites par nombre d'appels restent actives.
+
+## Annexe forfaits et avantages
+1. 🖥️ Si le script a déjà tourné : `npx wrangler d1 execute couyaya --remote --file migrations/0004_tokens.sql` (si pas encore fait) puis `--file migrations/0005_plans.sql`. Chacune **une seule fois** (elles ajoutent des colonnes).
+2. 🌐 `/admin` → Forfaits : Gratuit, Premium (4,99 €), Famille (9,99 €), Ultimate (19,99 €) sont créés ; modifiez jetons, prix affiché, avantages (enfants max, rapport hebdo, sauvegarde, etc.), « public », « actif ». Les comptes existants restent sur « Bêta » (enfants illimités, rapport, sauvegarde) : rien n'est perdu. Le prix est un simple texte ; aucun paiement n'est branché (`stripe_price_id` est réservé).
+3. 🌐 Attribuer un forfait à un compte : `/admin` → Utilisateurs → colonne Forfait.

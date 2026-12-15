@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { adminApi, account } from '$lib/account.svelte';
+  import { adminApi, account, FEATURE_FLAGS, type Features } from '$lib/account.svelte';
   import { t } from '$lib/i18n';
 
   type Overview = Awaited<ReturnType<typeof adminApi.overview>>['body'];
@@ -34,6 +34,22 @@
       await load();
     } else error = r.body.error ?? '';
   }
+  const noFeatures = (): Features => ({ max_children: 1, weekly_email: false, cloud_backup: false, multi_device_sync: false, ai_explain: false, ai_generate: false, export_pdf: false, exclusive_skins: false, priority_support: false });
+  let np = $state({ id: '', name: '', monthlyTokens: 100000, priceNote: '', public: false, active: true, stripePriceId: '', features: noFeatures() });
+  const parseFeatures = (raw?: string): Features => {
+    try {
+      return { ...noFeatures(), ...JSON.parse(raw ?? '{}') };
+    } catch {
+      return noFeatures();
+    }
+  };
+  async function savePlan(p: typeof np) {
+    error = '';
+    const r = await adminApi.savePlan(p);
+    if (!r.ok) error = r.body.error ?? String(r.status);
+    else await load();
+    return r.ok;
+  }
   const date = (at: number) => new Date(at).toLocaleDateString('fr-FR');
 </script>
 
@@ -62,6 +78,49 @@
     {/if}
   </section>
   <section class="card">
+    <h2>Forfaits</h2>
+    <p class="small">Les modifications s'appliquent tout de suite. Un forfait désactivé ne peut plus être attribué ; les comptes qui l'ont déjà le gardent. « Public » = à montrer aux parents plus tard.</p>
+    {#if data?.plans?.length}
+      <table>
+        <thead><tr><th>Id</th><th>Nom</th><th>Jetons/mois</th><th>Prix (texte)</th><th>Stripe price id</th><th>Public</th><th>Actif</th><th></th></tr></thead>
+        <tbody>
+          {#each data.plans as p (p.id)}
+            {@const row = { id: p.id, name: p.name, monthlyTokens: p.monthly_tokens, priceNote: p.price_note ?? '', public: !!p.public, active: p.active !== 0, stripePriceId: p.stripe_price_id ?? '', features: parseFeatures(p.features) }}
+            <tr>
+              <td>{p.id}</td>
+              <td><input aria-label="Nom" bind:value={row.name} /></td>
+              <td><input aria-label="Jetons par mois" type="number" min="0" step="10000" style="width:7rem" bind:value={row.monthlyTokens} /></td>
+              <td><input aria-label="Prix" bind:value={row.priceNote} placeholder="ex. 4,99 €/mois" /></td>
+              <td><input aria-label="Stripe price id" bind:value={row.stripePriceId} placeholder="price_…" /></td>
+              <td><input aria-label="Public" type="checkbox" bind:checked={row.public} /></td>
+              <td><input aria-label="Actif" type="checkbox" bind:checked={row.active} /></td>
+              <td><button onclick={() => savePlan(row)}>Enregistrer</button></td>
+            </tr>
+            <tr>
+              <td colspan="8" class="small">
+                <label>Enfants max <input aria-label="Enfants max" type="number" min="1" max="99" style="width:4rem" bind:value={row.features.max_children} /></label>
+                {#each FEATURE_FLAGS as k (k)}<label><input type="checkbox" bind:checked={row.features[k]} /> {k}</label>{' '}{/each}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+      <h3>Nouveau forfait</h3>
+      <p>
+        <input aria-label="Identifiant" placeholder="id (ex. famille)" bind:value={np.id} />
+        <input aria-label="Nom" placeholder="Nom" bind:value={np.name} />
+        <input aria-label="Jetons par mois" type="number" min="0" step="10000" style="width:7rem" bind:value={np.monthlyTokens} />
+        <input aria-label="Prix" placeholder="Prix (texte)" bind:value={np.priceNote} />
+        <label><input type="checkbox" bind:checked={np.public} /> public</label>
+        <label>Enfants max <input type="number" min="1" max="99" style="width:4rem" bind:value={np.features.max_children} /></label>
+        {#each FEATURE_FLAGS as k (k)}<label><input type="checkbox" bind:checked={np.features[k]} /> {k}</label>{' '}{/each}
+        <button class="primary" onclick={async () => { if (await savePlan(np)) np = { ...np, id: '', name: '', priceNote: '', features: noFeatures() }; }}>Créer</button>
+      </p>
+    {:else}
+      <p class="small">Appliquez d'abord les migrations 0004 et 0005.</p>
+    {/if}
+  </section>
+  <section class="card">
     <h2>Utilisateurs</h2>
     {#if data}
       <table>
@@ -75,7 +134,7 @@
               <td>
                 {#if data.plans?.length}
                   <select aria-label="Forfait" value={u.plan} onchange={async (e) => { await adminApi.plan(u.id, e.currentTarget.value, u.extra_tokens ?? 0); await load(); }}>
-                    {#each data.plans as p (p.id)}<option value={p.id}>{p.name} ({p.monthly_tokens.toLocaleString('fr-FR')})</option>{/each}
+                    {#each data.plans.filter((p) => p.active !== 0 || p.id === u.plan) as p (p.id)}<option value={p.id}>{p.name} ({p.monthly_tokens.toLocaleString('fr-FR')})</option>{/each}
                   </select>
                   <label>+ <input type="number" min="0" step="10000" style="width:7rem" value={u.extra_tokens ?? 0} onchange={async (e) => { await adminApi.plan(u.id, u.plan ?? 'beta', Number(e.currentTarget.value) || 0); await load(); }} /></label>
                 {/if}

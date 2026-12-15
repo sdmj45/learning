@@ -10,6 +10,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0002_beta.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0003_security.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0004_tokens.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0005_plans.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -294,4 +295,45 @@ it('jetons : usage enregistré, quota refusé une fois épuisé, forfait modifia
   const after = (await call('/api/admin/overview')).body.users.find((u: { email: string }) => u.email === 'mom@example.com');
   expect([after.plan, after.extra_tokens]).toEqual(['free', 1000]);
   vi.unstubAllGlobals();
+});
+
+it('forfaits : création, modification, désactivation et attribution', async () => {
+  await login('boss@example.com');
+  await env.DB!.prepare("INSERT INTO users (email, created_at, ai_enabled) VALUES ('mom@example.com', 1, 1)").run();
+  const bad = await call('/api/admin/plans', { id: 'Bad Id!', name: 'x' });
+  expect(bad.status).toBe(400);
+  expect((await call('/api/admin/plans', { id: 'famille', name: 'Famille', monthlyTokens: 400000, priceNote: '4,99 €/mois', public: true, stripePriceId: 'price_x' })).status).toBe(200);
+  const plans = () => call('/api/admin/overview').then((r) => r.body.plans as { id: string; monthly_tokens: number; active: number; public: number; price_note: string }[]);
+  expect((await plans()).find((p) => p.id === 'famille')).toMatchObject({ monthly_tokens: 400000, active: 1, public: 1, price_note: '4,99 €/mois' });
+  const mom = (await call('/api/admin/overview')).body.users.find((u: { email: string }) => u.email === 'mom@example.com');
+  expect((await call('/api/admin/users/plan', { userId: mom.id, plan: 'famille', extra: 0 })).status).toBe(200);
+  expect((await call('/api/admin/plans', { id: 'famille', name: 'Famille', monthlyTokens: 500000, active: false })).status).toBe(200);
+  expect((await plans()).find((p) => p.id === 'famille')).toMatchObject({ monthly_tokens: 500000, active: 0 });
+  expect((await call('/api/admin/plans', { id: 'beta', name: 'Bêta', active: false })).status).toBe(400);
+  expect((await call('/api/admin/users/plan', { userId: mom.id, plan: 'premium', extra: 0 })).status).toBe(200);
+  expect((await call('/api/admin/users/plan', { userId: mom.id, plan: 'famille', extra: 0 })).status).toBe(400);
+});
+
+it('avantages : forfaits prédéfinis, sauvegarde/rapport refusés au forfait Gratuit, tout pour l’admin', async () => {
+  const boss = await login('boss@example.com');
+  void boss;
+  const me = (await call('/api/me')).body;
+  expect(me.features).toMatchObject({ max_children: 99, cloud_backup: true, export_pdf: true });
+  await env.DB!.prepare("INSERT INTO users (email, created_at, ai_enabled, plan) VALUES ('mom@example.com', 1, 1, 'free')").run();
+  const plans = (await call('/api/admin/overview')).body.plans as { id: string; features: string }[];
+  expect(plans.map((p) => p.id)).toEqual(expect.arrayContaining(['free', 'beta', 'premium', 'famille', 'ultimate']));
+  expect(JSON.parse(plans.find((p) => p.id === 'famille')!.features)).toMatchObject({ max_children: 4, ai_explain: 1, export_pdf: 0 });
+  // compte existant (forfait bêta) : garde sauvegarde et rapport
+  await env.DB!.prepare("UPDATE users SET plan = 'beta' WHERE email = 'mom@example.com'").run();
+  await env.DB!.prepare("UPDATE users SET plan = 'free' WHERE email = 'mom@example.com'").run();
+  await call('/api/logout', {});
+  const r = await call('/api/auth/request', { email: 'mom@example.com' });
+  const v = await call('/api/auth/verify', { email: 'mom@example.com', code: r.body.code });
+  expect(v.status).toBe(200);
+  expect((await call('/api/me')).body.features).toMatchObject({ max_children: 1, cloud_backup: false });
+  expect((await call('/api/backup', { data: 'cyb1.abc' }, 'PUT')).status).toBe(403);
+  expect((await call('/api/report', { weekly: true }, 'PUT')).status).toBe(403);
+  await env.DB!.prepare("UPDATE users SET plan = 'premium' WHERE email = 'mom@example.com'").run();
+  expect((await call('/api/backup', { data: 'cyb1.abc' }, 'PUT')).status).toBe(200);
+  expect((await call('/api/report', { weekly: true }, 'PUT')).status).toBe(200);
 });

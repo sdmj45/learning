@@ -112,3 +112,7 @@
 ## 十八、审计修复（2026-12-15，Muse 审计报告）
 - 已做：孩子页不能改资料/家长码（仅可改伙伴名字，资料改在家长页「Réglages」）；建家庭要输两次码并立即显示恢复码；6 岁（CP）不再是幼儿模式（阈值 ≤5 岁），低于本班的活动变为「可选」不阻塞，「Jouer」从本班起；孩子只见星星，目标条随答题推进（每答 ≥30 秒记账）；孩子首页：地图 + 伙伴卡 + 一个「Plus」折叠，横屏两栏；家长页：PIN 卡片、提醒折叠、掌握度改列表、<20 条答题不显示百分比、单复数规则 `{n|单|复}`、vous；对比度（主按钮、页脚、岛名、商店价格）；返回按钮统一为胶囊；危险按钮红框。
 - 未做/不采纳：见汇报；入口音乐默认保持开启（产品选择）；答题动画期间尺寸、听力喇叭按钮、装饰动画弱化、统一图标集、portrait 真机测试 → 待办。
+
+## Avantages de forfait pas encore implémentés (interrupteurs seulement)
+- `multi_device_sync` (synchronisation multi-appareils), `ai_explain` (explication par IA d'une erreur), `ai_generate` (exercices générés par IA selon les points faibles), `export_pdf` (rapport de période exportable), `exclusive_skins` (tenues/thèmes exclusifs), `priority_support`. Le serveur expose déjà `features` dans `/api/me` ; il reste à écrire la fonction et à vérifier l'avantage côté serveur/appareil.
+- Le nombre d'enfants n'est vérifié que sur l'appareil (données locales) : suffisant pour l'offre, contournable par un utilisateur averti.
