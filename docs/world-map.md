@@ -32,3 +32,9 @@
 - `static/clay/hero-landing.webp`：`/decouvrir` 首屏横幅（替换原 3D 鸭）。
 - 应用图标：`icon-192/512.png`、`apple-touch-icon.png`、`favicon-32.png`、`icon-maskable-512.png`（缩到 80% 并向外延伸背景）。原图四角是白色圆角外框，已用周围天蓝色补满。
 - `static/world/island-sport.webp`：已就绪，体育科目开启后 `WorldMap` 会按科目 id 自动使用；目前没有体育科目，所以首页不显示。
+
+## 第四批素材（2026-12-15）
+- 科目练习背景 `static/bg/<科目>.webp`（1280×720，q60，约 15–25 KB）：练习页 `.subjectbg` 固定层，不透明度 0.32，位于内容层之下，仅练习页按科目请求（按需加载）；题目卡片本身不透明，不影响文字对比度。`emc`→`civics`；`art/music/sport` 暂无科目。
+- 成就系统：`src/engine/achievements.ts`（纯函数 + `tests/achievements.test.ts`），规则见文件：首星、10 连对（首答）、连续 3/7/30 天、数学/法语各 50 题、3 门科目、全部科目、语音答题 10 次；孩子「我的资料」页「Mes trophées」展示，未解锁灰显。徽章图 `static/clay/badge-*.webp`。数据只由已有作答记录推算，不新增存储。
+- 幼儿模式：答题页右上宠物换为 `couyaya-baby-{point,clap,wave}`（提问/答对/答错）；点数题的物品 emoji 经 `emoji.ts` 的 `CLAY` 换成 `obj-*.webp`（苹果、鱼、气球、车、球、花）。尚无「认颜色」题型，所以没有用到颜色识别场景。
+- 插图（`Pose.svelte`）：empty-state（错题本为空）、loading（练习页加载）、offline（跟读页需联网提示）、time-limit（休息屏，替换 sleep）、parent-gate（家长密码页）。

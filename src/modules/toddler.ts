@@ -4,7 +4,7 @@ import type { Choice, Shape, Template } from './math-geometry/templates';
  * Modèles pour les tout-petits : presque sans texte (la consigne est lue à voix haute),
  * grands boutons, images. Toute correction reste déterministe (solve).
  */
-const ITEMS = ['🍎', '🍓', '🍌', '🐟', '⭐', '🎈', '🚗', '🐥'];
+const ITEMS = ['🍎', '🐟', '⚽', '🎈', '🚗', '🌸', '⭐', '🐥'];
 const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'star', 'heart', 'hexagon'];
 const COLORS = ['#d1495b', '#2e86ab', '#e9a820', '#4f9d69'];
 const n = (v: number | string) => Number(v);

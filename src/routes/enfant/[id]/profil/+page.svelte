@@ -6,7 +6,8 @@
   import Mascot from '$lib/components/Mascot.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
-  import { subjects } from '$lib/content';
+  import { activities, subjects } from '$lib/content';
+  import { ACHIEVEMENTS, earned } from '../../../../engine/achievements';
   import { childAttempts, db, hashPin, type Child } from '$lib/db';
   import { STICKERS, level, stickerCount } from '$lib/fun';
   import { t } from '$lib/i18n';
@@ -21,6 +22,8 @@
   let child = $state.raw<Child>();
   let attempts = $state.raw<Attempt[]>([]);
   let form = $state({ displayName: '', petName: '', age: 0, schoolLevel: '', gender: 'boy' as 'boy' | 'girl' });
+  const subjectByActivity = new Map(activities.map((a) => [a.id, a.subject]));
+  const won = $derived(earned(attempts, (id) => subjectByActivity.get(id), subjects, new Date().getTimezoneOffset()));
   let message = $state('');
   let changingCode = $state(false);
   let newCode = $state('');
@@ -106,6 +109,17 @@
     {/each}
   </div>
 
+  <h2>{t('ach.title')}</h2>
+  <div class="trophies">
+    {#each ACHIEVEMENTS as id (id)}
+      <div class="trophy" class:locked={!won[id]}>
+        <img src="/clay/badge-{id}.webp" alt="" width="84" height="84" loading="lazy" draggable="false" />
+        <strong>{t(`ach.${id}`)}</strong>
+        <small>{t(`ach.${id}.how`)}</small>
+      </div>
+    {/each}
+  </div>
+
   {#if reward.badges.length}
     <h2>{t('profile.badges')}</h2>
     <p class="row">{#each reward.badges as badge (badge.id)}<span class="chip"><E t="🏅" /> {t(`reward.${badge.recognizes}`)}</span>{/each}</p>
@@ -136,6 +150,9 @@
 {/if}
 
 <style>
+  .trophies { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+  .trophy { display: grid; justify-items: center; text-align: center; gap: 0.15rem; padding: 0.6rem; border-radius: 1rem; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.1); }
+  .trophy.locked img { filter: grayscale(1); opacity: 0.45; }
   .stats { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
   .icon { font-size: 2.4rem; }
   strong { font-size: 1.4rem; }
