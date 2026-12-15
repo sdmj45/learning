@@ -26,6 +26,12 @@ const store = (op: 'get' | 'set' | 'del', key: string) => {
   }
   return null;
 };
+/** Efface les marqueurs de panne (plantage, mémoire) pour laisser la reconnaissance se réessayer. */
+export function resetRecognitionFlags() {
+  store('del', LOADING);
+  store('del', BLOCKED);
+  store('del', 'couyaya.asr.frbroken');
+}
 /** Le modèle ne se charge jamais sur un appareil trop juste (mémoire < 4 Go) ni après un plantage au chargement : l'onglet planterait de nouveau. */
 export function localAllowed(): boolean {
   if (typeof navigator === 'undefined') return false;

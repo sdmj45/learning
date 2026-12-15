@@ -1,7 +1,7 @@
 /** Reconnaissance vocale : Web Speech (Chrome, audio envoyé à Google) ; si elle ne marche pas (tablette sans services Google…), bascule
  *  automatiquement sur la reconnaissance locale gratuite (voir localRecognition.ts). */
 import { canRecordLocal, listenLocal, type OnStatus, type Outcome } from './localRecognition';
-export { checkMic, preload, modelError, type Status, type OnStatus } from './localRecognition';
+export { checkMic, preload, modelError, resetRecognitionFlags, type Status, type OnStatus } from './localRecognition';
 
 type Result = { 0: { transcript: string } };
 interface Recognizer {

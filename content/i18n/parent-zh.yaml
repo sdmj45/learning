@@ -316,3 +316,5 @@ strings:
   ai.quota.mail: "额度用到 80% 和 100% 时发邮件提醒我"
   subject.chinese: "中文"
   subjects.optional: "（选修，默认关闭：勾选后为该孩子开通中文）"
+  p.asr.reset: "重新尝试语音识别"
+  p.asr.reset.done: "已重置：下次跟读会重新尝试语音识别。"

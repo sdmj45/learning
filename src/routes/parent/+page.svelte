@@ -10,7 +10,7 @@
   import { concepts } from '$lib/content';
   import { childAttempts, db, deleteAll, deleteHistory, exportChild, exportData, hashPin, createRecoveryCode, checkRecoveryCode, setParentPin, importChild, importData, mergeData, type Snapshot, voiceShare, playRule, addChild, removeChild, todayMs, type Child, type Family, type Override, type Session } from '$lib/db';
   import { PARENT_LANGS, parentLang, setParentLang, t, type Locale } from '$lib/i18n';
-  import { activeMode, asrMode, setAsrMode, checkMic } from '$lib/recognition';
+  import { activeMode, asrMode, setAsrMode, checkMic, resetRecognitionFlags } from '$lib/recognition';
   import { account, logout, deleteAccount, FEATURE_FLAGS } from '$lib/account.svelte';
   let delAsk = $state(false);
   let delEmail = $state('');
@@ -564,6 +564,7 @@
         <p class="row">
           <button onclick={() => { asr = asr === 'local' ? 'auto' : 'local'; setAsrMode(asr); }}>{asr === 'local' ? t('p.asr.useAuto') : t('p.asr.useLocal')}</button>
           <button onclick={async () => (asrNote = t(`p.asr.${await checkMic()}`))}>{t('p.asr.test')}</button>
+          <button onclick={() => { resetRecognitionFlags(); asrNote = t('p.asr.reset.done'); }}>{t('p.asr.reset')}</button>
         </p>
         {#if asrNote}<p class="notice">{asrNote}</p>{/if}
       </div>
