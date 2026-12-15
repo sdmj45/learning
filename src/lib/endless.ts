@@ -12,15 +12,20 @@ const TEMPLATES = ['toddler-count', 'toddler-compare', 'toddler-add', 'toddler-c
 /** La difficulté (taille des nombres, nombre de formes) monte tous les deux niveaux jusqu'à ce plafond ; les niveaux continuent ensuite. */
 export const MAX_DIFFICULTY = 6;
 
-export const isEndless = (id: string | undefined) => !!id && /^inf-\d+$/.test(id);
-export const endlessLevelOf = (id: string) => Number(id.slice(ENDLESS_PREFIX.length));
+export const isEndless = (id: string | undefined) => !!id && /^inf-([a-z]+-)?\d+$/.test(id);
+export const endlessLevelOf = (id: string) => Number(id.match(/(\d+)$/)![1]);
+/** Matière d'un niveau sans fin propre à une île (« inf-math-3 »), sinon le mélange général (« inf-3 »). */
+export const endlessSubject = (id: string) => id.match(/^inf-([a-z]+)-\d+$/)?.[1];
+export const endlessId = (level: number, subject?: string) => `${ENDLESS_PREFIX}${subject ? `${subject}-` : ''}${level}`;
 export const endlessDifficulty = (level: number) => Math.min(MAX_DIFFICULTY, 1 + Math.floor((level - 1) / 2));
 
 /** Écoliers : après la carte, on pioche dans les modèles de leur classe (dès le niveau 4, aussi dans ceux de la classe suivante). */
-export function schoolPool(birthYear: number, level: number, schoolLevel?: string, prefs?: SubjectPrefs): string[] {
+export function schoolPool(birthYear: number, level: number, schoolLevel?: string, prefs?: SubjectPrefs, subject?: string): string[] {
   const own = forAge(birthYear, schoolLevel, prefs);
   const next = level >= 4 ? forAge(birthYear - 1, undefined, prefs) : [];
-  const ids = [...own, ...next].flatMap((a) => a.templates).filter((id) => !id.startsWith('toddler-'));
+  const mine = [...own, ...next].filter((a) => !subject || a.subject === subject);
+  // Les tout-petits gardent leurs modèles d'éveil quand l'île est choisie ; les écoliers ne les voient plus.
+  const ids = mine.flatMap((a) => a.templates).filter((id) => !!subject || !id.startsWith('toddler-'));
   return [...new Set(ids)];
 }
 
@@ -44,9 +49,9 @@ export function diversePool(pool: string[], level: number, size = 5): string[] {
   return out;
 }
 
-export function endlessActivity(level: number, pool?: string[]): Activity {
+export function endlessActivity(level: number, pool?: string[], subject?: string): Activity {
   return {
-    id: `${ENDLESS_PREFIX}${level}`,
+    id: endlessId(level, subject),
     step: 1000 + level,
     objectiveId: 'o.compter',
     mode: 'training',
@@ -58,13 +63,18 @@ export function endlessActivity(level: number, pool?: string[]): Activity {
     band: 'extension',
     ageRange: pool && pool.length ? [7, 12] : [3, 7],
     domain: 'eveil',
-    subject: 'math'
+    subject: subject ?? 'math'
   } as unknown as Activity;
 }
 
-/** Niveau à jouer : le premier dont 4 questions sur 5 n'ont pas encore été réussies. */
-export function endlessLevel(attempts: Attempt[]): number {
+/** Niveau à jouer : le premier dont 4 questions sur 5 n'ont pas encore été réussies (par île si `subject`). */
+export function endlessLevel(attempts: Attempt[], subject?: string): number {
   let level = 1;
-  while (successes(`${ENDLESS_PREFIX}${level}`, attempts) >= needed(5)) level++;
+  while (successes(endlessId(level, subject), attempts) >= needed(5)) level++;
   return level;
+}
+
+/** Avancement vers le niveau suivant d'une île : réussites / réussites nécessaires (0 à 1). */
+export function endlessProgress(attempts: Attempt[], subject?: string): number {
+  return Math.min(1, successes(endlessId(endlessLevel(attempts, subject), subject), attempts) / needed(5));
 }

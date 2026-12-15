@@ -22,7 +22,7 @@
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
   import { ageMode } from '../../../../engine/ageMode';
-  import { ENDLESS_PREFIX, endlessActivity, endlessLevel, endlessLevelOf, isEndless, schoolPool } from '$lib/endless';
+  import { endlessActivity, endlessId, endlessLevel, endlessLevelOf, endlessSubject, isEndless, schoolPool } from '$lib/endless';
   import { quietFor, setTrack } from '$lib/music';
   import { petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
@@ -40,7 +40,8 @@
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
   const endless = isEndless(page.params.activity);
-  let activity = $state.raw(endless ? endlessActivity(endlessLevelOf(page.params.activity!)) : activities.find((a) => a.id === page.params.activity)) as (typeof activities)[number];
+  const endlessOf = endless ? endlessSubject(page.params.activity!) : undefined;
+  let activity = $state.raw(endless ? endlessActivity(endlessLevelOf(page.params.activity!), undefined, endlessOf) : activities.find((a) => a.id === page.params.activity)) as (typeof activities)[number];
   const childId = page.params.id!;
   /** Choix des parents pour le cours d'anglais : tout en anglais, ou consignes en français. */
   let immersion = $state(true);
@@ -106,7 +107,7 @@
   /** Questions réussies dans cette activité, pour savoir si le niveau est passé. */
   let good = $state(0);
   /** Après un niveau sans fin : le suivant si celui-ci est réussi, sinon on le rejoue. */
-  const forward = $derived(endless && activity ? `/enfant/${childId}/${ENDLESS_PREFIX}${endlessLevelOf(activity.id) + (good >= needed(activity.count) ? 1 : 0)}` : back);
+  const forward = $derived(endless && activity ? `/enfant/${childId}/${endlessId(endlessLevelOf(activity.id) + (good >= needed(activity.count) ? 1 : 0), endlessOf)}` : back);
   let correctIds = new Set<string>();
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
   let history: string[] = [];
@@ -238,9 +239,9 @@
       const [child, family] = await Promise.all([db.children.get(childId), db.family.get('family')]);
       if (gone) return;
       if (!activity || !child || !family) return goto('/');
-      if (endless && ageMode(child.birthYear) !== 'toddler') {
+      if (endless && (endlessOf || ageMode(child.birthYear) !== 'toddler')) {
         const level = endlessLevelOf(activity.id);
-        activity = endlessActivity(level, schoolPool(child.birthYear, level, child.schoolLevel, child.subjects));
+        activity = endlessActivity(level, schoolPool(child.birthYear, level, child.schoolLevel, child.subjects, endlessOf), endlessOf);
       }
       // Les petits (moins de 8 ans) gardent l'interface et les consignes en français : seul le mot appris est en anglais.
       immersion = child.englishImmersion ?? new Date().getFullYear() - child.birthYear >= 8;
@@ -251,7 +252,7 @@
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
       if (endless) {
         // Niveaux sans fin : on ne saute pas de niveau.
-        if (endlessLevelOf(activity.id) > endlessLevel(past)) return goto(`/enfant/${childId}/${ENDLESS_PREFIX}${endlessLevel(past)}`, { replaceState: true });
+        if (endlessLevelOf(activity.id) > endlessLevel(past, endlessOf)) return goto(`/enfant/${childId}/${endlessId(endlessLevel(past, endlessOf), endlessOf)}`, { replaceState: true });
         setTrack(0);
       } else {
         const levels = childJourney(child.birthYear, past, child.schoolLevel, child.subjects).levels;

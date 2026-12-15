@@ -9,6 +9,17 @@ export function levelPoints(level: number): number {
   return level <= last ? FIRST_LEVELS[level] : FIRST_LEVELS[last] + (level - last) * LEVEL_STEP;
 }
 
+/**
+ * Taille de Couyaya selon son niveau : minuscule à l'éclosion, elle grandit sans cesse (plafond 1,6) ; jamais plus petite qu'au niveau précédent.
+ * Les niveaux 7 et plus gardent l'ancienne courbe de départ, puis continuent de grandir un peu à chaque niveau.
+ */
+export function growth(level: number): number {
+  if (level < 7) return 0.7 + (0.475 / 7) * Math.max(0, level);
+  return Math.min(1.6, 1.175 + (level - 7) * 0.02);
+}
+/** Palier visuel au-delà de la couronne : 0 aucun, 1 lueur dorée, 2 étincelles, 3 lueur arc-en-ciel. */
+export const tierOf = (level: number) => (level >= 20 ? 3 : level >= 15 ? 2 : level >= 10 ? 1 : 0);
+
 export function level(points: number): number {
   let n = 0;
   while (points >= levelPoints(n + 1)) n++;

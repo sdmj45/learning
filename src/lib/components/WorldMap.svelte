@@ -10,7 +10,7 @@
   import { seasonOf } from '../../engine/season';
   import Mascot from './Mascot.svelte';
   import E from './E.svelte';
-  import { endlessLevel } from '$lib/endless';
+  import { endlessId, endlessLevel, endlessProgress } from '$lib/endless';
   import type { Placed } from '$lib/scene3d';
 
   let { activities, attempts, childId, petLevel, girl, prefs, still = false, worn = [] }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean; worn?: string[] } = $props();
@@ -36,7 +36,10 @@
       const levels = map.levels.filter((l) => l.activity.subject === s);
       const done = levels.filter((l) => l.done).length;
       const locked = !isOn(prefs, s) || levels.length === 0;
-      return { id: s, spot: SPOTS[i % SPOTS.length], total: levels.length, done, locked, complete: levels.length > 0 && done === levels.length, stars: levels.length ? Math.ceil((done / levels.length) * 3) : 0 };
+      const complete = levels.length > 0 && done === levels.length;
+      // Île terminée : elle continue avec des niveaux sans fin, un niveau et une barre de progression qui repartent à chaque fois.
+      const lvl = complete ? endlessLevel(attempts, s) : 0;
+      return { id: s, spot: SPOTS[i % SPOTS.length], total: levels.length, done, locked, complete, stars: levels.length ? Math.ceil((done / levels.length) * 3) : 0, lvl, progress: complete ? endlessProgress(attempts, s) : 0 };
     })
   );
   const nextIndex = $derived(nextMixedIndex(map.levels, map.firstUndone, attempts, prefs));
@@ -153,7 +156,7 @@
       style="{at(isl.id, isl.spot)}; --d:{(n % 4) * 0.7}s"
       draggable="false"
       data-id={isl.id}
-      href={isl.locked ? undefined : `/enfant/${childId}?matiere=${isl.id}`}
+      href={isl.locked ? undefined : isl.complete ? `/enfant/${childId}/${endlessId(isl.lvl, isl.id)}` : `/enfant/${childId}?matiere=${isl.id}`}
       aria-label={t(`subject.${isl.id}`)}
       aria-disabled={isl.locked}
     >
@@ -170,7 +173,10 @@
       <span class="label">
         <strong><E t={isl.locked ? '🔒 ' : ''} />{t(`subject.${isl.id}`)}</strong>
         {#if isl.locked}<small>{t('world.soon')}</small>{/if}
-        {#if !isl.locked}
+        {#if !isl.locked && isl.complete}
+          <span class="lvl"><E t="🚀" /> {t('world.lvl', { n: isl.lvl })}</span>
+          <progress class="bar" max="1" value={isl.progress} aria-label={t('world.lvlProgress')}></progress>
+        {:else if !isl.locked}
           <span class="stars" aria-label={t('world.stars', { n: isl.stars })}><E t={'⭐'.repeat(isl.stars) + '☆'.repeat(3 - isl.stars)} /></span>
         {/if}
       </span>
@@ -184,8 +190,6 @@
     <span class="mascot" aria-hidden="true"><Mascot level={petLevel} size={84} {girl} {worn} happy /></span>
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
-    {:else}
-      <a class="button primary go" href="/enfant/{childId}/inf-{endlessLevel(attempts)}">🚀 {t('endless.title')}</a>
     {/if}
   </div>
 </section>
@@ -217,6 +221,8 @@
   .label { display: grid; justify-items: center; background: rgba(255, 255, 255, 0.92); border-radius: 1rem; padding: 0.15rem 0.7rem; box-shadow: 0 3px 8px rgba(30, 60, 110, 0.25); margin-top: -0.2rem; font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 800; color: var(--navy, #1d3b6b); text-align: center; line-height: 1.15; }
   .label small { font-size: 0.8em; font-weight: 700; }
   .stars { letter-spacing: -0.1em; font-size: 0.95em; }
+  .lvl { font-size: 0.85em; color: #c2570c; }
+  .bar { width: 5.5rem; height: 0.55rem; accent-color: #ff8a2e; }
   .locked { filter: grayscale(1) brightness(0.9); opacity: 0.75; cursor: default; animation: none; }
   .complete .grass { background: radial-gradient(ellipse at 40% 30%, #fff3a8, #ffd34d 60%, #f0a81c); }
   .sparkle { position: absolute; top: -45%; font-size: clamp(0.9rem, 2.4vw, 1.4rem); animation: twinkle 1.8s ease-in-out infinite; }

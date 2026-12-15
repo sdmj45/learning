@@ -51,6 +51,8 @@ export interface Child {
   paid?: Record<string, number>;
   /** Tenues enregistrées dans la garde-robe (jusqu'à trois). */
   outfits?: string[][];
+  /** Dernier niveau de Couyaya déjà fêté. */
+  seenLevel?: number;
   worn?: string[];
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;

@@ -65,6 +65,20 @@
   const nextGoal = $derived(levelPoints(petLevel + 1));
   const title = $derived(tr(petTitle(child, petLevel), { pet }));
   const stickers = $derived(stickerCount(reward.stars));
+  /** Montée de niveau : on le fête une seule fois (le dernier niveau vu est gardé dans le profil). */
+  let grew = $state(false);
+  $effect(() => {
+    if (!child || reward.best === 0 && attempts.length === 0 && child.seenLevel === undefined) return;
+    const now = petLevel;
+    const seen = child.seenLevel;
+    if (seen === now) return;
+    if (seen !== undefined && now > seen) {
+      grew = true;
+      setTimeout(() => (grew = false), 3500);
+    }
+    void db.children.update(child.id, { seenLevel: now }).catch(() => {});
+    child.seenLevel = now;
+  });
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
 </script>
 
@@ -101,13 +115,13 @@
     {/if}
     <div class="row card pet">
       <a class="pet-link" href="/enfant/{child.id}/pip">
-        <Mascot level={petLevel} size={130} {girl} worn={wornNow(child.owned, child.worn)} />
+        <Mascot level={petLevel} size={130} {girl} levelUp={grew} worn={wornNow(child.owned, child.worn)} />
         <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
       </a>
       <div>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
         <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:min(14rem, 100%); height:1.2rem" aria-label={tr('pet.hello', { pet })}></progress>
-        <p>{reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>
+        <p>{grew ? tr('pet.grew', { pet }) : reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>
       </div>
     </div>
     <details class="card more">
