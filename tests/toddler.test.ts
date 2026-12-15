@@ -157,7 +157,25 @@ describe('niveaux sans fin pour les écoliers', () => {
     expect(pool.every((id) => templates.some((t) => t.id === id))).toBe(true);
     expect(schoolPool(year, 5, 'CM1').length).toBeGreaterThanOrEqual(pool.length);
     const a = endlessActivity(7, pool);
-    expect(a.templates).toEqual(pool);
+    expect(a.templates.length).toBeLessThanOrEqual(5);
+    expect(a.templates.every((id) => pool.includes(id))).toBe(true);
     for (const id of pool) for (let seed = 0; seed < 5; seed++) expect(() => generate(config(id), a.difficulty, seed, 't')).not.toThrow();
+  });
+});
+
+describe('séries variées', () => {
+  it('diversePool : cinq modèles différents, façons de répondre variées, propres à chaque niveau', async () => {
+    const { diversePool, schoolPool } = await import('../src/lib/endless');
+    const { interactionOf } = await import('../src/modules');
+    const pool = schoolPool(new Date().getFullYear() - 9, 1, 'CM1');
+    const kinds = new Set(pool.map(interactionOf));
+    for (let level = 1; level <= 30; level++) {
+      const pick = diversePool(pool, level);
+      expect(pick.length).toBe(Math.min(5, pool.length));
+      expect(new Set(pick).size).toBe(pick.length);
+      expect(new Set(pick.map(interactionOf)).size).toBeGreaterThanOrEqual(Math.min(kinds.size, 2));
+    }
+    expect(diversePool(pool, 1)).not.toEqual(diversePool(pool, 2));
+    expect(diversePool(pool, 3)).toEqual(diversePool(pool, 3));
   });
 });

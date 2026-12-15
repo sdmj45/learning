@@ -17,6 +17,9 @@ const templates: Record<string, Template> = {
   )
 };
 
+/** Façon de répondre à un modèle (toucher, glisser, ranger, associer…), pour varier les séries de questions. */
+export const interactionOf = (id: string) => templates[id]?.interaction ?? (templates[id]?.cards ? 'sort' : 'tap');
+
 export interface TemplateConfig {
   id: string;
   conceptId: string;
