@@ -92,7 +92,7 @@
     {/if}
     </div>
     <div class="side">
-    {#if child && ageMode(child.birthYear) === 'toddler'}
+    {#if child}
       <a class="card" href="/enfant/{child.id}/inf-{endlessLevel(attempts)}" style="display:block;text-decoration:none;color:inherit">
         <strong><E t="🚀" /> {tr('endless.title')}</strong> · {tr('endless.level', { n: endlessLevel(attempts) })}
         <span class="small" style="display:block">{tr('endless.hint')}</span>

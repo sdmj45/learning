@@ -981,7 +981,7 @@ strings:
   endless.title: "Étoiles sans fin"
   endless.level: "Niveau {n}"
   endless.go: "Jouer le niveau {n}"
-  endless.hint: "Des niveaux sans fin : chaque niveau réussi ouvre un niveau un peu plus difficile."
+  endless.hint: "Des niveaux sans fin : chaque niveau réussi ouvre un niveau un peu plus difficile, même quand la carte est terminée."
   endless.next: "Niveau suivant"
   endless.passed: "Niveau réussi ! Tu passes au niveau {n}."
   endless.retry: "Rejouer ce niveau"

@@ -21,7 +21,8 @@
   import { chime, fanfare, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
-  import { ENDLESS_PREFIX, endlessActivity, endlessLevel, endlessLevelOf, isEndless } from '$lib/endless';
+  import { ageMode } from '../../../../engine/ageMode';
+  import { ENDLESS_PREFIX, endlessActivity, endlessLevel, endlessLevelOf, isEndless, schoolPool } from '$lib/endless';
   import { quietFor, setTrack } from '$lib/music';
   import { petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
@@ -39,7 +40,7 @@
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
   const endless = isEndless(page.params.activity);
-  const activity = endless ? endlessActivity(endlessLevelOf(page.params.activity!)) : activities.find((a) => a.id === page.params.activity);
+  let activity = $state.raw(endless ? endlessActivity(endlessLevelOf(page.params.activity!)) : activities.find((a) => a.id === page.params.activity)) as (typeof activities)[number];
   const childId = page.params.id!;
   /** Choix des parents pour le cours d'anglais : tout en anglais, ou consignes en français. */
   let immersion = $state(true);
@@ -98,7 +99,7 @@
     return () => clearTimeout(timer);
   });
   const canCheck = $derived(!!v && (v.choices || v.cards || v.maze ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
-  const young = !!activity && activity.ageRange[1] <= 7;
+  const young = $derived(!!activity && activity.ageRange[1] <= 7);
   const back = `/enfant/${childId}`;
   let girl = $state(false);
   let pet = $state('Couyaya');
@@ -234,6 +235,10 @@
       const [child, family] = await Promise.all([db.children.get(childId), db.family.get('family')]);
       if (gone) return;
       if (!activity || !child || !family) return goto('/');
+      if (endless && ageMode(child.birthYear) !== 'toddler') {
+        const level = endlessLevelOf(activity.id);
+        activity = endlessActivity(level, schoolPool(child.birthYear, level, child.schoolLevel, child.subjects));
+      }
       immersion = child.englishImmersion !== false;
       interest = child.interest;
       share = canRecognize() && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;

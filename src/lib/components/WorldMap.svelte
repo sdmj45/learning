@@ -10,6 +10,7 @@
   import { seasonOf } from '../../engine/season';
   import Mascot from './Mascot.svelte';
   import E from './E.svelte';
+  import { endlessLevel } from '$lib/endless';
   import type { Placed } from '$lib/scene3d';
 
   let { activities, attempts, childId, petLevel, girl, prefs, still = false, worn = [] }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean; worn?: string[] } = $props();
@@ -184,7 +185,7 @@
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
     {:else}
-      <strong class="chip"><E t="🏆" /> {t('map.all')}</strong>
+      <a class="button primary go" href="/enfant/{childId}/inf-{endlessLevel(attempts)}">🚀 {t('endless.title')}</a>
     {/if}
   </div>
 </section>
