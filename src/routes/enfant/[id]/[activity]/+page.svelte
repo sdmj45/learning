@@ -6,6 +6,7 @@
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
   import DragMatch from '$lib/components/DragMatch.svelte';
   import DragBoard from '$lib/components/DragBoard.svelte';
+  import MazeBoard from '$lib/components/MazeBoard.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
   import Gift from '$lib/components/Gift.svelte';
   import StarFly from '$lib/components/StarFly.svelte';
@@ -97,7 +98,7 @@
     const timer = setTimeout(() => (endless ? location.assign(forward) : goto(back)), 6000);
     return () => clearTimeout(timer);
   });
-  const canCheck = $derived(!!v && (v.choices || v.cards ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
+  const canCheck = $derived(!!v && (v.choices || v.cards || v.maze ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
   const young = $derived(!!activity && activity.ageRange[1] <= 7);
   const back = `/enfant/${childId}`;
   let girl = $state(false);
@@ -491,6 +492,8 @@
 
       {#if v.choices && v.interaction === 'drag' && v.target}
         <DragMatch target={v.target} choices={v.choices} onpick={choose} disabled={saving || feedback === 'correct'} />
+      {:else if v.maze}
+        <MazeBoard maze={v.maze} onpick={(a) => choose(a, true)} {feedback} {young} disabled={saving || feedback === 'correct'} />
       {:else if v.cards && (v.interaction === 'sort' || v.interaction === 'classify' || v.interaction === 'match')}
         <DragBoard mode={v.interaction} cards={v.cards} bins={v.bins} onpick={(a) => choose(a, true)} {feedback} {young} {tr} disabled={saving || feedback === 'correct'} />
       {:else if v.choices}
@@ -548,12 +551,12 @@
     {/if}
     <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 
-    <p class="row foot" class:actions={!(v.choices || v.cards) || feedback === 'correct'}>
+    <p class="row foot" class:actions={!(v.choices || v.cards || v.maze) || feedback === 'correct'}>
       {#if feedback === 'correct'}
         <button class="primary" onclick={next}>{tr('play.next')} →</button>
       {:else}
         <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
-        {#if !(v.choices || v.cards)}
+        {#if !(v.choices || v.cards || v.maze)}
           <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
         <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}><E t="💡" /> {tr('play.hint')}</button>

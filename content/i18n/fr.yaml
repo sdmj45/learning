@@ -1016,3 +1016,13 @@ strings:
   act.e18-toddler-ombres: "Ombres et repas"
   q.toddler-order: "Mets les nombres dans l'ordre."
   q.toddler-size-order: "Range les groupes dans l'ordre."
+  concept.eveil.labyrinthe: Labyrinthes
+  concept.eveil.puzzle: Puzzles
+  q.toddler-maze: "Aide la souris à trouver le fromage : trace le chemin avec ton doigt."
+  q.toddler-puzzle: "Remets chaque morceau à sa place pour refaire l'image."
+  hint.toddler-maze.1: "Pars de la souris, en haut à gauche."
+  hint.toddler-maze.2: "Si tu es bloqué, reviens en arrière et essaie un autre chemin."
+  hint.toddler-puzzle.1: "Regarde l'image pâle : elle montre où va chaque morceau."
+  hint.toddler-puzzle.2: "Cherche d'abord le morceau du haut."
+  act.e19-toddler-puzzle: "Le puzzle"
+  act.e20-toddler-labyrinthe: "Le labyrinthe"

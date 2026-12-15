@@ -18,6 +18,15 @@ export interface Choice {
   pic?: string;
   /** Affiche l'image en silhouette noire (jeu des ombres). */
   shadow?: boolean;
+  /** Morceau de puzzle : l'image `pic` découpée en `cols` × `rows`, on montre la case `index`. */
+  tile?: { pic: string; cols: number; rows: number; index: number };
+}
+
+/** Labyrinthe en grille : `open[i]` vaut 1 (passage vers la droite) + 2 (passage vers le bas). Départ = case 0, arrivée = dernière case. */
+export interface MazeSpec {
+  cols: number;
+  rows: number;
+  open: number[];
 }
 export type Solution = { value: number; unit?: Unit } | { choice: string };
 
@@ -40,11 +49,13 @@ export interface Template {
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
   /** Façon de répondre : toucher (défaut), glisser le bon choix sur la cible, remettre des cartes dans l'ordre (« sort ») les ranger dans des paniers (« classify ») ou les associer une à une (« match »). */
-  interaction?: 'tap' | 'drag' | 'sort' | 'classify' | 'match';
+  interaction?: 'tap' | 'drag' | 'sort' | 'classify' | 'match' | 'maze';
   /** Cartes à déplacer (« sort » et « classify »). La réponse de « sort » est la suite des identifiants dans l'ordre ; celle de « classify » et « match » est `id:panier` pour chaque carte, dans l'ordre d'affichage (un seul par panier pour « match »). */
   cards?(p: Params): Choice[];
   /** Paniers de rangement (« classify », « match ») ; l'identifiant du panier est celui qui figure dans la réponse. */
   bins?(p: Params): Choice[];
+  /** Labyrinthe (« maze ») ; la réponse est la suite des cases, de 0 à la dernière, séparées par des virgules. */
+  maze?(p: Params): MazeSpec;
   /** Cible sur laquelle on glisse la réponse (interaction « drag »). */
   target?(p: Params): Choice;
   /** Valeurs intermédiaires de la solution rédigée (clés `solution.<id>.<n>`). */

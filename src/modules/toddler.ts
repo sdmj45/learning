@@ -1,5 +1,5 @@
 import type { Choice, Shape, Template } from './math-geometry/templates';
-import { classifyAnswer, scramble, sortAnswer } from './drag';
+import { classifyAnswer, mazeTemplate, puzzleTemplate, scramble, sortAnswer } from './drag';
 import type { Rng } from './math-geometry/rng';
 
 /** Mélange pour qu'on ne tombe ni sur l'ordre croissant ni sur l'ordre décroissant (la consigne peut demander l'un ou l'autre). */
@@ -160,5 +160,7 @@ export const templates: Record<string, Template> = {
       return String(p.shapes).split(',').map((s, i) => ({ id: String(i), shape: s as Shape, color: colors[i] }));
     },
     bins: (p) => String(p.bins).split(',').map((c) => ({ id: c, shape: 'circle' as Shape, color: c }))
-  }
+  },
+  'toddler-maze': mazeTemplate('q.toddler-maze'),
+  'toddler-puzzle': puzzleTemplate('q.toddler-puzzle')
 };

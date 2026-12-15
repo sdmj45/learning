@@ -45,6 +45,7 @@ export function view(exercise: ExerciseInstance) {
     target: t.target?.(p),
     cards: t.cards?.(p),
     bins: t.bins?.(p),
+    maze: t.maze?.(p),
     foreign: t.foreign?.(p),
     say: t.say?.(p),
     listen: t.listen?.(p) ?? false,
