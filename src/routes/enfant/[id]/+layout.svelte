@@ -8,6 +8,8 @@
   import { t } from '$lib/i18n';
   import { tick, warning } from '../../../engine/playtime';
   import { bell } from '$lib/fun';
+  import { setCustomTrack } from '$lib/music';
+  import { chosen, wornNow } from '../../../engine/shop';
   import { speak } from '$lib/speech';
   import { petName } from '$lib/pet';
   import { ageMode } from '../../../engine/ageMode';
@@ -63,6 +65,8 @@
     const next = tick(state, playRule(found), now, elapsed);
     if (next !== state) await db.children.update(found.id, { ...next });
     child = { ...found, ...next };
+    // L'air acheté à la boutique remplace la musique du niveau.
+    setCustomTrack(chosen(wornNow(found.owned, found.worn), 'music')?.id);
   }
 
   onMount(() => {

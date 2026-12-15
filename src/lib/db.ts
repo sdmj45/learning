@@ -53,6 +53,8 @@ export interface Child {
   outfits?: string[][];
   /** Dernier niveau de Couyaya déjà fêté. */
   seenLevel?: number;
+  /** Cadeaux reçus des frères et sœurs. */
+  received?: { from: string; emoji: string }[];
   worn?: string[];
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;

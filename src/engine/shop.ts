@@ -1,6 +1,6 @@
 /** Boutique : les étoiles gagnées s'échangent contre des objets (habits, auras, décors, collection). Tout est dérivé : les étoiles gagnées ne baissent jamais, seul le solde disponible diminue. */
-export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'pet' | 'none';
-export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest' | 'pet';
+export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'pet' | 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame' | 'none';
+export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest' | 'pet' | 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame' | 'home' | 'room' | 'giftsent';
 export interface Accessory {
   id: string;
   kind: Kind;
@@ -27,6 +27,9 @@ const aura = (id: string, price: number, glow: string, spin = false): Accessory 
 const scene = (id: string, price: number, bg: string): Accessory => ({ id, kind: 'scene', slot: 'scene', price, aspect: 1, bg });
 const pet = (id: string, price: number, img: string, aspect: number): Accessory => ({ id, kind: 'pet', slot: 'pet', price, aspect, emoji: img });
 const seasonal = (a: Accessory, season: Season): Accessory => ({ ...a, season });
+/** Objets qui ne s'habillent pas mais se choisissent : musique, bruitage, effet de réussite, thème de carte, mouvement, cadre. */
+const pick = (kind: 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame', id: string, price: number, emoji: string, bg?: string): Accessory => ({ id, kind, slot: kind, price, aspect: 1, emoji, bg });
+const home = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'home', slot: 'none', price, aspect: 1, emoji });
 const collect = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'collect', slot: 'none', price, aspect: 1, emoji });
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
@@ -65,6 +68,51 @@ export const CATALOG: Accessory[] = [
   scene('scene-magic-castle', 5000, 'url(/clay/scene-magic-castle.webp) center / cover'),
   scene('scene-castle', 3000, 'radial-gradient(circle at 50% 40%, #fff2b8, #d99bff 55%, #5d6bd6 90%)'),
   scene('scene-cosmos', 6000, 'radial-gradient(circle at 30% 30%, #7b3fe4, #1a0b3d 70%)'),
+  // Musiques de fond : de nouveaux airs pour la touche 🎵.
+  pick('music', 'music-lofi', 300, '🎹'),
+  pick('music', 'music-disco', 600, '🪩'),
+  pick('music', 'music-jazz', 1200, '🎷'),
+  pick('music', 'music-adventure', 2500, '🗺️'),
+  pick('music', 'music-cosmos', 4500, '🌌'),
+  // Bruitages de bonne réponse.
+  pick('sfx', 'sfx-bell', 150, '🔔'),
+  pick('sfx', 'sfx-duck', 250, '🦆'),
+  pick('sfx', 'sfx-firework', 800, '🎆'),
+  pick('sfx', 'sfx-magic', 1800, '🪄'),
+  // Effets visuels de bonne réponse.
+  pick('fx', 'fx-stars', 200, '✨'),
+  pick('fx', 'fx-rainbow', 500, '🌈'),
+  pick('fx', 'fx-fireworks', 1200, '🎇'),
+  pick('fx', 'fx-hearts', 2000, '💖'),
+  // Thèmes de la carte des îles.
+  pick('theme', 'theme-night', 500, '🌙', 'linear-gradient(135deg, #1b1f4a, #4b4f9c)'),
+  pick('theme', 'theme-ice', 900, '❄️', 'linear-gradient(135deg, #bfe9ff, #ffffff)'),
+  pick('theme', 'theme-candy', 1500, '🍭', 'linear-gradient(135deg, #ffd1ec, #c9a6ff)'),
+  pick('theme', 'theme-gold', 6000, '🏅', 'linear-gradient(135deg, #fff3a8, #f0a81c)'),
+  // Mouvements de Couyaya : on le touche sur l'accueil pour le voir.
+  pick('move', 'move-dance', 250, '💃'),
+  pick('move', 'move-flip', 450, '🤸'),
+  pick('move', 'move-spin', 900, '🌀'),
+  pick('move', 'move-jump', 1800, '🚀'),
+  // Cadres du portrait de Couyaya.
+  pick('frame', 'frame-bronze', 120, '🥉', 'linear-gradient(135deg, #d9915a, #8c5527)'),
+  pick('frame', 'frame-silver', 400, '🥈', 'linear-gradient(135deg, #f2f4f8, #9aa7b5)'),
+  pick('frame', 'frame-gold', 1000, '🥇', 'linear-gradient(135deg, #ffe27a, #e0a100)'),
+  pick('frame', 'frame-rainbow', 2500, '🌈', 'linear-gradient(135deg, #ff5f6d, #ffc371, #7bd88f, #5fb3ff, #b07bff)'),
+  pick('frame', 'frame-diamond', 7000, '💎', 'linear-gradient(135deg, #bff4ff, #ffffff, #7fd0ff)'),
+  // Meubles de la maison de Couyaya.
+  home('home-bed', 120, '🛏️'),
+  home('home-plant', 150, '🪴'),
+  home('home-sofa', 200, '🛋️'),
+  home('home-picture', 260, '🖼️'),
+  home('home-books', 320, '📚'),
+  home('home-piano', 600, '🎹'),
+  home('home-mirror', 700, '🪞'),
+  home('home-fountain', 1500, '⛲'),
+  home('home-carousel', 2800, '🎠'),
+  home('home-pool', 4000, '🏊'),
+  home('home-wheel', 6500, '🎡'),
+  home('home-castle', 9000, '🏯'),
   // Objets de saison : une rotation au fil de l'année, à saisir pendant leur saison.
   seasonal(scene('scene-snow', 450, 'radial-gradient(circle at 50% 30%, #ffffff, #bfe3ff 70%)'), 'winter'),
   seasonal(aura('aura-frost', 700, '#bfe9ff'), 'winter'),
@@ -137,8 +185,29 @@ const LEGACY: Record<string, number> = {
   'glasses-star': 15, bowtie: 20, headphones: 30, backpack: 40, 'hat-pirate': 50, 'hat-wizard': 60,
   'glasses-gold': 100, 'bowtie-night': 150, 'headphones-rainbow': 250, 'backpack-royal': 400, 'hat-pirate-gold': 600, 'hat-galaxy': 1000
 };
+/** Agrandir la maison : une nouvelle pièce, toujours un peu plus chère (sans limite). */
+export const isRoom = (id: string) => id.startsWith('room:');
+export const roomsOf = (owned: string[]) => owned.filter(isRoom);
+export const nextRoom = (owned: string[]) => `room:${roomsOf(owned).length + 2}`;
+export const roomPrice = (id: string) => 300 + Number(id.slice(5)) * 150;
+export const ROOM_ICONS = ['🛋️', '🍳', '🛁', '🎮', '📖', '🎨', '🧪', '🌳'];
+/** Cadeau pour le Couyaya d'un frère ou d'une sœur. */
+export const GIFT_PRICE = 100;
+export const isGiftSent = (id: string) => id.startsWith('giftsent:');
+export const giftsSentOf = (owned: string[]) => owned.filter(isGiftSent);
+export const nextGiftSent = (owned: string[]) => `giftsent:${giftsSentOf(owned).length + 1}`;
+
 export const accessory = (id: string): Accessory | undefined =>
-  isChest(id) ? { id, kind: 'chest', slot: 'none', price: CHEST_PRICE, aspect: 1, emoji: gift(id) } : CATALOG.find((a) => a.id === id);
+  isChest(id)
+    ? { id, kind: 'chest', slot: 'none', price: CHEST_PRICE, aspect: 1, emoji: gift(id) }
+    : isRoom(id)
+      ? { id, kind: 'room', slot: 'none', price: roomPrice(id), aspect: 1, emoji: ROOM_ICONS[(Number(id.slice(5)) - 2) % ROOM_ICONS.length] }
+      : isGiftSent(id)
+        ? { id, kind: 'giftsent', slot: 'none', price: GIFT_PRICE, aspect: 1, emoji: '🎁' }
+        : CATALOG.find((a) => a.id === id);
+
+/** L'objet porté ou choisi d'un genre donné (musique, cadre…), s'il y en a un. */
+export const chosen = (worn: string[] = [], kind: Kind): Accessory | undefined => worn.map(accessory).find((a) => a?.kind === kind);
 
 /** `paid` : prix réellement payés (achats récents) ; sinon l'ancien tarif des six premiers objets, sinon le prix actuel. */
 export type Paid = Record<string, number>;
@@ -147,9 +216,13 @@ export const spent = (owned: string[], paid: Paid = {}) => owned.reduce((sum, id
 /** Étoiles disponibles : gagnées moins dépensées. */
 export const balance = (earned: number, owned: string[], paid: Paid = {}) => Math.max(0, earned - spent(owned, paid));
 
+/** Achats répétables : un numéro de suite à chaque fois (coffres, pièces, cadeaux). */
+const repeatable = (id: string, owned: string[]) => (isChest(id) ? id === nextChest(owned) : isRoom(id) ? id === nextRoom(owned) : isGiftSent(id) ? id === nextGiftSent(owned) : undefined);
+
 export function canBuy(id: string, earned: number, owned: string[], paid: Paid = {}): boolean {
   const item = accessory(id);
-  if (!item || (!isChest(id) && owned.includes(id)) || (isChest(id) && id !== nextChest(owned))) return false;
+  const again = repeatable(id, owned);
+  if (!item || (again === undefined && owned.includes(id)) || again === false) return false;
   return balance(earned, owned, paid) >= item.price;
 }
 
