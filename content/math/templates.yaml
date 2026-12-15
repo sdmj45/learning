@@ -279,3 +279,23 @@ templates:
       - { id: q8, q: unites-cm.q8, options: ["200", "20", "2 000"] }
       - { id: q9, q: unites-cm.q9, options: ["4,5", "45", "0,45"] }
       - { id: q10, q: unites-cm.q10, options: ["L", "kg", "m"] }
+  # Glisser-déposer pour les tout-petits (voir src/modules/drag.ts et toddler.ts)
+  - { id: toddler-order, conceptId: eveil.suites, range: [3, 5], grow: 0, hints: 2 }
+  - { id: toddler-size-order, conceptId: eveil.comparer, range: [3, 5], grow: 0, hints: 2 }
+  - { id: toddler-sort-shapes, conceptId: eveil.trier-formes, range: [3, 5], grow: 0, hints: 2 }
+  - { id: toddler-sort-colors, conceptId: eveil.trier-couleurs, range: [3, 5], grow: 0, hints: 2 }
+  - id: toddler-shadow
+    conceptId: eveil.associer
+    hints: 2
+    match:
+      - id: ombres
+        shadow: true
+        pick: 3
+        pairs: [["🐶", "🐶"], ["🐱", "🐱"], ["🐟", "🐟"], ["🦆", "🦆"], ["🐘", "🐘"], ["🚗", "🚗"], ["🏠", "🏠"], ["⭐", "⭐"]]
+  - id: toddler-who-eats
+    conceptId: eveil.associer
+    hints: 2
+    match:
+      - id: repas
+        pick: 3
+        pairs: [["🐰", "🥕"], ["🐵", "🍌"], ["🐱", "🐟"], ["🐶", "🦴"], ["🐻", "🍯"], ["🐭", "🧀"]]

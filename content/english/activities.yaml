@@ -50,3 +50,6 @@ activities:
   - { id: en-questions, step: 28, wave: 3, objectiveId: o.en-questions, mode: mission, stage: practise, difficulty: 3, templates: [en-questions], count: 6 }
   - { id: en-prepositions, step: 29, wave: 3, objectiveId: o.en-prepositions, mode: mission, stage: practise, difficulty: 3, templates: [en-prepositions], count: 6 }
   - { id: en-listen, step: 30, wave: 3, objectiveId: o.en-listening, mode: mission, stage: practise, difficulty: 2, templates: [en-listen], count: 6 }
+  - { id: en-match-animals, step: 5, objectiveId: o.en-animals, mode: training, stage: practise, difficulty: 1, templates: [en-match-animals], count: 5 }
+  - { id: en-match-fruits, step: 5, objectiveId: o.en-fruits, mode: training, stage: practise, difficulty: 1, templates: [en-match-fruits], count: 5 }
+  - { id: en-order-numbers, step: 5, objectiveId: o.en-numbers, mode: training, stage: practise, difficulty: 1, templates: [en-order-numbers], count: 5 }

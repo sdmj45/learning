@@ -459,3 +459,24 @@ templates:
       - { id: f-bread, word: "bread", options: ["🍞", "🍑", "🥭"], listen: true }
       - { id: f-cheese, word: "cheese", options: ["🧀", "🥝", "🍊"], listen: true }
       - { id: f-egg, word: "egg", options: ["🥚", "🥭", "🍈"], listen: true }
+  - id: en-match-animals
+    conceptId: en.animals
+    hints: 2
+    match:
+      - id: animals
+        pick: 3
+        pairs: [["dog", "🐶"], ["cat", "🐱"], ["fish", "🐟"], ["bird", "🐦"], ["cow", "🐮"], ["pig", "🐷"], ["duck", "🦆"]]
+  - id: en-match-fruits
+    conceptId: en.fruits
+    hints: 2
+    match:
+      - id: fruits
+        pick: 3
+        pairs: [["apple", "🍎"], ["banana", "🍌"], ["grapes", "🍇"], ["orange", "🍊"], ["strawberry", "🍓"], ["pear", "🍐"]]
+  - id: en-order-numbers
+    conceptId: en.numbers
+    hints: 2
+    sort:
+      - { id: one-three, cards: ["one", "two", "three"] }
+      - { id: two-four, cards: ["two", "three", "four"] }
+      - { id: three-five, cards: ["three", "four", "five"] }

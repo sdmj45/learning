@@ -1,4 +1,15 @@
 import type { Choice, Shape, Template } from './math-geometry/templates';
+import { classifyAnswer, scramble, sortAnswer } from './drag';
+import type { Rng } from './math-geometry/rng';
+
+/** Mélange pour qu'on ne tombe ni sur l'ordre croissant ni sur l'ordre décroissant (la consigne peut demander l'un ou l'autre). */
+function jumble(r: Rng, asc: string[]): string[] {
+  for (let i = 0; i < 20; i++) {
+    const out = scramble(r, asc);
+    if (out.join() !== [...asc].reverse().join()) return out;
+  }
+  return [asc[1], asc[0], ...asc.slice(2)];
+}
 
 /**
  * Modèles pour les tout-petits : presque sans texte (la consigne est lue à voix haute),
@@ -86,5 +97,68 @@ export const templates: Record<string, Template> = {
       String(p.options)
         .split(',')
         .map((s) => ({ id: s, shape: s as Shape, color: String(p.color) }))
+  },
+  // Dans l'ordre : trois nombres à ranger du plus petit au plus grand (ou l'inverse).
+  'toddler-order': {
+    interaction: 'sort',
+    sample: (r, min, max) => {
+      const top = Math.max(5, max);
+      const values = r.shuffle(Array.from({ length: top }, (_, i) => i + 1)).slice(0, Math.max(3, Math.min(4, min)));
+      const asc = [...values].sort((a, b) => a - b);
+      return { nums: jumble(r, asc.map(String)).join(','), mode: r.pick(['asc', 'desc']) };
+    },
+    solve: (p) => {
+      const asc = String(p.nums).split(',').map(Number).sort((a, b) => a - b);
+      return { choice: sortAnswer((p.mode === 'asc' ? asc : [...asc].reverse()).map(String)) };
+    },
+    key: (p) => `${[...String(p.nums).split(',')].sort().join('-')}${p.mode}`,
+    promptKey: (p) => `q.toddler-order.${p.mode}`,
+    cards: (p) => String(p.nums).split(',').map((v) => ({ id: v, label: v }))
+  },
+  // Du plus petit groupe au plus grand : on range des tas de pommes.
+  'toddler-size-order': {
+    interaction: 'sort',
+    sample: (r, min, max) => {
+      const values = r.shuffle(Array.from({ length: Math.max(4, max) }, (_, i) => i + 1)).slice(0, 3);
+      return { nums: jumble(r, [...values].sort((a, b) => a - b).map(String)).join(','), mode: r.pick(['asc', 'desc']) };
+    },
+    solve: (p) => {
+      const asc = String(p.nums).split(',').map(Number).sort((a, b) => a - b);
+      return { choice: sortAnswer((p.mode === 'asc' ? asc : [...asc].reverse()).map(String)) };
+    },
+    key: (p) => `${[...String(p.nums).split(',')].sort().join('-')}${p.mode}`,
+    promptKey: (p) => `q.toddler-size-order.${p.mode}`,
+    cards: (p) => String(p.nums).split(',').map((v) => ({ id: v, apples: Number(v) }))
+  },
+  // Ranger les formes : deux paniers, chacun marqué d'une forme ; chaque forme rejoint son panier.
+  'toddler-sort-shapes': {
+    interaction: 'classify',
+    sample: (r, min, max) => {
+      const [a, b] = r.shuffle(SHAPES).slice(0, 2);
+      const total = Math.min(5, Math.max(3, max));
+      const kinds = Array.from({ length: total }, (_, i) => (i === 0 ? a : i === 1 ? b : r.pick([a, b])));
+      return { bins: `${a},${b}`, cards: r.shuffle(kinds).join(','), color: r.pick(COLORS) };
+    },
+    solve: (p) => ({ choice: classifyAnswer(String(p.cards).split(',').map((s, i) => [String(i), s])) }),
+    key: (p) => `${p.bins}:${p.cards}`,
+    cards: (p) => String(p.cards).split(',').map((s, i) => ({ id: String(i), shape: s as Shape, color: String(p.color) })),
+    bins: (p) => String(p.bins).split(',').map((s) => ({ id: s, shape: s as Shape, color: '#9aa7b5' }))
+  },
+  // Ranger les couleurs : deux paniers de couleur, des formes de ces couleurs.
+  'toddler-sort-colors': {
+    interaction: 'classify',
+    sample: (r, min, max) => {
+      const [a, b] = r.shuffle(COLORS).slice(0, 2);
+      const total = Math.min(5, Math.max(3, max));
+      const kinds = Array.from({ length: total }, (_, i) => (i === 0 ? a : i === 1 ? b : r.pick([a, b])));
+      return { bins: `${a},${b}`, cards: r.shuffle(kinds).join(','), shapes: r.shuffle(SHAPES).slice(0, total).join(',') };
+    },
+    solve: (p) => ({ choice: classifyAnswer(String(p.cards).split(',').map((c, i) => [String(i), c])) }),
+    key: (p) => `${p.bins}:${p.cards}:${p.shapes}`,
+    cards: (p) => {
+      const colors = String(p.cards).split(',');
+      return String(p.shapes).split(',').map((s, i) => ({ id: String(i), shape: s as Shape, color: colors[i] }));
+    },
+    bins: (p) => String(p.bins).split(',').map((c) => ({ id: c, shape: 'circle' as Shape, color: c }))
   }
 };

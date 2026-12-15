@@ -44,6 +44,32 @@ export const templatesSchema = z.strictObject({
           })
         )
         .min(1)
+        .optional(),
+      // Questions à glisser-déposer (voir src/modules/drag.ts).
+      sort: z.array(z.strictObject({ id, q: z.string().optional(), cards: z.array(z.string().min(1)).min(2) })).min(1).optional(),
+      classify: z
+        .array(
+          z.strictObject({
+            id,
+            q: z.string().optional(),
+            bins: z.array(z.string().min(1)).min(2),
+            cards: z.array(z.tuple([z.string().min(1), z.number().int().min(0)])).min(2),
+            pick: z.number().int().min(2).optional()
+          })
+        )
+        .min(1)
+        .optional(),
+      match: z
+        .array(
+          z.strictObject({
+            id,
+            q: z.string().optional(),
+            pairs: z.array(z.tuple([z.string().min(1), z.string().min(1)])).min(2),
+            pick: z.number().int().min(2).optional(),
+            shadow: z.boolean().optional()
+          })
+        )
+        .min(1)
         .optional()
     })
   )

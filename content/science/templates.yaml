@@ -347,3 +347,25 @@ templates:
       - { id: q8, q: sc-ecosysteme.q8, options: ["un animal mangé par un prédateur", "un animal qui chasse", "une plante"] }
       - { id: q9, q: sc-ecosysteme.q9, options: ["la variété des êtres vivants", "le nombre de maisons", "la hauteur des arbres"] }
       - { id: q10, q: sc-ecosysteme.q10, options: ["trier ses déchets", "jeter ses déchets dans la rivière", "couper toutes les haies"] }
+  - id: sc-habitat
+    conceptId: sc.animaux
+    hints: 2
+    classify:
+      - id: habitat
+        bins: ["🌊", "🌳"]
+        pick: 4
+        cards: [["🐟", 0], ["🐙", 0], ["🐳", 0], ["🦀", 0], ["🐱", 1], ["🐴", 1], ["🐿️", 1], ["🐘", 1]]
+  - id: sc-repas
+    conceptId: sc.aliments
+    hints: 2
+    match:
+      - id: repas
+        pick: 3
+        pairs: [["🐰", "🥕"], ["🐵", "🍌"], ["🐱", "🐟"], ["🐻", "🍯"], ["🐮", "🌾"], ["🐶", "🦴"]]
+  - id: sc-croissance
+    conceptId: sc.nature
+    hints: 2
+    sort:
+      - { id: graine, cards: ["🌰", "🌱", "🌳"] }
+      - { id: oeuf, cards: ["🥚", "🐣", "🐥"] }
+      - { id: fleur, cards: ["🌱", "🌷", "🍂"] }

@@ -2,6 +2,7 @@ import type { ErrorType, ExerciseInstance, Unit } from '../engine/types';
 import { rng } from './math-geometry/rng';
 import { templates as generators, type Template } from './math-geometry/templates';
 import { quiz } from './quiz';
+import { classifyQuiz, matchQuiz, sortQuiz } from './drag';
 import { templates as toddlerTemplates } from './toddler';
 import { templates as contentTemplates } from '../lib/content';
 
@@ -9,7 +10,11 @@ import { templates as contentTemplates } from '../lib/content';
 const templates: Record<string, Template> = {
   ...generators,
   ...toddlerTemplates,
-  ...Object.fromEntries(contentTemplates.flatMap((t) => (t.items ? [[t.id, quiz(t.id, t.items)]] : [])))
+  ...Object.fromEntries(
+    contentTemplates.flatMap((t) =>
+      t.items ? [[t.id, quiz(t.id, t.items)]] : t.sort ? [[t.id, sortQuiz(t.id, t.sort)]] : t.classify ? [[t.id, classifyQuiz(t.id, t.classify)]] : t.match ? [[t.id, matchQuiz(t.id, t.match)]] : []
+    )
+  )
 };
 
 export interface TemplateConfig {
@@ -38,6 +43,8 @@ export function view(exercise: ExerciseInstance) {
     pic: t.pic?.(p),
     interaction: t.interaction ?? 'tap',
     target: t.target?.(p),
+    cards: t.cards?.(p),
+    bins: t.bins?.(p),
     foreign: t.foreign?.(p),
     say: t.say?.(p),
     listen: t.listen?.(p) ?? false,

@@ -44,3 +44,6 @@ activities:
   - { id: sc-materiaux, step: 25, wave: 3, objectiveId: o.sc-materiaux, mode: mission, stage: practise, difficulty: 3, templates: [sc-materiaux], count: 6 }
   - { id: sc-lune, step: 26, wave: 3, objectiveId: o.sc-lune, mode: mission, stage: practise, difficulty: 3, templates: [sc-lune], count: 6 }
   - { id: sc-ecosysteme, step: 27, wave: 3, objectiveId: o.sc-ecosysteme, mode: mission, stage: practise, difficulty: 4, templates: [sc-ecosysteme], count: 6 }
+  - { id: sc-habitat, step: 4, wave: 2, objectiveId: o.sc-animaux, mode: training, stage: practise, difficulty: 1, templates: [sc-habitat], count: 5 }
+  - { id: sc-repas, step: 5, wave: 2, objectiveId: o.sc-aliments, mode: training, stage: practise, difficulty: 1, templates: [sc-repas], count: 5 }
+  - { id: sc-croissance, step: 6, wave: 2, objectiveId: o.sc-nature, mode: training, stage: apply, difficulty: 1, templates: [sc-croissance], count: 5 }

@@ -5,6 +5,7 @@
   import { page } from '$app/state';
   import type { ErrorType, ExerciseInstance, Unit } from '../../../../engine/types';
   import DragMatch from '$lib/components/DragMatch.svelte';
+  import DragBoard from '$lib/components/DragBoard.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
   import Gift from '$lib/components/Gift.svelte';
   import StarFly from '$lib/components/StarFly.svelte';
@@ -95,7 +96,7 @@
     const timer = setTimeout(() => (endless ? location.assign(forward) : goto(back)), 6000);
     return () => clearTimeout(timer);
   });
-  const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
+  const canCheck = $derived(!!v && (v.choices || v.cards ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
   const young = !!activity && activity.ageRange[1] <= 7;
   const back = `/enfant/${childId}`;
   let girl = $state(false);
@@ -387,9 +388,10 @@
   }
 
   /** Toucher une réponse suffit : elle est vérifiée aussitôt. */
-  function choose(id: string) {
-    // Ignore le double appui sur la même réponse fausse et les appuis pendant l'enregistrement.
-    if (saving || feedback === 'correct' || (feedback && answer === id)) return;
+  function choose(id: string, again = false) {
+    // Ignore le double appui sur la même réponse fausse et les appuis pendant l'enregistrement
+    // (sauf pour le glisser-déposer : les cartes sont revenues à leur place, on peut revalider).
+    if (saving || feedback === 'correct' || (!again && feedback && answer === id)) return;
     answer = id;
     feedback = null;
     check();
@@ -484,6 +486,8 @@
 
       {#if v.choices && v.interaction === 'drag' && v.target}
         <DragMatch target={v.target} choices={v.choices} onpick={choose} disabled={saving || feedback === 'correct'} />
+      {:else if v.cards && (v.interaction === 'sort' || v.interaction === 'classify' || v.interaction === 'match')}
+        <DragBoard mode={v.interaction} cards={v.cards} bins={v.bins} onpick={(a) => choose(a, true)} {feedback} {young} {tr} disabled={saving || feedback === 'correct'} />
       {:else if v.choices}
         <div class="row bounce">
           {#each v.choices as c (c.id)}
@@ -539,12 +543,12 @@
     {/if}
     <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 
-    <p class="row foot" class:actions={!v.choices || feedback === 'correct'}>
+    <p class="row foot" class:actions={!(v.choices || v.cards) || feedback === 'correct'}>
       {#if feedback === 'correct'}
         <button class="primary" onclick={next}>{tr('play.next')} →</button>
       {:else}
         <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
-        {#if !v.choices}
+        {#if !(v.choices || v.cards)}
           <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
         <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}><E t="💡" /> {tr('play.hint')}</button>

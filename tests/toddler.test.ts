@@ -79,7 +79,7 @@ describe('modèles tout-petits', () => {
     expect(view(generate(config('count'), 1, 1, 't')).interaction).toBe('tap');
   });
   it('les niveaux tout-petits existent dans le contenu', () => {
-    expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-color', 'toddler-compare', 'toddler-count', 'toddler-match']);
+    expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-color', 'toddler-compare', 'toddler-count', 'toddler-match', 'toddler-order', 'toddler-shadow', 'toddler-size-order', 'toddler-sort-colors', 'toddler-sort-shapes']);
   });
 });
 

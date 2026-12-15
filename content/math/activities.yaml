@@ -15,6 +15,7 @@ objectives:
   - { id: o.associer, conceptId: eveil.associer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.plus, conceptId: eveil.comparer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.trier-couleurs, conceptId: eveil.trier-couleurs, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.suites, conceptId: eveil.suites, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.additions, conceptId: eveil.addition, band: core, ageRange: [4, 7], minutes: 6 }
   - { id: o.addition10, conceptId: eveil.addition-10, band: core, ageRange: [4, 7], minutes: 6 }
@@ -57,6 +58,12 @@ activities:
   - { id: e11-toddler-plus, step: 11, wave: 2, objectiveId: o.plus, mode: mission, stage: apply, difficulty: 1, templates: [toddler-compare], count: 5 }
   - { id: e12-toddler-associer, step: 12, wave: 2, objectiveId: o.associer, mode: training, stage: practise, difficulty: 1, templates: [toddler-match], count: 5 }
   - { id: e13-toddler-couleurs, step: 13, wave: 2, objectiveId: o.couleurs, mode: training, stage: practise, difficulty: 1, templates: [toddler-color], count: 5 }
+  # Jeux à glisser pour les 5 ans
+  - { id: e14-toddler-ordre, step: 14, wave: 2, objectiveId: o.suites, mode: training, stage: practise, difficulty: 1, templates: [toddler-order], count: 5 }
+  - { id: e15-toddler-grandeur, step: 15, wave: 2, objectiveId: o.plus, mode: training, stage: apply, difficulty: 1, templates: [toddler-size-order], count: 5 }
+  - { id: e16-toddler-trier-formes, step: 16, wave: 2, objectiveId: o.trier, mode: training, stage: practise, difficulty: 1, templates: [toddler-sort-shapes], count: 5 }
+  - { id: e17-toddler-trier-couleurs, step: 17, wave: 2, objectiveId: o.trier-couleurs, mode: training, stage: practise, difficulty: 1, templates: [toddler-sort-colors], count: 5 }
+  - { id: e18-toddler-ombres, step: 18, wave: 2, objectiveId: o.associer, mode: mission, stage: apply, difficulty: 1, templates: [toddler-shadow, toddler-who-eats], count: 5 }
   - { id: calc-moins, step: 1, wave: 2, objectiveId: o.calc-moins, mode: mission, stage: practise, difficulty: 1, templates: [calc-moins], count: 6 }
   - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres], count: 6 }
   - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables], count: 6 }

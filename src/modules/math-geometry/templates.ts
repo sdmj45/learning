@@ -14,6 +14,10 @@ export interface Choice {
   apples?: number;
   rect?: { w: number; h: number };
   label?: string;
+  /** Image (émoji) affichée sur une carte à glisser. */
+  pic?: string;
+  /** Affiche l'image en silhouette noire (jeu des ombres). */
+  shadow?: boolean;
 }
 export type Solution = { value: number; unit?: Unit } | { choice: string };
 
@@ -35,8 +39,12 @@ export interface Template {
   choices?(p: Params): Choice[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
-  /** Façon de répondre : toucher (défaut) ou glisser le bon choix sur la cible. */
-  interaction?: 'tap' | 'drag';
+  /** Façon de répondre : toucher (défaut), glisser le bon choix sur la cible, remettre des cartes dans l'ordre (« sort ») les ranger dans des paniers (« classify ») ou les associer une à une (« match »). */
+  interaction?: 'tap' | 'drag' | 'sort' | 'classify' | 'match';
+  /** Cartes à déplacer (« sort » et « classify »). La réponse de « sort » est la suite des identifiants dans l'ordre ; celle de « classify » et « match » est `id:panier` pour chaque carte, dans l'ordre d'affichage (un seul par panier pour « match »). */
+  cards?(p: Params): Choice[];
+  /** Paniers de rangement (« classify », « match ») ; l'identifiant du panier est celui qui figure dans la réponse. */
+  bins?(p: Params): Choice[];
   /** Cible sur laquelle on glisse la réponse (interaction « drag »). */
   target?(p: Params): Choice;
   /** Valeurs intermédiaires de la solution rédigée (clés `solution.<id>.<n>`). */
