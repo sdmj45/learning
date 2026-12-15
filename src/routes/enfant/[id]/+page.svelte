@@ -18,6 +18,8 @@
   import { isOn } from '../../../engine/subjectPlan';
   import { concepts, subjects } from '$lib/content';
   import { childJourney, forAge } from '$lib/levels';
+  import { endlessLevel } from '$lib/endless';
+  import { ageMode } from '../../../engine/ageMode';
   import { logout } from '$lib/session';
   import { petName, petTitle } from '$lib/pet';
   import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
@@ -85,6 +87,13 @@
     <div class="twocol">
     <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} worn={wornNow(child.owned, child.worn)} still={child.reduceMotion} />
     <div class="side">
+    {#if child && ageMode(child.birthYear) === 'toddler'}
+      <a class="card" href="/enfant/{child.id}/inf-{endlessLevel(attempts)}" style="display:block;text-decoration:none;color:inherit">
+        <strong><E t="🚀" /> {tr('endless.title')}</strong> · {tr('endless.level', { n: endlessLevel(attempts) })}
+        <span class="small" style="display:block">{tr('endless.hint')}</span>
+        <span class="button primary">{tr('endless.go', { n: endlessLevel(attempts) })}</span>
+      </a>
+    {/if}
     <div class="row card pet">
       <a class="pet-link" href="/enfant/{child.id}/pip">
         <Mascot level={petLevel} size={130} {girl} worn={wornNow(child.owned, child.worn)} />

@@ -20,6 +20,18 @@ const n = (v: number | string) => Number(v);
 const numbers = (v: number): Choice[] => (v === 1 ? [1, 2, 3] : [v - 1, v, v + 1]).map((x) => ({ id: String(x), label: String(x) }));
 
 export const templates: Record<string, Template> = {
+  // Additionner : deux groupes d'images, on touche le total.
+  'toddler-add': {
+    sample: (r, min, max) => {
+      const sum = r.int(min, max);
+      const a = r.int(1, sum - 1);
+      return { a, b: sum - a, item: r.pick(ITEMS) };
+    },
+    key: (p) => `${p.a}+${p.b}${p.item}`,
+    solve: (p) => ({ choice: String(n(p.a) + n(p.b)) }),
+    pic: (p) => `${String(p.item).repeat(n(p.a))} ➕ ${String(p.item).repeat(n(p.b))}`,
+    choices: (p) => numbers(n(p.a) + n(p.b))
+  },
   // Compter : les images s'affichent, on touche le bon nombre.
   'toddler-count': {
     sample: (r, min, max) => ({ count: r.int(min, max), item: r.pick(ITEMS) }),
@@ -62,8 +74,9 @@ export const templates: Record<string, Template> = {
   // Associer : on glisse la forme identique dans la case. Même couleur partout : seule la forme compte.
   'toddler-match': {
     interaction: 'drag',
-    sample: (r, count) => {
-      const options = r.shuffle(SHAPES).slice(0, count);
+    // Le nombre de formes proposées grandit avec le niveau (3 au départ, 6 au plus).
+    sample: (r, min, max) => {
+      const options = r.shuffle(SHAPES).slice(0, Math.min(SHAPES.length, Math.max(min, max - 1)));
       return { target: r.pick(options), options: options.join(','), color: r.pick(COLORS) };
     },
     solve: (p) => ({ choice: String(p.target) }),

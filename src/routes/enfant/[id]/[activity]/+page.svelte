@@ -19,6 +19,7 @@
   import { chime, fanfare, level, oops } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childJourney } from '$lib/levels';
+  import { ENDLESS_PREFIX, endlessActivity, endlessLevel, endlessLevelOf, isEndless } from '$lib/endless';
   import { quietFor, setTrack } from '$lib/music';
   import { petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
@@ -30,11 +31,13 @@
   import { isVoiceTurn, matchSpoken } from '../../../../engine/voiceTurn';
   import type { Attempt } from '../../../../engine/types';
   import { pickTemplate, weakKeys, WEAK_ITEM_SHARE } from '../../../../engine/weakTemplate';
+  import { ruleAt } from '../../../../engine/points';
   import { firstAttempts } from '../../../../engine/instances';
   import { canRecognize, listen } from '$lib/recognition';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
-  const activity = activities.find((a) => a.id === page.params.activity);
+  const endless = isEndless(page.params.activity);
+  const activity = endless ? endlessActivity(endlessLevelOf(page.params.activity!)) : activities.find((a) => a.id === page.params.activity);
   const childId = page.params.id!;
   /** Choix des parents pour le cours d'anglais : tout en anglais, ou consignes en français. */
   let immersion = $state(true);
@@ -89,7 +92,7 @@
   // Niveau réussi : après la fête, « Suivant » s'actionne tout seul.
   $effect(() => {
     if (!done || !activity || good < needed(activity.count)) return;
-    const timer = setTimeout(() => goto(back), 6000);
+    const timer = setTimeout(() => (endless ? location.assign(forward) : goto(back)), 6000);
     return () => clearTimeout(timer);
   });
   const canCheck = $derived(!!v && (v.choices ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
@@ -99,6 +102,8 @@
   let pet = $state('Couyaya');
   /** Questions réussies dans cette activité, pour savoir si le niveau est passé. */
   let good = $state(0);
+  /** Après un niveau sans fin : le suivant si celui-ci est réussi, sinon on le rejoue. */
+  const forward = $derived(endless && activity ? `/enfant/${childId}/${ENDLESS_PREFIX}${endlessLevelOf(activity.id) + (good >= needed(activity.count) ? 1 : 0)}` : back);
   let correctIds = new Set<string>();
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
   let history: string[] = [];
@@ -233,10 +238,16 @@
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
-      const levels = childJourney(child.birthYear, past, child.schoolLevel).levels;
-      const position = levels.findIndex((l) => l.activity.id === activity.id);
-      if (!levels[position]?.open) return goto(back);
-      setTrack(position);
+      if (endless) {
+        // Niveaux sans fin : on ne saute pas de niveau.
+        if (endlessLevelOf(activity.id) > endlessLevel(past)) return goto(`/enfant/${childId}/${ENDLESS_PREFIX}${endlessLevel(past)}`, { replaceState: true });
+        setTrack(0);
+      } else {
+        const levels = childJourney(child.birthYear, past, child.schoolLevel).levels;
+        const position = levels.findIndex((l) => l.activity.id === activity.id);
+        if (!levels[position]?.open) return goto(back);
+        setTrack(position);
+      }
       girl = child.gender === 'girl';
       worn = wornNow(child.owned, child.worn);
       calm = !!child.reduceMotion;
@@ -315,8 +326,9 @@
     }
     feedback = verdict.correct ? 'correct' : verdict.errorType;
     const before = score;
-    if (!verdict.correct) score = Math.max(0, score - pointRule.wrong);
-    else if (!solved.has(exerciseKey(exercise))) score += pointRule.correct;
+    const rule = ruleAt(pointRule, row.at);
+    if (!verdict.correct) score = Math.max(0, score - rule.wrong);
+    else if (!solved.has(exerciseKey(exercise))) score += rule.correct;
     change = score - before;
     best = Math.max(best, score);
     if (verdict.correct) {
@@ -390,7 +402,7 @@
 <!-- Une seule ligne en haut pour que la question et les réponses tiennent à l'écran. -->
 <div class="row head">
   <a class="button" href={back}>← {tr('back')}</a>
-  {#if ready && activity}<h1>{tr(`act.${activity.id}`)}</h1>{/if}
+  {#if ready && activity}<h1>{endless ? `🚀 ${tr("endless.title")}` : tr(`act.${activity.id}`)}</h1>{/if}
 </div>
 
 {#if ready && activity}
@@ -409,11 +421,16 @@
       {#if level(best) > levelAtStart}<p class="pop" style="font-size:1.6rem"><E t="🚀" /> {tr('play.levelup', { n: level(best), pet })}</p>{/if}
     </div>
     <Confetti big={!!activity && good >= needed(activity.count)} />
-    <a class="button primary" href={back}>{tr('play.next')}</a>
+    {#if endless}
+      <a class="button primary" href={forward} data-sveltekit-reload>{tr(good >= needed(activity.count) ? 'endless.next' : 'endless.retry')}</a>
+      <a class="button" href={back}>{tr('back')}</a>
+    {:else}
+      <a class="button primary" href={back}>{tr('play.next')}</a>
+    {/if}
   {:else if exercise && v}
     <div class="row" style="justify-content:space-between">
       <div>
-        <p class="small">{tr('play.question', { n: index + 1, total: activity.count })} · {tr(`diff.${activity.difficulty}`)}</p>
+        <p class="small">{tr('play.question', { n: index + 1, total: activity.count })} · {endless ? tr('endless.level', { n: endlessLevelOf(activity.id) }) : tr(`diff.${activity.difficulty}`)}</p>
         <p aria-hidden="true">
           {#each { length: activity.count } as _, i (i)}<span style="margin-right:0.3rem">{i < index || (i === index && feedback === 'correct') ? '🌟' : i === index ? '🔵' : '⚪'}</span>{/each}
         </p>
