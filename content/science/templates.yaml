@@ -373,3 +373,39 @@ templates:
   - { id: sc-puzzle, conceptId: sc.animaux, range: [4, 4], grow: 2, hints: 2 }
   - { id: sc-maze-cm, conceptId: sc.systeme-solaire, range: [5, 5], grow: 1, hints: 2 }
   - { id: sc-puzzle-cm, conceptId: sc.planete, range: [6, 6], grow: 3, hints: 2 }
+  - id: sc-vivant-tri
+    conceptId: sc.vivant-besoins
+    hints: 2
+    classify:
+      - id: vivant
+        bins: ["🌱", "🪨"]
+        pick: 4
+        cards: [["🐱", 0], ["🌳", 0], ["🐟", 0], ["🌷", 0], ["🪨", 1], ["🚗", 1], ["⚽", 1], ["🧸", 1]]
+  - id: sc-saisons-ordre
+    conceptId: sc.saisons
+    hints: 2
+    sort:
+      - { id: a, cards: ["🌸", "☀️", "🍂", "❄️"] }
+      - { id: b, cards: ["☀️", "🍂", "❄️"] }
+  - id: sc-sens-assoc
+    conceptId: sc.sens
+    hints: 2
+    match:
+      - id: sens
+        pick: 3
+        pairs: [["👀", "🌈"], ["👂", "🔔"], ["👃", "🌹"], ["👅", "🍋"], ["✋", "🧊"]]
+  - id: sc-planetes-ordre
+    conceptId: sc.systeme-solaire
+    hints: 2
+    sort:
+      - { id: a, cards: ["Mercure", "Vénus", "Terre"] }
+      - { id: b, cards: ["Terre", "Mars", "Jupiter"] }
+      - { id: c, cards: ["Jupiter", "Saturne", "Uranus"] }
+  - id: sc-matiere-tri
+    conceptId: sc.matiere
+    hints: 2
+    classify:
+      - id: etats
+        bins: ["💧", "🧊"]
+        pick: 4
+        cards: [["eau", 0], ["lait", 0], ["jus", 0], ["huile", 0], ["glace", 1], ["bois", 1], ["pierre", 1], ["fer", 1]]

@@ -71,18 +71,18 @@ activities:
   - { id: e19-toddler-puzzle, step: 19, wave: 2, objectiveId: o.puzzle, mode: mission, stage: apply, difficulty: 2, templates: [toddler-puzzle], count: 5 }
   - { id: e20-toddler-labyrinthe, step: 20, wave: 2, objectiveId: o.labyrinthe, mode: mission, stage: apply, difficulty: 2, templates: [toddler-maze], count: 5 }
   - { id: calc-moins, step: 1, wave: 2, objectiveId: o.calc-moins, mode: mission, stage: practise, difficulty: 1, templates: [calc-moins], count: 6 }
-  - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres], count: 6 }
-  - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables], count: 6 }
+  - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres, calc-ordre-nombres], count: 6 }
+  - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables, calc-tables-assoc], count: 6 }
   - { id: calc-division, step: 4, wave: 2, objectiveId: o.calc-division, mode: mission, stage: practise, difficulty: 3, templates: [calc-division], count: 6 }
-  - { id: calc-fractions, step: 5, wave: 2, objectiveId: o.calc-fractions, mode: mission, stage: practise, difficulty: 4, templates: [calc-fractions], count: 6 }
+  - { id: calc-fractions, step: 5, wave: 2, objectiveId: o.calc-fractions, mode: mission, stage: practise, difficulty: 4, templates: [calc-fractions, nombres-fractions-ordre], count: 6 }
   - { id: monnaie, step: 1, wave: 3, objectiveId: o.monnaie, mode: mission, stage: practise, difficulty: 2, templates: [monnaie], count: 6 }
   - { id: heures, step: 2, wave: 3, objectiveId: o.heures, mode: mission, stage: practise, difficulty: 2, templates: [heures], count: 6 }
   - { id: ordinaux, step: 3, wave: 3, objectiveId: o.ordinaux, mode: mission, stage: practise, difficulty: 2, templates: [ordinaux], count: 6 }
-  - { id: longueurs, step: 4, wave: 3, objectiveId: o.longueurs, mode: mission, stage: practise, difficulty: 2, templates: [longueurs], count: 6 }
-  - { id: masses, step: 5, wave: 3, objectiveId: o.masses, mode: mission, stage: practise, difficulty: 2, templates: [masses], count: 6 }
-  - { id: durees, step: 6, wave: 3, objectiveId: o.durees, mode: mission, stage: practise, difficulty: 2, templates: [durees], count: 6 }
+  - { id: longueurs, step: 4, wave: 3, objectiveId: o.longueurs, mode: mission, stage: practise, difficulty: 2, templates: [longueurs, grand-longueurs-ordre], count: 6 }
+  - { id: masses, step: 5, wave: 3, objectiveId: o.masses, mode: mission, stage: practise, difficulty: 2, templates: [masses, grand-masses-ordre], count: 6 }
+  - { id: durees, step: 6, wave: 3, objectiveId: o.durees, mode: mission, stage: practise, difficulty: 2, templates: [durees, grand-durees-ordre], count: 6 }
   - { id: fractions-simples, step: 7, wave: 3, objectiveId: o.fractions-simples, mode: mission, stage: practise, difficulty: 2, templates: [fractions-simples], count: 6 }
-  - { id: decimaux, step: 8, wave: 3, objectiveId: o.decimaux, mode: mission, stage: practise, difficulty: 3, templates: [decimaux], count: 6 }
+  - { id: decimaux, step: 8, wave: 3, objectiveId: o.decimaux, mode: mission, stage: practise, difficulty: 3, templates: [decimaux, nombres-decimaux-ordre], count: 6 }
   - { id: unites-cm, step: 9, wave: 3, objectiveId: o.unites-cm, mode: mission, stage: practise, difficulty: 3, templates: [unites-cm], count: 6 }
   # Logique, 8-12 ans
   - { id: l1-labyrinthe, step: 30, wave: 2, objectiveId: o.logique-labyrinthe, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-maze], count: 5 }

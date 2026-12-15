@@ -253,3 +253,31 @@ templates:
       - { id: q8, q: hi-rome.q8, options: ["thermes", "châteaux", "stades de foot"] }
       - { id: q9, q: hi-rome.q9, options: ["Ve siècle", "XVe siècle", "Ier siècle av. J.-C."] }
       - { id: q10, q: hi-rome.q10, options: ["Rome", "Chine seulement", "l'Égypte actuelle"] }
+  - id: hi-temps-vie
+    conceptId: hi.temps
+    hints: 2
+    sort:
+      - { id: a, cards: ["👶", "🧒", "🧑", "👴"] }
+      - { id: b, cards: ["🌱", "🌿", "🌳"] }
+  - id: hi-autrefois-tri
+    conceptId: hi.autrefois
+    hints: 2
+    classify:
+      - id: autrefois
+        bins: ["Autrefois", "Aujourd'hui"]
+        pick: 4
+        cards: [["🕯️", 0], ["🐎", 0], ["📜", 0], ["🪣", 0], ["💡", 1], ["📱", 1], ["🚗", 1], ["💻", 1]]
+  - id: hi-periodes-ordre
+    conceptId: hi.moyenage
+    hints: 2
+    sort:
+      - { id: a, cards: ["Préhistoire", "Antiquité", "Moyen Âge"] }
+      - { id: b, cards: ["Antiquité", "Moyen Âge", "Temps modernes"] }
+      - { id: c, cards: ["Moyen Âge", "Temps modernes", "Époque contemporaine"] }
+  - id: hi-dates-assoc
+    conceptId: hi.revolution
+    hints: 2
+    match:
+      - id: dates
+        pick: 3
+        pairs: [["1789", "Révolution française"], ["1492", "Colomb en Amérique"], ["1914", "Début de la Grande Guerre"], ["1945", "Fin de la Seconde Guerre mondiale"], ["800", "Charlemagne empereur"]]

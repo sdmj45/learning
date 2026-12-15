@@ -484,3 +484,38 @@ templates:
   - { id: en-puzzle, conceptId: en.fruits, range: [4, 4], grow: 2, hints: 2 }
   - { id: en-maze-cm, conceptId: en.words, range: [5, 5], grow: 1, hints: 2 }
   - { id: en-puzzle-cm, conceptId: en.words, range: [6, 6], grow: 3, hints: 2 }
+  - id: en-match-colours
+    conceptId: en.colours
+    hints: 2
+    match:
+      - id: colours
+        pick: 3
+        pairs: [["red", "🔴"], ["blue", "🔵"], ["green", "🟢"], ["yellow", "🟡"], ["orange", "🟠"], ["purple", "🟣"]]
+  - id: en-match-clothes
+    conceptId: en.clothes
+    hints: 2
+    match:
+      - id: clothes
+        pick: 3
+        pairs: [["hat", "🎩"], ["shoes", "👟"], ["dress", "👗"], ["socks", "🧦"], ["shirt", "👕"], ["glasses", "👓"]]
+  - id: en-days-order
+    conceptId: en.days
+    hints: 2
+    sort:
+      - { id: a, cards: ["Monday", "Tuesday", "Wednesday"] }
+      - { id: b, cards: ["Wednesday", "Thursday", "Friday"] }
+      - { id: c, cards: ["Friday", "Saturday", "Sunday"] }
+  - id: en-months-order
+    conceptId: en.months
+    hints: 2
+    sort:
+      - { id: a, cards: ["January", "February", "March"] }
+      - { id: b, cards: ["May", "June", "July"] }
+      - { id: c, cards: ["October", "November", "December"] }
+  - id: en-opposites-match
+    conceptId: en.opposites
+    hints: 2
+    match:
+      - id: opposites
+        pick: 3
+        pairs: [["big", "small"], ["hot", "cold"], ["happy", "sad"], ["fast", "slow"], ["up", "down"], ["old", "young"]]

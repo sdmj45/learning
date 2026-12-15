@@ -303,3 +303,52 @@ templates:
   - { id: toddler-puzzle, conceptId: eveil.puzzle, range: [4, 4], grow: 2, hints: 2 }
   - { id: logic-maze, conceptId: logique.labyrinthe, range: [5, 5], grow: 1, hints: 2 }
   - { id: logic-puzzle, conceptId: logique.puzzle, range: [6, 6], grow: 3, hints: 2 }
+  - id: calc-ordre-nombres
+    conceptId: calc.nombres
+    hints: 2
+    sort:
+      - { id: a, cards: ["8", "12", "21"] }
+      - { id: b, cards: ["5", "17", "30"] }
+      - { id: c, cards: ["14", "28", "41"] }
+      - { id: d, cards: ["3", "19", "25"] }
+  - id: calc-tables-assoc
+    conceptId: calc.tables
+    hints: 2
+    match:
+      - id: tables
+        pick: 3
+        pairs: [["2 × 3", "6"], ["4 × 5", "20"], ["3 × 3", "9"], ["5 × 2", "10"], ["6 × 4", "24"], ["7 × 3", "21"]]
+  - id: nombres-fractions-ordre
+    conceptId: calc.fractions
+    hints: 2
+    sort:
+      - { id: a, cards: ["1/4", "1/2", "3/4"] }
+      - { id: b, cards: ["1/10", "1/5", "1/2"] }
+      - { id: c, cards: ["1/3", "1/2", "2/3"] }
+  - id: nombres-decimaux-ordre
+    conceptId: nombres.decimaux
+    hints: 2
+    sort:
+      - { id: a, cards: ["0,5", "0,75", "1,2"] }
+      - { id: b, cards: ["0,09", "0,1", "0,9"] }
+      - { id: c, cards: ["1,05", "1,5", "1,55"] }
+  - id: grand-durees-ordre
+    conceptId: grand.durees
+    hints: 2
+    sort:
+      - { id: a, cards: ["1 seconde", "1 minute", "1 heure"] }
+      - { id: b, cards: ["1 heure", "1 jour", "1 semaine"] }
+      - { id: c, cards: ["1 jour", "1 mois", "1 an"] }
+  - id: grand-longueurs-ordre
+    conceptId: grand.longueurs
+    hints: 2
+    sort:
+      - { id: a, cards: ["1 cm", "1 m", "1 km"] }
+      - { id: b, cards: ["1 mm", "1 cm", "1 dm"] }
+      - { id: c, cards: ["1 cm", "1 dm", "1 m"] }
+  - id: grand-masses-ordre
+    conceptId: grand.masses
+    hints: 2
+    sort:
+      - { id: a, cards: ["1 g", "1 kg", "1 t"] }
+      - { id: b, cards: ["1 g", "1 kg", "1 t"] }

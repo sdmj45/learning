@@ -139,3 +139,18 @@ templates:
       - { id: q8, q: emc-medias.q8, options: ["pour vérifier si l'information est vraie", "pour perdre du temps", "pour copier"] }
       - { id: q9, q: emc-medias.q9, options: ["quelqu'un qui informe après avoir vérifié", "quelqu'un qui invente", "quelqu'un qui vend"] }
       - { id: q10, q: emc-medias.q10, options: ["pas pour insulter ou harceler", "sans aucune limite", "seulement à l'école"] }
+  - id: emc-regles-tri
+    conceptId: emc.regles
+    hints: 2
+    classify:
+      - id: bien-mal
+        bins: ["👍", "👎"]
+        pick: 4
+        cards: [["Dire merci", 0], ["Partager", 0], ["Aider un camarade", 0], ["Écouter", 0], ["Se moquer", 1], ["Pousser", 1], ["Mentir", 1], ["Crier en classe", 1]]
+  - id: emc-droits-assoc
+    conceptId: emc.droits-enfant
+    hints: 2
+    match:
+      - id: droits
+        pick: 3
+        pairs: [["📚", "Aller à l'école"], ["🏥", "Être soigné"], ["🏠", "Avoir un toit"], ["🍎", "Manger à sa faim"], ["🛝", "Jouer"]]

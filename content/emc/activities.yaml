@@ -11,9 +11,9 @@ objectives:
   - { id: o.emc-medias, conceptId: emc.medias, band: core, ageRange: [11, 13], minutes: 6 }
 activities:
   - { id: emc-emotions, step: 1, objectiveId: o.emc-emotions, mode: mission, stage: practise, difficulty: 1, templates: [emc-emotions], count: 6 }
-  - { id: emc-regles, step: 2, objectiveId: o.emc-regles, mode: mission, stage: practise, difficulty: 2, templates: [emc-regles], count: 6 }
+  - { id: emc-regles, step: 2, objectiveId: o.emc-regles, mode: mission, stage: practise, difficulty: 2, templates: [emc-regles, emc-regles-tri], count: 6 }
   - { id: emc-symboles, step: 3, objectiveId: o.emc-symboles, mode: mission, stage: practise, difficulty: 2, templates: [emc-symboles], count: 6 }
-  - { id: emc-droits-enfant, step: 4, objectiveId: o.emc-droits-enfant, mode: mission, stage: practise, difficulty: 2, templates: [emc-droits-enfant], count: 6 }
+  - { id: emc-droits-enfant, step: 4, objectiveId: o.emc-droits-enfant, mode: mission, stage: practise, difficulty: 2, templates: [emc-droits-enfant, emc-droits-assoc], count: 6 }
   - { id: emc-egalite, step: 5, objectiveId: o.emc-egalite, mode: mission, stage: practise, difficulty: 2, templates: [emc-egalite], count: 6 }
   - { id: emc-debat, step: 6, objectiveId: o.emc-debat, mode: mission, stage: practise, difficulty: 3, templates: [emc-debat], count: 6 }
   - { id: emc-harcelement, step: 7, objectiveId: o.emc-harcelement, mode: mission, stage: practise, difficulty: 3, templates: [emc-harcelement], count: 6 }
