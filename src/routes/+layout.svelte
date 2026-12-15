@@ -13,10 +13,10 @@
 
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
   const PUBLIC = ['/', '/decouvrir', '/connexion', '/mentions-legales', '/confidentialite', '/conditions'];
-  const blocked = $derived(account.ready && account.gate && !account.me);
+  const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
   onMount(refresh);
   $effect(() => {
-    if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(`/connexion?next=${encodeURIComponent(page.url.pathname)}`, { replaceState: true });
+    if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
   });
 </script>
 
@@ -27,7 +27,7 @@
 
 <main>
   <UpdateBanner />
-  {#if blocked && !PUBLIC.includes(page.url.pathname)}
+  {#if (blocked || !account.ready) && !PUBLIC.includes(page.url.pathname)}
     <p class="notice">…</p>
   {:else}
     {@render children()}

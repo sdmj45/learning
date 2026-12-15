@@ -8,6 +8,9 @@
 - **Portail** (`GATE=on`) : sans compte, l'application redirige vers `/connexion` ; la présentation et les pages légales restent publiques. C'est un portail d'interface : l'application est une page statique, il ne protège pas son code, mais il contrôle l'accès pratique, la gestion des utilisateurs et l'IA (protégée côté serveur, elle).
 - **Tant que rien n'est configuré** (pas de D1, pas de `GATE`), l'application reste ouverte et se comporte comme avant (IA : clé saisie dans l'espace parents).
 
+## Portail provisoire (actif sans aucune configuration)
+Tant que le serveur n'impose pas son portail (`GATE=on`), `src/lib/softGate.ts` demande un **code d'invitation** à tout nouveau visiteur (empreintes seulement dans le code ; les codes en clair ne sont pas dans le dépôt). Un appareil qui a déjà une famille, ou qui a saisi un code valide, passe. La présentation et les pages légales restent publiques. C'est une barrière d'interface (l'application est statique) ; pour ajouter des codes il faut modifier `INVITE_HASHES` : `printf 'couyaya-invite:CODESANSTIRET' | shasum -a 256`. Quand `GATE=on`, le serveur (e-mail + invitation) remplace ce portail : **le parent doit alors avoir un compte avant de créer une famille**.
+
 ## Fermer l'accès tout de suite (sans Resend)
 Tant que `RESEND_API_KEY` / `MAIL_FROM` ne sont pas définis, l'application fonctionne en **mode invitation seule** : on entre avec son e-mail + son **code d'invitation** (qui sert aussi à se reconnecter). L'administrateur entre avec son e-mail (dans `ADMIN_EMAILS`) + la **phrase secrète** `ADMIN_SECRET` (liste « Administrateur » sur `/connexion`), puis crée les invitations dans `/admin`. Dès que Resend est configuré, la connexion passe automatiquement au code reçu par e-mail.
 
