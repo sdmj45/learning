@@ -2,7 +2,7 @@
   import { diagnoseUpload, type UploadResult } from '$lib/ai/pipeline';
   import { gemini } from '$lib/ai/gemini';
   import { serverAi } from '$lib/ai/server';
-  import { account } from '$lib/account.svelte';
+  import { account, betaApi } from '$lib/account.svelte';
   import { aiSettings } from '$lib/ai/provider';
   import { concepts } from '$lib/content';
   import type { Child } from '$lib/db';
@@ -68,7 +68,10 @@
   {#if account.accounts}
     <p>{account.me?.ai ? t('ai.account.on') : t('ai.account.off')}</p>
     {#if account.me?.ai && account.me.quota}
-      <p class="small" style:font-weight={account.me.quota.percent >= 80 ? "700" : "400"}>{t('ai.quota', { n: account.me.quota.percent })}{#if account.me.quota.percent >= 100} {t('ai.quota.full')}{:else if account.me.quota.percent >= 80} {t('ai.quota.warn')}{/if}</p>
+      <p class="small" style:font-weight={account.me.quota.percent >= 80 ? "700" : "400"}>{t('ai.quota', { n: account.me.quota.percent })}{#if account.me.quota.percent >= 100} {t('ai.quota.full')}{:else if account.me.quota.percent >= 80} {t('ai.quota.warn')}{/if}
+        {#if account.me.quota.remainingCalls !== undefined && account.me.quota.percent < 100} · {t('ai.quota.left', { n: account.me.quota.remainingCalls })}{/if}
+        {#if account.me.quota.resetAt} · {t('ai.quota.reset', { d: new Date(account.me.quota.resetAt).toLocaleDateString(undefined, { timeZone: 'UTC' }) })}{/if}</p>
+      <label class="small"><input type="checkbox" checked={account.me.quota.mail !== false} onchange={async (e) => { const on = e.currentTarget.checked; if ((await betaApi.quotaMail(on)).ok && account.me?.quota) account.me.quota.mail = on; }} /> {t('ai.quota.mail')}</label>
     {/if}
   {:else}
     <label><input type="checkbox" checked={on} onchange={(e) => toggle(e.currentTarget.checked)} /> {t('ai.enable')}</label>

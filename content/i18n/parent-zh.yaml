@@ -313,3 +313,6 @@ strings:
   plan.f.export_pdf: "PDF 报告"
   plan.f.exclusive_skins: "专属装扮和皮肤"
   plan.f.priority_support: "优先支持"
+  ai.quota.left: "约剩 {n} 次分析"
+  ai.quota.reset: "{d} 重置"
+  ai.quota.mail: "额度用到 80% 和 100% 时发邮件提醒我"

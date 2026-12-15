@@ -9,7 +9,7 @@ export interface Me {
   planName?: string;
   priceNote?: string;
   features?: Features;
-  quota?: { used: number; limit: number; percent: number };
+  quota?: { used: number; limit: number; percent: number; remainingCalls?: number; resetAt?: number; mail?: boolean };
 }
 const CACHE = 'couyaya.acct';
 const GRACE = 30 * 86_400_000;
@@ -106,6 +106,7 @@ export const betaApi = {
   backupGet: () => api<{ data: string; updatedAt: number }>('/api/backup'),
   backupPut: (data: string) => api<{ updatedAt: number }>('/api/backup', { data }, 'PUT'),
   backupDelete: () => api('/api/backup', undefined, 'DELETE'),
+  quotaMail: (quotaMail: boolean) => api('/api/me/prefs', { quotaMail }, 'PUT'),
   reportGet: () => api<{ weekly: boolean }>('/api/report'),
   reportPut: (weekly: boolean, summary?: unknown) => api<{ weekly: boolean }>('/api/report', { weekly, summary }, 'PUT')
 };

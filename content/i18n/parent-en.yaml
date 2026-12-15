@@ -313,3 +313,6 @@ strings:
   plan.f.export_pdf: "PDF report"
   plan.f.exclusive_skins: "exclusive outfits and themes"
   plan.f.priority_support: "priority support"
+  ai.quota.left: "about {n} {n|analysis|analyses} left"
+  ai.quota.reset: "renews on {d}"
+  ai.quota.mail: "Email me at 80% and 100% of the quota"
