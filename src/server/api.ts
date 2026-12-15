@@ -234,9 +234,16 @@ async function direct(db: D1, env: Env, data: Record<string, unknown>, now: numb
 async function admin(db: D1, env: Env, user: User, path: string, request: Request, now: number) {
   if (!admins(env).includes(user.email)) return fail(403, 'Réservé aux administrateurs');
   if (path === '/api/admin/overview' && request.method === 'GET') {
-    const users = await db.prepare('SELECT id, email, created_at, ai_enabled, disabled FROM users ORDER BY id').all();
+    let users: { results: unknown[] };
+    let plans: unknown[] = [];
+    try {
+      users = await db.prepare('SELECT u.id, u.email, u.created_at, u.ai_enabled, u.disabled, u.plan, u.extra_tokens, COALESCE(t.input, 0) AS tokens_in, COALESCE(t.output, 0) AS tokens_out FROM users u LEFT JOIN ai_tokens t ON t.user_id = u.id AND t.month = ? ORDER BY u.id').bind(monthKey(now)).all();
+      plans = (await db.prepare('SELECT id, name, monthly_tokens FROM plans ORDER BY monthly_tokens').all()).results;
+    } catch {
+      users = await db.prepare('SELECT id, email, created_at, ai_enabled, disabled FROM users ORDER BY id').all();
+    }
     const invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
-    return json({ users: users.results, invites: invites.results });
+    return json({ users: users.results, invites: invites.results, plans });
   }
   if (path === '/api/admin/feedback' && request.method === 'GET') {
     const rows = await db.prepare('SELECT id, created_at, email, rating, message, image FROM feedback ORDER BY id DESC LIMIT 100').all();
@@ -268,6 +275,14 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     await db.prepare('UPDATE users SET ai_enabled = ? WHERE id = ?').bind(data.enabled ? 1 : 0, id).run();
     return json({ ok: true });
   }
+  if (path === '/api/admin/users/plan') {
+    const plan = String(data.plan ?? '');
+    const known = await db.prepare('SELECT id FROM plans WHERE id = ?').bind(plan).first();
+    if (!known) return fail(400, 'Forfait inconnu');
+    const extra = Math.min(100_000_000, Math.max(0, Math.floor(Number(data.extra) || 0)));
+    await db.prepare('UPDATE users SET plan = ?, extra_tokens = ? WHERE id = ?').bind(plan, extra, id).run();
+    return json({ ok: true });
+  }
   if (path === '/api/admin/users/disable') {
     const target = await db.prepare('SELECT email FROM users WHERE id = ?').bind(id).first<{ email: string }>();
     if (target && admins(env).includes(target.email)) return fail(400, "Impossible de désactiver un administrateur");
@@ -278,7 +293,24 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
   return fail(404, 'Introuvable');
 }
 
+const monthKey = (at: number) => new Date(at).toISOString().slice(0, 7);
+
+/** Quota mensuel de jetons : forfait du compte + jetons ajoutés par l'administrateur ; sans la migration 0004, non limité (le plafond par appel reste). */
+async function tokenQuota(db: D1, env: Env, user: User, now: number): Promise<{ limit: number; used: number; plan: string } | null> {
+  try {
+    const row = await db.prepare('SELECT u.plan AS plan, u.extra_tokens AS extra, COALESCE(p.monthly_tokens, 0) AS base FROM users u LEFT JOIN plans p ON p.id = u.plan WHERE u.id = ?').bind(user.id).first<{ plan: string; extra: number; base: number }>();
+    if (!row) return null;
+    const usage = await db.prepare('SELECT input, output FROM ai_tokens WHERE user_id = ? AND month = ?').bind(user.id, monthKey(now)).first<{ input: number; output: number }>();
+    let limit = row.base + row.extra;
+    if (admins(env).includes(user.email)) limit = Math.max(limit, 5_000_000);
+    return { limit, used: (usage?.input ?? 0) + (usage?.output ?? 0), plan: row.plan };
+  } catch {
+    return null;
+  }
+}
+
 const MAX_IMAGE = 2_000_000;
+const MAX_OUTPUT_TOKENS = 2048;
 
 async function diagnose(db: D1, env: Env, user: User, request: Request, now: number) {
   if (!user.ai_enabled) return fail(403, "L'IA n'est pas activée pour ce compte");
@@ -297,17 +329,24 @@ async function diagnose(db: D1, env: Env, user: User, request: Request, now: num
   await db.prepare('INSERT OR IGNORE INTO ai_usage (user_id, day, count) VALUES (?, ?, 0)').bind(user.id, day).run();
   const claimed = await db.prepare('UPDATE ai_usage SET count = count + 1 WHERE user_id = ? AND day = ? AND count < ?').bind(user.id, day, limit).run();
   if (!claimed.meta.changes) return fail(429, "Limite quotidienne d'utilisation de l'IA atteinte");
+  const quota = await tokenQuota(db, env, user, now);
+  if (quota && quota.used >= quota.limit) return fail(429, 'Quota mensuel de l’IA épuisé');
   const model = env.GEMINI_MODEL || 'gemini-flash-latest';
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
       contents: [{ parts: [{ text: buildPrompt(list) }, { inline_data: { mime_type: mime, data: image } }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0 }
+      generationConfig: { responseMimeType: 'application/json', temperature: 0, maxOutputTokens: MAX_OUTPUT_TOKENS }
     })
   });
   if (!response.ok) return fail(502, `IA indisponible (${response.status})`);
-  const result = (await response.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  const result = (await response.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[]; usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number } };
+  if (quota) {
+    const input = Math.max(0, Math.floor(result.usageMetadata?.promptTokenCount ?? 0));
+    const output = Math.max(0, Math.floor((result.usageMetadata?.candidatesTokenCount ?? 0) + (result.usageMetadata?.thoughtsTokenCount ?? 0)));
+    await db.prepare('INSERT INTO ai_tokens (user_id, month, input, output) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, month) DO UPDATE SET input = input + excluded.input, output = output + excluded.output').bind(user.id, monthKey(now), input, output).run();
+  }
   return json({ text: result.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '' });
 }
 
@@ -318,6 +357,11 @@ async function deleteAccount(db: D1, env: Env, user: User, request: Request): Pr
   if (admins(env).includes(user.email)) return fail(403, 'Un compte administrateur ne se supprime pas ici');
   await db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id).run();
   await db.prepare('DELETE FROM ai_usage WHERE user_id = ?').bind(user.id).run();
+  try {
+    await db.prepare('DELETE FROM ai_tokens WHERE user_id = ?').bind(user.id).run();
+  } catch {
+    /* migration 0004 absente */
+  }
   await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(user.email).run();
   for (const table of ['backups', 'report_prefs']) await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(user.id).run();
   await db.prepare('UPDATE feedback SET user_id = NULL, email = \'\' WHERE user_id = ?').bind(user.id).run();
@@ -545,7 +589,10 @@ export async function handle(request: Request, env: Env, now = Date.now()): Prom
   if (!user) return fail(401, 'Non connecté');
   if (path === '/api/backup') return backup(db, user, request, now);
   if (path === '/api/report') return report(db, user, request, now);
-  if (path === '/api/me') return json({ email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email) });
+  if (path === '/api/me') {
+    const q = await tokenQuota(db, env, user, now);
+    return json({ email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100 } } : {}) });
+  }
   if (path === '/api/account/delete' && request.method === 'POST') return deleteAccount(db, env, user, request);
   if (path === '/api/ai/diagnose' && request.method === 'POST') return diagnose(db, env, user, request, now);
   if (path.startsWith('/api/admin/')) return admin(db, env, user, path, request, now);

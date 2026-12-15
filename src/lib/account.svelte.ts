@@ -3,6 +3,7 @@ export interface Me {
   email: string;
   ai: boolean;
   admin: boolean;
+  quota?: { used: number; limit: number; percent: number };
 }
 const CACHE = 'couyaya.acct';
 const GRACE = 30 * 86_400_000;
@@ -106,8 +107,9 @@ export const betaApi = {
 export const adminApi = {
   feedback: () => api<{ feedback: { id: number; created_at: number; email: string; rating: number; message: string; image: string | null }[] }>('/api/admin/feedback'),
   deleteFeedback: (id: number) => api('/api/admin/feedback/delete', { id }),
-  overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[] }>('/api/admin/overview'),
+  overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number; plan?: string; extra_tokens?: number; tokens_in?: number; tokens_out?: number }[]; invites: { code: string; note: string; max_uses: number; uses: number }[]; plans?: { id: string; name: string; monthly_tokens: number }[] }>('/api/admin/overview'),
   invites: (count: number, maxUses: number, note: string) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note }),
   ai: (userId: number, enabled: boolean) => api('/api/admin/users/ai', { userId, enabled }),
+  plan: (userId: number, plan: string, extra: number) => api('/api/admin/users/plan', { userId, plan, extra }),
   disable: (userId: number, disabled: boolean) => api('/api/admin/users/disable', { userId, disabled })
 };

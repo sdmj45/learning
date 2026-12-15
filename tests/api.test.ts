@@ -9,6 +9,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0001_init.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0002_beta.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0003_security.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0004_tokens.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -270,4 +271,27 @@ it('IA : plafond global quotidien', async () => {
   void day;
   const r = await call('/api/ai/diagnose', { image: 'aaaa', mime: 'image/png', concepts: [{ id: 'a', name: 'b' }] });
   expect(r.status).toBe(429);
+});
+
+it('jetons : usage enregistré, quota refusé une fois épuisé, forfait modifiable par l’admin', async () => {
+  await login('boss@example.com');
+  await env.DB!.prepare("INSERT INTO users (email, created_at, ai_enabled) VALUES ('mom@example.com', 1, 1)").run();
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{}' }] } }], usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 300, thoughtsTokenCount: 50 } }), { status: 200 }));
+  vi.stubGlobal('fetch', fetchMock);
+  const req = { image: 'aaaa', mime: 'image/png', concepts: [{ id: 'a', name: 'b' }] };
+  expect((await call('/api/me')).body.quota.limit).toBeGreaterThanOrEqual(5_000_000);
+  expect((await call('/api/ai/diagnose', req)).status).toBe(200);
+  expect((await call('/api/me')).body.quota.used).toBe(1350);
+  const sent = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+  expect(sent.generationConfig.maxOutputTokens).toBe(2048);
+  await env.DB!.prepare("UPDATE ai_tokens SET input = 6000000").run();
+  expect((await call('/api/ai/diagnose', req)).status).toBe(429);
+  const overview = await call('/api/admin/overview');
+  const mom = (overview.body.users as { id: number; email: string; plan: string }[]).find((u) => u.email === 'mom@example.com')!;
+  expect(mom.plan).toBe('beta');
+  expect((await call('/api/admin/users/plan', { userId: mom.id, plan: 'nope' })).status).toBe(400);
+  expect((await call('/api/admin/users/plan', { userId: mom.id, plan: 'free', extra: 1000 })).status).toBe(200);
+  const after = (await call('/api/admin/overview')).body.users.find((u: { email: string }) => u.email === 'mom@example.com');
+  expect([after.plan, after.extra_tokens]).toEqual(['free', 1000]);
+  vi.unstubAllGlobals();
 });

@@ -77,3 +77,6 @@ Le script peut être relancé sans risque (il réutilise la base existante, ne r
 - Les requêtes POST/PUT/DELETE dont l'en-tête `Origin` n'est pas le site sont refusées ; corps JSON > 2,7 Mo refusé.
 - `functions/_middleware.ts` : redirection `*.pages.dev` → learn.couyaya.com (301) + en-têtes sur `/api/*`. `scripts/headers.mjs` (postbuild) écrit `build/_headers` (CSP avec empreinte du script d'amorçage, HSTS, nosniff, anti-iframe) et `build/_routes.json`.
 - Si la reconnaissance locale (OCR/Whisper) ou une image est bloquée par la CSP, regarder la console du navigateur et ajouter l'hôte dans `scripts/headers.mjs`.
+
+## Quotas de jetons (migration 0004)
+Tables `plans`, `ai_tokens` + colonnes `users.plan` (défaut `beta`) et `users.extra_tokens`. Chaque appel IA lit `usageMetadata` de Gemini (entrée ; sortie + réflexion) et l'ajoute au mois courant (UTC). Avant l'appel : refus 429 si le quota (forfait + bonus) est atteint. Sans la migration, aucun quota n'est appliqué. `/api/me` renvoie `quota {used, limit, percent}` ; la page parents affiche « x % utilisé » (rappel à 80 %). `/api/admin/users/plan` change le forfait et le bonus.

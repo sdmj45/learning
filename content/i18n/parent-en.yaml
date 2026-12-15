@@ -299,3 +299,6 @@ strings:
   p.alerts: "{n} {n|reminder|reminders} to read"
   prog.accuracyNow: "Success over the period: {a}"
   prog.middle: "Decent level: no clear strength or weakness yet."
+  ai.quota: "AI quota: {n}% used this month."
+  ai.quota.warn: "Almost used up: contact us for more."
+  ai.quota.full: "The quota is used up until next month."

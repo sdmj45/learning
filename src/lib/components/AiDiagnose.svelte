@@ -67,6 +67,9 @@
   <p class="small">{t('ai.hint')}</p>
   {#if account.accounts}
     <p>{account.me?.ai ? t('ai.account.on') : t('ai.account.off')}</p>
+    {#if account.me?.ai && account.me.quota}
+      <p class="small" style:font-weight={account.me.quota.percent >= 80 ? "700" : "400"}>{t('ai.quota', { n: account.me.quota.percent })}{#if account.me.quota.percent >= 100} {t('ai.quota.full')}{:else if account.me.quota.percent >= 80} {t('ai.quota.warn')}{/if}</p>
+    {/if}
   {:else}
     <label><input type="checkbox" checked={on} onchange={(e) => toggle(e.currentTarget.checked)} /> {t('ai.enable')}</label>
     <label>{t('ai.key')} <input type="password" bind:value={key} autocomplete="off" placeholder={settings.key() ? '••••••••' : ''} /></label>

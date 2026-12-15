@@ -299,3 +299,6 @@ strings:
   p.alerts: "有 {n} 条提醒"
   prog.accuracyNow: "本阶段正确率：{a}"
   prog.middle: "水平中等：暂时没有明显的强项或弱项。"
+  ai.quota: "AI 额度：本月已用 {n}%。"
+  ai.quota.warn: "额度快用完了，可联系我们增加。"
+  ai.quota.full: "额度已用完，下月自动恢复。"
