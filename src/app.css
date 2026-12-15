@@ -103,7 +103,6 @@ body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 
 .timer strong { font-size: 1.25rem; }
 .timer progress { grid-column: 1 / -1; width: 100%; height: 0.55rem; border-width: 2px; }
 .timer .goal { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.4rem; }
-.timer .goal progress { flex: 1; width: auto; grid-column: auto; }
 .timer.soon { background: #ffe1e6; border-color: #ff5a8a; animation: breathe 1s ease-in-out infinite; }
 /* Alerte avant la pause, sous le bandeau ; un appui la ferme. */
 .warn { position: fixed; left: 0; right: 0; top: 5rem; z-index: 20; margin: 0 auto; width: fit-content; max-width: calc(100vw - 1rem); font-size: 1.5rem; color: var(--ink); background: #ffe066; border: 5px solid #ff5a8a; box-shadow: 0 8px 24px rgb(43 42 76 / 0.35); }

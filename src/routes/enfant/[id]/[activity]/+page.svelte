@@ -317,7 +317,7 @@
     const gained = childRewards(tried).stars - stars;
     if (gained > 0) starFlash = gained;
     stars += gained;
-    // Le minuteur de l'objectif du jour se met à jour tout de suite.
+    // Le minuteur de jeu se met à jour tout de suite.
     dispatchEvent(new Event('couyaya:answer'));
     if (!seen.has(instanceId)) {
       seen.add(instanceId);

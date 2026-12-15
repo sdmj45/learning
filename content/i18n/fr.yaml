@@ -457,8 +457,6 @@ strings:
   solution.compare-area.1: "Le demi-périmètre est {s} cm : chaque rectangle a une longueur et une largeur dont la somme vaut {s}."
   solution.compare-area.2: "A : {wa} × {a} = {areaA} cm². B : {wb} × {b} = {areaB} cm²."
   solution.compare-area.3: "On compare {areaA} et {areaB} : la bonne réponse est le rectangle {ans}."
-  goal.progress: "Objectif du jour : {n}/{goal} min"
-  goal.reached: "Bravo ! Tu as atteint ton objectif du jour. {pet} est fier de toi !"
   p.goal: "Objectif de jeu du jour (min)"
   report.title: "Rapport de la semaine"
   report.summary: "{min} min de jeu sur {days} {days|jour|jours} · {n} {n|réponse|réponses} · {rate} de réussite"
