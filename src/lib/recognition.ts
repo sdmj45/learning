@@ -38,6 +38,24 @@ export const setAsrMode = (m: Mode) => {
 const BROKEN = new Set(['network', 'service-not-allowed', 'language-not-supported', 'unsupported']);
 let silent = 0;
 
+/** Le français n'a pas de reconnaissance locale : si Web Speech échoue sur cet appareil, plus de questions à la voix en français. */
+const FR_KEY = 'couyaya.asr.frbroken';
+const frenchBroken = () => {
+  try {
+    return localStorage.getItem(FR_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+export const markFrenchBroken = () => {
+  try {
+    localStorage.setItem(FR_KEY, '1');
+  } catch {
+    /* stockage indisponible */
+  }
+};
+/** Peut-on vraiment faire répondre à la voix dans cette langue sur cet appareil ? */
+export const canRecognizeLang = (lang: string) => (lang.startsWith('en') ? canRecognize() : !!ctor() && !frenchBroken());
 export const canRecognize = () => !!ctor() || canRecordLocal();
 /** Mode effectivement utilisé maintenant. */
 export const activeMode = (): 'web' | 'local' => (ctor() && asrMode() === 'auto' ? 'web' : 'local');
@@ -45,7 +63,11 @@ export const activeMode = (): 'web' | 'local' => (ctor() && asrMode() === 'auto'
 /** Écoute jusqu'à `stop()` ; rend le texte entendu, ou l'erreur (« not-allowed », « network », « switched »…).
  *  « switched » : la reconnaissance du navigateur ne marche pas, le mode local est activé, il faut réessayer. */
 export function listen(lang = 'en-GB', onStatus?: OnStatus): { stop: () => void; result: Promise<Outcome> } {
-  const local = () => (lang.startsWith('en') ? listenLocal(onStatus) : { stop() {}, result: Promise.resolve({ text: '', error: 'unsupported' }) });
+  const local = () => {
+    if (lang.startsWith('en')) return listenLocal(onStatus);
+    markFrenchBroken();
+    return { stop() {}, result: Promise.resolve<Outcome>({ text: '', error: 'unsupported' }) };
+  };
   const R = ctor();
   if (!R || asrMode() === 'local') return local();
   const r = new R();
@@ -65,6 +87,7 @@ export function listen(lang = 'en-GB', onStatus?: OnStatus): { stop: () => void;
       // Fin quasi immédiate sans rien entendu : le service ne répond pas (tablette sans services Google).
       const instant = empty && performance.now() - began < 1500;
       const broken = (error && BROKEN.has(error)) || instant || silent >= 2;
+      if (broken && !lang.startsWith('en')) markFrenchBroken();
       if (broken && lang.startsWith('en') && canRecordLocal()) {
         setAsrMode('local');
         silent = 0;

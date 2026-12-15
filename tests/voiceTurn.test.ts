@@ -35,3 +35,18 @@ describe('réponse dite à voix haute', () => {
     expect(matchSpoken('3 et 4', ['3', '4', '5'])).toBeNull();
   });
 });
+
+describe('reconnaissance selon la langue', () => {
+  it('le français exige Web Speech ; une panne le désactive pour de bon', async () => {
+    const store: Record<string, string> = {};
+    (globalThis as { localStorage?: unknown }).localStorage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v) };
+    class Fake {}
+    (globalThis as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = Fake;
+    const r = await import('../src/lib/recognition');
+    expect(r.canRecognizeLang('fr-FR')).toBe(true);
+    r.markFrenchBroken();
+    expect(r.canRecognizeLang('fr-FR')).toBe(false);
+    delete (globalThis as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
+    expect(r.canRecognizeLang('fr-FR')).toBe(false);
+  });
+});
