@@ -26,3 +26,9 @@
 - `static/clay/couyaya-1..7.webp`：宠物成长阶段（1 蛋、2 小鸭、3 贝雷帽、4 墨镜、5 围巾、6 披风、7 皇冠；`Mascot.svelte` 按等级映射，图片加载失败退回 SVG）。`/enfant/[id]/pip` 的 3D 鸭未改动。
 - `static/clay/icon-{star,trophy,gift,lock,medal,chest}.webp`：替换 ⭐🏆🎁🔒🏅 的 emoji（`emoji.ts` 的 `CLAY`）；`chest` 暂未使用。`icon-gift` 已是真透明（蓝色礼盒）。成长阶段图为纯绿底色键抠图（#00FF00，去绿边），无缺口。
 - 原图为 PNG（共 12 MB），已压缩为 WebP（共约 0.6 MB）。
+
+## 第三批素材（2026-12-15）
+- 反应姿势 `static/clay/couyaya-{happy,oops,thinking,celebrate,sleep}.webp`（绿幕抠图）：`Pose.svelte`。答对=happy、答错=oops、用了提示=thinking（题目页右上）；完成且未升级=celebrate；休息屏=sleep。加载失败退回 Mascot。
+- `static/clay/hero-landing.webp`：`/decouvrir` 首屏横幅（替换原 3D 鸭）。
+- 应用图标：`icon-192/512.png`、`apple-touch-icon.png`、`favicon-32.png`、`icon-maskable-512.png`（缩到 80% 并向外延伸背景）。原图四角是白色圆角外框，已用周围天蓝色补满。
+- `static/world/island-sport.webp`：已就绪，体育科目开启后 `WorldMap` 会按科目 id 自动使用；目前没有体育科目，所以首页不显示。
