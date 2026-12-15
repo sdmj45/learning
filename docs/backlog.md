@@ -83,3 +83,8 @@
 - 跟读与语音题都改为「点一下开始」，静音 1.3 秒后自动停止（再点可提前停；7 秒没说话视为没听到；最长 12 秒）。本机识别直接读麦克风 PCM（不再用 MediaRecorder 解码）。
 - Web Speech 在 1.5 秒内无声结束或报 service-not-allowed 时，自动无缝切到本机识别；模型下载进度（百分比）与错误详情显示在跟读页「Problem? (for parents)」。
 - 未验证：真机（华为平板）、HuggingFace/jsdelivr 的实际可达性与模型推理速度；沙箱只验证了切换流程与下载失败时的提示。
+
+## 十四、公开化准备（2026-12-15）
+- 已做：落地页 `/decouvrir`（新访客在 `/` 先看到介绍）、三份法律页、家长「Pour bien démarrer」引导、`docs/publication.md` / `a-verifier.md` / `licences.md`。
+- 待用户：补全 `src/lib/legal.ts` 的发布者信息；律师审阅法律页；核对 `a-verifier.md`；确认 logo/APK 来源；多设备实测。
+- 待决定（需后端）：账户、邮箱找回、邀请码访问控制、AI 统一管理 key 并收费；AI key 目前保持现状（构建不含 key，家长在设备上自填，默认关闭）。

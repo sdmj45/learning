@@ -1,0 +1,71 @@
+<script lang="ts">
+  /** Page de présentation : ce que fait Couyaya, pour qui, et pourquoi c'est sain pour les enfants. */
+  import Duck3D from './Duck3D.svelte';
+  import LegalLinks from './LegalLinks.svelte';
+  let { onstart }: { onstart?: () => void } = $props();
+</script>
+
+<section class="hero">
+  <Duck3D />
+  <h1>Apprendre en jouant, sans passer sa vie devant l'écran</h1>
+  <p class="lead">Couyaya est un monde d'îles à explorer où chaque exercice fait grandir son petit canard. Les enfants s'amusent, révisent le programme de l'école et progressent — avec des pauses automatiques et des questions à répondre à voix haute pour reposer les yeux.</p>
+  {#if onstart}
+    <button class="primary big" onclick={onstart}>Créer mon espace famille — gratuit</button>
+  {:else}
+    <a class="button primary big" href="/?start=1">Créer mon espace famille — gratuit</a>
+  {/if}
+  <p class="small">Sans compte · sans publicité · installable sur tablette et téléphone</p>
+</section>
+
+<section class="grid pillars">
+  <div class="card tile">
+    <span class="big" aria-hidden="true">🏝️</span>
+    <h2>On joue, on apprend</h2>
+    <p>Une carte du monde avec une île par matière : on touche, on s'entraîne, on gagne des étoiles. La mascotte évolue de l'œuf à la couronne à chaque niveau franchi : l'envie de continuer vient du jeu, pas de la pression.</p>
+  </div>
+  <div class="card tile">
+    <span class="big" aria-hidden="true">⏳</span>
+    <h2>Du temps, pas de la dépendance</h2>
+    <p>Les parents règlent le temps de jeu et la durée de la pause. Quand le temps est écoulé, l'écran se met en pause tout seul. Un objectif quotidien doux remplace le « encore un niveau ! ».</p>
+  </div>
+  <div class="card tile">
+    <span class="big" aria-hidden="true">👀</span>
+    <h2>Des yeux qui se reposent</h2>
+    <p>Entre deux questions, des « moments voix » éteignent l'écran : l'enfant écoute, répond à voix haute, et peut toujours regarder s'il en a besoin. Les parents choisissent la part de ces moments.</p>
+  </div>
+  <div class="card tile">
+    <span class="big" aria-hidden="true">📈</span>
+    <h2>Des progrès visibles</h2>
+    <p>Un bilan par matière montre les points forts et ce qu'il faut retravailler, avec l'évolution des erreurs d'une semaine à l'autre. Les notions souvent ratées reviennent plus souvent, les réussies s'espacent.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Un programme pensé pour l'école</h2>
+  <p>Des exercices du CP à la 3<sup>e</sup>, inspirés des programmes de l'Éducation nationale : mathématiques, français, anglais (avec lecture à voix haute et note de prononciation), sciences, histoire, géographie et éducation civique. Plus de 1 300 questions, avec indices et explications ; chaque enfant a son propre parcours, adapté à son niveau et à ses envies.</p>
+</section>
+
+<section class="card">
+  <h2>La vie privée avant tout</h2>
+  <p>Pas de compte à créer : les prénoms, les réponses et les scores restent <strong>sur votre appareil</strong>. Rien n'est vendu ni utilisé pour de la publicité. Les parents gardent la main : sauvegarde, effacement, réglages — tout est dans l'espace parents, protégé par un code.</p>
+</section>
+
+<section class="hero">
+  {#if onstart}
+    <button class="primary big" onclick={onstart}>Commencer avec mes enfants</button>
+  {:else}
+    <a class="button primary big" href="/?start=1">Commencer avec mes enfants</a>
+  {/if}
+</section>
+<LegalLinks />
+
+<style>
+  .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+  .lead { max-width: 40rem; margin: 0; }
+  .big { font-size: 1.3rem; padding: 0.8rem 2rem; }
+  .pillars { margin-bottom: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .pillars p { text-align: left; font-size: 1rem; }
+  .pillars h2 { margin: 0.2rem 0; }
+  section.card { margin-bottom: 1rem; }
+</style>
