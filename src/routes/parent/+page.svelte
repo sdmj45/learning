@@ -167,6 +167,27 @@
   const book = $derived(mistakeBook(attempts));
   const causes = $derived(categoryCounts(book));
   const errors = $derived(errorPatterns(attempts).filter((e) => e.count >= 2));
+  /** Erreurs répétées regroupées par matière puis par notion ; le type d'erreur n'est affiché que s'il est précis (pas « Autre »). */
+  const errorsBySubject = $derived.by(() => {
+    const concepts = new Map<string, { conceptId: string; count: number; lastAt: number; types: string[] }>();
+    for (const e of errors) {
+      const c = concepts.get(e.conceptId) ?? { conceptId: e.conceptId, count: 0, lastAt: 0, types: [] };
+      c.count += e.count;
+      c.lastAt = Math.max(c.lastAt, e.lastAt);
+      if (e.errorType !== 'other') c.types.push(e.errorType);
+      concepts.set(e.conceptId, c);
+    }
+    const groups = new Map<string, { list: typeof concepts extends Map<string, infer V> ? V[] : never; total: number }>();
+    for (const c of concepts.values()) {
+      const key = subjectOf(c.conceptId) ?? '?';
+      const g = groups.get(key) ?? { list: [], total: 0 };
+      g.list.push(c);
+      g.total += c.count;
+      groups.set(key, g);
+    }
+    for (const g of groups.values()) g.list.sort((a, b) => b.count - a.count);
+    return [...groups].sort(([, a], [, b]) => b.total - a.total);
+  });
   const recent = $derived(attempts.slice(-10).reverse());
   const reward = $derived(childRewards(attempts));
   const backupDue = $derived(!!family && attempts.length > 0 && Date.now() - (family.lastBackupAt ?? 0) > 7 * 86_400_000);
@@ -449,11 +470,16 @@
   <h2>{t('p.watch')}</h2>
   <h3>{t('p.errors')}</h3>
   {#if errors.length === 0}<p>{t('p.none')}</p>{/if}
-  <ul>
-    {#each errors as e (e.conceptId + e.errorType)}
-      <li>{t(`concept.${e.conceptId}`)} — {t(`errname.${e.errorType}`)} × {e.count} ({date(e.lastAt)})</li>
-    {/each}
-  </ul>
+  {#each errorsBySubject as [subject, g], i (subject)}
+    <details class="card" open={i === 0}>
+      <summary><strong>{SUBJECT_ICON[subject] ?? '📚'} {subject === '?' ? t('p.other') : t(`subject.${subject}`)}</strong> <span class="small">· × {g.total}</span></summary>
+      <ul>
+        {#each g.list as c (c.conceptId)}
+          <li>{t(`concept.${c.conceptId}`)} — × {c.count} <span class="small">({date(c.lastAt)}){#each c.types as ty (ty)}{" · "}{t(`errname.${ty}`)}{/each}</span></li>
+        {/each}
+      </ul>
+    </details>
+  {/each}
 
   <h3>{t('mistakes.title')}</h3>
   <p class="row">
