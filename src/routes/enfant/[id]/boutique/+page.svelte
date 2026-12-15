@@ -23,7 +23,8 @@
   let message = $state('');
   const left = $derived(balance(earned, owned, paid));
   const girl = $derived(child?.gender === 'girl');
-  const shownOn = $derived(trying ? tryOn(trying, worn) : worn);
+  /** Ce que Couyaya porte à l'écran : ses habits, plus l'objet en essai (qui n'est pas encore possédé). */
+  const shownOn = $derived(trying ? tryOn(trying, wornNow(owned, worn)) : wornNow(owned, worn));
   const titles = $derived(titlesOf(owned));
 
   onMount(async () => {
@@ -102,7 +103,7 @@
 <h1>🛍️ {t('shop.title')}</h1>
 {#if child}
   <div class="card shop-head">
-    <Mascot level={level(best)} size={170} {girl} worn={wornNow(owned, shownOn)} />
+    <Mascot level={level(best)} size={170} {girl} worn={shownOn} />
     <div>
       <p class="coins"><E t="⭐" /> <strong>{left}</strong> <small>{t('shop.balance')}</small></p>
       <p class="small">{t('shop.hint')}</p>
