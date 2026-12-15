@@ -58,10 +58,10 @@
     </div>
   </div>
   <div class="shop">
-    {#each CATALOG as item (item.id)}
+    {#each [...CATALOG].sort((a, b) => a.price - b.price) as item (item.id)}
       {@const have = owned.includes(item.id)}
       <div class="card item" class:have>
-        <img src="/clay/acc-{item.id}.webp" alt="" width="96" height="96" loading="lazy" draggable="false" />
+        <img src="/clay/acc-{item.base ?? item.id}.webp" style:filter={item.filter} alt="" width="96" height="96" loading="lazy" draggable="false" />
         <strong>{t(`shop.acc.${item.id}`)}</strong>
         {#if have}
           <button class="primary" onclick={() => wear(item.id)}>{worn.includes(item.id) ? t('shop.unwear') : t('shop.wear')}</button>
