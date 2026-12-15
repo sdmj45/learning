@@ -3,7 +3,7 @@ pages_build_output_dir = "build"
 compatibility_date = "2026-12-01"
 
 # --- Comptes (facultatif) : décommentez après `wrangler d1 create couyaya` et collez l'identifiant. Voir docs/accounts.md.
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "couyaya"
-# database_id = "REMPLACER-PAR-L-IDENTIFIANT"
+[[d1_databases]]
+binding = "DB"
+database_name = "couyaya"
+database_id = "e39bd63c-c201-465c-bfe0-9e8ec55da2ee"
