@@ -125,3 +125,24 @@ describe('niveaux sans fin', () => {
     expect(top).toBeGreaterThan(5);
   });
 });
+
+describe('auto-contrôle de toutes les questions générées', () => {
+  it('chaque question a exactement une bonne réponse parmi des choix distincts', () => {
+    for (const cfg of templates) {
+      for (const level of [1, 2, 3, 4]) {
+        for (let seed = 0; seed < 40; seed++) {
+          const ex = generate(cfg, level, seed, 'selfcheck');
+          const v = view(ex);
+          const choices = v.choices;
+          if (!choices || choices.length === 0) continue;
+          const ids = choices.map((c) => c.id);
+          const where = `${cfg.id} niveau ${level} graine ${seed}`;
+          expect(new Set(ids).size, `${where}: choix en double`).toBe(ids.length);
+          expect(ids.filter((i) => validate(ex, i).correct).length, `${where}: il faut exactement une bonne réponse`).toBe(1);
+          const colors = cfg.id === 'toddler-color' ? choices.map((c) => c.color) : [];
+          expect(new Set(colors).size, `${where}: couleurs en double`).toBe(colors.length);
+        }
+      }
+    }
+  });
+});

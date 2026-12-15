@@ -7,12 +7,12 @@ import type { Choice, Shape, Template } from './math-geometry/templates';
 const ITEMS = ['🍎', '🐟', '⚽', '🎈', '🚗', '🌸', '⭐', '🐥'];
 const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'star', 'heart', 'hexagon'];
 const COLORS = ['#d1495b', '#2e86ab', '#e9a820', '#4f9d69'];
-/** Objets d'une seule couleur franche : la pomme est rouge, le ballon bleu, la voiture jaune, la fleur rose. */
+/** Objets dont l'émoji a la même couleur sur toutes les plateformes (🚗 🎈 varient selon l'appareil : à éviter). */
 const COLOR_OBJECTS: Record<string, { pic: string; color: string }> = {
   apple: { pic: '🍎', color: '#e63946' },
-  balloon: { pic: '🎈', color: '#4fa3e8' },
-  car: { pic: '🚗', color: '#ffd24d' },
-  flower: { pic: '🌸', color: '#ff8fb8' }
+  banana: { pic: '🍌', color: '#ffd24d' },
+  frog: { pic: '🐸', color: '#3fa34d' },
+  whale: { pic: '🐳', color: '#2f7de1' }
 };
 const n = (v: number | string) => Number(v);
 
