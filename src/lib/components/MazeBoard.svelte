@@ -12,7 +12,7 @@
     disabled = false,
     young = false
   }: {
-    maze: { cols: number; rows: number; open: number[] };
+    maze: { cols: number; rows: number; open: number[]; icons?: [string, string] };
     onpick: (answer: string) => void;
     feedback?: string | null;
     disabled?: boolean;
@@ -86,7 +86,7 @@
       style:border-left-width={x === 0 || !(maze.open[i - 1] & 1) ? '6px' : '0'}
       style:border-top-width={y === 0 || !(maze.open[i - maze.cols] & 2) ? '6px' : '0'}
     >
-      {#if i === path[path.length - 1] && i !== goal}<E t="🐭" />{:else if i === 0}<E t="🏁" />{:else if i === goal}<E t="🧀" />{/if}
+      {#if i === path[path.length - 1] && i !== goal}<E t={maze.icons?.[0] ?? '🐭'} />{:else if i === 0}<E t="🏁" />{:else if i === goal}<E t={maze.icons?.[1] ?? '🧀'} />{/if}
     </div>
   {/each}
 </div>

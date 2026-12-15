@@ -27,6 +27,8 @@ export interface MazeSpec {
   cols: number;
   rows: number;
   open: number[];
+  /** Émoji du départ et de l'arrivée ; 🐭 et 🧀 par défaut. */
+  icons?: [string, string];
 }
 export type Solution = { value: number; unit?: Unit } | { choice: string };
 

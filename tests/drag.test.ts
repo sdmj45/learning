@@ -67,10 +67,10 @@ describe('questions à glisser-déposer', () => {
 describe('labyrinthe et puzzle', () => {
   const make = (id: string, difficulty: number, seed: number) => generate(templates.find((t) => t.id === id)!, difficulty, seed, 't');
 
-  it('le labyrinthe est parfait : toutes les cases sont reliées, un seul chemin, et seul ce chemin est accepté', () => {
+  it.each(['toddler-maze', 'sc-maze', 'en-maze'])('%s est parfait : toutes les cases sont reliées, un seul chemin, et seul ce chemin est accepté', (id) => {
     for (let d = 1; d <= 3; d++)
       for (let s = 1; s <= 30; s++) {
-        const ex = make('toddler-maze', d, s);
+        const ex = make(id, d, s);
         const m = view(ex).maze!;
         const n = m.cols * m.rows;
         // Arbre couvrant : n - 1 passages et tout est atteignable.
@@ -88,10 +88,10 @@ describe('labyrinthe et puzzle', () => {
       }
   });
 
-  it('le puzzle : 4 morceaux (6 au niveau 2), jamais déjà remis en place, une seule bonne association', () => {
+  it.each(['toddler-puzzle', 'sc-puzzle', 'en-puzzle'])('%s : 4 morceaux (6 au niveau 2), jamais déjà remis en place, une seule bonne association', (id) => {
     for (const [d, pieces] of [[1, 4], [2, 6]] as const)
       for (let s = 1; s <= 30; s++) {
-        const ex = make('toddler-puzzle', d, s);
+        const ex = make(id, d, s);
         const v = view(ex);
         expect(v.cards).toHaveLength(pieces);
         expect(v.bins).toHaveLength(pieces);

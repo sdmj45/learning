@@ -369,3 +369,5 @@ templates:
       - { id: graine, cards: ["🌰", "🌱", "🌳"] }
       - { id: oeuf, cards: ["🥚", "🐣", "🐥"] }
       - { id: fleur, cards: ["🌱", "🌷", "🍂"] }
+  - { id: sc-maze, conceptId: sc.nature, range: [3, 3], grow: 1, hints: 2 }
+  - { id: sc-puzzle, conceptId: sc.animaux, range: [4, 4], grow: 2, hints: 2 }
