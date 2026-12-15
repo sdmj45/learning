@@ -231,9 +231,9 @@ strings:
   q.toddler-match: Glisse la même forme dans la case.
   q.toddler-color: De quelle couleur est-ce ?
   q.toddler-color.apple: De quelle couleur est la pomme ?
-  q.toddler-color.balloon: De quelle couleur est le ballon ?
-  q.toddler-color.car: De quelle couleur est la voiture ?
-  q.toddler-color.flower: De quelle couleur est la fleur ?
+  q.toddler-color.banana: De quelle couleur est la banane ?
+  q.toddler-color.frog: De quelle couleur est la grenouille ?
+  q.toddler-color.whale: De quelle couleur est la baleine ?
   hint.toddler-color.1: Regarde bien l'image.
   hint.toddler-color.2: Cherche le rond qui a la même couleur que l'image.
   hint.toddler-count.1: Touche chaque image en comptant doucement.
