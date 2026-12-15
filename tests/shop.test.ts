@@ -40,5 +40,14 @@ it('catalogue cohérent : chaque objet est placé sur chacun des 7 stades', () =
     expect(p.left + p.width).toBeLessThan(130);
   }
   expect(Object.keys(ANCHORS)).toHaveLength(7);
-  expect(CATALOG.reduce((s, a) => s + a.price, 0)).toBe(215);
+  expect(CATALOG.filter((a) => !a.base).reduce((s, a) => s + a.price, 0)).toBe(215);
+});
+
+it('catalogue : prix croissants jusqu’à 1000, variantes de luxe valides et placées', () => {
+  const prices = CATALOG.map((a) => a.price);
+  expect(Math.max(...prices)).toBeGreaterThanOrEqual(1000);
+  for (const a of CATALOG) {
+    if (a.base) expect(CATALOG.some((b) => b.id === a.base && b.slot === a.slot)).toBe(true);
+    for (const stage of Object.keys(ANCHORS)) expect(placement(a.id, Number(stage))).toBeTruthy();
+  }
 });

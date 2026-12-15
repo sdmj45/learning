@@ -6,6 +6,9 @@ export interface Accessory {
   price: number;
   /** Hauteur / largeur de l'image. */
   aspect: number;
+  /** Variante de luxe : même dessin qu'un objet de base, teinte différente. */
+  base?: string;
+  filter?: string;
 }
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
@@ -15,7 +18,14 @@ export const CATALOG: Accessory[] = [
   { id: 'headphones', slot: 'head', price: 30, aspect: 256 / 251 },
   { id: 'backpack', slot: 'back', price: 40, aspect: 256 / 218 },
   { id: 'hat-pirate', slot: 'head', price: 50, aspect: 150 / 256 },
-  { id: 'hat-wizard', slot: 'head', price: 60, aspect: 251 / 256 }
+  { id: 'hat-wizard', slot: 'head', price: 60, aspect: 251 / 256 },
+  // Objets de luxe : prix croissants pour les enfants qui ont beaucoup d'étoiles.
+  { id: 'glasses-gold', base: 'glasses-star', filter: 'hue-rotate(-35deg) saturate(1.7) brightness(1.1)', slot: 'face', price: 100, aspect: 108 / 256 },
+  { id: 'bowtie-night', base: 'bowtie', filter: 'hue-rotate(150deg) saturate(1.3)', slot: 'neck', price: 150, aspect: 180 / 256 },
+  { id: 'headphones-rainbow', base: 'headphones', filter: 'hue-rotate(95deg) saturate(1.6)', slot: 'head', price: 250, aspect: 256 / 251 },
+  { id: 'backpack-royal', base: 'backpack', filter: 'hue-rotate(190deg) saturate(1.4)', slot: 'back', price: 400, aspect: 256 / 218 },
+  { id: 'hat-pirate-gold', base: 'hat-pirate', filter: 'sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.15)', slot: 'head', price: 600, aspect: 150 / 256 },
+  { id: 'hat-galaxy', base: 'hat-wizard', filter: 'hue-rotate(125deg) saturate(1.8) brightness(0.85)', slot: 'head', price: 1000, aspect: 251 / 256 }
 ];
 export const accessory = (id: string) => CATALOG.find((a) => a.id === id);
 
@@ -60,6 +70,9 @@ export interface Placement {
   width: number;
   /** Dessiné derrière la mascotte. */
   behind?: boolean;
+  /** Image à afficher (acc-<art>.webp) et teinte éventuelle. */
+  art: string;
+  filter?: string;
 }
 
 /** Position (en % de l'image) d'un accessoire sur l'image de croissance `stage` (1 à 7). */
@@ -71,9 +84,11 @@ export function placement(id: string, stage: number): Placement | undefined {
     width: width * 100,
     left: (cx - width / 2) * 100,
     top: (cy - (width * item.aspect) / 2) * 100,
-    behind
+    behind,
+    art: item.base ?? item.id,
+    filter: item.filter
   });
-  switch (id) {
+  switch (item.base ?? id) {
     case 'glasses-star': return at(a.sp * 2.3, a.ex, a.ey);
     case 'bowtie': return at(a.hw * 0.5, a.ex, a.ey + a.hw * 0.6);
     case 'headphones': {
