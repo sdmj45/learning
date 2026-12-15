@@ -17,12 +17,16 @@ export interface Accessory {
   emoji?: string;
   /** Aura animée (arc-en-ciel). */
   spin?: boolean;
+  /** Objet de saison : on ne peut l'acheter qu'à cette saison (gardé pour toujours ensuite). */
+  season?: Season;
 }
+export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
 
 const gear = (id: string, slot: Slot, price: number, aspect: number, base?: string, filter?: string): Accessory => ({ id, kind: 'gear', slot, price, aspect, base, filter });
 const aura = (id: string, price: number, glow: string, spin = false): Accessory => ({ id, kind: 'aura', slot: 'aura', price, aspect: 1, glow, spin });
 const scene = (id: string, price: number, bg: string): Accessory => ({ id, kind: 'scene', slot: 'scene', price, aspect: 1, bg });
 const pet = (id: string, price: number, img: string, aspect: number): Accessory => ({ id, kind: 'pet', slot: 'pet', price, aspect, emoji: img });
+const seasonal = (a: Accessory, season: Season): Accessory => ({ ...a, season });
 const collect = (id: string, price: number, emoji: string): Accessory => ({ id, kind: 'collect', slot: 'none', price, aspect: 1, emoji });
 
 /** Prix en étoiles : une étoile = une question différente réussie, donc impossible à « farmer » en refaisant les mêmes exercices. */
@@ -61,6 +65,15 @@ export const CATALOG: Accessory[] = [
   scene('scene-magic-castle', 5000, 'url(/clay/scene-magic-castle.webp) center / cover'),
   scene('scene-castle', 3000, 'radial-gradient(circle at 50% 40%, #fff2b8, #d99bff 55%, #5d6bd6 90%)'),
   scene('scene-cosmos', 6000, 'radial-gradient(circle at 30% 30%, #7b3fe4, #1a0b3d 70%)'),
+  // Objets de saison : une rotation au fil de l'année, à saisir pendant leur saison.
+  seasonal(scene('scene-snow', 450, 'radial-gradient(circle at 50% 30%, #ffffff, #bfe3ff 70%)'), 'winter'),
+  seasonal(aura('aura-frost', 700, '#bfe9ff'), 'winter'),
+  seasonal(scene('scene-spring', 450, 'radial-gradient(circle at 50% 70%, #ffe3f1, #a9e8a0 75%)'), 'spring'),
+  seasonal(aura('aura-blossom', 700, '#ff9ccf'), 'spring'),
+  seasonal(scene('scene-beach', 450, 'radial-gradient(circle at 50% 80%, #ffe9a8, #62d1ff 75%)'), 'summer'),
+  seasonal(aura('aura-sunny', 700, '#ffc83d'), 'summer'),
+  seasonal(scene('scene-autumn', 450, 'radial-gradient(circle at 50% 60%, #ffd08a, #c8662e 78%)'), 'autumn'),
+  seasonal(aura('aura-leaf', 700, '#ff8a3d'), 'autumn'),
   // Collection : des trésors à garder.
   collect('toy-bear', 100, '🧸'),
   collect('toy-kite', 150, '🪁'),
@@ -84,6 +97,37 @@ export const chestsOf = (owned: string[]) => owned.filter(isChest);
 export const nextChest = (owned: string[]) => `chest:${chestsOf(owned).length + 1}`;
 /** Contenu d'un coffre, toujours le même pour un numéro donné. */
 export const gift = (id: string) => GIFTS[(Number(id.slice(6)) * 7 + 3) % GIFTS.length];
+
+/** Saison d'une date (hémisphère nord). */
+export const seasonOf = (date: Date): Season => [ 'winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter' ][date.getMonth()] as Season;
+/** Un objet de saison n'est proposé qu'à sa saison, sauf s'il est déjà possédé. */
+export const available = (item: Accessory, owned: string[], date = new Date()) => !item.season || item.season === seasonOf(date) || owned.includes(item.id);
+
+/** Essayer un objet sans l'acheter : il remplace l'objet porté au même emplacement. */
+export function tryOn(id: string, worn: string[]): string[] {
+  const item = accessory(id);
+  if (!item || item.slot === 'none') return worn;
+  return [...worn.filter((w) => accessory(w)?.slot !== item.slot), id];
+}
+
+/** Défis de collection : réunir tout un ensemble donne un titre. */
+export interface CollectionSet { id: string; items: string[] }
+export const SETS: CollectionSet[] = [
+  { id: 'explorer', items: ['glasses-star', 'backpack', 'hat-pirate', 'scene-meadow'] },
+  { id: 'wizard', items: ['hat-wizard', 'aura-galaxy', 'scene-night', 'toy-unicorn'] },
+  { id: 'rainbow', items: ['headphones-rainbow', 'aura-rainbow', 'toy-rainbow', 'bowtie-night'] },
+  { id: 'cloudking', items: ['crown-diamond', 'pet-dragon', 'scene-magic-castle'] },
+  { id: 'collector', items: CATALOG.filter((a) => a.kind === 'collect').map((a) => a.id) }
+];
+export const setProgress = (set: CollectionSet, owned: string[]) => set.items.filter((id) => owned.includes(id)).length;
+export const titlesOf = (owned: string[]) => SETS.filter((s) => setProgress(s, owned) === s.items.length).map((s) => s.id);
+/** Avancement global de la collection : objets possédés sur objets du catalogue. */
+export const collectionCount = (owned: string[]) => CATALOG.filter((a) => owned.includes(a.id)).length;
+
+/** Applique une tenue enregistrée : seuls les objets encore possédés sont portés, un par emplacement. */
+export function applyOutfit(outfit: string[], owned: string[]): string[] {
+  return outfit.reduce<string[]>((acc, id) => (owned.includes(id) ? tryOn(id, acc) : acc), []);
+}
 
 /** Rareté d'après le prix : plus c'est cher, plus c'est brillant. */
 export const rarity = (price: number): 'common' | 'rare' | 'epic' | 'legendary' => (price < 200 ? 'common' : price < 1000 ? 'rare' : price < 4000 ? 'epic' : 'legendary');

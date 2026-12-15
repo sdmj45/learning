@@ -49,6 +49,8 @@ export interface Child {
   owned?: string[];
   /** Prix payés à l'achat (étoiles) : une hausse de tarifs ne change pas le solde des objets déjà possédés. */
   paid?: Record<string, number>;
+  /** Tenues enregistrées dans la garde-robe (jusqu'à trois). */
+  outfits?: string[][];
   worn?: string[];
   /** Carte du monde sans animations (tablettes lentes, enfants sensibles). */
   reduceMotion?: boolean;

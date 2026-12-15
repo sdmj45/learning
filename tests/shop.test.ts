@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { ANCHORS, CATALOG, CHEST_PRICE, balance, buy, canBuy, chestsOf, gift, nextChest, placement, rarity, spent, toggleWorn, wornNow } from '../src/engine/shop';
+import { ANCHORS, CATALOG, CHEST_PRICE, SETS, applyOutfit, available, collectionCount, seasonOf, titlesOf, tryOn, balance, buy, canBuy, chestsOf, gift, nextChest, placement, rarity, spent, toggleWorn, wornNow } from '../src/engine/shop';
 
 it('solde = étoiles gagnées − prix payés ; les anciens achats gardent leur ancien prix', () => {
   expect(balance(100, [])).toBe(100);
@@ -78,4 +78,30 @@ it('auras et décors : un seul de chaque, les trésors ne se portent pas', () =>
   worn = toggleWorn('aura-ice', owned, worn);
   expect(worn.sort()).toEqual(['aura-ice', 'scene-meadow']);
   expect(toggleWorn('toy-bear', owned, worn)).toEqual(worn);
+});
+
+it('essayer : remplace l’objet du même emplacement sans rien acheter', () => {
+  expect(tryOn('hat-wizard', ['hat-pirate', 'bowtie']).sort()).toEqual(['bowtie', 'hat-wizard']);
+  expect(tryOn('toy-bear', ['bowtie'])).toEqual(['bowtie']);
+});
+
+it('saisons : un objet de saison n’est proposé qu’à sa saison, sauf s’il est possédé', () => {
+  const snow = CATALOG.find((a) => a.id === 'scene-snow')!;
+  expect(seasonOf(new Date(2026, 11, 20))).toBe('winter');
+  expect(available(snow, [], new Date(2026, 11, 20))).toBe(true);
+  expect(available(snow, [], new Date(2026, 6, 20))).toBe(false);
+  expect(available(snow, ['scene-snow'], new Date(2026, 6, 20))).toBe(true);
+  for (const season of ['winter', 'spring', 'summer', 'autumn']) expect(CATALOG.some((a) => a.season === season)).toBe(true);
+});
+
+it('collections : titres quand un ensemble est complet ; ensembles faits d’objets existants', () => {
+  for (const set of SETS) for (const id of set.items) expect(CATALOG.some((a) => a.id === id)).toBe(true);
+  const explorer = SETS.find((s) => s.id === 'explorer')!;
+  expect(titlesOf(explorer.items.slice(1))).not.toContain('explorer');
+  expect(titlesOf(explorer.items)).toContain('explorer');
+  expect(collectionCount(['bowtie', 'inconnu'])).toBe(1);
+});
+
+it('tenues : seuls les objets encore possédés sont portés, un par emplacement', () => {
+  expect(applyOutfit(['hat-pirate', 'bowtie', 'hat-wizard'], ['hat-pirate', 'bowtie']).sort()).toEqual(['bowtie', 'hat-pirate']);
 });
