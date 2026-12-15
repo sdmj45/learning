@@ -28,6 +28,10 @@ export interface Template {
   apples?(p: Params): number;
   pic?(p: Params): string | undefined;
   foreign?(p: Params): string | undefined;
+  /** Texte lu à voix haute après la consigne (dictée) ; jamais affiché. */
+  say?(p: Params): string | undefined;
+  /** Écoute seule : ni le mot étranger ni le texte lu ne sont écrits à l'écran. */
+  listen?(p: Params): boolean;
   choices?(p: Params): Choice[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];

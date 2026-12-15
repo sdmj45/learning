@@ -11,6 +11,7 @@ objectives:
   - { id: o.formes, conceptId: eveil.formes, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.compter, conceptId: eveil.compter-5, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.compter10, conceptId: eveil.compter-10, band: extension, ageRange: [4, 7], minutes: 5 }
+  - { id: o.couleurs, conceptId: eveil.couleurs, band: core, ageRange: [3, 7], minutes: 4 }
   - { id: o.associer, conceptId: eveil.associer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.plus, conceptId: eveil.comparer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
@@ -55,6 +56,7 @@ activities:
   - { id: e10-toddler-compter, step: 10, wave: 2, objectiveId: o.compter, mode: training, stage: practise, difficulty: 1, templates: [toddler-count], count: 5 }
   - { id: e11-toddler-plus, step: 11, wave: 2, objectiveId: o.plus, mode: mission, stage: apply, difficulty: 1, templates: [toddler-compare], count: 5 }
   - { id: e12-toddler-associer, step: 12, wave: 2, objectiveId: o.associer, mode: training, stage: practise, difficulty: 1, templates: [toddler-match], count: 5 }
+  - { id: e13-toddler-couleurs, step: 13, wave: 2, objectiveId: o.couleurs, mode: training, stage: practise, difficulty: 1, templates: [toddler-color], count: 5 }
   - { id: calc-moins, step: 1, wave: 2, objectiveId: o.calc-moins, mode: mission, stage: practise, difficulty: 1, templates: [calc-moins], count: 6 }
   - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres], count: 6 }
   - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables], count: 6 }

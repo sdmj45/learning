@@ -298,3 +298,8 @@ strings:
   act.fr-imperatif-cond: "Impératif et conditionnel"
   hint.fr-imperatif-cond.1: "Impératif : un ordre, sans sujet : chante !"
   hint.fr-imperatif-cond.2: "Conditionnel : -rais, -rais, -rait, -rions, -riez, -raient."
+  concept.fr.dictee: "La dictée"
+  act.fr-dictee: "La dictée"
+  hint.fr-dictee.1: "Appuie sur le bouton pour réécouter."
+  hint.fr-dictee.2: "Dis le mot lentement : chaque son s'écrit. Quelle écriture est la bonne ?"
+  q.fr-dictee: "Écoute bien, puis touche la bonne écriture."

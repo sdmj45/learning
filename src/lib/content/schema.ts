@@ -36,6 +36,10 @@ export const templatesSchema = z.strictObject({
             q: z.string().optional(),
             pic: z.string().optional(),
             word: z.string().optional(),
+            /** Texte lu à voix haute (dictée) : n'est jamais affiché. */
+            say: z.string().optional(),
+            /** Écoute seule : le mot anglais n'est pas écrit à l'écran. */
+            listen: z.boolean().optional(),
             options: z.array(z.string().min(1)).min(2)
           })
         )

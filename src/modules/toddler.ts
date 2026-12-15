@@ -7,6 +7,13 @@ import type { Choice, Shape, Template } from './math-geometry/templates';
 const ITEMS = ['🍎', '🐟', '⚽', '🎈', '🚗', '🌸', '⭐', '🐥'];
 const SHAPES: Shape[] = ['circle', 'square', 'triangle', 'star', 'heart', 'hexagon'];
 const COLORS = ['#d1495b', '#2e86ab', '#e9a820', '#4f9d69'];
+/** Objets d'une seule couleur franche : la pomme est rouge, le ballon bleu, la voiture jaune, la fleur rose. */
+const COLOR_OBJECTS: Record<string, { pic: string; color: string }> = {
+  apple: { pic: '🍎', color: '#e63946' },
+  balloon: { pic: '🎈', color: '#4fa3e8' },
+  car: { pic: '🚗', color: '#ffd24d' },
+  flower: { pic: '🌸', color: '#ff8fb8' }
+};
 const n = (v: number | string) => Number(v);
 
 /** La bonne valeur et deux voisines strictement positives. */
@@ -34,6 +41,23 @@ export const templates: Record<string, Template> = {
       { id: 'a', apples: n(p.a) },
       { id: 'b', apples: n(p.b) }
     ]
+  },
+  // Couleurs : on touche le rond de la couleur de l'objet montré.
+  'toddler-color': {
+    sample: (r) => {
+      const ids = Object.keys(COLOR_OBJECTS);
+      const target = r.pick(ids);
+      const options = r.shuffle([target, ...r.shuffle(ids.filter((i) => i !== target)).slice(0, 2)]);
+      return { obj: target, options: options.join(',') };
+    },
+    solve: (p) => ({ choice: String(p.obj) }),
+    key: (p) => String(p.obj),
+    promptKey: (p) => `q.toddler-color.${p.obj}`,
+    pic: (p) => COLOR_OBJECTS[String(p.obj)].pic,
+    choices: (p) =>
+      String(p.options)
+        .split(',')
+        .map((o) => ({ id: o, shape: 'circle' as Shape, color: COLOR_OBJECTS[o].color }))
   },
   // Associer : on glisse la forme identique dans la case. Même couleur partout : seule la forme compte.
   'toddler-match': {

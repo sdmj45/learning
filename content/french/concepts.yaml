@@ -27,5 +27,6 @@ concepts:
   - { id: fr.passe-simple, topicId: fr-conjugaison, kind: skill, grade: CM2 }
   - { id: fr.proposition, topicId: fr-grammaire, kind: skill, grade: 6e }
   - { id: fr.imperatif-cond, topicId: fr-conjugaison, kind: skill, grade: 6e }
+  - { id: fr.dictee, topicId: fr-orthographe, kind: skill, grade: CE1 }
 edges: []
 curriculumRefs: []

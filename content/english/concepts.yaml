@@ -29,6 +29,7 @@ concepts:
   - { id: en.can, topicId: en-cm, kind: skill, grade: CM1 }
   - { id: en.questions, topicId: en-cm, kind: skill, grade: CM2 }
   - { id: en.prepositions, topicId: en-cm, kind: skill, grade: CM2 }
+  - { id: en.listening, topicId: en-eveil, kind: skill, grade: CP }
 edges:
   - { from: en.words, to: en.sentences, type: prerequisite }
   - { from: en.be, to: en.sentences, type: prerequisite }

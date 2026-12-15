@@ -64,10 +64,21 @@ describe('modèles tout-petits', () => {
       expect(ids.filter((i) => validate(ex, i).correct)).toHaveLength(1);
     }
   });
+  it('couleurs : un seul rond de la bonne couleur, trois couleurs différentes', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const ex = make('toddler-color', seed);
+      const v = view(ex);
+      expect(v.choices).toHaveLength(3);
+      expect(new Set(v.choices!.map((c) => c.color)).size).toBe(3);
+      expect(v.choices!.filter((c) => validate(ex, c.id).correct).map((c) => c.id)).toEqual([String(ex.params.obj)]);
+      expect(v.promptKey).toBe(`q.toddler-color.${ex.params.obj}`);
+      expect(v.pic).toBeTruthy();
+    }
+  });
   it('les modèles classiques restent en mode toucher', () => {
     expect(view(generate(config('count'), 1, 1, 't')).interaction).toBe('tap');
   });
   it('les niveaux tout-petits existent dans le contenu', () => {
-    expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-compare', 'toddler-count', 'toddler-match']);
+    expect(activities.filter((a) => a.id.includes('toddler')).map((a) => a.templates[0]).sort()).toEqual(['toddler-color', 'toddler-compare', 'toddler-count', 'toddler-match']);
   });
 });

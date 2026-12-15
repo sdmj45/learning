@@ -39,6 +39,8 @@ export function view(exercise: ExerciseInstance) {
     interaction: t.interaction ?? 'tap',
     target: t.target?.(p),
     foreign: t.foreign?.(p),
+    say: t.say?.(p),
+    listen: t.listen?.(p) ?? false,
     units: t.units,
     key: exerciseKey(exercise)
   };

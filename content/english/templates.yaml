@@ -408,3 +408,54 @@ templates:
       - { id: w8, word: "She is ___ the bus stop.", options: ["at", "on", "under"] }
       - { id: w9, word: "The shop is ___ the bank and the school. (in the middle)", options: ["between", "under", "in"] }
       - { id: w10, word: "The bird is ___ the tree. (above)", options: ["above", "under", "in"] }
+  - id: en-listen
+    conceptId: en.listening
+    hints: 2
+    items:
+      - { id: c-red, word: red, options: ["🔴", "🔵", "🟢"], listen: true }
+      - { id: c-blue, word: blue, options: ["🔵", "🟡", "🔴"], listen: true }
+      - { id: c-green, word: green, options: ["🟢", "🔴", "🟣"], listen: true }
+      - { id: c-yellow, word: yellow, options: ["🟡", "🟢", "🔵"], listen: true }
+      - { id: c-orange, word: orange, options: ["🟠", "🟣", "🟢"], listen: true }
+      - { id: c-purple, word: purple, options: ["🟣", "🟠", "🟡"], listen: true }
+      - { id: c-black, word: black, options: ["⚫", "⚪", "🔴"], listen: true }
+      - { id: c-white, word: white, options: ["⚪", "⚫", "🔵"], listen: true }
+      - { id: c-brown, word: "brown", options: ["🟤", "🟠", "⚫"], listen: true }
+      - { id: a-dog, word: dog, options: ["🐶", "🐱", "🐟"], listen: true }
+      - { id: a-cat, word: cat, options: ["🐱", "🐰", "🐴"], listen: true }
+      - { id: a-fish, word: fish, options: ["🐟", "🐦", "🐶"], listen: true }
+      - { id: a-bird, word: bird, options: ["🐦", "🐸", "🐱"], listen: true }
+      - { id: a-rabbit, word: rabbit, options: ["🐰", "🐭", "🐮"], listen: true }
+      - { id: a-horse, word: horse, options: ["🐴", "🐷", "🐑"], listen: true }
+      - { id: a-cow, word: cow, options: ["🐮", "🐶", "🐘"], listen: true }
+      - { id: a-frog, word: frog, options: ["🐸", "🐢", "🐝"], listen: true }
+      - { id: a-pig, word: "pig", options: ["🐷", "🐘", "🦁"], listen: true }
+      - { id: a-sheep, word: "sheep", options: ["🐑", "🐒", "🐻"], listen: true }
+      - { id: a-duck, word: "duck", options: ["🦆", "🦁", "🐍"], listen: true }
+      - { id: a-elephant, word: "elephant", options: ["🐘", "🐻", "🐭"], listen: true }
+      - { id: a-monkey, word: "monkey", options: ["🐒", "🐍", "🐝"], listen: true }
+      - { id: a-lion, word: "lion", options: ["🦁", "🐭", "🐢"], listen: true }
+      - { id: a-bear, word: "bear", options: ["🐻", "🐝", "🐷"], listen: true }
+      - { id: a-snake, word: "snake", options: ["🐍", "🐢", "🐑"], listen: true }
+      - { id: a-mouse, word: "mouse", options: ["🐭", "🐷", "🦆"], listen: true }
+      - { id: a-bee, word: "bee", options: ["🐝", "🐑", "🐘"], listen: true }
+      - { id: a-turtle, word: "turtle", options: ["🐢", "🦆", "🐒"], listen: true }
+      - { id: f-apple, word: apple, options: ["🍎", "🍌", "🍇"], listen: true }
+      - { id: f-banana, word: banana, options: ["🍌", "🍓", "🍐"], listen: true }
+      - { id: f-strawberry, word: strawberry, options: ["🍓", "🍎", "🍊"], listen: true }
+      - { id: f-grapes, word: grapes, options: ["🍇", "🍒", "🍋"], listen: true }
+      - { id: f-pear, word: pear, options: ["🍐", "🍉", "🍑"], listen: true }
+      - { id: f-lemon, word: lemon, options: ["🍋", "🍍", "🍎"], listen: true }
+      - { id: f-watermelon, word: watermelon, options: ["🍉", "🥝", "🍌"], listen: true }
+      - { id: f-pineapple, word: pineapple, options: ["🍍", "🍐", "🍇"], listen: true }
+      - { id: f-cherry, word: cherry, options: ["🍒", "🍓", "🥕"], listen: true }
+      - { id: f-peach, word: "peach", options: ["🍑", "🍊", "🥥"], listen: true }
+      - { id: f-kiwi, word: "kiwi", options: ["🥝", "🍈", "🥕"], listen: true }
+      - { id: f-mango, word: "mango", options: ["🥭", "🥥", "🍞"], listen: true }
+      - { id: f-orange, word: "orange", options: ["🍊", "🥕", "🧀"], listen: true }
+      - { id: f-melon, word: "melon", options: ["🍈", "🍞", "🥚"], listen: true }
+      - { id: f-coconut, word: "coconut", options: ["🥥", "🧀", "🍑"], listen: true }
+      - { id: f-carrot, word: "carrot", options: ["🥕", "🥚", "🥝"], listen: true }
+      - { id: f-bread, word: "bread", options: ["🍞", "🍑", "🥭"], listen: true }
+      - { id: f-cheese, word: "cheese", options: ["🧀", "🥝", "🍊"], listen: true }
+      - { id: f-egg, word: "egg", options: ["🥚", "🥭", "🍈"], listen: true }

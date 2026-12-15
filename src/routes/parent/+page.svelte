@@ -604,7 +604,8 @@
   .grid button { flex-direction: column; font-size: 1.4rem; border-radius: 1.6rem; padding: 0.8rem; }
   .grid span { font-size: 3.5rem; line-height: 1.2; }
   .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-block: 0.6rem; position: sticky; top: 0; background: var(--bg, #fff); z-index: 5; padding-block: 0.3rem; }
-  .tabs button { flex: 1; min-width: 7rem; }
+  .tabs button { flex: 1; min-width: 7rem; background: var(--couyaya-sky); border-radius: 1rem; min-height: 3.4rem; }
+  .tabs button.selected { background: var(--couyaya-turquoise); border-color: var(--couyaya-turquoise); color: #fff; box-shadow: 0 5px 0 #168a7c; }
   .state { padding: 0.1rem 0.5rem; border-radius: 1rem; background: #e8edf5; white-space: nowrap; }
   .state.discovering { background: #fde3e1; }
   .state.practising { background: #fff1c9; }

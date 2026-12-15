@@ -20,6 +20,7 @@ objectives:
   - { id: o.fr-passe-simple, conceptId: fr.passe-simple, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.fr-proposition, conceptId: fr.proposition, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.fr-imperatif-cond, conceptId: fr.imperatif-cond, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.fr-dictee, conceptId: fr.dictee, band: core, ageRange: [6, 13], minutes: 6 }
 activities:
   - { id: fr-phrase, step: 1, objectiveId: o.fr-phrase, mode: mission, stage: practise, difficulty: 1, templates: [fr-phrase], count: 6 }
   - { id: fr-nature-mots, step: 2, objectiveId: o.fr-nature-mots, mode: mission, stage: practise, difficulty: 1, templates: [fr-nature-mots], count: 6 }
@@ -42,3 +43,4 @@ activities:
   - { id: fr-passe-simple, step: 19, objectiveId: o.fr-passe-simple, mode: mission, stage: practise, difficulty: 3, templates: [fr-passe-simple], count: 6 }
   - { id: fr-proposition, step: 20, objectiveId: o.fr-proposition, mode: mission, stage: practise, difficulty: 4, templates: [fr-proposition], count: 6 }
   - { id: fr-imperatif-cond, step: 21, objectiveId: o.fr-imperatif-cond, mode: mission, stage: practise, difficulty: 4, templates: [fr-imperatif-cond], count: 6 }
+  - { id: fr-dictee, step: 22, objectiveId: o.fr-dictee, mode: mission, stage: practise, difficulty: 2, templates: [fr-dictee], count: 6 }
