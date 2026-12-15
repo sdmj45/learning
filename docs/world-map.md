@@ -24,5 +24,5 @@
 ## 当前素材（2026-12-15，Muse 生成的黏土风）
 - `static/world/bg.webp`、`island-{math,french,science,geography,history,english,art,music}.webp`（`emc` 公民教育用 `civics` 岛；`art`、`music` 暂无对应科目）。有 `bg.webp` 时首页用静态图片版地图，3D 实时场景不启用（原有设计）。
 - `static/clay/couyaya-1..7.webp`：宠物成长阶段（1 蛋、2 小鸭、3 贝雷帽、4 墨镜、5 围巾、6 披风、7 皇冠；`Mascot.svelte` 按等级映射，图片加载失败退回 SVG）。`/enfant/[id]/pip` 的 3D 鸭未改动。
-- `static/clay/icon-{star,trophy,gift,lock,medal,chest}.webp`：替换 ⭐🏆🎁🔒🏅 的 emoji（`emoji.ts` 的 `CLAY`）；`chest` 暂未使用。`icon-gift` 已是真透明（蓝色礼盒）。成长阶段图头部右侧原有缺口，已本地补全。
+- `static/clay/icon-{star,trophy,gift,lock,medal,chest}.webp`：替换 ⭐🏆🎁🔒🏅 的 emoji（`emoji.ts` 的 `CLAY`）；`chest` 暂未使用。`icon-gift` 已是真透明（蓝色礼盒）。成长阶段图为纯绿底色键抠图（#00FF00，去绿边），无缺口。
 - 原图为 PNG（共 12 MB），已压缩为 WebP（共约 0.6 MB）。
