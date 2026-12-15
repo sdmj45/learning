@@ -1115,3 +1115,4 @@ strings:
   shop.acc.aura-sunny: "Aura d’été"
   shop.acc.scene-autumn: "Décor automne"
   shop.acc.aura-leaf: "Aura feuilles"
+  map.zone: "région {n}"
