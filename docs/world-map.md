@@ -6,7 +6,7 @@
 默认用 three.js 实时渲染（`src/lib/scene3d.ts`，模型由代码生成，无外部模型文件），手指左右拖动可转视角。以下情况退回 CSS 绘制的静态地图：开启「减少动画」、没有可用的 WebGL、前几秒帧率过低（本次会话内记住，`sessionStorage: learnnest-3d-off`）、或放了自定义背景 `static/world/bg.webp`。
 
 ## 图标
-孩子页面的 emoji 由 `E.svelte` 换成 `static/fluent/` 里的 Fluent 3D 图标（Microsoft，MIT，许可见该目录 `LICENSE.txt`）；清单在 `src/lib/emoji.ts`。
+孩子页面的 emoji 由 `E.svelte` 换成 `static/fluent/` 里的 Fluent 3D 图标（WebP 128px）（Microsoft，MIT，许可见该目录 `LICENSE.txt`）；清单在 `src/lib/emoji.ts`。
 
 ## 用自己的图片替换（插槽）
 把图片放进 `static/world/`，存在即自动替换，不存在则回退到内置绘制：
@@ -43,3 +43,12 @@
 - 装扮商店：`/enfant/[id]/boutique`；纯函数 `src/engine/shop.ts`（目录、价格、购买、穿戴、各成长阶段的锚点）+ `tests/shop.test.ts`。价格（星星）：星星眼镜 15、蝴蝶结 20、耳罩 30、书包 40、海盗帽 50、魔法帽 60，总计 215。星星 = 一道不同的题做对（重复做同一题不再给星），所以不能刷；可用星星 = 获得的星星 − 已买价格，已获得的星星总数、贴纸、等级不受影响。数据存在 `Child.owned / Child.worn`（可选字段，无需迁移，随备份导出）。每个部位只能戴一件（三件头部物品互斥）。显示由 `Mascot.svelte` 的 `worn` 叠加，位置按 7 张成长图的眼睛位置计算；帽子会盖住贝雷帽/皇冠。
 - 季节装饰：`src/engine/season.ts`（12/1–1/6 圣诞，1/7–2/28 雪人，复活节前后 10 天，10/15–11/3 南瓜，6/21–8/31 夏天），显示在首页地图左上角。
 - `gate-private` 门禁页、`parent-progress/strong/improve/settings`（家长页进度、优缺点图例、设置）、`og-share.jpg`（已加文字，`app.html` 的 og/twitter 标签）。
+
+## 品牌与 UI 包（2026-12-15）
+- 色板写进 `src/app.css` 的 `--couyaya-*` CSS 变量（navy/turquoise/red/yellow/bg/sky/success/error），旧变量 `--ink/--green/--paper/--warm` 指向它们；主按钮为青绿色，标题为深蓝，卡片圆角 2rem。
+- 字体：Baloo 2 ExtraBold（SIL OFL，许可文件 `static/fonts/baloo2-OFL.txt`），自托管 woff2 拉丁子集（含法语重音，12 KB，`font-display: swap`），只用于标题和按钮；正文仍用原来的系统圆体栈。
+- Logo：`static/logo.svg`（横版，文字已转成路径，不依赖字体，3 KB）替换 180 KB 的 PNG；`static/logo-symbol.svg` 备用。
+- 动画：`LottieOnce.svelte` 只在触发时动态加载 lottie-web 的 light 版（SVG 渲染，约 46 KB gzip）和对应 JSON（`static/anim/`：correct、level-up、chest-open）。关闭动画、系统「减少动态效果」、或 3D 降级标记存在时完全不加载。未使用 anim-confetti（已有 CSS 彩带）。
+- emoji 图标：`static/fluent/*.png` 转为 128px WebP（1.3 MB → 0.26 MB）。
+- 营销图（invite-card、social-square、social-story）不进网站，已放到 `/mnt/project-files/marketing/`。
+- 练习页答案按钮用四种品牌色描边。其余页面（家长页、门禁页、结果页）通过全局变量、按钮和卡片样式统一，没有逐页重做版式。

@@ -4,9 +4,9 @@
 
 <div class="gift" aria-hidden="true">
   <span class="rays"></span>
-  <img class="box" src="/fluent/1f381.png" alt="" />
+  <img class="box" src="/clay/icon-gift.webp" alt="" />
   {#each ['2b50', '1f31f', '1f3c6', '1f31f', '2b50'] as icon, i (i)}
-    <img class="prize" src="/fluent/{icon}.png" alt="" style="--x:{(i - 2) * 4.2}rem; --y:{-5 - (2 - Math.abs(i - 2)) * 1.6}rem" />
+    <img class="prize" src="/fluent/{icon}.webp" alt="" style="--x:{(i - 2) * 4.2}rem; --y:{-5 - (2 - Math.abs(i - 2)) * 1.6}rem" />
   {/each}
 </div>
 
