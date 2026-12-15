@@ -47,3 +47,7 @@ activities:
   - { id: sc-habitat, step: 4, wave: 2, objectiveId: o.sc-animaux, mode: training, stage: practise, difficulty: 1, templates: [sc-habitat], count: 5 }
   - { id: sc-repas, step: 5, wave: 2, objectiveId: o.sc-aliments, mode: training, stage: practise, difficulty: 1, templates: [sc-repas], count: 5 }
   - { id: sc-croissance, step: 6, wave: 2, objectiveId: o.sc-nature, mode: training, stage: apply, difficulty: 1, templates: [sc-croissance], count: 5 }
+  - { id: sc-labyrinthe, step: 7, wave: 2, objectiveId: o.sc-nature, mode: mission, stage: apply, difficulty: 2, templates: [sc-maze], count: 5 }
+  - { id: sc-puzzle, step: 8, wave: 2, objectiveId: o.sc-animaux, mode: mission, stage: apply, difficulty: 2, templates: [sc-puzzle], count: 5 }
+  - { id: sc-labyrinthe-cm, step: 9, wave: 2, objectiveId: o.sc-solaire, mode: challenge, stage: challenge, difficulty: 3, templates: [sc-maze-cm], count: 5 }
+  - { id: sc-puzzle-cm, step: 10, wave: 2, objectiveId: o.sc-planete, mode: challenge, stage: challenge, difficulty: 3, templates: [sc-puzzle-cm], count: 5 }

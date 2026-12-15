@@ -67,10 +67,10 @@ describe('questions à glisser-déposer', () => {
 describe('labyrinthe et puzzle', () => {
   const make = (id: string, difficulty: number, seed: number) => generate(templates.find((t) => t.id === id)!, difficulty, seed, 't');
 
-  it('le labyrinthe est parfait : toutes les cases sont reliées, un seul chemin, et seul ce chemin est accepté', () => {
+  it.each(['toddler-maze', 'sc-maze', 'en-maze', 'logic-maze', 'sc-maze-cm', 'en-maze-cm'])('%s est parfait : toutes les cases sont reliées, un seul chemin, et seul ce chemin est accepté', (id) => {
     for (let d = 1; d <= 3; d++)
       for (let s = 1; s <= 30; s++) {
-        const ex = make('toddler-maze', d, s);
+        const ex = make(id, d, s);
         const m = view(ex).maze!;
         const n = m.cols * m.rows;
         // Arbre couvrant : n - 1 passages et tout est atteignable.
@@ -88,10 +88,10 @@ describe('labyrinthe et puzzle', () => {
       }
   });
 
-  it('le puzzle : 4 morceaux (6 au niveau 2), jamais déjà remis en place, une seule bonne association', () => {
+  it.each(['toddler-puzzle', 'sc-puzzle', 'en-puzzle'])('%s : 4 morceaux (6 au niveau 2), jamais déjà remis en place, une seule bonne association', (id) => {
     for (const [d, pieces] of [[1, 4], [2, 6]] as const)
       for (let s = 1; s <= 30; s++) {
-        const ex = make('toddler-puzzle', d, s);
+        const ex = make(id, d, s);
         const v = view(ex);
         expect(v.cards).toHaveLength(pieces);
         expect(v.bins).toHaveLength(pieces);
@@ -113,3 +113,23 @@ function reaches(m: { cols: number; rows: number; open: number[] }, from: number
   }
   return false;
 }
+
+describe('puzzles et labyrinthes des 8-12 ans', () => {
+  it.each(['logic-puzzle', 'sc-puzzle-cm', 'en-puzzle-cm'])('%s : 6, 9 puis 12 morceaux', (id) => {
+    for (const [d, pieces] of [[1, 6], [2, 9], [3, 12]] as const)
+      for (let s = 1; s <= 20; s++) {
+        const ex = generate(templates.find((t) => t.id === id)!, d, s, 't');
+        const v = view(ex);
+        expect(v.cards).toHaveLength(pieces);
+        expect(validate(ex, v.cards!.map((c) => `${c.id}:${c.id}`).join(',')).correct).toBe(true);
+        expect(v.cards!.every((c, i) => c.id === String(i))).toBe(false);
+      }
+  });
+  it('les labyrinthes grandissent avec la difficulté (5×5 à 8×8)', () => {
+    const t = templates.find((x) => x.id === 'logic-maze')!;
+    expect(view(generate(t, 1, 3, 't')).maze!.cols).toBe(5);
+    const sizes = Array.from({ length: 30 }, (_, i) => view(generate(t, 4, i + 1, 't')).maze!.cols);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(5);
+    expect(Math.max(...sizes)).toBe(8);
+  });
+});

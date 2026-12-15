@@ -161,10 +161,10 @@ export function mazePath(m: MazeSpec): number[] {
 }
 
 /** Labyrinthe : taille entre `min` et `max` cases de côté, parcours à tracer du doigt. */
-export function mazeTemplate(promptKey: string): Template {
+export function mazeTemplate(promptKey: string, icons?: [string, string]): Template {
   const spec = (p: Record<string, number | string>) => {
     const open = String(p.walls).split('').map(Number);
-    return { cols: Number(p.cols), rows: Number(p.rows), open };
+    return { cols: Number(p.cols), rows: Number(p.rows), open, icons };
   };
   return {
     interaction: 'maze',
@@ -186,13 +186,13 @@ const PICTURES = [
 ];
 
 /** Puzzle : une image coupée en morceaux à remettre à leur place. `cols` × `rows` selon la difficulté. */
-export function puzzleTemplate(promptKey: string): Template {
+export function puzzleTemplate(promptKey: string, pictures: readonly string[] = PICTURES): Template {
   return {
     interaction: 'match',
     sample: (r, min, max) => {
-      const cols = max >= 6 ? 3 : 2;
-      const rows = 2;
-      const picture = r.pick(PICTURES);
+      // 4 morceaux (2×2), 6 (3×2), 9 (3×3) ou 12 (4×3) selon le maximum du niveau.
+      const [cols, rows] = max <= 4 ? [2, 2] : max <= 6 ? [3, 2] : max <= 9 ? [3, 3] : [4, 3];
+      const picture = r.pick(pictures);
       void min;
       return { pic: picture, cols, rows, order: scramble(r, Array.from({ length: cols * rows }, (_, i) => String(i))).join(',') };
     },
@@ -204,3 +204,10 @@ export function puzzleTemplate(promptKey: string): Template {
       Array.from({ length: Number(p.cols) * Number(p.rows) }, (_, i) => ({ id: String(i), tile: { pic: String(p.pic), cols: Number(p.cols), rows: Number(p.rows), index: i }, shadow: true }))
   };
 }
+
+/** Images de puzzle par matière. */
+export const SCIENCE_PICTURES = ['🐶', '🐱', '🐘', '🐰', '🐵', '🐻', '🐴', '🐷', '🐮', '🦁', '🐯', '🐼', '🦊', '🦋', '🐝', '🐞', '🐙', '🐳', '🐬', '🦒', '🐔', '🐧', '🦉', '🐟', '🐸', '🐢', '🌻', '🌳', '🌸', '🌈', '⭐'];
+export const ENGLISH_PICTURES = ['🐶', '🐱', '🐦', '🐟', '🐮', '🐷', '🦆', '🐰', '🐴', '🐸', '🍎', '🍌', '🍇', '🍊', '🍓', '🍉', '🍐', '🍍'];
+
+export const SPACE_PICTURES = ['🌍', '🌙', '☀️', '🪐', '🚀', '🌋', '🌈', '⭐', '🌳', '🌊', '🐋', '🦅', '🦋', '🐘', '🦒', '🐙', '🐧', '🌵'];
+export const WORLD_PICTURES = ['🏠', '🏫', '🚲', '🚂', '✈️', '⛵', '🚁', '🏰', '🗼', '⛺', '📚', '🎸', '⚽', '🎨', '🔭', '⏰', '🎂', '🌉'];

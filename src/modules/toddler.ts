@@ -1,5 +1,5 @@
 import type { Choice, Shape, Template } from './math-geometry/templates';
-import { classifyAnswer, mazeTemplate, puzzleTemplate, scramble, sortAnswer } from './drag';
+import { classifyAnswer, ENGLISH_PICTURES, mazeTemplate, puzzleTemplate, SCIENCE_PICTURES, scramble, sortAnswer, SPACE_PICTURES, WORLD_PICTURES } from './drag';
 import type { Rng } from './math-geometry/rng';
 
 /** Mélange pour qu'on ne tombe ni sur l'ordre croissant ni sur l'ordre décroissant (la consigne peut demander l'un ou l'autre). */
@@ -162,5 +162,16 @@ export const templates: Record<string, Template> = {
     bins: (p) => String(p.bins).split(',').map((c) => ({ id: c, shape: 'circle' as Shape, color: c }))
   },
   'toddler-maze': mazeTemplate('q.toddler-maze'),
-  'toddler-puzzle': puzzleTemplate('q.toddler-puzzle')
+  'toddler-puzzle': puzzleTemplate('q.toddler-puzzle'),
+  'sc-maze': mazeTemplate('q.sc-maze', ['🐝', '🌻']),
+  'sc-puzzle': puzzleTemplate('q.sc-puzzle', SCIENCE_PICTURES),
+  'en-maze': mazeTemplate('q.en-maze', ['🐶', '🦴']),
+  'en-puzzle': puzzleTemplate('q.en-puzzle', ENGLISH_PICTURES),
+  // 8-12 ans : grands labyrinthes (5×5 à 8×8) et puzzles de 6 à 12 morceaux.
+  'logic-maze': mazeTemplate('q.logic-maze', ['🧭', '🏆']),
+  'logic-puzzle': puzzleTemplate('q.logic-puzzle', WORLD_PICTURES),
+  'sc-maze-cm': mazeTemplate('q.sc-maze-cm', ['🚀', '🪐']),
+  'sc-puzzle-cm': puzzleTemplate('q.sc-puzzle-cm', SPACE_PICTURES),
+  'en-maze-cm': mazeTemplate('q.en-maze-cm', ['🧑‍🎓', '📚']),
+  'en-puzzle-cm': puzzleTemplate('q.en-puzzle-cm', WORLD_PICTURES)
 };

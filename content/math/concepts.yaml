@@ -10,7 +10,10 @@ topics:
   - { id: calcul-eveil, order: 4 }
   - { id: mesures, order: 5 }
   - { id: nombres, order: 6 }
+  - { id: logique, order: 7 }
 concepts:
+  - { id: logique.labyrinthe, topicId: logique, kind: skill, grade: CM1 }
+  - { id: logique.puzzle, topicId: logique, kind: skill, grade: CM1 }
   - { id: geo.contour, topicId: perimetre-aire, kind: comprehension, grade: CE2 }
   - { id: geo.unite-longueur, topicId: perimetre-aire, kind: comprehension, grade: CE2 }
   - { id: geo.perimetre-quadrillage, topicId: perimetre-aire, kind: method, grade: CE2 }
