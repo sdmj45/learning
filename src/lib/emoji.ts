@@ -12,7 +12,7 @@ export function pieces(value: string): Piece[] {
   let plain = '';
   for (const part of value.split(/(\p{Extended_Pictographic}️?)/u)) {
     const code = part.codePointAt(0)?.toString(16) ?? '';
-    if (ICONS.has(code) && part.replace('️', '') === String.fromCodePoint(parseInt(code, 16))) {
+    if ((ICONS.has(code) || code in CLAY) && part.replace('️', '') === String.fromCodePoint(parseInt(code, 16))) {
       if (plain) out.push({ text: plain });
       plain = '';
       out.push({ text: part, icon: code });
@@ -21,3 +21,6 @@ export function pieces(value: string): Piece[] {
   if (plain) out.push({ text: plain });
   return out;
 }
+
+/** Icônes d'argile 3D (static/clay) qui remplacent l'emoji correspondant. */
+export const CLAY: Record<string, string> = { '2b50': 'star', '1f3c6': 'trophy', '1f381': 'gift', '1f512': 'lock', '1f3c5': 'medal' };
