@@ -14,10 +14,10 @@ export function echo(word: string | undefined, answer: string): string {
 }
 
 /** Débit de lecture ; nettement plus lent pour les plus jeunes. */
-export const rate = (lang: 'fr' | 'en', slow: boolean) => (slow ? { fr: 0.7, en: 0.6 } : { fr: 0.95, en: 0.85 })[lang];
+export const rate = (lang: 'fr' | 'en', slow: boolean) => (slow ? { fr: 0.8, en: 0.65 } : { fr: 1, en: 0.9 })[lang];
 
 /** Voix haute qualité téléchargées sur l'appareil, les plus naturelles. */
-const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure/i;
+const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure|natural|neural|online|wavenet|network/i;
 
 /**
  * Choisit explicitement une voix : sur macOS, la voix par défaut de Chrome peut rester muette.
@@ -46,6 +46,32 @@ export function spoken(text: string): string {
     .replace(/(\d+) m(?![\p{L}²])/gu, '$1 mètres')
     .replace(/\b1 (centimètre|mètre)s( carré)?s?/g, (_, u, c) => `1 ${u}${c ?? ''}`)
     .replace(/ × /g, ' fois ');
+}
+
+/**
+ * Prépare le texte pour une lecture naturelle : on retire émojis et symboles, les blancs (___) deviennent une courte pause,
+ * puis on découpe en phrases et propositions. Chaque morceau est lu séparément, avec la bonne intonation et une vraie pause
+ * (les synthèses de tablette lisent mal les longs textes et ignorent la ponctuation interne).
+ */
+export function prepare(text: string): string[] {
+  const clean = text
+    .replace(/\p{Extended_Pictographic}|️/gu, ' ')
+    .replace(/_{2,}/g, ' … ')
+    .replace(/\s*[()[\]«»"]\s*/g, ', ')
+    .replace(/\s*[→>]\s*/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = clean.match(/[^.!?;:…]+[.!?;:…]*/g) ?? [clean];
+  const out: string[] = [];
+  for (const raw of parts) {
+    const part = raw.replace(/^[,\s]+|[,\s]+$/g, '').trim();
+    if (!part || !/\p{L}|\d/u.test(part)) continue;
+    // Un morceau trop court se colle au précédent ; un trop long est coupé à une virgule.
+    if (out.length && part.length < 14 && !/[.!?]$/.test(out[out.length - 1])) out[out.length - 1] += ` ${part}`;
+    else if (part.length > 160) out.push(...part.split(/(?<=,) /).reduce<string[]>((acc, w) => (acc.length && acc[acc.length - 1].length + w.length < 150 ? ((acc[acc.length - 1] += ` ${w}`), acc) : [...acc, w]), []));
+    else out.push(part);
+  }
+  return out.length ? out : [clean];
 }
 
 // Chrome charge la liste des voix en différé : on la demande dès l'ouverture.
@@ -81,8 +107,8 @@ export async function speak(text: string, english?: string, slow = false, lang: 
     }
   }
   if (!synth || played) return;
-  const queue = [utterance(lang === 'fr' ? spoken(text) : text, lang, slow)];
-  if (english) queue.push(utterance(english.replace('___', '...'), 'en', slow));
+  const queue = prepare(lang === 'fr' ? spoken(text) : text).map((piece) => utterance(piece, lang, slow));
+  if (english) queue.push(...prepare(english).map((piece) => utterance(piece, 'en', slow)));
   // La musique se tait le temps de la lecture, avec une durée maximale au cas où la fin ne soit pas signalée.
   quietFor(Math.min(12_000, 1500 + queue.reduce((n, u) => n + u.text.length, 0) * 110));
   const last = queue[queue.length - 1];
