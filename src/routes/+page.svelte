@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { GRADES } from '../engine/curriculum';
   import E from '$lib/components/E.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
@@ -129,7 +130,10 @@
             {#each AVATARS as a (a)}<option value={a}>{a}</option>{/each}
           </select>
         </label>
-        <label>{t('setup.level')} <input bind:value={form.schoolLevel} maxlength="10" size="6" /></label>
+        <label>{t('setup.level')} <select bind:value={form.schoolLevel}>
+          <option value="">{t('setup.levelAuto')}</option>
+          {#each GRADES as g (g)}<option value={g}>{g}</option>{/each}
+        </select></label>
         {#if forms.length > 1}<button type="button" onclick={() => forms.splice(i, 1)}>✖ {t('setup.remove')}</button>{/if}
       </fieldset>
     {/each}

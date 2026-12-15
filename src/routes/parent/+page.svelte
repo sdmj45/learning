@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { GRADES } from '../../engine/curriculum';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -542,7 +543,10 @@
     <p class="row card">
       <label>{t('setup.name')} <input value={current.displayName} maxlength="30" onchange={(e) => e.currentTarget.value.trim() && change({ displayName: e.currentTarget.value.trim() })} /></label>
       <label>{t('profile.age')} <input type="number" min="3" max="15" value={new Date().getFullYear() - current.birthYear} onchange={(e) => e.currentTarget.valueAsNumber >= 3 && e.currentTarget.valueAsNumber <= 15 && change({ birthYear: new Date().getFullYear() - e.currentTarget.valueAsNumber })} /></label>
-      <label>{t('setup.level')} <input value={current.schoolLevel} maxlength="10" size="6" onchange={(e) => change({ schoolLevel: e.currentTarget.value.trim() })} /></label>
+      <label>{t('setup.level')} <select value={GRADES.find((g) => g.toLowerCase() === current.schoolLevel.trim().toLowerCase()) ?? ''} onchange={(e) => change({ schoolLevel: e.currentTarget.value })}>
+          <option value="">{t('setup.levelAuto')}</option>
+          {#each GRADES as g (g)}<option value={g}>{g}</option>{/each}
+        </select></label>
       <label>{t('setup.gender')}
         <select value={current.gender ?? 'boy'} onchange={(e) => change({ gender: e.currentTarget.value === 'girl' ? 'girl' : 'boy' })}>
           <option value="boy">{t('setup.boy')}</option>

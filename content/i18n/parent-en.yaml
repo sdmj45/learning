@@ -318,3 +318,4 @@ strings:
   subjects.optional: "(optional, off by default: tick to offer Chinese to this child)"
   p.asr.reset: "Retry speech recognition"
   p.asr.reset.done: "Done: speech recognition will be tried again next time."
+  setup.levelAuto: "By age"
