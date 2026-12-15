@@ -24,8 +24,17 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      # Contrôle rapide du build avant de publier : pages clés, fichiers de marque, tailles.
+      - name: Contrôle du build (aperçu local)
+        run: |
+          npx vite preview --port 4173 > /tmp/preview.log 2>&1 &
+          sleep 4
+          node scripts/smoke.mjs http://localhost:4173
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy build --project-name=learnnest
+      # Après la mise en ligne : mêmes contrôles sur le site réel (quelques essais, le temps que Cloudflare propage).
+      - name: Contrôle du site en ligne
+        run: node scripts/smoke.mjs https://learn.couyaya.com --retries 6

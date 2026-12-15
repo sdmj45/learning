@@ -145,6 +145,7 @@ strings:
   mistakes.title: Cahier d'erreurs
   mistakes.empty: Aucune erreur à revoir, bravo !
   mistakes.practise: S'entraîner
+  mistakes.redo: Refaire cette question
   cause.concept: Notion à comprendre
   cause.careless: Étourderie de calcul
   cause.reading: Erreur de lecture de l'énoncé
@@ -228,6 +229,13 @@ strings:
   q.toddler-compare.more: Touche le groupe qui en a le plus.
   q.toddler-compare.less: Touche le groupe qui en a le moins.
   q.toddler-match: Glisse la même forme dans la case.
+  q.toddler-color: De quelle couleur est-ce ?
+  q.toddler-color.apple: De quelle couleur est la pomme ?
+  q.toddler-color.balloon: De quelle couleur est le ballon ?
+  q.toddler-color.car: De quelle couleur est la voiture ?
+  q.toddler-color.flower: De quelle couleur est la fleur ?
+  hint.toddler-color.1: Regarde bien l'image.
+  hint.toddler-color.2: Cherche le rond qui a la même couleur que l'image.
   hint.toddler-count.1: Touche chaque image en comptant doucement.
   hint.toddler-count.2: Le dernier nombre que tu dis, c'est la réponse.
   hint.toddler-compare.1: Compte chaque groupe.
@@ -237,6 +245,8 @@ strings:
   act.e10-toddler-compter: Je compte
   act.e11-toddler-plus: Plus ou moins ?
   act.e12-toddler-associer: Je range les formes
+  act.e13-toddler-couleurs: Les couleurs
+  concept.eveil.couleurs: Reconnaître les couleurs
   concept.eveil.associer: Associer les formes
   q.more: Touche le groupe où il y a le plus de pommes.
   q.odd-shape: Touche la forme qui n'est pas comme les autres.

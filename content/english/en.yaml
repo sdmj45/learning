@@ -133,3 +133,7 @@ strings:
   hint.en-prepositions.1: "In = inside; on = on top; under = below."
   hint.en-prepositions.2: "Next to = beside."
   q.en-prepositions: "Choose the right word."
+  act.en-listen: "Listen and touch"
+  hint.en-listen.1: "Press the button and listen again."
+  hint.en-listen.2: "Say the word out loud, then choose the picture."
+  q.en-listen: "Listen. Which picture is it?"

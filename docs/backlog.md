@@ -93,3 +93,11 @@
 - 已做：Pages Functions + D1 API（邀请码、邮箱验证码登录、会话 cookie、管理接口、AI 转发与每日限额）、`/connexion`、`/admin`、门禁（`GATE=on` 才生效）、AI 在有账户后端时走服务器。说明与用户命令见 `docs/accounts.md`。
 - 已做（后续）：账户自助删除（`/api/account/delete` + 家长页入口）、AI 使用同意勾选、`docs/rgpd-registre.md`。
 - 未做/待办：云同步、支付、真机/真 D1/Resend/Gemini 联调。
+
+## 十六、backlog 批次（2026-12-15）
+- 幼儿「认颜色」题型 `toddler-color`（概念 `eveil.couleurs`，活动 `e13-toddler-couleurs`）。
+- 错题本精确重做：`…/{activity}?redo={instanceId}`，原题原样出现，答对后该错题记为已解决。
+- 听写与听力（本机朗读，不依赖 GMS）：法语 `fr-dictee`（题干不显示词，只朗读 `say`）、英语 `en-listen`（`listen: true` 隐藏单词文字，只听后选图）。题库项支持 `say` / `listen` 字段。
+- CI 冒烟：`scripts/smoke.mjs`，deploy 前对本地预览、deploy 后对线上各跑一次（13 项：页面、manifest、logo、字体、图标、og、webp、动画 JSON）。
+- 样式：`.chip`、家长页标签。更细的首页/家长页版式未做。
+- 未验证：真机朗读听写的发音质量；`say` 词表仅 23+47 项。

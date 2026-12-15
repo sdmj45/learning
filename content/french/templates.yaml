@@ -293,3 +293,30 @@ templates:
       - { id: q8, q: fr-imperatif-cond.q8, options: ["faites", "faisez", "fait"] }
       - { id: q9, q: fr-imperatif-cond.q9, options: ["chanterions", "chanterons", "chantions"] }
       - { id: q10, q: fr-imperatif-cond.q10, options: ["prends", "prend", "prendre"] }
+  - id: fr-dictee
+    conceptId: fr.dictee
+    hints: 2
+    items:
+      - { id: d1, say: "maison", options: ["maison", "maizon", "mèson"] }
+      - { id: d2, say: "chapeau", options: ["chapeau", "chapau", "shapeau"] }
+      - { id: d3, say: "école", options: ["école", "ecole", "écolle"] }
+      - { id: d4, say: "garçon", options: ["garçon", "garson", "garcon"] }
+      - { id: d5, say: "fenêtre", options: ["fenêtre", "fenaitre", "fenettre"] }
+      - { id: d6, say: "oiseau", options: ["oiseau", "oisau", "woiseau"] }
+      - { id: d7, say: "éléphant", options: ["éléphant", "éléfant", "élephan"] }
+      - { id: d8, say: "poisson", options: ["poisson", "poiçon", "poissont"] }
+      - { id: d9, say: "lapin", options: ["lapin", "lapain", "lapan"] }
+      - { id: d10, say: "fromage", options: ["fromage", "fromaje", "fromache"] }
+      - { id: d11, say: "bonjour", options: ["bonjour", "bonjoure", "bonjur"] }
+      - { id: d12, say: "merci", options: ["merci", "mercie", "mersi"] }
+      - { id: d13, say: "papillon", options: ["papillon", "papiyon", "papilon"] }
+      - { id: d14, say: "jardin", options: ["jardin", "jardain", "jardan"] }
+      - { id: d15, say: "soleil", options: ["soleil", "soleille", "solei"] }
+      - { id: d16, say: "crayon", options: ["crayon", "créyon", "crayond"] }
+      - { id: d17, say: "livre", options: ["livre", "lyvre", "livr"] }
+      - { id: d18, say: "vélo", options: ["vélo", "velo", "vélaut"] }
+      - { id: d19, say: "orange", options: ["orange", "orenge", "oranje"] }
+      - { id: d20, say: "Le chat boit du lait.", options: ["Le chat boit du lait.", "Le chat boi du lait.", "Le chat boit du lé."] }
+      - { id: d21, say: "Papa lit un livre.", options: ["Papa lit un livre.", "Papa li un livre.", "Papa lit un lyvre."] }
+      - { id: d22, say: "Nous mangeons des pommes.", options: ["Nous mangeons des pommes.", "Nous mangons des pommes.", "Nous mangeons des pomes."] }
+      - { id: d23, say: "Il fait beau aujourd'hui.", options: ["Il fait beau aujourd'hui.", "Il fait bo aujourd'hui.", "Il fé beau aujourd'hui."] }

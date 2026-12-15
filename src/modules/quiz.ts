@@ -7,6 +7,10 @@ export interface QuizItem {
   pic?: string;
   /** Mot ou phrase en anglais, affiché et lu avec une voix anglaise. */
   word?: string;
+  /** Texte lu à voix haute (dictée), jamais affiché. */
+  say?: string;
+  /** Écoute seule : le mot n'est pas affiché. */
+  listen?: boolean;
   options: string[];
 }
 
@@ -27,6 +31,8 @@ export function quiz(templateId: string, items: QuizItem[]): Template {
         .map((i) => ({ id: i, label: item(p).options[Number(i)] })),
     pic: (p) => item(p).pic,
     // La voix ne lit pas le trou : une courte pause à la place.
-    foreign: (p) => item(p).word
+    foreign: (p) => item(p).word,
+    say: (p) => item(p).say,
+    listen: (p) => !!item(p).listen || !!item(p).say
   };
 }

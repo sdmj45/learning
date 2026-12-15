@@ -17,10 +17,10 @@
 {:else}
   <div class="grid">
     {#each book as m (m.instanceId)}
-      <a class="card" href="/enfant/{page.params.id}/{m.activityId}">
+      <a class="card" href="/enfant/{page.params.id}/{m.activityId}?redo={m.instanceId}">
         <strong>{t(`concept.${m.conceptId}`)}</strong>
         <div class="small">{t(`cause.${m.category}`)}</div>
-        <div>▶ {t('mistakes.practise')}</div>
+        <div>▶ {t('mistakes.redo')}</div>
       </a>
     {/each}
   </div>

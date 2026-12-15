@@ -124,3 +124,8 @@ strings:
   hint.en-prepositions.1: "In : dedans ; on : dessus ; under : dessous."
   hint.en-prepositions.2: "Next to : à côté de."
   q.en-prepositions: "Choisis le bon mot."
+  concept.en.listening: "Comprendre l'anglais parlé"
+  act.en-listen: "J'écoute l'anglais"
+  hint.en-listen.1: "Appuie sur le bouton pour réécouter le mot."
+  hint.en-listen.2: "Répète le mot à voix haute, puis choisis l'image."
+  q.en-listen: "Écoute le mot anglais et touche la bonne image."

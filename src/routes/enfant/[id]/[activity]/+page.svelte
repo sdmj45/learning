@@ -28,6 +28,7 @@
   import { t, themedKey } from '$lib/i18n';
   import { echo, speak } from '$lib/speech';
   import { isVoiceTurn, matchSpoken } from '../../../../engine/voiceTurn';
+  import type { Attempt } from '../../../../engine/types';
   import { pickTemplate, weakKeys, WEAK_ITEM_SHARE } from '../../../../engine/weakTemplate';
   import { firstAttempts } from '../../../../engine/instances';
   import { canRecognize, listen } from '$lib/recognition';
@@ -100,13 +101,15 @@
   /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
   let worn = $state<string[]>([]);
   let calm = $state(false);
+  let redo: Attempt | undefined;
+  let redoId: string | undefined;
   let outcomes: { templateId: string; correct: boolean }[] = [];
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
 
   function read() {
     const current = view(exercise!);
-    const text = tr(themedKey(current.promptKey, interest, lang), current.params);
+    const text = tr(themedKey(current.promptKey, interest, lang), current.params) + (current.say ? ` ${current.say}` : '');
     if (voiceTurn && current.choices) {
       const options = current.choices.map((c) => tr(c.label!)).join(`, ${tr('voice.or')} `);
       speak(`${tr('voice.intro')} ${text} ${options}`, current.foreign, young, lang);
@@ -116,7 +119,7 @@
   /** Seules les questions à réponses écrites (texte ou nombre) se font à la voix. */
   const speakable = (e: ExerciseInstance) => {
     const c = view(e);
-    return !!c.choices?.length && c.interaction !== 'drag' && c.choices.every((x) => x.label && !BODY_PARTS[x.label]);
+    return !c.say && !!c.choices?.length && c.interaction !== 'drag' && c.choices.every((x) => x.label && !BODY_PARTS[x.label]);
   };
 
   /** L'enfant a besoin de voir l'écran : c'est toujours permis. Deux fois de suite, plus de questions à la voix pour cette séance. */
@@ -182,6 +185,11 @@
         if (weak.has(k) && k !== history[history.length - 1]) next = c;
       }
     }
+    // Refaire exactement une question du cahier d'erreurs : même énoncé, même présentation (elle sera marquée résolue si réussie).
+    if (redo) {
+      next = redo.exercise;
+      redo = undefined;
+    }
     next ??= freshest(draw, (e) => view(e).key, history);
     history.push(view(next).key);
     exercise = next;
@@ -191,7 +199,8 @@
       countVoice('turns');
     }
     misheard = 0;
-    instanceId = crypto.randomUUID();
+    instanceId = redoId ?? crypto.randomUUID();
+    redoId = undefined;
     shownAt = Date.now();
     answer = '';
     unit = undefined;
@@ -238,6 +247,8 @@
         outcomes.push({ templateId: a.exercise.templateId, correct: a.correct });
         keyed.push({ key: exerciseKey(a.exercise), correct: a.correct });
       }
+      redo = past.find((a) => a.instanceId === page.url.searchParams.get('redo') && a.activityId === activity.id && !a.correct);
+      redoId = redo?.instanceId;
       history = past.flatMap((a) => (activity.templates.includes(a.exercise.templateId) ? [exerciseKey(a.exercise)] : []));
       load();
       addEventListener('pointerdown', touch);
@@ -436,7 +447,7 @@
       {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '3.5rem' : '5.5rem'}>{v.pic}</p>{/if}
       {#if v.foreign}
         <!-- Pour les plus jeunes le mot n'est qu'entendu : c'est l'écoute qu'on travaille. -->
-        {#if !young}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
+        {#if !young && !v.listen}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
       {/if}
       {#if v.figure}<div class="figure"><Figure figure={v.figure} /></div>{/if}
       {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span><E t="🍎" /></span>{/each}</p>{/if}

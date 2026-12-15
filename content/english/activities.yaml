@@ -23,6 +23,7 @@ objectives:
   - { id: o.en-can, conceptId: en.can, band: core, ageRange: [9, 13], minutes: 6 }
   - { id: o.en-questions, conceptId: en.questions, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.en-prepositions, conceptId: en.prepositions, band: core, ageRange: [10, 13], minutes: 6 }
+  - { id: o.en-listening, conceptId: en.listening, band: core, ageRange: [6, 13], minutes: 6 }
 activities:
   - { id: en1-colours, step: 1, objectiveId: o.en-colours, mode: training, stage: discover, difficulty: 1, templates: [en-colours], count: 5 }
   - { id: en2-animals, step: 2, objectiveId: o.en-animals, mode: mission, stage: practise, difficulty: 1, templates: [en-animals], count: 5 }
@@ -48,3 +49,4 @@ activities:
   - { id: en-can, step: 27, wave: 3, objectiveId: o.en-can, mode: mission, stage: practise, difficulty: 3, templates: [en-can], count: 6 }
   - { id: en-questions, step: 28, wave: 3, objectiveId: o.en-questions, mode: mission, stage: practise, difficulty: 3, templates: [en-questions], count: 6 }
   - { id: en-prepositions, step: 29, wave: 3, objectiveId: o.en-prepositions, mode: mission, stage: practise, difficulty: 3, templates: [en-prepositions], count: 6 }
+  - { id: en-listen, step: 30, wave: 3, objectiveId: o.en-listening, mode: mission, stage: practise, difficulty: 2, templates: [en-listen], count: 6 }
