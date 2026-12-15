@@ -146,3 +146,18 @@ describe('auto-contrôle de toutes les questions générées', () => {
     }
   });
 });
+
+describe('niveaux sans fin pour les écoliers', () => {
+  it('un enfant de CM1 a un réservoir de modèles scolaires, valides et sans modèles tout-petits', async () => {
+    const { schoolPool, endlessActivity } = await import('../src/lib/endless');
+    const year = new Date().getFullYear() - 9;
+    const pool = schoolPool(year, 1, 'CM1');
+    expect(pool.length).toBeGreaterThan(5);
+    expect(pool.some((id) => id.startsWith('toddler-'))).toBe(false);
+    expect(pool.every((id) => templates.some((t) => t.id === id))).toBe(true);
+    expect(schoolPool(year, 5, 'CM1').length).toBeGreaterThanOrEqual(pool.length);
+    const a = endlessActivity(7, pool);
+    expect(a.templates).toEqual(pool);
+    for (const id of pool) for (let seed = 0; seed < 5; seed++) expect(() => generate(config(id), a.difficulty, seed, 't')).not.toThrow();
+  });
+});
