@@ -1197,3 +1197,4 @@ strings:
   repeat.done: "J'ai bien lu !"
   p.asr.reset: "Réessayer la reconnaissance vocale"
   p.asr.reset.done: "C’est fait : la reconnaissance vocale sera réessayée à la prochaine lecture."
+  setup.levelAuto: "Selon l'âge"
