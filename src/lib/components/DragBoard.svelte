@@ -22,6 +22,7 @@
     cards,
     bins = [],
     onpick,
+    onsay,
     feedback = null,
     disabled = false,
     young = false,
@@ -31,6 +32,8 @@
     cards: Card[];
     bins?: Card[];
     onpick: (answer: string) => void;
+    /** Cours d'anglais : fait entendre le mot d'une carte ou d'une case dès qu'on la touche. */
+    onsay?: (word: string) => void;
     feedback?: string | null;
     disabled?: boolean;
     young?: boolean;
@@ -70,8 +73,16 @@
     }
   }
 
+  /** Le mot anglais associé à une carte (son propre mot, ou celui de la case de même numéro). */
+  const wordOf = (id: string) => cards.find((c) => c.id === id)?.label ?? bins.find((b) => b.id === id)?.label;
+  const say = (id: string) => {
+    const w = wordOf(id);
+    if (w && onsay) onsay(w);
+  };
+
   function down(e: PointerEvent, id: string) {
     if (disabled) return;
+    say(id);
     dragging = id;
     moved = false;
     origin = { x: e.clientX, y: e.clientY };
@@ -94,7 +105,7 @@
     if (moved) {
       selected = undefined;
       if (zone === 'tray') back(id);
-      else if (zone) put(id, zone);
+      else if (zone) (say(zone), put(id, zone));
     } else {
       // Simple appui : on (dé)sélectionne la carte, puis un appui sur une case la y dépose.
       selected = selected === id ? undefined : id;
@@ -102,6 +113,7 @@
   }
   function drop(zone: string) {
     if (disabled || !selected) return;
+    if (zone !== 'tray') say(zone);
     if (zone === 'tray') back(selected);
     else put(selected, zone);
     selected = undefined;

@@ -119,13 +119,16 @@
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
 
+  /** Mots anglais à faire entendre : celui de la question, ou tous les mots à associer. */
+  const foreignOf = (c: ReturnType<typeof view>) => c.foreign ?? (english && c.interaction === 'match' ? c.bins?.map((b) => b.label).filter(Boolean).join('. ') : undefined);
+
   function read() {
     const current = view(exercise!);
     const text = tr(themedKey(current.promptKey, interest, lang), current.params) + (current.say ? ` ${current.say}` : '');
     if (voiceTurn && current.choices) {
       const options = current.choices.map((c) => tr(c.label!)).join(`, ${tr('voice.or')} `);
-      speak(`${tr('voice.intro')} ${text} ${options}`, current.foreign, young, lang);
-    } else speak(text, current.foreign, young, lang);
+      speak(`${tr('voice.intro')} ${text} ${options}`, foreignOf(current), young, lang);
+    } else speak(text, foreignOf(current), young, lang);
   }
 
   /** Seules les questions à réponses écrites (texte ou nombre) se font à la voix. */
@@ -239,7 +242,8 @@
         const level = endlessLevelOf(activity.id);
         activity = endlessActivity(level, schoolPool(child.birthYear, level, child.schoolLevel, child.subjects));
       }
-      immersion = child.englishImmersion !== false;
+      // Les petits (moins de 8 ans) gardent l'interface et les consignes en français : seul le mot appris est en anglais.
+      immersion = child.englishImmersion ?? new Date().getFullYear() - child.birthYear >= 8;
       interest = child.interest;
       share = canRecognize() && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;
       ready = true;
@@ -363,7 +367,7 @@
       // En cas d'erreur, l'étape d'aide suivante arrive toute seule.
       hint();
     } else if (young || english) {
-      speak(tr('error.other'), current.foreign, young, lang);
+      speak(tr('error.other'), foreignOf(current), young, lang);
     }
     // La page a pu être quittée pendant l'enregistrement.
     // Un peu plus long en anglais, le temps de réentendre la réponse.
@@ -390,7 +394,7 @@
   function hint() {
     hints++;
     // L'anglais est rejoué après l'aide, sans dévoiler la réponse.
-    speak(hintText(hints), english ? view(exercise!).foreign : undefined, young, lang);
+    speak(hintText(hints), english ? foreignOf(view(exercise!)) : undefined, young, lang);
   }
 
   /** Toucher une réponse suffit : elle est vérifiée aussitôt. */
@@ -495,7 +499,7 @@
       {:else if v.maze}
         <MazeBoard maze={v.maze} onpick={(a) => choose(a, true)} {feedback} {young} disabled={saving || feedback === 'correct'} />
       {:else if v.cards && (v.interaction === 'sort' || v.interaction === 'classify' || v.interaction === 'match')}
-        <DragBoard mode={v.interaction} cards={v.cards} bins={v.bins} onpick={(a) => choose(a, true)} {feedback} {young} {tr} disabled={saving || feedback === 'correct'} />
+        <DragBoard mode={v.interaction} cards={v.cards} bins={v.bins} onsay={english ? (w) => speak(w, undefined, young, 'en') : undefined} onpick={(a) => choose(a, true)} {feedback} {young} {tr} disabled={saving || feedback === 'correct'} />
       {:else if v.choices}
         <div class="row bounce">
           {#each v.choices as c (c.id)}
