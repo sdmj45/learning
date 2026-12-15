@@ -1,6 +1,5 @@
 <script lang="ts">
   /** Page de présentation : ce que fait Couyaya, pour qui, et pourquoi c'est sain pour les enfants. */
-  import Duck3D from './Duck3D.svelte';
   import LegalLinks from './LegalLinks.svelte';
   import { account } from '$lib/account.svelte';
   import { t } from '$lib/i18n';
@@ -9,7 +8,7 @@
 
 {#if account.gate}<p class="notice invite" role="status"><strong>{t('acctlogin.gate')}</strong> <a href="/connexion">Se connecter</a></p>{/if}
 <section class="hero">
-  <Duck3D />
+  <img class="banner" src="/clay/hero-landing.webp" alt="Couyaya, le petit canard, sur ses îles flottantes" width="1600" height="900" />
   <h1>Apprendre en jouant, sans passer sa vie devant l'écran</h1>
   <p class="lead">Couyaya est un monde d'îles à explorer où chaque exercice fait grandir son petit canard. Les enfants s'amusent, révisent le programme de l'école et progressent — avec des pauses automatiques et des questions à répondre à voix haute pour reposer les yeux.</p>
   {#if onstart}
@@ -65,6 +64,7 @@
 <style>
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin: 1rem 0 1.5rem; }
   .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+  .banner { width: 100%; max-width: 54rem; height: auto; border-radius: 1.5rem; box-shadow: 0 10px 30px rgb(40 60 110 / 0.2); }
   .lead { max-width: 40rem; margin: 0; }
   .invite { text-align: center; margin-top: 0.5rem; }
   .big { font-size: 1.3rem; padding: 0.8rem 2rem; }

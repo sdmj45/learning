@@ -9,6 +9,7 @@
   import Gift from '$lib/components/Gift.svelte';
   import StarFly from '$lib/components/StarFly.svelte';
   import Figure from '$lib/components/Figure.svelte';
+  import Pose from '$lib/components/Pose.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
@@ -362,7 +363,9 @@
 {#if ready && activity}
   {#if done}
     <div class="card tile">
-      <div class:evolve={level(best) > levelAtStart}><Mascot level={level(best)} size={180} happy {girl} /></div>
+      <div class:evolve={level(best) > levelAtStart}>
+        {#if level(best) > levelAtStart}<Mascot level={level(best)} size={180} happy {girl} />{:else}<Pose pose="celebrate" size={190} level={level(best)} {girl} />{/if}
+      </div>
       <Gift />
       <p><E t="🎉" /> {tr('play.done')}</p>
       <p style="font-size:2rem"><E t={'⭐'.repeat(won)} /></p>
@@ -386,8 +389,11 @@
           {#if change}<span class="delta" class:minus={change < 0}>{change > 0 ? '+' : '−'}{Math.abs(change)}</span>{/if}
         {/key}
       </div>
-      {#key feedback === 'correct'}
-        <Mascot {girl} level={level(best)} size={64} happy={feedback === 'correct'} />
+      {#key `${feedback}:${hints > 0}`}
+        {#if feedback === 'correct'}<Pose pose="happy" size={78} level={level(best)} {girl} />
+        {:else if feedback}<Pose pose="oops" size={78} level={level(best)} {girl} />
+        {:else if hints > 0}<Pose pose="thinking" size={78} level={level(best)} {girl} />
+        {:else}<Mascot {girl} level={level(best)} size={64} />{/if}
       {/key}
     </div>
     {#if feedback === 'correct'}

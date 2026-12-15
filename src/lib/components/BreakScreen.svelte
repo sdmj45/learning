@@ -8,7 +8,7 @@
   import PinPad from './PinPad.svelte';
   import { t } from '$lib/i18n';
   import { petName } from '$lib/pet';
-  import Mascot from './Mascot.svelte';
+  import Pose from './Pose.svelte';
 
   let { child, seconds, onrelease }: { child: Child; seconds: number; onrelease: () => void } = $props();
   let pin = $state('');
@@ -31,7 +31,7 @@
 
 <div class="lock" role="dialog" aria-modal="true">
   <p class="moon"><E t="🌙" /> 💤</p>
-  <Mascot level={1} size={180} girl={child.gender === 'girl'} />
+  <Pose pose="sleep" size={190} level={1} girl={child.gender === 'girl'} />
   <h1>{t('break.title', { pet: petName(child) })}</h1>
   <p>{t('break.text')}</p>
   <p class="clock"><E t="⏳" /> {clock}</p>
