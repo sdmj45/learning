@@ -40,7 +40,7 @@
 
   /** Images de remplacement facultatives : static/world/bg.webp et static/world/island-<matière>.webp (voir docs/world-map.md). */
   /** L'éducation civique n'a pas d'île dédiée : elle prend l'île « art ». */
-  const artOf = (id: string) => (id === 'emc' ? 'art' : id);
+  const artOf = (id: string) => (id === 'emc' ? 'civics' : id);
   let have = $state<Record<string, boolean>>({});
   onMount(() => {
     for (const key of ['bg', ...subjects.map((s) => `island-${artOf(s)}`)]) {
