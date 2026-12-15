@@ -37,7 +37,7 @@
   import { pickTemplate, weakKeys, WEAK_ITEM_SHARE } from '../../../../engine/weakTemplate';
   import { ruleAt } from '../../../../engine/points';
   import { firstAttempts } from '../../../../engine/instances';
-  import { canRecognize, listen } from '$lib/recognition';
+  import { canRecognizeLang, listen } from '$lib/recognition';
   import { exerciseKey, generate, parseNumber, solutionVars, validate, view } from '../../../../modules';
 
   const endless = isEndless(page.params.activity);
@@ -169,7 +169,9 @@
     listening = true;
     const session = listen(lang === 'en' ? 'en-GB' : 'fr-FR', (st, d) => (vstatus = st === 'loading' ? `⏬ ${d ?? ''}` : st === 'thinking' ? '🧠…' : ''));
     stopListen = session.stop;
-    const { text, error } = await session.result;
+    // Garde-fou : si la reconnaissance ne répond pas (modèle qui ne charge pas, service muet), l'écran revient au lieu de bloquer l'enfant.
+    const timeout = new Promise<{ text: string; error: string }>((r) => setTimeout(() => (session.stop(), r({ text: '', error: 'timeout' })), 25000));
+    const { text, error } = await Promise.race([session.result, timeout]);
     listening = false;
     vstatus = '';
     // Le micro ne marche pas : on ne bloque pas l'enfant, l'écran revient tout de suite.
@@ -250,7 +252,7 @@
       // Les petits (moins de 8 ans) gardent l'interface et les consignes en français : seul le mot appris est en anglais.
       immersion = child.englishImmersion ?? new Date().getFullYear() - child.birthYear >= 8;
       interest = child.interest;
-      share = canRecognize() && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;
+      share = canRecognizeLang(lang === 'en' ? 'en-GB' : 'fr-FR') && 'speechSynthesis' in globalThis ? voiceShare(child) : 0;
       ready = true;
       const past = await db.attempts.where({ childId }).sortBy('at');
       // Un niveau fermé ne s'ouvre pas non plus par son adresse.
