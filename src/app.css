@@ -1,32 +1,39 @@
+/* Police des titres et des boutons : Baloo 2 ExtraBold, sous-ensemble latin (12 Ko), repli sur les polices système. */
+@font-face { font-family: 'Baloo 2'; font-weight: 800; font-style: normal; font-display: swap; src: url('/fonts/baloo2-800.woff2') format('woff2'); }
 :root {
-  --ink: #2b2a4c; --green: #1f9d77; --paper: #e9f6ff; --card: #fff; --line: #d7e3f4; --warm: #ffb22e;
+  /* Charte Couyaya */
+  --couyaya-navy: #1b3a5c; --couyaya-turquoise: #1fb6a6; --couyaya-red: #e63946; --couyaya-yellow: #ffc93c;
+  --couyaya-bg: #fff7e8; --couyaya-sky: #eaf6ff; --couyaya-text: #1b3a5c; --couyaya-success: #2fbf71; --couyaya-error: #e4572e;
+  --display: 'Baloo 2', 'Chalkboard SE', 'Comic Neue', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --ink: var(--couyaya-text); --green: var(--couyaya-turquoise); --paper: var(--couyaya-sky); --card: #fff; --line: #d7e6f4; --warm: var(--couyaya-yellow);
   --math: #ffe3a3; --english: #cfe0ff; --science: #c9f2d5; --history: #f3d9c4;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; color: var(--ink); min-height: 100vh;
-  background: linear-gradient(180deg, #8fd3ff 0%, #cdeeff 50%, #fff7e6 100%) fixed;
+  background: linear-gradient(180deg, #8fd3ff 0%, #cdeeff 50%, var(--couyaya-bg) 100%) fixed;
   font: 1.2rem/1.5 'Chalkboard SE', 'Comic Neue', casual, 'Arial Rounded MT Bold', 'Nunito', 'Varela Round', system-ui, sans-serif;
 }
 main { max-width: 56rem; margin: 0 auto; padding: 4.5rem 1rem 2rem; }
-h1 { font-size: 2.3rem; margin: 0.5rem 0 1rem; color: #e8548a; text-shadow: 0 3px 0 #fff; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; }
+h1 { font-size: 2.3rem; margin: 0.5rem 0 1rem; color: var(--couyaya-navy); text-shadow: 0 3px 0 #fff; }
 h2 { font-size: 1.4rem; margin: 1.5rem 0 0.5rem; }
 a { color: #3457c9; }
-button, .button, input, select { font: inherit; min-height: 3rem; border-radius: 1rem; border: 3px solid var(--line); padding: 0.4rem 1.1rem; background: var(--card); color: var(--ink); }
-button, .button { cursor: pointer; touch-action: manipulation; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 0 rgb(43 42 76 / 0.14); transition: transform 0.12s; }
+button, .button, input, select { font: inherit; min-height: 3.2rem; border-radius: 1.4rem; border: 3px solid var(--line); padding: 0.4rem 1.1rem; background: var(--card); color: var(--ink); }
+button, .button { font-family: var(--display); font-weight: 800; cursor: pointer; touch-action: manipulation; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 5px 0 rgb(27 58 92 / 0.18); transition: transform 0.12s; }
 button:active:not(:disabled), .button:active { transform: translateY(3px); box-shadow: none; }
-button.primary, .button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+button.primary, .button.primary { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 5px 0 #168a7c; }
 button.selected { border-color: #ff7a59; background: #fff1ea; box-shadow: 0 0 0 4px #ff7a59; }
 button:disabled { opacity: 0.45; cursor: default; }
 [hidden] { display: none !important; }
 .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
-.card { background: var(--card); border: 3px solid var(--line); border-radius: 1.5rem; padding: 1rem; box-shadow: 0 6px 0 rgb(43 42 76 / 0.08); }
+.card { background: var(--card); border: 3px solid var(--line); border-radius: 2rem; padding: 1rem; box-shadow: 0 8px 14px rgb(27 58 92 / 0.14); }
 a.card { color: inherit; text-decoration: none; display: block; transition: transform 0.15s; }
 .card.locked { opacity: 0.5; }
 a.card:hover { transform: translateY(-4px) rotate(-0.6deg); }
 a.card.finished { border-color: var(--green); border-width: 5px; }
-.badge { display: inline-block; background: var(--green); color: #fff; border-radius: 1rem; padding: 0.1rem 0.8rem; margin-bottom: 0.3rem; }
+.badge { display: inline-block; background: var(--couyaya-success); color: #fff; border-radius: 1rem; padding: 0.1rem 0.8rem; margin-bottom: 0.3rem; }
 a.card.recommended { border-color: var(--warm); border-width: 5px; }
 .tile { text-align: center; }
 .tile .big { font-size: 5rem; line-height: 1.2; display: block; }
@@ -109,12 +116,12 @@ main:has(.update) .actions { bottom: 7.5rem; }
 .words { justify-content: center; align-items: flex-end; margin-top: 1rem; }
 .words figure { margin: 0; text-align: center; font-weight: bold; }
 .brand { text-align: center; }
-.couyaya { position: fixed; z-index: 35; left: 0.5rem; top: 0.4rem; width: 5.5rem; height: auto; background: #fff; padding: 0.15rem 0.35rem; border-radius: 0.9rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
+.couyaya { position: fixed; z-index: 35; left: 0.5rem; top: 0.4rem; width: 7.4rem; height: auto; background: #fff; padding: 0.1rem 0.4rem; border-radius: 1rem; box-shadow: 0 4px 10px rgb(43 42 76 / 0.15); pointer-events: none; }
 .brand h1 { margin: 0.2rem 0; font-size: 2.8rem; }
 .brand p { margin: 0 0 0.8rem; }
 /* Sur téléphone, le bandeau est plus étroit : seul le compte à rebours reste. */
 @media (max-width: 40rem) {
-  .couyaya { width: 4.2rem; }
+  .couyaya { width: 5.6rem; }
   .timer { padding: 0.2rem 0.6rem 0.3rem; grid-template-columns: auto; }
   .timer .small, .timer .word { display: none; }
   h1 { font-size: 2rem; }

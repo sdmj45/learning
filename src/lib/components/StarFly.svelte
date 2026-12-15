@@ -25,7 +25,7 @@
 </script>
 
 <div class="noprint" bind:this={box} aria-hidden="true">
-  {#each { length: 7 } as _, i (i)}<img src="/fluent/2b50.png" alt="" />{/each}
+  {#each { length: 7 } as _, i (i)}<img src="/clay/icon-star.webp" alt="" />{/each}
 </div>
 
 <style>

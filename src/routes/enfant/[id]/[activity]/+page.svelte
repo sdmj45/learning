@@ -9,6 +9,7 @@
   import Gift from '$lib/components/Gift.svelte';
   import StarFly from '$lib/components/StarFly.svelte';
   import Figure from '$lib/components/Figure.svelte';
+  import LottieOnce from '$lib/components/LottieOnce.svelte';
   import Pose from '$lib/components/Pose.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
   import { wornNow } from '../../../../engine/shop';
@@ -98,6 +99,7 @@
   let history: string[] = [];
   /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
   let worn = $state<string[]>([]);
+  let calm = $state(false);
   let outcomes: { templateId: string; correct: boolean }[] = [];
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
@@ -224,6 +226,7 @@
       setTrack(position);
       girl = child.gender === 'girl';
       worn = wornNow(child.owned, child.worn);
+      calm = !!child.reduceMotion;
       pet = petName(child);
       ({ points: score, best } = childRewards(past));
       levelAtStart = level(best);
@@ -369,6 +372,8 @@
 {#if ready && activity}
   {#if done}
     <div class="card tile">
+      {#if level(best) > levelAtStart}<div class="burst"><LottieOnce name="level-up" size={260} {calm} /></div>
+      {:else if good >= needed(activity.count)}<div class="burst"><LottieOnce name="chest-open" size={200} {calm} /></div>{/if}
       <div class:evolve={level(best) > levelAtStart}>
         {#if level(best) > levelAtStart}<Mascot level={level(best)} size={180} happy {girl} worn={worn} />{:else}<Pose pose="celebrate" size={190} level={level(best)} {girl} />{/if}
       </div>
@@ -405,6 +410,7 @@
     </div>
     {#if feedback === 'correct'}
       <StarFly />
+      <span class="tick"><LottieOnce name="correct" size={96} {calm} /></span>
       <Confetti />
       <span class="cheer" aria-hidden="true"><E t={['🎉', '🌟', '🥳', '🦄', '🚀', '🏅'][index % 6]} /></span>
     {/if}
@@ -509,6 +515,15 @@
 {/if}
 
 <style>
+  .burst { display: flex; justify-content: center; margin-bottom: -2rem; }
+  .tick { position: fixed; right: 1rem; top: 5.5rem; z-index: 31; }
+  /* Réponses : quatre couleurs de la charte, bord épais en bas. */
+  .bounce > button { border-radius: 1.6rem; border-width: 4px; box-shadow: 0 7px 0 rgb(27 58 92 / 0.2); }
+  .bounce > button:nth-child(4n + 1) { border-color: #7c5cff; }
+  .bounce > button:nth-child(4n + 2) { border-color: var(--couyaya-turquoise); }
+  .bounce > button:nth-child(4n + 3) { border-color: #ff8a3d; }
+  .bounce > button:nth-child(4n + 4) { border-color: #ff6b9d; }
+  .bounce > button.selected { border-color: var(--couyaya-turquoise); background: #e6faf7; box-shadow: 0 0 0 4px var(--couyaya-turquoise); }
   .subjectbg { position: fixed; inset: 0; z-index: -1; opacity: 0.32; background-size: cover; background-position: center; pointer-events: none; }
   .head { margin-bottom: 0.25rem; }
   .head h1 { margin: 0; font-size: 1.7rem; }

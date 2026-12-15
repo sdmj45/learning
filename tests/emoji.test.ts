@@ -4,7 +4,7 @@ import { ICONS, pieces } from '../src/lib/emoji';
 
 describe('icônes 3D', () => {
   it('a un fichier pour chaque icône déclarée', () => {
-    expect([...ICONS].filter((c) => !existsSync(`static/fluent/${c}.png`))).toEqual([]);
+    expect([...ICONS].filter((c) => !existsSync(`static/fluent/${c}.webp`))).toEqual([]);
   });
   it('isole les emoji connus et garde le reste', () => {
     expect(pieces('⭐ 3').map((p) => p.icon ?? p.text)).toEqual(['2b50', ' 3']);
