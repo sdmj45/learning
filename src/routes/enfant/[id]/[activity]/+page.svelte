@@ -11,6 +11,7 @@
   import Figure from '$lib/components/Figure.svelte';
   import Pose from '$lib/components/Pose.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
+  import { wornNow } from '../../../../engine/shop';
   import ShapeIcon from '$lib/components/ShapeIcon.svelte';
   import { activities, concepts, pointRule, templates } from '$lib/content';
   import { db, voiceShare } from '$lib/db';
@@ -96,6 +97,7 @@
   /** Exercices déjà posés (séances passées puis celle-ci), du plus ancien au plus récent. */
   let history: string[] = [];
   /** Premières réponses (anciennes puis de cette séance) : les types d'exercice souvent ratés reviennent plus souvent. */
+  let worn = $state<string[]>([]);
   let outcomes: { templateId: string; correct: boolean }[] = [];
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
@@ -221,6 +223,7 @@
       if (!levels[position]?.open) return goto(back);
       setTrack(position);
       girl = child.gender === 'girl';
+      worn = wornNow(child.owned, child.worn);
       pet = petName(child);
       ({ points: score, best } = childRewards(past));
       levelAtStart = level(best);
@@ -367,7 +370,7 @@
   {#if done}
     <div class="card tile">
       <div class:evolve={level(best) > levelAtStart}>
-        {#if level(best) > levelAtStart}<Mascot level={level(best)} size={180} happy {girl} />{:else}<Pose pose="celebrate" size={190} level={level(best)} {girl} />{/if}
+        {#if level(best) > levelAtStart}<Mascot level={level(best)} size={180} happy {girl} worn={worn} />{:else}<Pose pose="celebrate" size={190} level={level(best)} {girl} />{/if}
       </div>
       <Gift />
       <p><E t="🎉" /> {tr('play.done')}</p>
@@ -397,7 +400,7 @@
         {:else if feedback === 'correct'}<Pose pose="happy" size={78} level={level(best)} {girl} />
         {:else if feedback}<Pose pose="oops" size={78} level={level(best)} {girl} />
         {:else if hints > 0}<Pose pose="thinking" size={78} level={level(best)} {girl} />
-        {:else}<Mascot {girl} level={level(best)} size={64} />{/if}
+        {:else}<Mascot {girl} level={level(best)} size={64} {worn} />{/if}
       {/key}
     </div>
     {#if feedback === 'correct'}

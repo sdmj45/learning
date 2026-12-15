@@ -13,6 +13,7 @@
   import LevelMap from '$lib/components/LevelMap.svelte';
   import WorldMap from '$lib/components/WorldMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
+  import { wornNow } from '../../../engine/shop';
   import NameTag from '$lib/components/NameTag.svelte';
   import { isOn } from '../../../engine/subjectPlan';
   import { concepts, subjects } from '$lib/content';
@@ -79,18 +80,19 @@
       <a class="chip" href="/enfant/{child.id}/profil" aria-label={reward.badges.map((b) => tr(`reward.${b.recognizes}`)).join(', ')}><E t="🏅" /> {reward.badges.length}</a>
     {/if}
     <a class="button small-button" href="/enfant/{child.id}/profil"><E t="👤" /> {tr('profile.title')}</a>
+    <a class="button small-button" href="/enfant/{child.id}/boutique">🛍️ {tr('shop.link')}</a>
   {/if}
 </div>
 {#if child}
   {#if !subject}
-    <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} still={child.reduceMotion} />
+    <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} worn={wornNow(child.owned, child.worn)} still={child.reduceMotion} />
     <details class="card">
       <summary><strong><E t="🗺️" /> {tr('world.levels')}</strong></summary>
       <LevelMap activities={path.filter((a) => isOn(child?.subjects, a.subject))} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} />
     </details>
     <div class="row card" style="margin-top:1rem">
       <a class="pet-link" href="/enfant/{child.id}/pip">
-        <Mascot level={petLevel} size={150} {girl} />
+        <Mascot level={petLevel} size={150} {girl} worn={wornNow(child.owned, child.worn)} />
         <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
       </a>
       <div>

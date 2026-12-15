@@ -1,9 +1,9 @@
 <script lang="ts">
   /** Couyaya dans une pose de réaction (static/clay/couyaya-<pose>.webp) ; sans image, la mascotte dessinée prend le relais. */
   import Mascot from './Mascot.svelte';
-  let { pose, size = 96, level = 1, girl = false }: { pose: 'happy' | 'oops' | 'thinking' | 'celebrate' | 'sleep' | 'baby-wave' | 'baby-clap' | 'baby-point' | 'empty-state' | 'loading' | 'offline' | 'time-limit' | 'parent-gate'; size?: number; level?: number; girl?: boolean } = $props();
+  let { pose, size = 96, level = 1, girl = false }: { pose: 'happy' | 'oops' | 'thinking' | 'celebrate' | 'sleep' | 'baby-wave' | 'baby-clap' | 'baby-point' | 'empty-state' | 'loading' | 'offline' | 'time-limit' | 'parent-gate' | 'gate-private' | 'parent-progress' | 'parent-strong' | 'parent-improve' | 'parent-settings'; size?: number; level?: number; girl?: boolean } = $props();
   let broken = $state(false);
-  const file = $derived(['empty-state', 'loading', 'offline', 'time-limit', 'parent-gate'].includes(pose) ? pose : `couyaya-${pose}`);
+  const file = $derived(['empty-state', 'loading', 'offline', 'time-limit', 'parent-gate', 'gate-private', 'parent-progress', 'parent-strong', 'parent-improve', 'parent-settings'].includes(pose) ? pose : `couyaya-${pose}`);
 </script>
 
 {#if broken}

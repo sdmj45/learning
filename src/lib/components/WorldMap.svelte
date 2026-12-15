@@ -7,11 +7,12 @@
   import { subjects } from '$lib/content';
   import { t } from '$lib/i18n';
   import { goto } from '$app/navigation';
+  import { seasonOf } from '../../engine/season';
   import Mascot from './Mascot.svelte';
   import E from './E.svelte';
   import type { Placed } from '$lib/scene3d';
 
-  let { activities, attempts, childId, petLevel, girl, prefs, still = false }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean } = $props();
+  let { activities, attempts, childId, petLevel, girl, prefs, still = false, worn = [] }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean; worn?: string[] } = $props();
 
   const ICON: Record<string, string> = { math: '📐', french: '📖', geography: '🌍', emc: '⚖️', english: '👑', science: '🔬', history: '🏰' };
   const TREES = ['🌳', '🌲', '🌴', '🌷', '🍄'];
@@ -40,6 +41,7 @@
 
   /** Images de remplacement facultatives : static/world/bg.webp et static/world/island-<matière>.webp (voir docs/world-map.md). */
   /** L'éducation civique n'a pas d'île dédiée : elle prend l'île « art ». */
+  const season = seasonOf(new Date());
   const artOf = (id: string) => (id === 'emc' ? 'civics' : id);
   let have = $state<Record<string, boolean>>({});
   onMount(() => {
@@ -173,8 +175,10 @@
     </svelte:element>
   {/each}
 
+  {#if season}<img class="season" src="/clay/deco-{season}.webp" alt="" width="96" height="96" draggable="false" />{/if}
+
   <div class="hero">
-    <span class="mascot" aria-hidden="true"><Mascot level={petLevel} size={84} {girl} happy /></span>
+    <span class="mascot" aria-hidden="true"><Mascot level={petLevel} size={84} {girl} {worn} happy /></span>
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
     {:else}
@@ -184,6 +188,7 @@
 </section>
 
 <style>
+  .season { position: absolute; left: 1.5%; top: 2%; width: clamp(56px, 9vw, 96px); height: auto; pointer-events: none; z-index: 2; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.2)); }
   .world { position: relative; width: 100%; aspect-ratio: 4 / 3.4; max-height: 82vh; overflow: hidden; border-radius: 1.6rem; margin-block: 0.6rem;
     background: linear-gradient(180deg, #4aa8ff 0%, #8fd3ff 55%, #d9f3ff 100%); background-size: cover; background-position: center;
     box-shadow: inset 0 -30px 60px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(40, 90, 160, 0.25); }

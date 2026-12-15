@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Pose from './Pose.svelte';
   /** Évolution et bilan par matière : montre au parent ce qui va bien, ce qui est à retravailler, et si les erreurs diminuent. */
   import { change, dailyStats, subjectStats } from '../../engine/subjectReport';
   import type { Attempt } from '../../engine/types';
@@ -28,7 +29,7 @@
 </script>
 
 <section class="card">
-  <h2>📈 {t('prog.title')}</h2>
+  <h2>📈 {t('prog.title')} <Pose pose="parent-progress" size={64} /></h2>
   <p class="row">
     {#each [14, 30] as d (d)}<button class:selected={days === d} onclick={() => (days = d)}>{t('prog.days', { n: d })}</button>{/each}
   </p>
@@ -53,6 +54,7 @@
 
 {#if subjects.length}
   <h2>{t('prog.bySubject')}</h2>
+  <p class="row legend"><Pose pose="parent-strong" size={56} /> ✅ {t('prog.strong')} <Pose pose="parent-improve" size={56} /> 🎯 {t('prog.weak')}</p>
   <div class="subjects">
     {#each subjects as s (s.subject)}
       <section class="card subject">
@@ -73,6 +75,7 @@
 {/if}
 
 <style>
+  .legend { align-items: center; gap: 0.4rem; }
   .chart { width: 100%; max-width: 38rem; height: auto; }
   .verdict { font-size: 1.15rem; margin: 0.4rem 0; }
   .verdict.better { color: #2fa05b; }

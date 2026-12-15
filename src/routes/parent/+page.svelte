@@ -482,6 +482,7 @@
   <PlanPanel child={current} save={change} {attempts} />
 
   {:else if tab === 'settings'}
+    <p style="text-align:center"><Pose pose="parent-settings" size={110} /></p>
     <p class="row card" role="group" aria-label={t('setup.avatar')}>
       {#each AVATARS as a (a)}
         <button class:selected={avatarOf(current) === a} style="font-size:1.6rem" onclick={() => change({ avatar: a })} aria-label={a}>{a}</button>

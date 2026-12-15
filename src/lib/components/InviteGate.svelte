@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useInvite } from '$lib/account.svelte';
   import Landing from './Landing.svelte';
+  import Pose from './Pose.svelte';
   import { t } from '$lib/i18n';
 
   let code = $state('');
@@ -16,6 +17,7 @@
 </script>
 
 <section class="card gate" role="status">
+  <p style="text-align:center"><Pose pose="gate-private" size={190} /></p>
   <h2>🔒 {t('gate.title')}</h2>
   <p>{t('gate.text')}</p>
   <form onsubmit={submit} class="row">

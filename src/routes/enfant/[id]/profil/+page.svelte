@@ -4,6 +4,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import Mascot from '$lib/components/Mascot.svelte';
+  import { wornNow } from '../../../../engine/shop';
   import PinPad from '$lib/components/PinPad.svelte';
   import NameTag from '$lib/components/NameTag.svelte';
   import { activities, subjects } from '$lib/content';
@@ -90,7 +91,7 @@
 
 {#if child}
   <div class="tile">
-    <Mascot level={petLevel} size={130} {girl} />
+    <Mascot level={petLevel} size={130} {girl} worn={wornNow(child?.owned, child?.worn)} />
     <h1><NameTag name={child.displayName} {girl} /></h1>
   </div>
 
