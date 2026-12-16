@@ -578,6 +578,25 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   return response.ok ? json({ ok: true }) : json({ error: "L'envoi a échoué", mailto: true }, 502);
 }
 
+/** Liste d'attente « Code de la route » : e-mail seul, consentement explicite côté formulaire, limite par IP. */
+async function waitlist(db: D1, env: Env, request: Request, now: number): Promise<Response> {
+  if (request.method !== 'POST') return fail(405, 'Méthode non permise');
+  const data = await body(request);
+  if (!data) return fail(400, 'Requête invalide');
+  if (String(data.website ?? '') !== '') return json({ ok: true });
+  const email = normEmail(data.email);
+  if (!validEmail(email)) return fail(400, 'E-mail invalide');
+  if (data.consent !== true) return fail(400, 'Le consentement est requis');
+  if (!(await captchaOk(env, request, data.captcha))) return fail(400, 'Vérification anti-robot échouée : rechargez la page et réessayez');
+  if (limited(request, 'waitlist', 5, now) || (await hit(db, `waitlist:${ipOf(request)}`, 5, 3_600_000, now)) || (await hit(db, 'waitlist:all', 300, DAY, now))) return fail(429, 'Trop de demandes, réessayez plus tard');
+  try {
+    await db.prepare('INSERT OR IGNORE INTO code_waitlist (email, lang, created_at) VALUES (?, ?, ?)').bind(email, data.lang === 'zh' ? 'zh' : 'fr', now).run();
+  } catch {
+    return json({ error: "L'inscription n'est pas encore disponible", mailto: true }, 503);
+  }
+  return json({ ok: true });
+}
+
 /** Limite simple par adresse IP (mémoire de l'instance) : `max` appels par heure et par service. */
 function limited(request: Request, service: string, max: number, now: number) {
   const key = `${service}:${request.headers.get('cf-connecting-ip') ?? 'inconnu'}`;
@@ -750,6 +769,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
   if (path === '/api/status') return json({ accounts: !!db, gate: !!db && env.GATE === 'on', mail: mailReady(env), captcha: captchaOn(env) ? env.TURNSTILE_SITEKEY : '' });
   if (path === '/api/contact') return contact(env, request, now);
   if (!db) return fail(503, 'Comptes non configurés');
+  if (path === '/api/waitlist') return waitlist(db, env, request, now);
   if (path === '/api/auth/request' || path === '/api/auth/verify') {
     if (request.method !== 'POST') return fail(405, 'Méthode non permise');
     if (await hit(db, `auth:${ipOf(request)}`, 30, 10 * 60_000, now)) return fail(429, 'Trop de tentatives, réessayez dans quelques minutes');
