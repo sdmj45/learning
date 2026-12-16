@@ -10,7 +10,7 @@ const CACHE = `learnnest-${version}`;
 // Le .wasm d'ONNX est retiré du build (trop gros pour Pages) et chargé depuis un CDN.
 // Les images des jeux (/games/) ne sont pas précachées : gardées en cache à la première utilisation.
 // Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
-const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm') && f !== '/content-packs.json'), ...files.filter((f) => !f.endsWith('.apk') && !f.startsWith('/games/') && !f.startsWith('/zh/'))];
+const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm') && f !== '/content-packs.json'), ...files.filter((f) => !f.endsWith('.apk') && !f.startsWith('/games/') && !f.startsWith('/zh/') && !f.endsWith('.mp3'))];
 /** Paquets de questions par classe : pas précachés (on ne télécharge que ce dont l'enfant a besoin), mais gardés en cache dès qu'ils sont reçus. */
 async function packFiles(): Promise<string[]> {
   try {
@@ -77,7 +77,7 @@ sw.addEventListener('fetch', (event) => {
   // Les routes de Cloudflare (connexion Access) doivent toujours atteindre le réseau.
   if (url.pathname.startsWith('/cdn-cgi/') || url.pathname.startsWith('/api/')) return;
   // Sans cela, le téléchargement recevrait la page de l'application.
-  if (url.pathname.endsWith('.apk')) return;
+  if (url.pathname.endsWith('.apk') || url.pathname.endsWith('.mp3')) return;
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       // Toute navigation est servie par la coquille de l'application.

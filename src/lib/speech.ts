@@ -1,5 +1,15 @@
 import { quietFor } from './music';
 let manifest: Promise<Record<string, string>> | null = null;
+/** Phrases de la mascotte enregistrées (Gemini TTS, content-gen/voice.py) : { "fr/pet.cheer.done": "texte" } → lecture du fichier /voice/<clé>.mp3. */
+let recorded: Promise<Map<string, string>> | null = null;
+let player: HTMLAudioElement | undefined;
+const recordedFile = async (lang: SpeechLang, text: string) => {
+  recorded ??= fetch('/voice/manifest.json')
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((m: Record<string, string>) => new Map(Object.entries(m).map(([k, v]) => [`${k.split('/')[0]}|${v}`, `/voice/${k}.mp3`])));
+  return (await recorded).get(`${lang}|${text}`);
+};
 
 /** Voix françaises fiables, par ordre de préférence. */
 const PREFERRED = ['Google français', 'Thomas', 'Marie', 'Amélie', 'Jacques'];
@@ -108,10 +118,22 @@ export async function speak(text: string, english?: string, slow = false, lang: 
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
   const file = (await manifest)[text];
+  player?.pause();
+  const voiced = english ? undefined : await recordedFile(lang, text);
   const synth = 'speechSynthesis' in window;
   if (synth) speechSynthesis.cancel();
   let played = false;
-  if (file && !english && lang === 'fr') {
+  if (voiced) {
+    try {
+      player = new Audio(voiced);
+      quietFor(6000);
+      await player.play();
+      played = true;
+    } catch {
+      // fichier absent ou lecture refusée : voix du navigateur
+    }
+  }
+  if (!played && file && !english && lang === 'fr') {
     try {
       await new Audio(`/audio/${file}`).play();
       played = true;
