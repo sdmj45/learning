@@ -1,0 +1,29 @@
+name: Voix de Couyaya
+
+# Génère des enregistrements avec Gemini TTS (secret GEMINI_CONTENT_KEY).
+# preview : pousse des essais de voix sur la branche voice/preview. build : génère static/voice/ et ouvre une PR.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "preview ou build", default: preview }
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - run: python3 content-gen/voice.py ${{ inputs.mode }}
+        env:
+          GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
+      - name: Publier
+        run: |
+          git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
+          git checkout -B voice/${{ inputs.mode }}
+          git add -f content-gen/voice-preview static/voice
+          git commit -m "Voix : ${{ inputs.mode }}" || exit 0
+          git push -f origin voice/${{ inputs.mode }}
