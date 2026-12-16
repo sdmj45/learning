@@ -27,14 +27,14 @@ def tts(text, voice, out):
     global MODEL
     MODEL = MODEL or os.environ.get('TTS_MODEL') or pick_model()
     body = {'contents': [{'parts': [{'text': text}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}
-    for attempt in range(5):
+    for attempt in range(3):
         try:
             d = api(f'models/{MODEL}:generateContent', body)
             pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             time.sleep(PAUSE)
             break
         except urllib.error.HTTPError as e:
-            print('HTTP', e.code, e.read()[:200]); time.sleep(65)
+            print('HTTP', e.code, e.read()[:300], flush=True); time.sleep(65)
         except (KeyError, IndexError):
             print('réponse sans audio', text); time.sleep(PAUSE)
     else:
@@ -49,12 +49,8 @@ STYLE = {
 
 def preview():
     out = os.path.join(HERE, 'voice-preview'); os.makedirs(out, exist_ok=True)
-    voices = ['Leda', 'Zephyr', 'Puck', 'Aoede', 'Achird']
-    jobs = []
-    for v in voices:
-        jobs += [(v, 'fr', 'nom', 'Couyaya !'), (v, 'fr', 'fier', 'Couyaya est fier de toi !'), (v, 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！')]
-    for v in voices[:2]:
-        jobs += [(v, 'fr', 'nom-b', 'Cou-ya-ya !'), (v, 'fr', 'nom-c', 'Kouyaya !')]
+    voices = ['Leda', 'Zephyr', 'Puck', 'Aoede']
+    jobs = [(v, 'fr', 'fier', 'Couyaya est fier de toi !') for v in voices] + [(v, 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！') for v in voices[:2]] + [('Leda', 'fr', 'nom-b', 'Cou-ya-ya est fier de toi !')]
     for v, lang, tag, text in jobs:
         f = f'{v}-{lang}-{tag}.mp3'
         ok = tts(STYLE[lang] + text, v, os.path.join(out, f))
