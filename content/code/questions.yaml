@@ -894,7 +894,7 @@ questions:
 - id: sg-b6a1
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
-  img: /code-img/sign-B6a1.webp
+  img: /code-img/v6-sign-B6a1.webp
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -2531,6 +2531,7 @@ questions:
     fr: 'Un moteur au ralenti consomme et émet des polluants sans faire avancer le véhicule : coupez-le lors d''un arrêt prolongé.'
     en: 'An idling engine burns fuel and emits pollutants without moving: switch off at a long stop.'
     zh: 怠速发动机耗油并排放污染物却不前进：长时间停车时应熄火。
+  img: /code-img/v6-env-002.webp
 - id: env-003
   theme: environnement
   q:
@@ -3092,7 +3093,7 @@ questions:
     fr: 'La pluie diminue l''adhérence : la distance de freinage peut doubler. Réduisez la vitesse et augmentez les distances.'
     en: 'Rain reduces grip: braking distance can double. Slow down and increase gaps.'
     zh: 雨水降低附着力：制动距离可能翻倍。应降低车速并加大车距。
-  img: /code-img/v5-rte-001.webp
+  img: /code-img/v6-rte-001.webp
 - id: rte-002
   theme: route
   q:
@@ -3491,10 +3492,10 @@ questions:
   answers:
   - 3
   explain:
-    fr: Le fond bleu barré d'une croix rouge interdit même l'arrêt.
+    fr: Le disque bleu barré d'une croix rouge interdit l'arrêt et le stationnement.
     en: The blue disc with a red cross forbids even stopping.
     zh: 蓝底红叉标志连临时停车都禁止。
-  img: /code-img/v4-sign-B6d.webp
+  img: /code-img/v6-sign-B6d.webp
 - id: sg-b9a
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
