@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
           git checkout -B voice/${{ inputs.mode }}
-          git add -f content-gen/voice-preview static/voice
+          for d in content-gen/voice-preview static/voice; do [ -d $d ] && git add -f $d; done
           git commit -m "Voix : ${{ inputs.mode }}" || exit 0
           git push -f origin voice/${{ inputs.mode }}
