@@ -581,7 +581,7 @@ async function deleteAccount(db: D1, env: Env, user: User, request: Request): Pr
   return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
 }
 
-const TOPICS: Record<string, string> = { question: 'Question', invite: "Demande de code d'invitation", bug: 'Problème', autre: 'Autre' };
+const TOPICS: Record<string, string> = { question: 'Question', invite: "Demande de code d'invitation (Couyaya Learn)", 'invite-code': "Demande de code d'invitation (Code de la route)", bug: 'Problème', autre: 'Autre' };
 /** Anti-abus simple : 5 messages par heure et par adresse IP (mémoire de l'instance, suffisant contre un envoi répété). */
 const contactLog = new Map<string, number[]>();
 

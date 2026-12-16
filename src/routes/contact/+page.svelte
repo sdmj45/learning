@@ -6,7 +6,8 @@
   const EMAIL = 'contact@couyaya.com';
   const TOPICS: [string, string][] = [
     ['question', 'Une question'],
-    ['invite', "Demander un code d'invitation"],
+    ['invite', "Demander un code d'invitation (Couyaya Learn, enfants)"],
+    ['invite-code', "Demander un code d'invitation (Code de la route)"],
     ['bug', 'Signaler un problème'],
     ['autre', 'Autre']
   ];
