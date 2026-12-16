@@ -79,3 +79,4 @@ Intégrées : B8 (3,5 t), B11 (2 m), mark-edge (BAU), prio-oncoming-left, eq-hea
 Intégrées : aid-helmet, prio-roundabout-exit, cop-go, cop-stop-front (versions refaites). Plus rien à redessiner pour l'instant ; voir `docs/muse-code-v4b-prompt.md` pour les idées d'images non encore demandées.
 - v5（验证报告后的重画清单）：docs/muse-code-v5-prompt.md
 - v6（v5 核对后）：docs/muse-code-v6-prompt.md；v5 图已接入为 static/code-img/v5-*.webp
+- v7（第二轮核查后）：docs/muse-code-v7-prompt.md（sg-b7b、sg-b18c、usa-007）

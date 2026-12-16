@@ -1068,18 +1068,18 @@ questions:
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
-  - fr: Fin de toutes les interdictions
-    en: End of all prohibitions
-    zh: 所有禁令解除
+  - fr: "Fin de toutes les interdictions précédemment signalées (véhicules en mouvement)"
+    en: "End of all previously signed prohibitions (moving vehicles)"
+    zh: "此前标示的所有禁令解除（针对行驶中的车辆）"
   - fr: Route glissante
     en: Slippery road
     zh: 路面湿滑
   answers:
   - 2
   explain:
-    fr: Le disque blanc barré de noir annule les interdictions locales imposées par les panneaux précédents.
-    en: The white disc crossed with black bars cancels the local prohibitions set by the previous signs.
-    zh: 白底黑色斜杠的圆形标志取消先前标志设定的局部禁令。
+    fr: "Le disque blanc barré de noir met fin à toutes les interdictions précédemment signalées et imposées aux véhicules en mouvement (pas l'arrêt ni le stationnement)."
+    en: "The white disc crossed with a black bar ends all previously signed prohibitions imposed on moving vehicles (not stopping or parking)."
+    zh: "白底黑色斜杠的圆形标志解除此前标示、针对行驶中车辆的所有禁令（不包括停车和临时停靠）。"
 - id: cond-001
   theme: conducteur
   ref: Code de la route, art. R234-1
@@ -1660,9 +1660,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: Frein à main, vitesse engagée (ou position P) et roues braquées contre le trottoir évitent que le véhicule roule seul.
-    en: Handbrake, gear engaged (or P) and wheels turned against the kerb stop the car rolling away.
-    zh: 拉手刹、挂挡（或 P 挡）并把车轮转向路缘，可防止车辆自行溜走。
+    fr: "Frein à main et vitesse engagée (ou P) évitent que le véhicule roule seul ; roues braquées vers le trottoir en descente, à l'opposé du trottoir en montée."
+    en: "Handbrake and a gear (or P) stop the car rolling away; turn the wheels towards the kerb facing downhill, away from the kerb facing uphill."
+    zh: "手刹加挡位（或 P 挡）防止车辆溜走；下坡时车轮转向路缘，上坡时车轮转离路缘。"
 - id: quit-004
   theme: quitter
   q:
@@ -1769,8 +1769,8 @@ questions:
   theme: quitter
   q:
     fr: Le conducteur sort en dernier d'un véhicule avec des passagers. Comment faire sortir les enfants ?
-    en: The driver gets out with passengers. How should children get out?
-    zh: 驾驶人带着乘客下车时，孩子应如何下车？
+    en: "The driver gets out last from a vehicle with passengers. How should children get out?"
+    zh: "驾驶人最后下车，车上有乘客。孩子应如何下车？"
   choices:
   - fr: Côté chaussée, vite
     en: On the road side, quickly
@@ -1973,7 +1973,6 @@ questions:
     fr: 'Les enfants sont imprévisibles : réduisez nettement votre vitesse et soyez prêt à vous arrêter.'
     en: 'Children are unpredictable: cut your speed sharply and be ready to stop.'
     zh: 孩子的行为难以预料：要明显降速并做好停车准备。
-  img: /code-img/v5-usa-007.webp
 - id: usa-008
   theme: usagers
   ref: "Code de la route, art. R412-11-3"
@@ -3020,6 +3019,7 @@ questions:
     zh: 黄灯常亮表示应停车，除非已无法安全停下。
 - id: circ-105
   theme: circulation
+  ref: "Code de la route, art. R412-9 et R412-24"
   q:
     fr: Sur autoroute, quelle est la voie à utiliser normalement ?
     en: On a motorway, which lane do you normally use?
@@ -3045,6 +3045,7 @@ questions:
     zh: 靠右行驶，超车结束后回到右侧；应急停车带仅供紧急使用。
 - id: circ-106
   theme: circulation
+  ref: "Code de la route, art. R421-6"
   q:
     fr: Sur autoroute, peut-on faire demi-tour ou marche arrière ?
     en: On a motorway, may you U-turn or reverse?
@@ -3096,6 +3097,7 @@ questions:
   img: /code-img/v6-rte-001.webp
 - id: rte-002
   theme: route
+  ref: "Arrêté du 24 novembre 1967 (IISR), panneau C111 ; Code de la route, art. R412-12"
   q:
     fr: Dans un tunnel, que devez-vous faire ?
     en: In a tunnel, what must you do?
@@ -3552,7 +3554,7 @@ questions:
   img: /code-img/v4-sign-B9b.webp
 - id: sg-b14-130
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: "Arrêté du 24 novembre 1967 (IISR), art. 4 ; Code de la route, art. R413-2"
   q:
     fr: Ce panneau est placé sur autoroute et il pleut. Quelle est la vitesse maximale ?
     en: This sign is on a motorway and it is raining. What is the maximum speed?
@@ -3714,6 +3716,7 @@ questions:
   img: /code-img/v4-light-amber.webp
 - id: lig-flash
   theme: circulation
+  ref: "Code de la route, art. R412-32"
   q:
     fr: Ce feu orange clignote. Que signifie-t-il ?
     en: This amber light is flashing. What does it mean?
@@ -4214,9 +4217,9 @@ questions:
   theme: circulation
   ref: Code de la route, art. R415-7
   q:
-    fr: Vous conduisez le véhicule A. Je suis face à un « Cédez le passage », B arrive par ma droite. Que dois-je faire ?
-    en: You drive vehicle A. I face a Give Way sign and B comes from my right. What must I do?
-    zh: 你驾驶的是 A 车。我面前是让行标志，B 车从右侧驶来。我该怎么做？
+    fr: "Vous conduisez le véhicule A. Je suis face à un « Cédez le passage », B arrive par ma gauche. Que dois-je faire ?"
+    en: "You drive vehicle A. I face a Give Way sign and B comes from my left. What must I do?"
+    zh: "你驾驶的是 A 车。我面前是让行标志，B 车从左侧驶来。我该怎么做？"
   choices:
   - fr: M'arrêter toujours complètement
     en: Always stop completely
@@ -4630,8 +4633,8 @@ questions:
   - 0
   explain:
     fr: 'La distance d''arrêt est la distance de réaction (environ 1 s) plus la distance de freinage : environ 27 m + 41 m.'
-    en: 'Stopping distance is reaction distance (about 1 s) plus braking distance: roughly 25 m + 45 m.'
-    zh: 停车距离 = 反应距离（约 1 秒）+ 制动距离：大约 25 米 + 45 米。
+    en: "Stopping distance is reaction distance (about 1 s) plus braking distance: roughly 27 m + 41 m = 68 m, about 70 m."
+    zh: "停车距离 = 反应距离（约 1 秒）+ 制动距离：大约 27 米 + 41 米 = 68 米，约 70 米。"
   img: /code-img/v5-dis-stop90.webp
 - id: dis-2s
   theme: circulation
@@ -4900,6 +4903,7 @@ questions:
     en: The red disc with a car and a motorbike bans motor vehicles.
     zh: 画有汽车和摩托车的红圈标志禁止机动车通行。
   img: /code-img/v5-sign-B7b.webp
+  review: pending
 - id: sg-b15
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -5008,6 +5012,7 @@ questions:
     en: These vehicles must use another route.
     zh: 这类车辆必须改走其他路线。
   img: /code-img/v5-sign-B18c.webp
+  review: pending
 - id: sg-c13
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
@@ -5037,7 +5042,7 @@ questions:
   img: /code-img/v4-sign-C13.webp
 - id: sg-ce2
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
+  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5-8"
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5137,7 +5142,7 @@ questions:
   - 2
   explain:
     fr: Un FAP encrassé augmente la pollution et peut endommager le moteur ; roulez quelque temps à régime soutenu ou consultez un garage.
-    en: A clogged DPF raises pollution and can damage the engine; drive at steady speed for a while or see a garage.
+    en: "A clogged DPF raises pollution and can damage the engine; drive for a while at sustained engine revs or see a garage."
     zh: 颗粒过滤器堵塞会增加污染并可能损坏发动机；可持续较高转速行驶一段时间，或到修理厂处理。
   img: /code-img/v4-tell-dpf.webp
 - id: mrk-continuous
@@ -5151,9 +5156,9 @@ questions:
   - fr: La franchir si la route est libre
     en: Cross it if the road is clear
     zh: 路上没车就可以跨越
-  - fr: "Ne pas la franchir (la chevaucher n'est toléré que pour dépasser un cycle)"
-    en: "Not cross it (straddling is tolerated only to overtake a cycle)"
-    zh: "不得跨越（仅为超越自行车时可压线）"
+  - fr: "Ne pas la franchir (la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM)"
+    en: "Not cross it (straddling is allowed only to overtake a cycle, light moped or e-scooter)"
+    zh: "不得跨越（仅为超越自行车、轻便摩托车或电动滑板车时可压线）"
   - fr: La franchir pour dépasser un cycliste
     en: Cross it to overtake a cyclist
     zh: 为超越骑行者可以跨越
@@ -5435,7 +5440,7 @@ questions:
   img: /code-img/v4-mark-cyclelane.webp
 - id: pri-emerg
   theme: circulation
-  ref: "Code de la route, art. R414-9 et R415-12"
+  ref: "Code de la route, art. R414-9"
   q:
     fr: Vous conduisez A. Une ambulance avec gyrophare arrive derrière vous. Que faites-vous ?
     en: You drive A. An ambulance with its beacon on comes up behind you. What do you do?
@@ -5456,9 +5461,9 @@ questions:
   answers:
   - 0
   explain:
-    fr: Facilitez le passage d'un véhicule prioritaire dès que vous le pouvez sans danger.
-    en: Make way for an emergency vehicle as soon as you can do so safely.
-    zh: 在安全的前提下，应尽快为优先通行车辆让路。
+    fr: "Facilitez le passage de l'ambulance dès que vous le pouvez sans danger."
+    en: "Make way for the ambulance as soon as you can do so safely."
+    zh: "在安全的前提下，应尽快为救护车让路。"
   img: /code-img/v4-prio-emergency.webp
 - id: pri-merge
   theme: circulation
@@ -5654,9 +5659,9 @@ questions:
     en: In a shared-space zone, who has priority on the roadway?
     zh: 在共享街区里，车行道上谁享有优先权？
   choices:
-  - fr: Les piétons, sur tous les véhicules
-    en: Pedestrians, over all vehicles
-    zh: 行人，优先于所有车辆
+  - fr: "Les piétons, sur les véhicules sauf tramways"
+    en: "Pedestrians, over vehicles except trams"
+    zh: "行人，优先于车辆（有轨电车除外）"
   - fr: Les voitures
     en: Cars
     zh: 汽车
@@ -5716,15 +5721,15 @@ questions:
   - fr: Stationnement des camions autorisé
     en: Lorry parking allowed
     zh: 允许货车停放
-  - fr: Accès interdit aux véhicules de transport de marchandises de plus de 3,5 t
-    en: No goods vehicles over 3.5 t
-    zh: 禁止超过 3.5 吨的货运车辆通行
+  - fr: "Accès interdit aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t"
+    en: "No goods vehicles whose GVW or gross train weight exceeds 3.5 t"
+    zh: "禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行"
   answers:
   - 3
   explain:
-    fr: 'Le panneau interdit l''accès aux véhicules de transport de marchandises de plus de 3,5 t.'
-    en: 'The sign bans goods vehicles heavier than 3.5 t.'
-    zh: 该标志禁止超过 3.5 吨的货运车辆通行。
+    fr: "Le panneau avec panonceau « 3,5 t » interdit l'accès aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t."
+    en: "The sign with a “3.5 t” plate bans goods vehicles whose gross vehicle weight or gross train weight exceeds 3.5 t."
+    zh: "带“3,5 t”附牌的标志禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行。"
   img: /code-img/v5-sign-B8-M4f.webp
 - id: sg-b11
   theme: route
