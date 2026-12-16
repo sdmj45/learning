@@ -74,3 +74,6 @@ Restent à refaire : voir `docs/muse-code-v4c-prompt.md`.
 
 ## Code de la route — pack v4c
 Intégrées : B8 (3,5 t), B11 (2 m), mark-edge (BAU), prio-oncoming-left, eq-headrest, cop-go, cop-stop-front. À refaire : aid-helmet, prio-roundabout-exit, différenciation cop-stop-front / cop-go (voir `docs/muse-code-v4d-prompt.md`). Les anciens noms B7a/B8 de v4/v4b sont remplacés (B8 = poids, B11 = largeur).
+
+## Code de la route — pack v4d
+Intégrées : aid-helmet, prio-roundabout-exit, cop-go, cop-stop-front (versions refaites). Plus rien à redessiner pour l'instant ; voir `docs/muse-code-v4b-prompt.md` pour les idées d'images non encore demandées.

@@ -2815,6 +2815,7 @@ questions:
     fr: Le casque protège aussi le cou et le rachis ; on ne l'enlève que s'il empêche de libérer les voies aériennes.
     en: The helmet also protects the neck and spine; remove it only if it prevents clearing the airway.
     zh: 头盔同时保护颈椎和脊柱；只有当它妨碍开放气道时才摘。
+  img: /code-img/v4-aid-helmet.webp
 - id: sec-007
   theme: secours
   q:
@@ -5809,3 +5810,57 @@ questions:
     en: 'Arms out: stop for road users seeing the officer from front or back; those on the sides may proceed, with care.'
     zh: 双臂平伸：面对或背对警察的车辆停车；位于其两侧的车辆可以谨慎通行。
   img: /code-img/v4-cop-go.webp
+- id: pri-rb-exit
+  theme: circulation
+  ref: Code de la route, art. R415-10
+  q:
+    fr: Vous conduisez A, déjà dans le giratoire, et vous sortez. B arrive d'une branche et attend au « cédez le passage ». Qui est prioritaire ?
+    en: You drive A, already on the roundabout, and are exiting. B arrives from an arm and waits at the Give Way. Who has priority?
+    zh: 你驾驶 A 车，已在环岛内并准备驶出。B 车从一条支路驶来，停在让行标志前。谁享有优先权？
+  choices:
+  - fr: B, qui est à droite
+    en: B, who is on the right
+    zh: B 车，它在右边
+  - fr: Personne
+    en: Nobody
+    zh: 没有人
+  - fr: A, qui est déjà engagé dans le giratoire
+    en: A, already on the roundabout
+    zh: A 车，它已在环岛内
+  - fr: Le plus rapide
+    en: The faster one
+    zh: 更快的那辆
+  answers:
+  - 2
+  explain:
+    fr: Dans un giratoire à cédez-le-passage, les véhicules déjà engagés sont prioritaires sur ceux qui entrent.
+    en: On a roundabout with a Give Way, vehicles already on it have priority over those entering.
+    zh: 设有让行标志的环岛，已在环岛内的车辆优先于正要驶入的车辆。
+  img: /code-img/v4-prio-roundabout-exit.webp
+- id: pri-rb-signal
+  theme: circulation
+  ref: Code de la route, art. R412-10
+  q:
+    fr: Sur ce schéma, A va sortir du giratoire. Que doit faire son conducteur avant de sortir ?
+    en: In this diagram, A is about to exit the roundabout. What should its driver do before exiting?
+    zh: 在这张图中，A 车即将驶出环岛。驾驶人驶出前应该怎么做？
+  choices:
+  - fr: Mettre le clignotant gauche
+    en: Signal left
+    zh: 打左转向灯
+  - fr: Klaxonner
+    en: Sound the horn
+    zh: 按喇叭
+  - fr: Accélérer sans prévenir
+    en: Speed up without warning
+    zh: 不打招呼直接加速
+  - fr: Mettre le clignotant droit à temps
+    en: Signal right in good time
+    zh: 及时打右转向灯
+  answers:
+  - 3
+  explain:
+    fr: Signalez votre sortie du giratoire par le clignotant droit pour informer ceux qui attendent d'entrer.
+    en: Signal your exit with the right indicator to inform those waiting to enter.
+    zh: 驶出环岛时要打右转向灯，告知等待驶入的车辆。
+  img: /code-img/v4-prio-roundabout-exit.webp
