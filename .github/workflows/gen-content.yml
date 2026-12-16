@@ -11,6 +11,7 @@ on:
       grade: { description: "Niveau (ex. CM2, GS) ; vide = tous", default: "" }
       subject: { description: "Matière (ex. math, french) ; vide = toutes", default: "" }
       max: { description: "Nombre maximal de modules", default: "6" }
+      model: { description: "Modèle Gemini (vide = détection automatique)", default: "" }
   schedule:
     - cron: "17 4 * * *"
 
@@ -31,6 +32,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
       LINE: ${{ inputs.line || 'primaire' }}
+      GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
