@@ -47,11 +47,11 @@ describe('paquet de cours', () => {
     expect(checkPack(pack, locales.fr, Object.keys(implemented))).toEqual([]);
   });
 
-  it('contient entre 15 et 25 notions et le parcours en 8 étapes', () => {
+  it('contient au moins 15 notions et le parcours périmètre-aire en 8 étapes', () => {
     const math = concepts.concepts.filter((c) => /^(geo|eveil)\./.test(c.id));
     expect(math.length).toBeGreaterThanOrEqual(15);
-    expect(math.length).toBeLessThanOrEqual(25);
-    expect(activities.filter((a) => a.domain === 'geometrie').map((a) => a.step)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(math.length).toBeLessThanOrEqual(60);
+    expect(activities.filter((a) => a.domain === 'geometrie' && a.wave === 1).map((a) => a.step)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
   it('détecte un cycle de prérequis', () => {

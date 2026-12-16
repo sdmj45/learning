@@ -352,3 +352,187 @@ templates:
     sort:
       - { id: a, cards: ["1 g", "1 kg", "1 t"] }
       - { id: b, cards: ["1 g", "1 kg", "1 t"] }
+  - id: geo-angles
+    conceptId: geo.angles
+    hints: 2
+    items:
+      - { id: q1, q: geo-angles.q1, options: ["90°", "45°", "180°"] }
+      - { id: q2, q: geo-angles.q2, options: ["plus petit qu'un angle droit", "plus grand qu'un angle droit", "égal à un angle droit"] }
+      - { id: q3, q: geo-angles.q3, options: ["plus grand qu'un angle droit", "plus petit qu'un angle droit", "égal à 90°"] }
+      - { id: q4, q: geo-angles.q4, options: ["180°", "90°", "360°"] }
+      - { id: q5, q: geo-angles.q5, options: ["Le rapporteur", "L'équerre", "Le compas"] }
+      - { id: q6, q: geo-angles.q6, options: ["L'équerre", "Le compas", "Le rapporteur"] }
+      - { id: q7, q: geo-angles.q7, options: ["aigu", "droit", "obtus"] }
+      - { id: q8, q: geo-angles.q8, options: ["obtus", "aigu", "droit"] }
+      - { id: q9, q: geo-angles.q9, options: ["360°", "180°", "90°"] }
+  - id: geo-angles-tri
+    conceptId: geo.angles
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["aigu", "droit", "obtus"]
+        pick: 6
+        cards: [["30°", 0], ["45°", 0], ["80°", 0], ["90°", 1], ["110°", 2], ["135°", 2], ["170°", 2], ["60°", 0]]
+  - id: geo-triangles
+    conceptId: geo.triangles
+    hints: 2
+    items:
+      - { id: q1, q: geo-triangles.q1, options: ["équilatéral", "isocèle", "rectangle"] }
+      - { id: q2, q: geo-triangles.q2, options: ["isocèle", "équilatéral", "rectangle"] }
+      - { id: q3, q: geo-triangles.q3, options: ["un angle droit", "trois côtés égaux", "deux angles droits"] }
+      - { id: q4, q: geo-triangles.q4, options: ["180°", "90°", "360°"] }
+      - { id: q5, q: geo-triangles.q5, options: ["60°", "90°", "45°"] }
+      - { id: q6, q: geo-triangles.q6, options: ["égaux", "droits", "différents"] }
+      - { id: q7, q: geo-triangles.q7, options: ["45°", "30°", "60°"] }
+      - { id: q8, q: geo-triangles.q8, options: ["3", "4", "2"] }
+  - id: geo-triangles-assoc
+    conceptId: geo.triangles
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["équilatéral", "3 côtés égaux"], ["isocèle", "2 côtés égaux"], ["rectangle", "1 angle droit"], ["quelconque", "aucun côté égal"]]
+  - id: geo-quadrilateres
+    conceptId: geo.quadrilateres
+    hints: 2
+    items:
+      - { id: q1, q: geo-quadrilateres.q1, options: ["4", "3", "5"] }
+      - { id: q2, q: geo-quadrilateres.q2, options: ["4 côtés égaux et 4 angles droits", "4 angles droits seulement", "2 côtés égaux seulement"] }
+      - { id: q3, q: geo-quadrilateres.q3, options: ["4 angles droits", "4 côtés égaux", "aucun angle droit"] }
+      - { id: q4, q: geo-quadrilateres.q4, options: ["4 côtés égaux", "4 angles droits", "un seul angle droit"] }
+      - { id: q5, q: geo-quadrilateres.q5, options: ["ses côtés opposés parallèles", "trois angles droits", "ses 4 côtés égaux"] }
+      - { id: q6, q: geo-quadrilateres.q6, options: ["la même longueur", "des longueurs différentes", "aucune longueur"] }
+      - { id: q7, q: geo-quadrilateres.q7, options: ["perpendiculaires et de même longueur", "parallèles", "de longueurs différentes"] }
+      - { id: q8, q: geo-quadrilateres.q8, options: ["au moins une paire de côtés parallèles", "4 côtés égaux", "4 angles droits"] }
+  - id: geo-quadrilateres-assoc
+    conceptId: geo.quadrilateres
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["carré", "4 côtés égaux et 4 angles droits"], ["rectangle", "4 angles droits"], ["losange", "4 côtés égaux"], ["trapèze", "une paire de côtés parallèles"]]
+  - id: geo-cercle
+    conceptId: geo.cercle
+    hints: 2
+    items:
+      - { id: q1, q: geo-cercle.q1, options: ["le centre", "le rayon", "la corde"] }
+      - { id: q2, q: geo-cercle.q2, options: ["un rayon", "un diamètre", "une corde"] }
+      - { id: q3, q: geo-cercle.q3, options: ["2 rayons", "1 rayon", "la moitié du rayon"] }
+      - { id: q4, q: geo-cercle.q4, options: ["6 cm", "3 cm", "1,5 cm"] }
+      - { id: q5, q: geo-cercle.q5, options: ["5 cm", "20 cm", "10 cm"] }
+      - { id: q6, q: geo-cercle.q6, options: ["un compas", "un rapporteur", "une équerre"] }
+      - { id: q7, q: geo-cercle.q7, options: ["du centre", "du diamètre", "d'un autre cercle"] }
+      - { id: q8, q: geo-cercle.q8, options: ["la surface à l'intérieur du cercle", "la ligne du cercle", "un segment"] }
+  - id: geo-cercle-assoc
+    conceptId: geo.cercle
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["centre", "le point au milieu"], ["rayon", "du centre au cercle"], ["diamètre", "d'un bord à l'autre par le centre"], ["corde", "relie deux points du cercle"]]
+  - id: geo-symetrie
+    conceptId: geo.symetrie
+    hints: 2
+    items:
+      - { id: q1, q: geo-symetrie.q1, options: ["se superposent par pliage", "sont de tailles différentes", "ne se touchent pas"] }
+      - { id: q2, q: geo-symetrie.q2, options: ["4", "2", "1"] }
+      - { id: q3, q: geo-symetrie.q3, options: ["2", "4", "1"] }
+      - { id: q4, q: geo-symetrie.q4, options: ["3", "1", "0"] }
+      - { id: q5, q: geo-symetrie.q5, options: ["une infinité", "1", "4"] }
+      - { id: q6, q: geo-symetrie.q6, options: ["2", "4", "1"] }
+      - { id: q7, q: geo-symetrie.q7, options: ["perpendiculaire à (AA') et passe par son milieu", "parallèle à (AA')", "égal à AA'"] }
+      - { id: q8, q: geo-symetrie.q8, options: ["0", "2", "4"] }
+  - id: geo-symetrie-tri
+    conceptId: geo.symetrie
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["axe", "pas d'axe"]
+        pick: 6
+        cards: [["A", 0], ["H", 0], ["O", 0], ["M", 0], ["F", 1], ["G", 1], ["R", 1], ["P", 1]]
+  - id: geo-solides
+    conceptId: geo.solides
+    hints: 2
+    items:
+      - { id: q1, q: geo-solides.q1, options: ["6", "4", "8"] }
+      - { id: q2, q: geo-solides.q2, options: ["8", "6", "12"] }
+      - { id: q3, q: geo-solides.q3, options: ["12", "8", "6"] }
+      - { id: q4, q: geo-solides.q4, options: ["6", "4", "8"] }
+      - { id: q5, q: geo-solides.q5, options: ["le cône", "le cylindre", "la sphère"] }
+      - { id: q6, q: geo-solides.q6, options: ["la sphère", "le cube", "le cône"] }
+      - { id: q7, q: geo-solides.q7, options: ["5", "4", "6"] }
+      - { id: q8, q: geo-solides.q8, options: ["5", "4", "6"] }
+  - id: geo-solides-assoc
+    conceptId: geo.solides
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["cube", "un dé"], ["sphère", "un ballon"], ["cylindre", "une boîte de conserve"], ["pavé droit", "une boîte de céréales"], ["cône", "un chapeau de clown"]]
+  - id: geo-patrons
+    conceptId: geo.patrons
+    hints: 2
+    items:
+      - { id: q1, q: geo-patrons.q1, options: ["un dessin à plat qui se plie pour former un solide", "un solide en volume", "une photo"] }
+      - { id: q2, q: geo-patrons.q2, options: ["6", "4", "8"] }
+      - { id: q3, q: geo-patrons.q3, options: ["6", "4", "8"] }
+      - { id: q4, q: geo-patrons.q4, options: ["2 disques", "2 carrés", "1 triangle"] }
+      - { id: q5, q: geo-patrons.q5, options: ["triangles", "carrés", "rectangles"] }
+      - { id: q6, q: geo-patrons.q6, options: ["rectangles", "carrés", "disques"] }
+      - { id: q7, q: geo-patrons.q7, options: ["un secteur de disque", "un triangle", "un carré"] }
+      - { id: q8, q: geo-patrons.q8, options: ["11", "3", "6"] }
+  - id: geo-droites
+    conceptId: geo.droites
+    hints: 2
+    items:
+      - { id: q1, q: geo-droites.q1, options: ["droit", "aigu", "plat"] }
+      - { id: q2, q: geo-droites.q2, options: ["ne se coupent jamais", "se coupent à angle droit", "sont toujours égales"] }
+      - { id: q3, q: geo-droites.q3, options: ["l'équerre", "le compas", "le rapporteur"] }
+      - { id: q4, q: geo-droites.q4, options: ["sécantes", "parallèles", "égales"] }
+      - { id: q5, q: geo-droites.q5, options: ["perpendiculaire", "parallèle", "égal"] }
+      - { id: q6, q: geo-droites.q6, options: ["parallèle", "perpendiculaire", "égal"] }
+      - { id: q7, q: geo-droites.q7, options: ["perpendiculaires", "parallèles", "superposés"] }
+      - { id: q8, q: geo-droites.q8, options: ["parallèles", "perpendiculaires", "sécantes"] }
+  - id: geo-reperage
+    conceptId: geo.reperage
+    hints: 2
+    items:
+      - { id: q1, q: geo-reperage.q1, options: ["l'abscisse (déplacement horizontal)", "l'ordonnée (déplacement vertical)", "la distance à l'origine"] }
+      - { id: q2, q: geo-reperage.q2, options: ["l'ordonnée (déplacement vertical)", "l'abscisse (déplacement horizontal)", "l'origine"] }
+      - { id: q3, q: geo-reperage.q3, options: ["2 à droite, puis 4 en haut", "4 à droite, puis 2 en haut", "2 en haut, puis 4 à gauche"] }
+      - { id: q4, q: geo-reperage.q4, options: ["(0 ; 0)", "(1 ; 1)", "(0 ; 1)"] }
+      - { id: q5, q: geo-reperage.q5, options: ["sur l'axe horizontal", "sur l'axe vertical", "à l'origine"] }
+      - { id: q6, q: geo-reperage.q6, options: ["sur l'axe vertical", "sur l'axe horizontal", "à l'origine"] }
+      - { id: q7, q: geo-reperage.q7, options: ["(6 ; 1)", "(2 ; 7)", "(4 ; 4)"] }
+      - { id: q8, q: geo-reperage.q8, options: ["(2 ; 7)", "(6 ; 1)", "(4 ; 4)"] }
+  - id: geo-volumes
+    conceptId: geo.volumes
+    hints: 2
+    items:
+      - { id: q1, q: geo-volumes.q1, options: ["1 000 mL", "100 mL", "10 mL"] }
+      - { id: q2, q: geo-volumes.q2, options: ["1 dm³", "10 dm³", "100 dm³"] }
+      - { id: q3, q: geo-volumes.q3, options: ["1 000 L", "100 L", "10 L"] }
+      - { id: q4, q: geo-volumes.q4, options: ["8 cm³", "6 cm³", "4 cm³"] }
+      - { id: q5, q: geo-volumes.q5, options: ["24 cm³", "9 cm³", "12 cm³"] }
+      - { id: q6, q: geo-volumes.q6, options: ["10 mL", "100 mL", "1 mL"] }
+      - { id: q7, q: geo-volumes.q7, options: ["1 L", "1 mL", "1 m³"] }
+      - { id: q8, q: geo-volumes.q8, options: ["1 cm³", "1 cm²", "1 cm"] }
+  - id: geo-volumes-assoc
+    conceptId: geo.volumes
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["1 L", "1 000 mL"], ["1 dm³", "1 L"], ["1 m³", "1 000 L"], ["1 cL", "10 mL"]]
+  - id: geo-aires-unites
+    conceptId: geo.aires-unites
+    hints: 2
+    items:
+      - { id: q1, q: geo-aires-unites.q1, options: ["10 000 cm²", "100 cm²", "1 000 cm²"] }
+      - { id: q2, q: geo-aires-unites.q2, options: ["100 mm²", "10 mm²", "1 000 mm²"] }
+      - { id: q3, q: geo-aires-unites.q3, options: ["25 cm²", "20 cm²", "10 cm²"] }
+      - { id: q4, q: geo-aires-unites.q4, options: ["10 000 m²", "100 m²", "1 000 m²"] }
+      - { id: q5, q: geo-aires-unites.q5, options: ["1 000 000 m²", "10 000 m²", "100 m²"] }
+      - { id: q6, q: geo-aires-unites.q6, options: ["rectangle", "carré", "cercle"] }
+      - { id: q7, q: geo-aires-unites.q7, options: ["12 cm²", "24 cm²", "10 cm²"] }
+      - { id: q8, q: geo-aires-unites.q8, options: ["l'hectare ou le m²", "le cm", "le mL"] }
