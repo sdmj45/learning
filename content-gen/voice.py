@@ -34,7 +34,7 @@ def tts(text, voice, out):
             time.sleep(PAUSE)
             break
         except urllib.error.HTTPError as e:
-            print('HTTP', e.code, e.read()[:300], flush=True); time.sleep(65)
+            print('HTTP', e.code, e.read()[:300], flush=True); time.sleep(75)
         except (KeyError, IndexError):
             print('réponse sans audio', text); time.sleep(PAUSE)
     else:
@@ -50,7 +50,7 @@ STYLE = {
 def preview():
     out = os.path.join(HERE, 'voice-preview'); os.makedirs(out, exist_ok=True)
     voices = ['Leda', 'Zephyr', 'Puck', 'Aoede']
-    jobs = [(v, 'fr', 'fier', 'Couyaya est fier de toi !') for v in voices] + [(v, 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！') for v in voices[:2]] + [('Leda', 'fr', 'nom-b', 'Cou-ya-ya est fier de toi !')]
+    jobs = [(v, 'fr', 'fier', 'Couyaya est fier de toi !') for v in voices] + [('Leda', 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！')]
     for v, lang, tag, text in jobs:
         f = f'{v}-{lang}-{tag}.mp3'
         ok = tts(STYLE[lang] + text, v, os.path.join(out, f))
