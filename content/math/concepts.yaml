@@ -37,6 +37,9 @@ concepts:
   - { id: eveil.couleurs, topicId: formes-nombres, kind: skill, grade: PS }
   - { id: eveil.associer, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.suites, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.memoire, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.differences, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.regles, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.addition, topicId: formes-nombres, kind: skill, grade: CP }
   - { id: eveil.addition-10, topicId: formes-nombres, kind: skill, grade: CP }
   - { id: calc.moins, topicId: calcul-eveil, kind: skill, grade: CP }

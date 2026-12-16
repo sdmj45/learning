@@ -9,6 +9,8 @@
   import DragMatch from '$lib/components/DragMatch.svelte';
   import DragBoard from '$lib/components/DragBoard.svelte';
   import MazeBoard from '$lib/components/MazeBoard.svelte';
+  import MemoryBoard from '$lib/components/MemoryBoard.svelte';
+  import DiffBoard from '$lib/components/DiffBoard.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
   import Gift from '$lib/components/Gift.svelte';
   import StarFly from '$lib/components/StarFly.svelte';
@@ -541,7 +543,12 @@
       {#if v.figure}<div class="figure"><Figure figure={v.figure} /></div>{/if}
       {#if v.apples}<p class="row bounce" style="font-size:4.5rem">{#each { length: v.apples } as _, i (i)}<span><E t="🍎" /></span>{/each}</p>{/if}
 
-      {#if v.choices && v.interaction === 'drag' && v.target}
+      {#if v.row}<p class="seq">{#each v.row as r, i (i)}<span><E t={r} /></span>{/each}<span class="slot">❓</span></p>{/if}
+      {#if v.interaction === 'memory' && v.memory}
+        <MemoryBoard cards={v.memory.cards} back={v.memory.back} onpick={(a) => choose(a, true)} {young} disabled={saving || feedback === 'correct'} />
+      {:else if v.interaction === 'diff' && v.diff}
+        <DiffBoard diff={v.diff} onpick={(a) => choose(a, true)} disabled={saving || feedback === 'correct'} />
+      {:else if v.choices && v.interaction === 'drag' && v.target}
         <DragMatch target={v.target} choices={v.choices} onpick={choose} disabled={saving || feedback === 'correct'} />
       {:else if v.maze}
         <MazeBoard maze={v.maze} onpick={(a) => choose(a, true)} {feedback} {young} disabled={saving || feedback === 'correct'} />
@@ -551,7 +558,8 @@
         <div class="row bounce">
           {#each v.choices as c (c.id)}
             <button class:selected={answer === c.id} onclick={() => choose(c.id)} aria-label={c.label ? tr(c.label) : (c.shape ?? c.id)}>
-              {#if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
+              {#if c.pic}<span style="font-size:3.6rem"><E t={c.pic} /></span>
+              {:else if c.shape}<ShapeIcon shape={c.shape} color={c.color!} />
               {:else if c.apples}<span style="font-size:3.2rem; max-width:14rem"><E t={'🍎'.repeat(c.apples)} /></span>
               {:else if c.rect}<span>
                   <svg width={c.rect.w * 22} height={c.rect.h * 22} aria-hidden="true"><rect width="100%" height="100%" fill="#cfe4dc" stroke="#2f6f5e" stroke-width="4" /></svg>
@@ -602,12 +610,12 @@
     {/if}
     <p role="status">{#if feedback}<strong class="pop" style="display:inline-block; font-size:1.3rem">{feedback === 'correct' ? `✅ ${tr('play.correct')}` : tr(`error.${feedback}`)}</strong>{/if}</p>
 
-    <p class="row foot" class:actions={!(v.choices || v.cards || v.maze) || feedback === 'correct'}>
+    <p class="row foot" class:actions={!(v.choices || v.cards || v.maze || v.memory || v.diff) || feedback === 'correct'}>
       {#if feedback === 'correct'}
         <button class="primary" onclick={next}>{tr('play.next')} →</button>
       {:else}
         <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
-        {#if !(v.choices || v.cards || v.maze)}
+        {#if !(v.choices || v.cards || v.maze || v.memory || v.diff)}
           <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
         <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}><E t="💡" /> {tr('play.hint')}</button>
@@ -619,6 +627,8 @@
 {/if}
 
 <style>
+  .seq { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; font-size: 3.4rem; margin: 0.4rem 0; }
+  .seq .slot { background: #fff8; border: 3px dashed #7aa; border-radius: 1rem; padding: 0 0.5rem; }
   .burst { display: flex; justify-content: center; margin-bottom: -2rem; }
   .tick { position: fixed; right: 1rem; top: 5.5rem; z-index: 31; }
   /* Réponses : quatre couleurs de la charte, bord épais en bas. */

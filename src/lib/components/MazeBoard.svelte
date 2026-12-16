@@ -12,7 +12,7 @@
     disabled = false,
     young = false
   }: {
-    maze: { cols: number; rows: number; open: number[]; icons?: [string, string] };
+    maze: { cols: number; rows: number; open: number[]; icons?: [string, string]; bg?: string };
     onpick: (answer: string) => void;
     feedback?: string | null;
     disabled?: boolean;
@@ -57,6 +57,8 @@
 <div
   class="maze"
   class:young
+  class:themed={!!maze.bg}
+  style:background-image={maze.bg ? `url(${maze.bg})` : undefined}
   style:grid-template-columns="repeat({maze.cols}, 1fr)"
   role="application"
   aria-label="labyrinthe"
@@ -93,6 +95,11 @@
 
 <style>
   .maze { display: grid; width: min(86vw, 24rem); aspect-ratio: 1; touch-action: none; user-select: none; background: #fff; border-radius: 1rem; padding: 0.3rem; margin: 0 auto; }
+  .themed { background-size: cover; background-position: center; }
+  .themed .cell { background: rgb(255 255 255 / 0.5); }
+  .themed .cell.on { background: rgb(255 214 90 / 0.75); }
+  .themed .cell.head { background: rgb(255 190 60 / 0.9); }
+  .cell :global(img.game) { width: 3.2rem; height: 3.2rem; }
   .young { width: min(86vw, 28rem); }
   .cell { border: 0 solid #6b4f3a; display: grid; place-items: center; font-size: 1.8rem; background: #fffdf5; }
   .cell.on { background: #ffe58a; }

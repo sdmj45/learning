@@ -29,6 +29,8 @@ export interface MazeSpec {
   open: number[];
   /** Émoji du départ et de l'arrivée ; 🐭 et 🧀 par défaut. */
   icons?: [string, string];
+  /** Image de fond (chemin sous /games/). */
+  bg?: string;
 }
 export type Solution = { value: number; unit?: Unit } | { choice: string };
 
@@ -51,13 +53,19 @@ export interface Template {
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
   /** Façon de répondre : toucher (défaut), glisser le bon choix sur la cible, remettre des cartes dans l'ordre (« sort ») les ranger dans des paniers (« classify ») ou les associer une à une (« match »). */
-  interaction?: 'tap' | 'drag' | 'sort' | 'classify' | 'match' | 'maze';
+  interaction?: 'tap' | 'drag' | 'sort' | 'classify' | 'match' | 'maze' | 'memory' | 'diff';
   /** Cartes à déplacer (« sort » et « classify »). La réponse de « sort » est la suite des identifiants dans l'ordre ; celle de « classify » et « match » est `id:panier` pour chaque carte, dans l'ordre d'affichage (un seul par panier pour « match »). */
   cards?(p: Params): Choice[];
   /** Paniers de rangement (« classify », « match ») ; l'identifiant du panier est celui qui figure dans la réponse. */
   bins?(p: Params): Choice[];
   /** Labyrinthe (« maze ») ; la réponse est la suite des cases, de 0 à la dernière, séparées par des virgules. */
   maze?(p: Params): MazeSpec;
+  /** Mémo (« memory ») : images des cartes dans l'ordre du tirage (chaque image deux fois) et dos des cartes. La réponse est « done » une fois toutes les paires trouvées. */
+  memory?(p: Params): { cards: string[]; back: string };
+  /** Jeu des différences (« diff ») : les deux images et les zones à trouver (x, y, rayon dans l'image d'origine). La réponse est « done » une fois toutes trouvées. */
+  diff?(p: Params): { a: string; b: string; width: number; height: number; spots: [number, number, number][] };
+  /** Suite d'images affichée avant un point d'interrogation (suites logiques). */
+  row?(p: Params): string[];
   /** Cible sur laquelle on glisse la réponse (interaction « drag »). */
   target?(p: Params): Choice;
   /** Valeurs intermédiaires de la solution rédigée (clés `solution.<id>.<n>`). */

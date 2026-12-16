@@ -9,7 +9,7 @@ import type { Choice, MazeSpec, Template } from './math-geometry/templates';
  */
 
 /** Une chaîne avec un émoji devient une image ; sinon c'est un texte (ou une clé de traduction). */
-export const cardOf = (id: string, text: string): Choice => (/\p{Extended_Pictographic}/u.test(text) ? { id, pic: text } : { id, label: text });
+export const cardOf = (id: string, text: string): Choice => (text.startsWith('/games/') || /\p{Extended_Pictographic}/u.test(text) ? { id, pic: text } : { id, label: text });
 
 export const sortAnswer = (ids: string[]) => ids.join(',');
 export const classifyAnswer = (pairs: [string, string][]) => pairs.map(([card, bin]) => `${card}:${bin}`).join(',');
@@ -161,17 +161,17 @@ export function mazePath(m: MazeSpec): number[] {
 }
 
 /** Labyrinthe : taille entre `min` et `max` cases de côté, parcours à tracer du doigt. */
-export function mazeTemplate(promptKey: string, icons?: [string, string]): Template {
+export function mazeTemplate(promptKey: string, icons?: [string, string], backgrounds?: readonly string[]): Template {
   const spec = (p: Record<string, number | string>) => {
     const open = String(p.walls).split('').map(Number);
-    return { cols: Number(p.cols), rows: Number(p.rows), open, icons };
+    return { cols: Number(p.cols), rows: Number(p.rows), open, icons, ...(p.bg ? { bg: String(p.bg) } : {}) };
   };
   return {
     interaction: 'maze',
     sample: (r, min, max) => {
       const cols = r.int(min, max);
       const rows = cols;
-      return { cols, rows, walls: buildMaze(r, cols, rows).open.join('') };
+      return { cols, rows, walls: buildMaze(r, cols, rows).open.join(''), ...(backgrounds ? { bg: r.pick([...backgrounds]) } : {}) };
     },
     solve: (p) => ({ choice: mazePath(spec(p)).join(',') }),
     key: (p) => String(p.walls),

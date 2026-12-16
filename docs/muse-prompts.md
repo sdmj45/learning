@@ -46,3 +46,8 @@ Five circular avatar frames for a children's game, clay / plasticine 3D style, e
 Lot 1 intégré : fx-*, frame-*, map-* (thèmes), home-*, room-*, scene-* et aura-* (objets de saison), pet-mount, pet-throne.
 Lot 2 (refaits) : action-* en 8 images (planches 2560x320 reconstruites à partir des images 01–08) remplacent l'animation CSS pendant un mouvement acheté ; acc-wings-gem et acc-cape-stars sont des habits « dans le dos » (derrière Couyaya, ancrés sur les 7 étapes).
 Non intégrés : growth-* (propres et lisses, mais Couyaya garde ses 7 étapes `couyaya-1..7` qui portent béret et lunettes et sur lesquelles les accessoires sont ancrés).
+
+## Jeux d'esprit pour les 5 ans (paquet « puzzle », intégré)
+Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache à la première utilisation, pas précachés). Jeux : mémo (`memory-01..12` + `memory-back`, activité `e21-toddler-memoire`, 3 à 6 paires selon le niveau), ombres (`shadow-01..12`, modèle `toddler-shadow-img`), suites logiques (`token-*`, `e22-toddler-regles`), labyrinthe (`maze-duck`, `maze-goal`, 3 fonds ; `toddler-maze-img`), différences (`diff-01..06-a/b`, zones du fichier README du paquet, `e23-toddler-differences`), puzzle (`puzzle-01..06`, 2×2 à 3×3 ; `toddler-puzzle-img`).
+- Non utilisés : `shadow-XX-sil.webp` (les ombres sont dessinées à partir de l'image en couleur par un filtre CSS, au même contour : même rendu, moitié moins de fichiers à charger). Gardés dans le dépôt au cas où.
+- Dans `diff-05`, le ballon vert garde une ficelle bleue (signalé par Muse) : sans effet sur le jeu.
