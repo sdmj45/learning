@@ -71,3 +71,6 @@ Utilisées : panneaux A13b, A15a, A15b, A16, A17, A18, A1b, A20, A21, AB5, AB25,
 Intégrées : panneaux A2a, A3, A7a, A9, A20, A21, B10, B15, B17, B21a1, B28, C13, CE2 ; voyants fog, fogrear, dpf ; marquages continuous, dashed, double, hatched, kerb-yellow(-dashed), stop-line(-yield), zebra, arrows, cyclelane ; priorités emergency, merge, narrow ; agent cop-slow, cop-stop-side ; eq-lights, eq-mirrors ; overtake-blind, scène contresens et zone-rencontre ; aid-burn ; env-idle.
 Codes IISR : Muse signale que plusieurs noms de fichiers ne sont pas les codes officiels (B8=B11, B7a=B8, B10=B7a, CE2=EB20, B21a1=B21-2, A2a=A1c, A7a=A16, A20=A7, A21=A18, A9=A2b, B17=B2c, B28=B18c, A4→A3). Les codes ne sont jamais affichés dans l'app ; à renommer avant tout affichage.
 Restent à refaire : voir `docs/muse-code-v4c-prompt.md`.
+
+## Code de la route — pack v4c
+Intégrées : B8 (3,5 t), B11 (2 m), mark-edge (BAU), prio-oncoming-left, eq-headrest, cop-go, cop-stop-front. À refaire : aid-helmet, prio-roundabout-exit, différenciation cop-stop-front / cop-go (voir `docs/muse-code-v4d-prompt.md`). Les anciens noms B7a/B8 de v4/v4b sont remplacés (B8 = poids, B11 = largeur).
