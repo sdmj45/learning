@@ -11,6 +11,7 @@ topics:
   - { id: mesures, order: 5 }
   - { id: nombres, order: 6 }
   - { id: logique, order: 7 }
+  - { id: figures, parentId: geometrie, order: 2 }
 concepts:
   - { id: logique.labyrinthe, topicId: logique, kind: skill, grade: CM1 }
   - { id: logique.puzzle, topicId: logique, kind: skill, grade: CM1 }
@@ -52,6 +53,17 @@ concepts:
   - { id: nombres.fractions-simples, topicId: nombres, kind: skill, grade: CE1 }
   - { id: nombres.decimaux, topicId: nombres, kind: skill, grade: CM1 }
   - { id: grand.unites-cm, topicId: mesures, kind: skill, grade: CM1 }
+  - { id: geo.angles, topicId: figures, kind: comprehension, grade: CM2 }
+  - { id: geo.triangles, topicId: figures, kind: skill, grade: CM2 }
+  - { id: geo.quadrilateres, topicId: figures, kind: skill, grade: CM2 }
+  - { id: geo.cercle, topicId: figures, kind: comprehension, grade: CM2 }
+  - { id: geo.symetrie, topicId: figures, kind: skill, grade: CM2 }
+  - { id: geo.solides, topicId: figures, kind: skill, grade: CM2 }
+  - { id: geo.patrons, topicId: figures, kind: method, grade: CM2 }
+  - { id: geo.droites, topicId: figures, kind: comprehension, grade: CM2 }
+  - { id: geo.reperage, topicId: figures, kind: skill, grade: CM2 }
+  - { id: geo.volumes, topicId: figures, kind: method, grade: CM2 }
+  - { id: geo.aires-unites, topicId: figures, kind: method, grade: CM2 }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

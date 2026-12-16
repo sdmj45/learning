@@ -37,6 +37,17 @@ objectives:
   - { id: o.fractions-simples, conceptId: nombres.fractions-simples, band: core, ageRange: [7, 12], minutes: 6 }
   - { id: o.decimaux, conceptId: nombres.decimaux, band: core, ageRange: [9, 12], minutes: 6 }
   - { id: o.unites-cm, conceptId: grand.unites-cm, band: core, ageRange: [9, 12], minutes: 6 }
+  - { id: o.g-angles, conceptId: geo.angles, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-triangles, conceptId: geo.triangles, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-quadrilateres, conceptId: geo.quadrilateres, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-cercle, conceptId: geo.cercle, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-symetrie, conceptId: geo.symetrie, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-solides, conceptId: geo.solides, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-patrons, conceptId: geo.patrons, band: extension, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-droites, conceptId: geo.droites, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-reperage, conceptId: geo.reperage, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-volumes, conceptId: geo.volumes, band: extension, ageRange: [9, 12], minutes: 8 }
+  - { id: o.g-aires-unites, conceptId: geo.aires-unites, band: extension, ageRange: [9, 12], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -87,3 +98,14 @@ activities:
   # Logique, 8-12 ans
   - { id: l1-labyrinthe, step: 30, wave: 2, objectiveId: o.logique-labyrinthe, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-maze], count: 5 }
   - { id: l2-puzzle, step: 31, wave: 2, objectiveId: o.logique-puzzle, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-puzzle], count: 5 }
+  - { id: g-angles, step: 1, wave: 4, objectiveId: o.g-angles, mode: mission, stage: practise, difficulty: 2, templates: [geo-angles, geo-angles-tri], count: 6 }
+  - { id: g-triangles, step: 2, wave: 4, objectiveId: o.g-triangles, mode: mission, stage: practise, difficulty: 3, templates: [geo-triangles, geo-triangles-assoc], count: 6 }
+  - { id: g-quadrilateres, step: 3, wave: 4, objectiveId: o.g-quadrilateres, mode: mission, stage: practise, difficulty: 3, templates: [geo-quadrilateres, geo-quadrilateres-assoc], count: 6 }
+  - { id: g-cercle, step: 4, wave: 4, objectiveId: o.g-cercle, mode: mission, stage: practise, difficulty: 2, templates: [geo-cercle, geo-cercle-assoc], count: 6 }
+  - { id: g-symetrie, step: 5, wave: 4, objectiveId: o.g-symetrie, mode: mission, stage: practise, difficulty: 3, templates: [geo-symetrie, geo-symetrie-tri], count: 6 }
+  - { id: g-solides, step: 6, wave: 4, objectiveId: o.g-solides, mode: mission, stage: practise, difficulty: 3, templates: [geo-solides, geo-solides-assoc], count: 6 }
+  - { id: g-patrons, step: 7, wave: 4, objectiveId: o.g-patrons, mode: mission, stage: practise, difficulty: 4, templates: [geo-patrons], count: 6 }
+  - { id: g-droites, step: 8, wave: 4, objectiveId: o.g-droites, mode: mission, stage: practise, difficulty: 2, templates: [geo-droites], count: 6 }
+  - { id: g-reperage, step: 9, wave: 4, objectiveId: o.g-reperage, mode: mission, stage: practise, difficulty: 3, templates: [geo-reperage], count: 6 }
+  - { id: g-volumes, step: 10, wave: 4, objectiveId: o.g-volumes, mode: mission, stage: practise, difficulty: 4, templates: [geo-volumes, geo-volumes-assoc], count: 6 }
+  - { id: g-aires-unites, step: 11, wave: 4, objectiveId: o.g-aires-unites, mode: mission, stage: practise, difficulty: 4, templates: [geo-aires-unites], count: 6 }
