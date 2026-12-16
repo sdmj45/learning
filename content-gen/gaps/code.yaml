@@ -1,0 +1,32 @@
+# Code de la route : objectif par thème (nombre de questions) et sous-sujets à couvrir.
+# Les questions générées sont ajoutées à content/code/questions.yaml avec review: pending ; la PR n'est jamais fusionnée automatiquement.
+circulation:
+  target: 60
+  topics: [priorités aux intersections, ronds-points, dépassement, distances de sécurité, vitesses maximales, feux et agents, stationnement et arrêt, autoroute, voies et changement de file, marche arrière et demi-tour, feux de détresse et avertisseurs, passages à niveau, tramway, zones 30 et zones de rencontre]
+conducteur:
+  target: 40
+  topics: [alcool et stupéfiants, fatigue et somnolence, médicaments, téléphone et distracteurs, vision, permis à points, permis probatoire, position de conduite, émotions et comportement, vitesse excessive]
+route:
+  target: 40
+  topics: [marquages au sol, signalisation verticale (formes et couleurs), adhérence et météo, tunnels, virages et pentes, intersections, signalisation temporaire de chantier, éclairage]
+usagers:
+  target: 40
+  topics: [piétons, cyclistes et trottinettes, deux-roues motorisés, poids lourds et angles morts, véhicules prioritaires, transports en commun et cars scolaires, enfants et personnes âgées, animaux]
+reglementation:
+  target: 40
+  topics: [documents du véhicule, assurance, contrôle technique, sanctions et points, immatriculation, accident et constat, limitation de vitesse par type de route, aménagements]
+quitter:
+  target: 25
+  topics: [ouverture de portière, stationnement en pente, verrouillage, enfants et animaux dans le véhicule, gilet et triangle, sortie côté trottoir]
+mecanique:
+  target: 40
+  topics: [freins, pneus, direction et suspension, huile et liquides, batterie, éclairage, voyants du tableau de bord, échappement]
+equipements:
+  target: 40
+  topics: [ceinture, appuis-têtes, airbags, sièges enfant, ABS et ESP, feux et antibrouillards, rétroviseurs, triangle et gilet]
+environnement:
+  target: 25
+  topics: [éco-conduite, entretien et pollution, déchets et huiles usagées, Crit'Air, covoiturage et mobilité, vitesse et consommation]
+secours:
+  target: 30
+  topics: [protéger alerter secourir, numéros d'urgence, position latérale de sécurité, arrêt cardiaque et défibrillateur, hémorragie, brûlures, motard blessé, incendie de véhicule]

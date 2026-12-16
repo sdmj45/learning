@@ -10,6 +10,10 @@ export interface CodeQuestion {
   explain: L10n;
   /** Image facultative (chemin sous /code-img/). */
   img?: string;
+  /** Article du Code de la route à vérifier (non affiché). */
+  ref?: string;
+  /** « pending » : généré par l'IA, pas encore relu ; non proposé dans l'app. */
+  review?: 'pending';
 }
 export interface CodeTheme {
   id: string;

@@ -1,4 +1,4 @@
-# Questions originales (écrites pour Couyaya, aucune reprise de banque officielle ou commerciale). Réponses : indices des bonnes options (1 à 4). À relire par une personne qui connaît le code de la route avant toute mise en ligne.
+# Questions originales (écrites pour Couyaya, aucune reprise de banque officielle ou commerciale). Réponses : indices (à partir de 0) des bonnes options dans `choices`, ex. 0 = première option; champ `ref` = article du Code de la route à vérifier. À relire par une personne qui connaît le code de la route avant toute mise en ligne.
 version: 0.1.0
 status: sample — contenu à faire relire avant publication
 exam:
@@ -63,18 +63,18 @@ questions:
     en: In a built-up area, unless otherwise indicated, what is the maximum speed?
     zh: 在市区内，除非另有标示，最高限速是多少？
   choices:
-  - fr: 30 km/h
-    en: 30 km/h
-    zh: 30 公里/小时
+  - fr: 80 km/h
+    en: 80 km/h
+    zh: 80 公里/小时
   - fr: 50 km/h
     en: 50 km/h
     zh: 50 公里/小时
   - fr: 70 km/h
     en: 70 km/h
     zh: 70 公里/小时
-  - fr: 80 km/h
-    en: 80 km/h
-    zh: 80 公里/小时
+  - fr: 30 km/h
+    en: 30 km/h
+    zh: 30 公里/小时
   answers:
   - 1
   explain:
@@ -88,20 +88,20 @@ questions:
     en: On a motorway in dry weather, what is the maximum speed?
     zh: 在高速公路上，干燥天气下最高限速是多少？
   choices:
+  - fr: 150 km/h
+    en: 150 km/h
+    zh: 150 公里/小时
   - fr: 110 km/h
     en: 110 km/h
     zh: 110 公里/小时
   - fr: 130 km/h
     en: 130 km/h
     zh: 130 公里/小时
-  - fr: 150 km/h
-    en: 150 km/h
-    zh: 150 公里/小时
   - fr: 90 km/h
     en: 90 km/h
     zh: 90 公里/小时
   answers:
-  - 1
+  - 2
   explain:
     fr: La limite générale sur autoroute est de 130 km/h par temps sec.
     en: The general motorway limit is 130 km/h in dry weather.
@@ -113,6 +113,9 @@ questions:
     en: On a motorway in rain, what is the maximum speed?
     zh: 在高速公路上，下雨天最高限速是多少？
   choices:
+  - fr: 100 km/h
+    en: 100 km/h
+    zh: 100 公里/小时
   - fr: 90 km/h
     en: 90 km/h
     zh: 90 公里/小时
@@ -122,11 +125,8 @@ questions:
   - fr: 130 km/h
     en: 130 km/h
     zh: 130 公里/小时
-  - fr: 100 km/h
-    en: 100 km/h
-    zh: 100 公里/小时
   answers:
-  - 1
+  - 2
   explain:
     fr: Par temps de pluie ou autres précipitations, la limite sur autoroute passe de 130 à 110 km/h.
     en: In rain or other precipitation the motorway limit drops from 130 to 110 km/h.
@@ -138,20 +138,20 @@ questions:
     en: On a two-way road without a central divider, outside built-up areas, what is the default maximum speed?
     zh: 在市区外、没有中央隔离带的双向道路上，默认最高限速是多少？
   choices:
-  - fr: 70 km/h
-    en: 70 km/h
-    zh: 70 公里/小时
-  - fr: 80 km/h
-    en: 80 km/h
-    zh: 80 公里/小时
   - fr: 90 km/h
     en: 90 km/h
     zh: 90 公里/小时
   - fr: 100 km/h
     en: 100 km/h
     zh: 100 公里/小时
+  - fr: 70 km/h
+    en: 70 km/h
+    zh: 70 公里/小时
+  - fr: 80 km/h
+    en: 80 km/h
+    zh: 80 公里/小时
   answers:
-  - 1
+  - 3
   explain:
     fr: 'La limite par défaut est de 80 km/h. Un panneau peut autoriser 90 km/h sur certains tronçons : c''est toujours le panneau qui prime.'
     en: 'The default limit is 80 km/h. A sign may allow 90 km/h on some sections: the sign always prevails.'
@@ -163,20 +163,20 @@ questions:
     en: At an intersection with no signs, who has priority?
     zh: 在没有任何标志的十字路口，谁有优先权？
   choices:
-  - fr: Le véhicule qui vient de ma droite
-    en: The vehicle coming from my right
-    zh: 从我右侧来的车辆
-  - fr: Le véhicule qui vient de ma gauche
-    en: The vehicle coming from my left
-    zh: 从我左侧来的车辆
-  - fr: Le véhicule le plus rapide
-    en: The fastest vehicle
-    zh: 速度最快的车辆
   - fr: Le véhicule le plus gros
     en: The biggest vehicle
     zh: 体积最大的车辆
+  - fr: Le véhicule qui vient de ma droite
+    en: The vehicle coming from my right
+    zh: 从我右侧来的车辆
+  - fr: Le véhicule le plus rapide
+    en: The fastest vehicle
+    zh: 速度最快的车辆
+  - fr: Le véhicule qui vient de ma gauche
+    en: The vehicle coming from my left
+    zh: 从我左侧来的车辆
   answers:
-  - 0
+  - 1
   explain:
     fr: 'C''est la règle de la priorité à droite : je cède le passage aux véhicules qui arrivent de ma droite.'
     en: 'This is the priority-to-the-right rule: I give way to vehicles arriving from my right.'
@@ -189,20 +189,20 @@ questions:
     en: A steady amber light comes on ahead of me. What must I do?
     zh: 前方亮起黄灯（不闪烁）。我应该怎么做？
   choices:
-  - fr: Je dois toujours m'arrêter, même si c'est dangereux
-    en: I must always stop, even if it is dangerous
-    zh: 无论如何都必须停车，即使有危险
-  - fr: Je m'arrête, sauf si je ne peux plus le faire dans de bonnes conditions de sécurité
-    en: I stop, unless I can no longer do so safely
-    zh: 我停车，除非已无法安全停下
-  - fr: J'accélère pour passer avant le rouge
-    en: I speed up to get through before the red
-    zh: 我加速抢在红灯前通过
   - fr: Je klaxonne et je passe
     en: I sound the horn and go through
     zh: 我鸣笛并通过
+  - fr: J'accélère pour passer avant le rouge
+    en: I speed up to get through before the red
+    zh: 我加速抢在红灯前通过
+  - fr: Je m'arrête, sauf si je ne peux plus le faire dans de bonnes conditions de sécurité
+    en: I stop, unless I can no longer do so safely
+    zh: 我停车，除非已无法安全停下
+  - fr: Je dois toujours m'arrêter, même si c'est dangereux
+    en: I must always stop, even if it is dangerous
+    zh: 无论如何都必须停车，即使有危险
   answers:
-  - 1
+  - 2
   explain:
     fr: 'Le feu orange fixe annonce le rouge : on s''arrête, sauf si l''arrêt n''est plus possible en sécurité.'
     en: 'Steady amber announces red: you stop unless stopping safely is no longer possible.'
@@ -215,20 +215,20 @@ questions:
     en: At a STOP sign, what must I do?
     zh: 在 STOP（停）标志前，我应该怎么做？
   choices:
-  - fr: Marquer un arrêt complet, à la limite de la ligne d'arrêt
-    en: Come to a complete stop at the stop line
-    zh: 在停车线处完全停车
   - fr: Ralentir seulement si la route est libre
     en: Only slow down if the road is clear
     zh: 只要路上没车，减速即可
   - fr: Céder le passage aux véhicules des autres routes
     en: Give way to vehicles on the other roads
     zh: 让其他道路上的车辆先行
+  - fr: Marquer un arrêt complet, à la limite de la ligne d'arrêt
+    en: Come to a complete stop at the stop line
+    zh: 在停车线处完全停车
   - fr: Klaxonner puis passer
     en: Sound the horn then go
     zh: 鸣笛后通过
   answers:
-  - 0
+  - 1
   - 2
   explain:
     fr: Au STOP, l'arrêt est obligatoire (roues immobilisées) et je cède le passage aux véhicules qui circulent sur l'autre route.
@@ -244,17 +244,17 @@ questions:
   - fr: Seulement le conducteur
     en: Only the driver
     zh: 只有驾驶人
-  - fr: Le conducteur et le passager avant
-    en: The driver and the front passenger
-    zh: 驾驶人和前排乘客
   - fr: Tous les occupants, aux places équipées d'une ceinture
     en: All occupants, in every seat fitted with a belt
     zh: 所有乘员，凡装有安全带的座位都要系
   - fr: Personne en ville
     en: Nobody in town
     zh: 在市区内不需要
+  - fr: Le conducteur et le passager avant
+    en: The driver and the front passenger
+    zh: 驾驶人和前排乘客
   answers:
-  - 2
+  - 1
   explain:
     fr: La ceinture est obligatoire pour tous les occupants, à l'avant comme à l'arrière, y compris en ville et sur un petit trajet.
     en: Seat belts are compulsory for all occupants, front and rear, including in town and on short trips.
@@ -266,20 +266,20 @@ questions:
     en: While driving, holding a phone in your hand is…
     zh: 驾驶时手持手机是……
   choices:
-  - fr: autorisé en ville
-    en: allowed in town
-    zh: 市区内允许的
-  - fr: autorisé si l'appel est court
-    en: allowed if the call is short
-    zh: 通话很短就允许的
   - fr: interdit
     en: forbidden
     zh: 禁止的
   - fr: autorisé sur autoroute
     en: allowed on the motorway
     zh: 高速公路上允许的
+  - fr: autorisé si l'appel est court
+    en: allowed if the call is short
+    zh: 通话很短就允许的
+  - fr: autorisé en ville
+    en: allowed in town
+    zh: 市区内允许的
   answers:
-  - 2
+  - 0
   explain:
     fr: 'Tenir en main un téléphone en conduisant est interdit : c''est une cause majeure de distraction et d''accidents.'
     en: 'Holding a phone while driving is forbidden: it is a major cause of distraction and accidents.'
@@ -294,17 +294,17 @@ questions:
   - fr: 0,2 g/L
     en: 0.2 g/L
     zh: 0.2 克/升
-  - fr: 0,5 g/L
-    en: 0.5 g/L
-    zh: 0.5 克/升
-  - fr: 0,8 g/L
-    en: 0.8 g/L
-    zh: 0.8 克/升
   - fr: 1,0 g/L
     en: 1.0 g/L
     zh: 1.0 克/升
+  - fr: 0,8 g/L
+    en: 0.8 g/L
+    zh: 0.8 克/升
+  - fr: 0,5 g/L
+    en: 0.5 g/L
+    zh: 0.5 克/升
   answers:
-  - 1
+  - 3
   explain:
     fr: Le taux légal est de 0,5 g d'alcool par litre de sang (0,25 mg par litre d'air expiré). Au-delà, c'est une infraction.
     en: The legal limit is 0.5 g of alcohol per litre of blood (0.25 mg per litre of exhaled air). Above it is an offence.
@@ -316,20 +316,20 @@ questions:
     en: What is the maximum alcohol level for a driver on a probationary licence?
     zh: 驾驶证处于实习期的驾驶人，酒精含量上限是多少？
   choices:
-  - fr: 0,0 g/L
-    en: 0.0 g/L
-    zh: 0.0 克/升
   - fr: 0,2 g/L
     en: 0.2 g/L
     zh: 0.2 克/升
-  - fr: 0,5 g/L
-    en: 0.5 g/L
-    zh: 0.5 克/升
+  - fr: 0,0 g/L
+    en: 0.0 g/L
+    zh: 0.0 克/升
   - fr: 0,8 g/L
     en: 0.8 g/L
     zh: 0.8 克/升
+  - fr: 0,5 g/L
+    en: 0.5 g/L
+    zh: 0.5 克/升
   answers:
-  - 1
+  - 0
   explain:
     fr: En permis probatoire, la limite est abaissée à 0,2 g/L de sang. Le plus sûr reste de ne pas boire avant de conduire.
     en: On a probationary licence the limit is lowered to 0.2 g/L. The safest choice is not to drink before driving.
@@ -341,20 +341,20 @@ questions:
     en: What minimum safety distance must I keep from the vehicle ahead?
     zh: 我与前车至少应保持多大的安全距离？
   choices:
+  - fr: Environ 10 secondes
+    en: About 10 seconds
+    zh: 约 10 秒
+  - fr: Environ 5 secondes
+    en: About 5 seconds
+    zh: 约 5 秒
   - fr: Environ 1 seconde
     en: About 1 second
     zh: 约 1 秒
   - fr: Au moins 2 secondes
     en: At least 2 seconds
     zh: 至少 2 秒
-  - fr: Environ 5 secondes
-    en: About 5 seconds
-    zh: 约 5 秒
-  - fr: Environ 10 secondes
-    en: About 10 seconds
-    zh: 约 10 秒
   answers:
-  - 1
+  - 3
   explain:
     fr: La distance de sécurité correspond à au moins 2 secondes d'intervalle ; elle doit augmenter sur route mouillée ou glissante.
     en: The safety distance is at least 2 seconds of gap; it must increase on wet or slippery roads.
@@ -366,21 +366,21 @@ questions:
     en: Before overtaking a vehicle, what must I do?
     zh: 超车前我应该做什么？
   choices:
-  - fr: M'assurer que la voie est libre sur une distance suffisante
-    en: Make sure the lane is clear for a sufficient distance
-    zh: 确认前方足够远的车道无车
   - fr: Mettre mon clignotant
     en: Signal with my indicator
     zh: 打转向灯
-  - fr: Seulement klaxonner
-    en: Only sound the horn
-    zh: 只需鸣笛
   - fr: Accélérer fortement sans regarder
     en: Accelerate hard without looking
     zh: 不看就猛加速
+  - fr: M'assurer que la voie est libre sur une distance suffisante
+    en: Make sure the lane is clear for a sufficient distance
+    zh: 确认前方足够远的车道无车
+  - fr: Seulement klaxonner
+    en: Only sound the horn
+    zh: 只需鸣笛
   answers:
   - 0
-  - 1
+  - 2
   explain:
     fr: Je vérifie que la voie est libre assez loin, que personne ne me dépasse, puis j'avertis avec le clignotant avant de me déporter.
     en: I check that the road is clear far enough ahead and that nobody is overtaking me, then signal before pulling out.
@@ -417,18 +417,18 @@ questions:
     en: A pedestrian steps onto a crossing in front of me. What must I do?
     zh: 一名行人走上我前方的人行横道。我应该怎么做？
   choices:
-  - fr: Klaxonner pour qu'il se dépêche
-    en: Sound the horn so he hurries
-    zh: 鸣笛催他快走
+  - fr: Accélérer pour passer avant lui
+    en: Speed up to pass before him
+    zh: 加速抢在他前面通过
   - fr: Lui céder le passage, en m'arrêtant si nécessaire
     en: Give way to him, stopping if necessary
     zh: 让行，必要时停车
   - fr: Passer avant lui si je roule plus vite
     en: Go first if I am faster
     zh: 如果我更快就抢先通过
-  - fr: Accélérer pour passer avant lui
-    en: Speed up to pass before him
-    zh: 加速抢在他前面通过
+  - fr: Klaxonner pour qu'il se dépêche
+    en: Sound the horn so he hurries
+    zh: 鸣笛催他快走
   answers:
   - 1
   explain:
@@ -470,21 +470,21 @@ questions:
     en: I drive past a school at going-home time. What should I do?
     zh: 放学时间我经过一所学校。我应该怎么做？
   choices:
-  - fr: Ralentir et être prêt à m'arrêter
-    en: Slow down and be ready to stop
-    zh: 减速并随时准备停车
   - fr: 'Maintenir ma vitesse : les enfants regardent la route'
     en: 'Keep my speed: children look at the road'
     zh: 保持车速：孩子们会看路
-  - fr: Rester très attentif aux enfants qui peuvent traverser sans regarder
-    en: Watch closely for children who may cross without looking
-    zh: 密切注意可能不看路就横穿的孩子
   - fr: Klaxonner pour avertir les enfants
     en: Sound the horn to warn the children
     zh: 鸣笛提醒孩子
+  - fr: Rester très attentif aux enfants qui peuvent traverser sans regarder
+    en: Watch closely for children who may cross without looking
+    zh: 密切注意可能不看路就横穿的孩子
+  - fr: Ralentir et être prêt à m'arrêter
+    en: Slow down and be ready to stop
+    zh: 减速并随时准备停车
   answers:
-  - 0
   - 2
+  - 3
   explain:
     fr: 'Les enfants sont imprévisibles : on réduit la vitesse, on reste très attentif et on est prêt à s''arrêter.'
     en: 'Children are unpredictable: reduce speed, stay very alert and be ready to stop.'
@@ -503,12 +503,12 @@ questions:
   - fr: Passer vite si aucun train n'est visible
     en: Cross quickly if no train is visible
     zh: 看不到火车就快速通过
-  - fr: Contourner les barrières
-    en: Go around the barriers
-    zh: 绕过栏杆
   - fr: Klaxonner puis passer
     en: Sound the horn then cross
     zh: 鸣笛后通过
+  - fr: Contourner les barrières
+    en: Go around the barriers
+    zh: 绕过栏杆
   answers:
   - 0
   explain:
@@ -523,20 +523,20 @@ questions:
     en: A police officer is directing traffic while the lights are working. What must I obey?
     zh: 交警正在指挥交通，同时信号灯在正常工作。我应服从什么？
   choices:
-  - fr: Aux feux tricolores
-    en: The traffic lights
-    zh: 交通信号灯
-  - fr: Aux gestes de l'agent
-    en: The officer's signals
-    zh: 交警的手势
-  - fr: Aux panneaux seulement
-    en: The signs only
-    zh: 只服从标志
   - fr: Au véhicule qui me précède
     en: The vehicle in front
     zh: 前方车辆
+  - fr: Aux panneaux seulement
+    en: The signs only
+    zh: 只服从标志
+  - fr: Aux gestes de l'agent
+    en: The officer's signals
+    zh: 交警的手势
+  - fr: Aux feux tricolores
+    en: The traffic lights
+    zh: 交通信号灯
   answers:
-  - 1
+  - 2
   explain:
     fr: Les signaux de l'agent qui règle la circulation l'emportent sur les feux, les panneaux et les règles de priorité.
     en: An officer's signals take precedence over lights, signs and priority rules.
@@ -549,20 +549,20 @@ questions:
     en: In my mirror I see an emergency vehicle with flashing lights and siren approaching. What should I do?
     zh: 我在后视镜里看到一辆鸣笛、闪着警灯的救援车辆驶近。我应该怎么做？
   choices:
-  - fr: Accélérer pour rester devant lui
-    en: Speed up to stay ahead of it
-    zh: 加速保持在它前面
-  - fr: Me ranger et lui laisser le passage, sans me mettre en danger
-    en: Pull over and let it pass, without putting myself at risk
-    zh: 靠边让行，同时不让自己陷入危险
   - fr: Continuer comme si de rien n'était
     en: Carry on as if nothing happened
     zh: 若无其事地继续行驶
+  - fr: Accélérer pour rester devant lui
+    en: Speed up to stay ahead of it
+    zh: 加速保持在它前面
   - fr: Freiner brusquement au milieu de la route
     en: Brake sharply in the middle of the road
     zh: 在路中间急刹车
+  - fr: Me ranger et lui laisser le passage, sans me mettre en danger
+    en: Pull over and let it pass, without putting myself at risk
+    zh: 靠边让行，同时不让自己陷入危险
   answers:
-  - 1
+  - 3
   explain:
     fr: 'Un véhicule prioritaire (pompiers, SAMU, police) doit pouvoir passer : je me range avec prudence pour lui laisser la voie libre.'
     en: 'Priority vehicles (fire brigade, ambulance, police) must be able to pass: I move over carefully to clear the way.'
@@ -575,20 +575,20 @@ questions:
     en: I am overtaking a cyclist on a road outside a built-up area. What minimum lateral distance must I leave?
     zh: 我在市区外的道路上超越一名骑行者。至少要留出多大的横向距离？
   choices:
-  - fr: 0,5 m
-    en: 0.5 m
-    zh: 0.5 米
-  - fr: 1 m
-    en: 1 m
-    zh: 1 米
   - fr: 1,5 m
     en: 1.5 m
     zh: 1.5 米
+  - fr: 0,5 m
+    en: 0.5 m
+    zh: 0.5 米
   - fr: 3 m
     en: 3 m
     zh: 3 米
+  - fr: 1 m
+    en: 1 m
+    zh: 1 米
   answers:
-  - 2
+  - 0
   explain:
     fr: Hors agglomération, il faut laisser au moins 1,5 m en dépassant un cycliste (1 m en agglomération).
     en: Outside built-up areas leave at least 1.5 m when overtaking a cyclist (1 m inside them).
@@ -601,20 +601,20 @@ questions:
     en: A bus is stopped at its stop with pedestrians around. What attitude should I adopt?
     zh: 一辆公交车停在站台，周围有行人。我应采取什么态度？
   choices:
-  - fr: 'Ralentir et rester prêt à freiner : des piétons peuvent traverser devant ou derrière le bus'
-    en: 'Slow down and be ready to brake: pedestrians may cross in front of or behind the bus'
-    zh: 减速并准备刹车：行人可能从公交车前后横穿
   - fr: Accélérer pour passer vite
     en: Speed up to get past quickly
     zh: 加速快速通过
   - fr: Klaxonner pour qu'ils s'écartent
     en: Sound the horn so they move away
     zh: 鸣笛让他们让开
+  - fr: 'Ralentir et rester prêt à freiner : des piétons peuvent traverser devant ou derrière le bus'
+    en: 'Slow down and be ready to brake: pedestrians may cross in front of or behind the bus'
+    zh: 减速并准备刹车：行人可能从公交车前后横穿
   - fr: Ne rien changer, le bus est à l'arrêt
     en: Change nothing, the bus is stopped
     zh: 不用改变，公交车停着
   answers:
-  - 0
+  - 2
   explain:
     fr: 'Les piétons qui descendent d''un bus traversent souvent sans regarder : il faut anticiper.'
     en: 'Pedestrians getting off a bus often cross without looking: anticipate.'
@@ -627,20 +627,20 @@ questions:
     en: A ball rolls onto the road ahead of me. What should I do?
     zh: 一个球滚到我前方的路上。我应该怎么做？
   choices:
+  - fr: Rouler normalement, c'est un simple objet
+    en: Drive normally, it is just an object
+    zh: 正常行驶，那只是个物体
   - fr: 'Ralentir tout de suite : un enfant peut courir derrière le ballon'
     en: 'Slow down at once: a child may run after the ball'
     zh: 立即减速：孩子可能追着球跑出来
   - fr: Accélérer pour dépasser le ballon
     en: Speed up to pass the ball
     zh: 加速超过球
-  - fr: Rouler normalement, c'est un simple objet
-    en: Drive normally, it is just an object
-    zh: 正常行驶，那只是个物体
   - fr: Klaxonner uniquement
     en: Only sound the horn
     zh: 只鸣笛
   answers:
-  - 0
+  - 1
   explain:
     fr: 'Un ballon qui roule annonce souvent un enfant : on ralentit et on se prépare à s''arrêter.'
     en: 'A rolling ball often means a child is coming: slow down and be ready to stop.'
@@ -656,12 +656,12 @@ questions:
   - fr: Freiner franchement en gardant ma trajectoire
     en: Brake firmly while keeping my line
     zh: 保持方向并果断刹车
-  - fr: Donner un grand coup de volant pour l'éviter
-    en: Swerve hard to avoid it
-    zh: 猛打方向盘避开
   - fr: Accélérer pour passer avant lui
     en: Speed up to pass before it
     zh: 加速抢在它前面通过
+  - fr: Donner un grand coup de volant pour l'éviter
+    en: Swerve hard to avoid it
+    zh: 猛打方向盘避开
   - fr: Éteindre mes feux
     en: Turn off my lights
     zh: 关闭车灯
@@ -679,20 +679,20 @@ questions:
     en: On a wet road, what happens to my braking distance?
     zh: 在湿滑路面上，我的制动距离会怎样？
   choices:
-  - fr: Elle reste identique
-    en: It stays the same
-    zh: 保持不变
   - fr: Elle diminue
     en: It decreases
     zh: 变短
-  - fr: Elle augmente nettement
-    en: It increases significantly
-    zh: 明显变长
   - fr: Elle ne dépend que de la couleur de la voiture
     en: It depends only on the car's colour
     zh: 只与车身颜色有关
+  - fr: Elle reste identique
+    en: It stays the same
+    zh: 保持不变
+  - fr: Elle augmente nettement
+    en: It increases significantly
+    zh: 明显变长
   answers:
-  - 2
+  - 3
   explain:
     fr: 'La pluie réduit l''adhérence : la distance de freinage peut être doublée. Il faut réduire la vitesse et augmenter les distances.'
     en: 'Rain reduces grip: braking distance can double. Reduce speed and increase following distances.'
@@ -705,20 +705,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Arrêt obligatoire (stop)
-    en: Compulsory stop
-    zh: 必须停车（停）
   - fr: Cédez le passage
     en: Give way
     zh: 让行
-  - fr: Sens interdit
-    en: No entry
-    zh: 禁止驶入
+  - fr: Arrêt obligatoire (stop)
+    en: Compulsory stop
+    zh: 必须停车（停）
   - fr: Fin d'interdiction
     en: End of prohibition
     zh: 禁令解除
+  - fr: Sens interdit
+    en: No entry
+    zh: 禁止驶入
   answers:
-  - 0
+  - 1
   explain:
     fr: Le panneau STOP impose l'arrêt complet et le passage aux véhicules de l'autre route.
     en: The STOP sign requires a full stop and giving way to traffic on the other road.
@@ -734,15 +734,15 @@ questions:
   - fr: Cédez le passage
     en: Give way
     zh: 让行
-  - fr: Stop
-    en: Stop
-    zh: 停
   - fr: Interdiction de dépasser
     en: No overtaking
     zh: 禁止超车
   - fr: Route prioritaire
     en: Priority road
     zh: 优先道路
+  - fr: Stop
+    en: Stop
+    zh: 停
   answers:
   - 0
   explain:
@@ -757,20 +757,20 @@ questions:
     en: What does this sign (yellow diamond) mean?
     zh: 这个黄色菱形标志是什么意思？
   choices:
-  - fr: Route à caractère prioritaire
-    en: Priority road
-    zh: 优先道路
-  - fr: Cédez le passage
-    en: Give way
-    zh: 让行
   - fr: Danger
     en: Danger
     zh: 危险
+  - fr: Route à caractère prioritaire
+    en: Priority road
+    zh: 优先道路
   - fr: Zone de stationnement
     en: Parking area
     zh: 停车区
+  - fr: Cédez le passage
+    en: Give way
+    zh: 让行
   answers:
-  - 0
+  - 1
   explain:
     fr: 'Le losange jaune indique que je circule sur une route prioritaire : je ne dois pas céder le passage aux intersections, sauf indication contraire.'
     en: 'The yellow diamond shows I am on a priority road: I do not give way at intersections unless signs say otherwise.'
@@ -786,15 +786,15 @@ questions:
   - fr: Sens interdit à tout véhicule
     en: No entry for any vehicle
     zh: 禁止一切车辆驶入
-  - fr: Sens unique
-    en: One-way street
-    zh: 单行道
   - fr: Stationnement interdit
     en: No parking
     zh: 禁止停车
   - fr: Fin d'interdiction
     en: End of prohibition
     zh: 禁令解除
+  - fr: Sens unique
+    en: One-way street
+    zh: 单行道
   answers:
   - 0
   explain:
@@ -809,20 +809,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Interdiction de tourner à gauche
-    en: No left turn
-    zh: 禁止左转
-  - fr: Obligation de tourner à gauche
-    en: Left turn only
-    zh: 必须左转
   - fr: Virage dangereux à gauche
     en: Dangerous bend to the left
     zh: 向左急弯
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
+  - fr: Obligation de tourner à gauche
+    en: Left turn only
+    zh: 必须左转
+  - fr: Interdiction de tourner à gauche
+    en: No left turn
+    zh: 禁止左转
   answers:
-  - 0
+  - 3
   explain:
     fr: Le flèche barrée de rouge interdit de tourner à gauche à la prochaine intersection.
     en: The red-crossed arrow forbids turning left at the next intersection.
@@ -835,20 +835,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Vitesse limitée à 50 km/h
-    en: Speed limited to 50 km/h
-    zh: 限速 50 公里/小时
+  - fr: Fin de limitation à 50 km/h
+    en: End of 50 km/h limit
+    zh: 50 公里/小时限速结束
   - fr: Vitesse minimale de 50 km/h
     en: Minimum speed 50 km/h
     zh: 最低时速 50 公里
   - fr: Distance de 50 m à respecter
     en: Keep a 50 m distance
     zh: 保持 50 米车距
-  - fr: Fin de limitation à 50 km/h
-    en: End of 50 km/h limit
-    zh: 50 公里/小时限速结束
+  - fr: Vitesse limitée à 50 km/h
+    en: Speed limited to 50 km/h
+    zh: 限速 50 公里/小时
   answers:
-  - 0
+  - 3
   explain:
     fr: Le chiffre dans le disque rouge indique la vitesse maximale autorisée.
     en: The number in the red disc is the maximum permitted speed.
@@ -864,15 +864,15 @@ questions:
   - fr: 'Direction obligatoire : tout droit'
     en: 'Compulsory direction: straight ahead'
     zh: 必须直行
-  - fr: Sens unique
-    en: One-way street
-    zh: 单行道
-  - fr: Interdiction d'aller tout droit
-    en: No going straight
-    zh: 禁止直行
   - fr: Fin d'interdiction
     en: End of prohibition
     zh: 禁令解除
+  - fr: Interdiction d'aller tout droit
+    en: No going straight
+    zh: 禁止直行
+  - fr: Sens unique
+    en: One-way street
+    zh: 单行道
   answers:
   - 0
   explain:
@@ -887,20 +887,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Stationnement interdit
-    en: No parking
-    zh: 禁止停车
-  - fr: Arrêt et stationnement interdits
-    en: No stopping or parking
-    zh: 禁止停车和临时停靠
   - fr: Parking autorisé
     en: Parking allowed
     zh: 允许停车
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
+  - fr: Stationnement interdit
+    en: No parking
+    zh: 禁止停车
+  - fr: Arrêt et stationnement interdits
+    en: No stopping or parking
+    zh: 禁止停车和临时停靠
   answers:
-  - 0
+  - 2
   explain:
     fr: 'Une seule barre oblique : le stationnement est interdit (l''arrêt de courte durée reste possible). Avec une croix, l''arrêt serait aussi interdit.'
     en: 'A single diagonal bar: parking is forbidden (brief stops are allowed). With a cross, stopping would be forbidden too.'
@@ -913,20 +913,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Fin d'interdiction de dépasser
-    en: End of no-overtaking
-    zh: 禁止超车结束
+  - fr: Route à double sens
+    en: Two-way road
+    zh: 双向道路
   - fr: Interdiction de dépasser
     en: No overtaking
     zh: 禁止超车
   - fr: Fin de limitation de vitesse
     en: End of speed limit
     zh: 限速结束
-  - fr: Route à double sens
-    en: Two-way road
-    zh: 双向道路
+  - fr: Fin d'interdiction de dépasser
+    en: End of no-overtaking
+    zh: 禁止超车结束
   answers:
-  - 0
+  - 3
   explain:
     fr: 'Les deux voitures barrées de gris : l''interdiction de dépasser prend fin, je peux dépasser si les conditions sont sûres.'
     en: 'The two cars crossed out in grey: the no-overtaking rule ends; I may overtake if conditions are safe.'
@@ -939,20 +939,20 @@ questions:
     en: What does this sign (blue rectangle with an arrow) mean?
     zh: 这个蓝色矩形箭头标志是什么意思？
   choices:
-  - fr: Route à sens unique
-    en: One-way street
-    zh: 单行道
-  - fr: Obligation d'aller tout droit
-    en: Compulsory straight ahead
-    zh: 必须直行
   - fr: Route prioritaire
     en: Priority road
     zh: 优先道路
+  - fr: Obligation d'aller tout droit
+    en: Compulsory straight ahead
+    zh: 必须直行
+  - fr: Route à sens unique
+    en: One-way street
+    zh: 单行道
   - fr: Fin d'interdiction
     en: End of prohibition
     zh: 禁令解除
   answers:
-  - 0
+  - 2
   explain:
     fr: 'Le panneau carré ou rectangulaire bleu indique une indication : ici une rue à sens unique.'
     en: 'A blue square or rectangular sign gives information: here a one-way street.'
@@ -965,20 +965,20 @@ questions:
     en: What does this triangular sign mean?
     zh: 这个三角形标志是什么意思？
   choices:
-  - fr: Passage pour piétons à proximité
-    en: Pedestrian crossing ahead
-    zh: 前方有人行横道
   - fr: Zone piétonne
     en: Pedestrian zone
     zh: 步行区
-  - fr: Interdit aux piétons
-    en: No pedestrians
-    zh: 禁止行人
+  - fr: Passage pour piétons à proximité
+    en: Pedestrian crossing ahead
+    zh: 前方有人行横道
   - fr: Travaux
     en: Road works
     zh: 施工
+  - fr: Interdit aux piétons
+    en: No pedestrians
+    zh: 禁止行人
   answers:
-  - 0
+  - 1
   explain:
     fr: 'Un triangle à bord rouge avertit d''un danger : ici, un passage pour piétons proche.'
     en: 'A red-bordered triangle warns of a danger: here a pedestrian crossing nearby.'
@@ -991,20 +991,20 @@ questions:
     en: What does this triangular sign mean?
     zh: 这个三角形标志是什么意思？
   choices:
-  - fr: Virage à droite dangereux
-    en: Dangerous bend to the right
-    zh: 向右急弯
-  - fr: Obligation de tourner à droite
-    en: Compulsory right turn
-    zh: 必须右转
   - fr: Interdiction de tourner à droite
     en: No right turn
     zh: 禁止右转
+  - fr: Obligation de tourner à droite
+    en: Compulsory right turn
+    zh: 必须右转
   - fr: Route à sens unique
     en: One-way street
     zh: 单行道
+  - fr: Virage à droite dangereux
+    en: Dangerous bend to the right
+    zh: 向右急弯
   answers:
-  - 0
+  - 3
   explain:
     fr: 'Le triangle annonce un danger : un virage à droite à aborder avec prudence.'
     en: 'The triangle announces a hazard: a right-hand bend to take with care.'
@@ -1017,20 +1017,20 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Fin de route prioritaire
-    en: End of priority road
-    zh: 优先道路结束
   - fr: Route prioritaire
     en: Priority road
     zh: 优先道路
-  - fr: Fin de limitation de vitesse
-    en: End of speed limit
-    zh: 限速结束
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
+  - fr: Fin de route prioritaire
+    en: End of priority road
+    zh: 优先道路结束
+  - fr: Fin de limitation de vitesse
+    en: End of speed limit
+    zh: 限速结束
   answers:
-  - 0
+  - 2
   explain:
     fr: 'Le losange jaune barré signale la fin du caractère prioritaire de la route : la priorité à droite s''applique de nouveau si rien d''autre n''est indiqué.'
     en: 'The crossed-out yellow diamond marks the end of the priority road: priority to the right applies again unless otherwise indicated.'
@@ -1043,21 +1043,2067 @@ questions:
     en: What does this sign mean?
     zh: 这个标志是什么意思？
   choices:
-  - fr: Fin de toutes les interdictions
-    en: End of all prohibitions
-    zh: 所有禁令解除
   - fr: Début d'une zone interdite
     en: Start of a prohibited zone
     zh: 禁行区开始
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
+  - fr: Fin de toutes les interdictions
+    en: End of all prohibitions
+    zh: 所有禁令解除
   - fr: Route glissante
     en: Slippery road
     zh: 路面湿滑
   answers:
-  - 0
+  - 2
   explain:
     fr: Le disque blanc barré de noir annule les interdictions locales imposées par les panneaux précédents.
     en: The white disc crossed with black bars cancels the local prohibitions set by the previous signs.
     zh: 白底黑色斜杠的圆形标志取消先前标志设定的局部禁令。
+- id: cond-001
+  theme: conducteur
+  ref: Code de la route, art. R234-1
+  q:
+    fr: Quel est le taux d'alcool maximal autorisé dans le sang pour un conducteur titulaire du permis depuis plus de 3 ans ?
+    en: What is the maximum blood alcohol level for a driver who has held a licence for more than 3 years?
+    zh: 持有驾照超过 3 年的驾驶人，血液中酒精含量上限是多少？
+  choices:
+  - fr: 0,8 g/l
+    en: 0,8 g/l
+    zh: 0,8 g/l
+  - fr: 0,2 g/l
+    en: 0,2 g/l
+    zh: 0,2 g/l
+  - fr: 0,5 g/l
+    en: 0,5 g/l
+    zh: 0,5 g/l
+  - fr: Aucun taux, tolérance zéro
+    en: No limit applies
+    zh: 没有限制
+  answers:
+  - 2
+  explain:
+    fr: Le taux légal est de 0,5 g/l de sang (0,25 mg/l d'air expiré). Il est abaissé à 0,2 g/l pour les conducteurs en permis probatoire.
+    en: The legal limit is 0.5 g/l of blood (0.25 mg/l of exhaled air). It is 0.2 g/l for probationary drivers.
+    zh: 法定上限为血液 0.5 克/升（呼出气体 0.25 毫克/升）。试用期驾驶人为 0.2 克/升。
+- id: cond-002
+  theme: conducteur
+  ref: Code de la route, art. R234-1
+  q:
+    fr: Vous êtes en permis probatoire. Quel taux d'alcool maximal est toléré dans le sang ?
+    en: You hold a probationary licence. What is the maximum blood alcohol level?
+    zh: 你持有试用期驾照，血液酒精含量上限是多少？
+  choices:
+  - fr: 0,2 g/l
+    en: 0,2 g/l
+    zh: 0,2 g/l
+  - fr: 0,5 g/l
+    en: 0,5 g/l
+    zh: 0,5 g/l
+  - fr: 0,8 g/l
+    en: 0,8 g/l
+    zh: 0,8 g/l
+  - fr: 1,2 g/l
+    en: 1,2 g/l
+    zh: 1,2 g/l
+  answers:
+  - 0
+  explain:
+    fr: En permis probatoire, la limite est de 0,2 g/l de sang, soit en pratique presque aucun verre.
+    en: On a probationary licence the limit is 0.2 g/l, which in practice means almost no drink at all.
+    zh: 试用期驾照的上限为 0.2 克/升，实际上几乎不能喝任何酒。
+- id: cond-003
+  theme: conducteur
+  q:
+    fr: L'alcool a pour effet sur le conducteur de…
+    en: Alcohol affects a driver by…
+    zh: 酒精对驾驶人的影响是……
+  choices:
+  - fr: ne pas avoir d'effet si l'on a mangé
+    en: having no effect if you have eaten
+    zh: 吃过东西就没有影响
+  - fr: raccourcir le temps de réaction
+    en: shortening reaction time
+    zh: 缩短反应时间
+  - fr: réduire le champ visuel et allonger le temps de réaction
+    en: narrowing the field of vision and lengthening reaction time
+    zh: 缩小视野并延长反应时间
+  - fr: améliorer la concentration
+    en: improving concentration
+    zh: 提高注意力
+  answers:
+  - 2
+  explain:
+    fr: L'alcool réduit la vigilance, rétrécit le champ visuel et augmente le temps de réaction. Manger ou boire du café n'élimine pas l'alcool.
+    en: Alcohol reduces alertness, narrows vision and slows reactions. Food or coffee does not remove it.
+    zh: 酒精降低警觉性、缩小视野并延长反应时间。吃东西或喝咖啡并不能排除酒精。
+- id: cond-004
+  theme: conducteur
+  ref: Code de la route, art. L235-1
+  q:
+    fr: Après avoir consommé du cannabis, quelle est la règle pour conduire ?
+    en: After using cannabis, what is the rule for driving?
+    zh: 使用大麻后驾车，规定是什么？
+  choices:
+  - fr: 'Conduire est interdit : la tolérance est nulle'
+    en: 'Driving is forbidden: zero tolerance'
+    zh: 禁止驾驶：零容忍
+  - fr: Conduire est permis après 2 heures
+    en: Driving is allowed after 2 hours
+    zh: 2 小时后可以驾驶
+  - fr: Conduire est permis à vitesse réduite
+    en: Driving is allowed at reduced speed
+    zh: 降低车速就可以驾驶
+  - fr: Conduire est permis si l'on se sent bien
+    en: Driving is allowed if you feel fine
+    zh: 感觉良好就可以驾驶
+  answers:
+  - 0
+  explain:
+    fr: 'La conduite après usage de stupéfiants est un délit : un test salivaire positif suffit, sans seuil toléré.'
+    en: 'Driving after drug use is an offence: a positive saliva test is enough, with no tolerated threshold.'
+    zh: 吸毒后驾驶属于犯罪：唾液检测呈阳性即可认定，没有容许阈值。
+- id: cond-005
+  theme: conducteur
+  q:
+    fr: À partir de quelle durée de conduite est-il conseillé de faire une pause ?
+    en: After how long behind the wheel is a break recommended?
+    zh: 连续驾驶多久后建议休息？
+  choices:
+  - fr: 5 heures
+    en: 5 hours
+    zh: 5 小时
+  - fr: Seulement en cas de sommeil
+    en: Only when sleepy
+    zh: 只有犯困时
+  - fr: 30 minutes
+    en: 30 minutes
+    zh: 30 分钟
+  - fr: 2 heures
+    en: 2 hours
+    zh: 2 小时
+  answers:
+  - 3
+  explain:
+    fr: Il est recommandé de s'arrêter toutes les 2 heures, ou tous les 200 km, pour 15 à 20 minutes, avant que la fatigue ne s'installe.
+    en: You should stop about every 2 hours or 200 km for 15–20 minutes, before fatigue sets in.
+    zh: 建议每 2 小时或每 200 公里停车休息 15 至 20 分钟，不要等到疲劳才停。
+- id: cond-006
+  theme: conducteur
+  q:
+    fr: Quels signes annoncent l'endormissement au volant ?
+    en: Which signs warn of falling asleep at the wheel?
+    zh: 哪些迹象预示着开车时要睡着了？
+  choices:
+  - fr: Paupières lourdes, bâillements, trajectoire qui dérive
+    en: Heavy eyelids, yawning, drifting from your lane
+    zh: 眼皮沉重、频频打哈欠、车辆偏离车道
+  - fr: Besoin de mettre la radio plus fort
+    en: Needing to turn the radio up
+    zh: 需要把收音机开大声
+  - fr: Envie de rouler plus vite
+    en: Wanting to drive faster
+    zh: 想开得更快
+  - fr: Chaleur dans l'habitacle uniquement
+    en: Only heat in the car
+    zh: 只是车内太热
+  answers:
+  - 0
+  explain:
+    fr: 'Bâillements, paupières lourdes, picotements des yeux et dérive du véhicule sont des signaux d''alarme : arrêtez-vous et dormez un peu.'
+    en: 'Yawning, heavy eyelids, stinging eyes and drifting are alarm signals: stop and take a nap.'
+    zh: 打哈欠、眼皮沉重、眼睛刺痛、车辆跑偏都是警报信号：应停车小睡。
+- id: cond-007
+  theme: conducteur
+  q:
+    fr: Le pictogramme de niveau 3 (rouge) sur une boîte de médicaments signifie…
+    en: A level 3 (red) pictogram on a medicine box means…
+    zh: 药盒上的 3 级（红色）图标表示……
+  choices:
+  - fr: aucun effet sur la conduite
+    en: no effect on driving
+    zh: 对驾驶没有影响
+  - fr: 'danger : ne pas conduire, avis d''un médecin nécessaire'
+    en: 'danger: do not drive, medical advice needed'
+    zh: 危险：不得驾驶，必须征求医生意见
+  - fr: 'prudence : conduire avec attention'
+    en: 'caution: drive carefully'
+    zh: 小心：谨慎驾驶
+  - fr: à prendre pendant les repas
+    en: to be taken with meals
+    zh: 随餐服用
+  answers:
+  - 1
+  explain:
+    fr: 'Niveau 3 : très dangereux, la conduite est déconseillée. Demandez conseil à un médecin ou à un pharmacien.'
+    en: 'Level 3: very dangerous, driving is not advised. Ask a doctor or pharmacist.'
+    zh: 3 级：极其危险，不建议驾驶。请咨询医生或药剂师。
+- id: cond-008
+  theme: conducteur
+  ref: Code de la route, art. R412-6-1
+  q:
+    fr: Au volant, peut-on téléphoner en tenant le téléphone en main ?
+    en: Behind the wheel, may you phone while holding the handset?
+    zh: 开车时可以手持电话通话吗？
+  choices:
+  - fr: Non, c'est interdit même à l'arrêt dans la circulation
+    en: No, it is forbidden even when stopped in traffic
+    zh: 不可以，即使在车流中停着也禁止
+  - fr: Oui, si l'on roule lentement
+    en: Yes, if driving slowly
+    zh: 可以，如果车速很慢
+  - fr: Oui, pour un appel court
+    en: Yes, for a short call
+    zh: 可以，只打短电话
+  - fr: Oui, seulement en ville
+    en: Yes, only in town
+    zh: 可以，只限市区
+  answers:
+  - 0
+  explain:
+    fr: Tenir un téléphone en main en conduisant est interdit. Le port d'écouteurs, casque ou oreillettes l'est aussi.
+    en: Holding a phone while driving is forbidden. Wearing earphones or headsets is forbidden too.
+    zh: 驾驶时手持电话是禁止的。佩戴耳机、耳塞同样禁止。
+- id: cond-009
+  theme: conducteur
+  q:
+    fr: Quelle est la meilleure position de conduite ?
+    en: What is the best driving position?
+    zh: 最佳驾驶姿势是什么？
+  choices:
+  - fr: Dos bien calé, bras et jambes légèrement fléchis
+    en: Back well supported, arms and legs slightly bent
+    zh: 背部靠稳，手臂和腿略微弯曲
+  - fr: Genoux relevés près du volant
+    en: Knees raised close to the wheel
+    zh: 膝盖抬高靠近方向盘
+  - fr: Siège très incliné, une main en bas du volant
+    en: Reclined seat, one hand low on the wheel
+    zh: 座椅后仰，单手握方向盘下部
+  - fr: Bras tendus et siège très en arrière
+    en: Arms straight and seat far back
+    zh: 手臂伸直，座椅调得很靠后
+  answers:
+  - 0
+  explain:
+    fr: Le dos contre le dossier, les bras et les jambes légèrement fléchis permettent de manœuvrer vite et de réduire la fatigue.
+    en: Back against the seat with slightly bent arms and legs lets you react quickly and reduces fatigue.
+    zh: 背靠座椅、手臂和腿微屈，可以快速操作并减轻疲劳。
+- id: cond-010
+  theme: conducteur
+  ref: Code de la route, art. L223-1
+  q:
+    fr: Combien de points compte un permis de conduire après la période probatoire ?
+    en: How many points does a licence have after the probationary period?
+    zh: 试用期结束后，驾照有多少分？
+  choices:
+  - fr: '6'
+    en: '6'
+    zh: '6'
+  - fr: '8'
+    en: '8'
+    zh: '8'
+  - fr: '12'
+    en: '12'
+    zh: '12'
+  - fr: '15'
+    en: '15'
+    zh: '15'
+  answers:
+  - 2
+  explain:
+    fr: Un permis compte au maximum 12 points. Le permis probatoire en compte 6 au départ, puis augmente chaque année sans infraction.
+    en: A licence holds at most 12 points. A probationary licence starts at 6 and gains points each year without offences.
+    zh: 驾照满分为 12 分。试用期驾照起始为 6 分，每年无违章会增加分数。
+- id: cond-011
+  theme: conducteur
+  q:
+    fr: Votre vision se dégrade à la tombée de la nuit. Que faire ?
+    en: Your vision gets worse at dusk. What should you do?
+    zh: 傍晚时你的视力变差，应该怎么办？
+  choices:
+  - fr: Consulter un professionnel de la vue et porter la correction prescrite
+    en: See an eye specialist and wear the prescribed correction
+    zh: 去看视力专业人员，并戴上处方矫正眼镜
+  - fr: Rouler sans phares
+    en: Drive without lights
+    zh: 不开灯行驶
+  - fr: Ne rien faire, ça passera
+    en: Do nothing, it will pass
+    zh: 不用管，会好的
+  - fr: Rouler plus vite pour finir le trajet
+    en: Drive faster to finish the trip
+    zh: 开快点尽早到达
+  answers:
+  - 0
+  explain:
+    fr: Une bonne vue est indispensable. Si la vision baisse, consultez et portez la correction prescrite à chaque trajet.
+    en: Good vision is essential. If it declines, get it checked and wear the prescribed correction every trip.
+    zh: 良好视力至关重要。视力下降应去检查，并在每次驾驶时佩戴处方矫正眼镜。
+- id: reg-001
+  theme: reglementation
+  ref: Code de la route, art. L211-1
+  q:
+    fr: L'assurance responsabilité civile d'un véhicule à moteur est-elle obligatoire ?
+    en: Is third-party liability insurance for a motor vehicle compulsory?
+    zh: 机动车的第三者责任险是强制的吗？
+  choices:
+  - fr: Oui, pour tout véhicule terrestre à moteur
+    en: Yes, for every motor vehicle
+    zh: 是，所有机动车都必须
+  - fr: Non, elle est facultative
+    en: No, it is optional
+    zh: 不是，属于自愿购买
+  - fr: Non, seulement pour les voitures neuves
+    en: No, only for new cars
+    zh: 不是，只有新车需要
+  - fr: Oui, mais seulement hors agglomération
+    en: Yes, but only outside built-up areas
+    zh: 是，但只限市区以外
+  answers:
+  - 0
+  explain:
+    fr: Tout véhicule terrestre à moteur doit être couvert par une assurance de responsabilité civile, même s'il est arrêté ou en stationnement.
+    en: Every motor vehicle must have third-party liability insurance, even when parked.
+    zh: 所有机动车都必须投保第三者责任险，即使停放也一样。
+- id: reg-002
+  theme: reglementation
+  q:
+    fr: Quels documents devez-vous pouvoir présenter lors d'un contrôle ?
+    en: Which documents must you be able to show during a check?
+    zh: 检查时你必须能出示哪些证件？
+  choices:
+  - fr: La dernière quittance d'assurance et le passeport
+    en: Last insurance receipt and passport
+    zh: 最近的保险收据和护照
+  - fr: Permis de conduire, carte grise et attestation d'assurance
+    en: Driving licence, registration certificate and proof of insurance
+    zh: 驾照、行驶证和保险证明
+  - fr: Seulement le permis de conduire
+    en: Only the driving licence
+    zh: 只有驾照
+  - fr: Le livret d'entretien et la facture d'achat
+    en: Service book and purchase invoice
+    zh: 保养手册和购车发票
+  answers:
+  - 1
+  explain:
+    fr: Vous devez pouvoir présenter votre permis, le certificat d'immatriculation (carte grise) et l'attestation d'assurance.
+    en: You must be able to show your licence, the registration certificate and proof of insurance.
+    zh: 必须能出示驾照、车辆登记证（行驶证）和保险证明。
+- id: reg-003
+  theme: reglementation
+  q:
+    fr: À quelle fréquence le contrôle technique d'une voiture particulière est-il obligatoire après le premier ?
+    en: How often is the roadworthiness test of a car required after the first one?
+    zh: 私家车首次检测之后，需要多久检测一次？
+  choices:
+  - fr: Tous les 5 ans
+    en: Every 5 years
+    zh: 每 5 年
+  - fr: Tous les 2 ans
+    en: Every 2 years
+    zh: 每 2 年
+  - fr: Tous les ans
+    en: Every year
+    zh: 每年
+  - fr: Tous les 10 000 km
+    en: Every 10,000 km
+    zh: 每 10000 公里
+  answers:
+  - 1
+  explain:
+    fr: Le premier contrôle a lieu avant les 4 ans du véhicule, puis tous les 2 ans.
+    en: The first test is due before the car is 4 years old, then every 2 years.
+    zh: 首次检测在车龄 4 年之前，此后每 2 年一次。
+- id: reg-005
+  theme: reglementation
+  ref: Code de la route, art. R413-2
+  q:
+    fr: Hors agglomération, sur une route à double sens sans séparateur central, la vitesse maximale est de…
+    en: Outside built-up areas, on a two-way road without a central separator, the maximum speed is…
+    zh: 市区以外、没有中央隔离带的双向道路，最高限速是……
+  choices:
+  - fr: 70 km/h
+    en: 70 km/h
+    zh: 70 km/h
+  - fr: 80 km/h
+    en: 80 km/h
+    zh: 80 km/h
+  - fr: 90 km/h
+    en: 90 km/h
+    zh: 90 km/h
+  - fr: 110 km/h
+    en: 110 km/h
+    zh: 110 km/h
+  answers:
+  - 1
+  explain:
+    fr: Sur ces routes, la limite est de 80 km/h, sauf signalisation contraire.
+    en: On these roads the limit is 80 km/h unless signed otherwise.
+    zh: 此类道路限速为 80 公里/小时，另有标志的除外。
+- id: reg-006
+  theme: reglementation
+  q:
+    fr: Vous voulez contester une contravention. Que faites-vous ?
+    en: You want to contest a fine. What do you do?
+    zh: 你想对一张罚单提出异议，应怎么做？
+  choices:
+  - fr: En téléphonant au commissariat
+    en: By phoning the police station
+    zh: 给警局打电话
+  - fr: En ne payant simplement pas
+    en: By simply not paying
+    zh: 直接不缴
+  - fr: En suivant la procédure indiquée sur l'avis de contravention, dans le délai indiqué
+    en: By following the procedure on the fine notice, within the stated time limit
+    zh: 按罚单上写明的程序，在规定期限内提出
+  - fr: Il est impossible de contester
+    en: It is impossible to contest
+    zh: 无法提出异议
+  answers:
+  - 2
+  explain:
+    fr: La contestation passe par la procédure et les délais précisés sur l'avis de contravention ; ne pas payer ne suffit pas.
+    en: Contesting goes through the procedure and deadlines stated on the notice; simply not paying is not enough.
+    zh: 异议须按罚单上写明的程序和期限办理；单纯不缴不能算数。
+- id: reg-007
+  theme: reglementation
+  q:
+    fr: Combien de temps dure en principe la période probatoire d'un permis B passé en filière classique ?
+    en: How long does the probationary period of a standard category B licence last?
+    zh: 通过传统途径取得的 B 类驾照，试用期一般多长？
+  choices:
+  - fr: 3 ans
+    en: 3 years
+    zh: 3 年
+  - fr: 5 ans
+    en: 5 years
+    zh: 5 年
+  - fr: 1 an
+    en: 1 year
+    zh: 1 年
+  - fr: 6 mois
+    en: 6 months
+    zh: 6 个月
+  answers:
+  - 0
+  explain:
+    fr: La période probatoire dure 3 ans ; elle est ramenée à 2 ans après une conduite accompagnée (AAC).
+    en: The probationary period lasts 3 years, reduced to 2 years after supervised driving (AAC).
+    zh: 试用期为 3 年；经过陪同驾驶学习的缩短为 2 年。
+- id: reg-008
+  theme: reglementation
+  q:
+    fr: Un panneau à fond bleu indique en général…
+    en: A blue-background sign generally indicates…
+    zh: 蓝底的标志一般表示……
+  choices:
+  - fr: une fin de zone
+    en: the end of a zone
+    zh: 区域结束
+  - fr: une obligation ou une indication
+    en: an obligation or information
+    zh: 强制要求或提示信息
+  - fr: un danger
+    en: a danger
+    zh: 危险
+  - fr: une interdiction
+    en: a prohibition
+    zh: 禁止
+  answers:
+  - 1
+  explain:
+    fr: Les panneaux bleus à pictogramme rond donnent une obligation ; les rectangulaires bleus indiquent des informations.
+    en: Round blue signs give an obligation; rectangular blue signs give information.
+    zh: 蓝色圆形标志表示强制要求；蓝色矩形标志表示提示信息。
+- id: reg-009
+  theme: reglementation
+  ref: Code de la route, art. R412-1
+  q:
+    fr: Qui est responsable du respect de l'obligation de la ceinture pour un passager mineur ?
+    en: Who is responsible for a minor passenger wearing a seat belt?
+    zh: 谁对未成年乘客系安全带负责？
+  choices:
+  - fr: Le passager seul
+    en: The passenger only
+    zh: 仅乘客本人
+  - fr: Le propriétaire du véhicule
+    en: The vehicle owner
+    zh: 车主
+  - fr: Le conducteur
+    en: The driver
+    zh: 驾驶人
+  - fr: Personne
+    en: Nobody
+    zh: 没有人
+  answers:
+  - 2
+  explain:
+    fr: Le conducteur doit s'assurer que les passagers mineurs sont correctement retenus ; il est responsable de leur ceinture ou du siège enfant.
+    en: The driver must ensure minor passengers are properly restrained and is responsible for their belt or child seat.
+    zh: 驾驶人必须确保未成年乘客被正确约束，并对其安全带或儿童座椅负责。
+- id: reg-010
+  theme: reglementation
+  q:
+    fr: Peut-on circuler avec un pneu dont les témoins d'usure affleurent la bande de roulement ?
+    en: May you drive with a tyre whose wear indicators are level with the tread?
+    zh: 轮胎磨损标记已与胎面齐平时还能上路吗？
+  choices:
+  - fr: Non, le pneu est hors d'usage et doit être remplacé
+    en: No, the tyre is worn out and must be replaced
+    zh: 不能，轮胎已报废必须更换
+  - fr: Oui, mais sans dépasser 90 km/h
+    en: Yes, but not above 90 km/h
+    zh: 可以，但不超过 90 公里/小时
+  - fr: Oui, pour quelques centaines de kilomètres
+    en: Yes, for a few hundred kilometres
+    zh: 可以，再跑几百公里
+  - fr: Oui, sur route sèche uniquement
+    en: Yes, on dry roads only
+    zh: 可以，只在干燥路面
+  answers:
+  - 0
+  explain:
+    fr: Quand les témoins d'usure affleurent (1,6 mm de sculpture), le pneu ne peut plus être utilisé.
+    en: When wear indicators are level (1.6 mm tread), the tyre can no longer be used.
+    zh: 磨损标记与胎面齐平（花纹深度 1.6 毫米）时，轮胎不得再使用。
+- id: quit-001
+  theme: quitter
+  q:
+    fr: Avant d'ouvrir la portière pour sortir sur la rue, que faut-il faire ?
+    en: Before opening the door to get out onto the street, what should you do?
+    zh: 在路边开门下车前应该怎么做？
+  choices:
+  - fr: Ouvrir tout de suite, puis regarder
+    en: Open at once, then look
+    zh: 先开门再看
+  - fr: Klaxonner
+    en: Sound the horn
+    zh: 按喇叭
+  - fr: Allumer les feux de détresse seulement
+    en: Switch on hazard lights only
+    zh: 只开双闪
+  - fr: Regarder dans le rétroviseur et par-dessus l'épaule
+    en: Check the mirror and over your shoulder
+    zh: 看后视镜并回头观察
+  answers:
+  - 3
+  explain:
+    fr: 'Vérifiez toujours rétroviseur et angle mort : cyclistes, deux-roues et autres véhicules peuvent arriver. Ouvrez doucement.'
+    en: 'Always check mirror and blind spot: cyclists, two-wheelers and other vehicles may be coming. Open gently.'
+    zh: 务必看后视镜和盲区：骑行者、两轮车和其他车辆可能驶来。轻轻开门。
+- id: quit-002
+  theme: quitter
+  q:
+    fr: Comment ouvrir la portière côté conducteur pour limiter le risque (« ouverture hollandaise ») ?
+    en: How to open the driver's door to limit risk (the "Dutch reach")?
+    zh: 如何打开驾驶侧车门以降低风险（“荷兰式开门”）？
+  choices:
+  - fr: En se penchant vers le volant
+    en: Leaning towards the wheel
+    zh: 身体倾向方向盘
+  - fr: Avec le pied
+    en: With your foot
+    zh: 用脚
+  - fr: Avec la main la plus éloignée de la portière, ce qui oblige à se tourner et regarder derrière
+    en: With the hand farthest from the door, forcing you to turn and look behind
+    zh: 用离车门较远的那只手开门，这样身体会转向并看到后方
+  - fr: Avec la main la plus proche, en poussant fort
+    en: With the nearest hand, pushing hard
+    zh: 用较近的手用力推
+  answers:
+  - 2
+  explain:
+    fr: Ouvrir avec la main opposée tourne le buste vers l'arrière et aide à voir arriver un cycliste.
+    en: Opening with the opposite hand turns your torso back and helps you see an approaching cyclist.
+    zh: 用异侧的手开门会让上身转向后方，更容易看见接近的骑行者。
+- id: quit-003
+  theme: quitter
+  q:
+    fr: En quittant votre véhicule garé en pente, que devez-vous faire ?
+    en: When leaving your car parked on a slope, what must you do?
+    zh: 把车停在坡上离开时必须做什么？
+  choices:
+  - fr: Laisser au point mort
+    en: Leave it in neutral
+    zh: 挂空挡
+  - fr: Serrer le frein à main et engager une vitesse (ou P), roues braquées vers le trottoir si descente
+    en: Apply the handbrake and a gear (or P), wheels turned to the kerb when facing downhill
+    zh: 拉手刹并挂挡（或 P 挡），下坡时车轮转向路缘
+  - fr: Laisser le moteur tourner
+    en: Leave the engine running
+    zh: 保持发动机运转
+  - fr: Rien de particulier
+    en: Nothing special
+    zh: 无需特别处理
+  answers:
+  - 1
+  explain:
+    fr: Frein à main, vitesse engagée (ou position P) et roues braquées contre le trottoir évitent que le véhicule roule seul.
+    en: Handbrake, gear engaged (or P) and wheels turned against the kerb stop the car rolling away.
+    zh: 拉手刹、挂挡（或 P 挡）并把车轮转向路缘，可防止车辆自行溜走。
+- id: quit-004
+  theme: quitter
+  q:
+    fr: Peut-on laisser un enfant ou un animal seul dans un véhicule fermé en été ?
+    en: May you leave a child or pet alone in a closed car in summer?
+    zh: 夏天可以把孩子或宠物单独留在封闭车内吗？
+  choices:
+  - fr: Oui, vitres fermées
+    en: Yes, with windows closed
+    zh: 可以，关窗就行
+  - fr: Non, la température monte très vite et c'est mortel
+    en: No, the temperature rises very fast and can be fatal
+    zh: 不可以，车内温度上升极快，可能致命
+  - fr: Oui, s'il dort
+    en: Yes, if asleep
+    zh: 可以，只要他睡着了
+  - fr: Oui, quelques minutes sans risque
+    en: Yes, a few minutes is safe
+    zh: 可以，几分钟没有风险
+  answers:
+  - 1
+  explain:
+    fr: Dans un habitacle fermé, la chaleur devient dangereuse en quelques minutes. Ne laissez jamais un enfant ou un animal seul.
+    en: In a closed car, heat becomes dangerous within minutes. Never leave a child or pet alone.
+    zh: 封闭车内几分钟就会变得危险。绝不要把孩子或动物单独留在车里。
+- id: quit-005
+  theme: quitter
+  q:
+    fr: Avant de laisser votre véhicule, que devez-vous vérifier ?
+    en: Before leaving your vehicle, what must you check?
+    zh: 离开车辆前必须检查什么？
+  choices:
+  - fr: Uniquement le coffre
+    en: Only the boot
+    zh: 只检查后备箱
+  - fr: Rien du tout
+    en: Nothing at all
+    zh: 什么都不用
+  - fr: Moteur coupé, clés retirées, portes verrouillées, rien de visible
+    en: Engine off, keys removed, doors locked, nothing visible
+    zh: 熄火、拔钥匙、锁好车门、车内不留可见物品
+  - fr: Seulement les phares éteints
+    en: Only that the lights are off
+    zh: 只要关灯
+  answers:
+  - 2
+  explain:
+    fr: Coupez le moteur, retirez la clé, verrouillez et ne laissez aucun objet visible pour limiter le vol.
+    en: Switch off, remove the key, lock up and leave nothing visible to deter theft.
+    zh: 熄火、拔钥匙、锁车，不留可见物品以防盗。
+- id: quit-006
+  theme: quitter
+  ref: Code de la route, art. R417-10
+  q:
+    fr: Vous vous arrêtez pour déposer quelqu'un. Les feux de détresse permettent-ils de s'arrêter n'importe où ?
+    en: You stop to drop someone off. Do hazard lights allow stopping anywhere?
+    zh: 你停车让人下车。开双闪就可以随便停吗？
+  choices:
+  - fr: Non, les interdictions d'arrêt et de stationnement restent applicables
+    en: No, stopping and parking bans still apply
+    zh: 不可以，禁停规定依然适用
+  - fr: Oui, partout
+    en: Yes, anywhere
+    zh: 可以，任何地方
+  - fr: Oui, pour moins de 5 minutes
+    en: Yes, for under 5 minutes
+    zh: 可以，5 分钟以内
+  - fr: Oui, sauf sur autoroute
+    en: Yes, except on motorways
+    zh: 可以，高速公路除外
+  answers:
+  - 0
+  explain:
+    fr: Les feux de détresse n'autorisent pas un arrêt interdit ou dangereux (passage piéton, virage, etc.).
+    en: Hazard lights do not make a forbidden or dangerous stop lawful (crossings, bends, etc.).
+    zh: 双闪不能使禁止或危险的停车合法（如人行横道、弯道等）。
+- id: quit-007
+  theme: quitter
+  q:
+    fr: Vous descendez de voiture sur le bord d'une route de nuit. Quel équipement devez-vous porter ?
+    en: You get out of your car at night on the roadside. What must you wear?
+    zh: 夜间在路边下车，你应穿戴什么？
+  choices:
+  - fr: Le gilet de sécurité rétroréfléchissant
+    en: The reflective safety vest
+    zh: 反光安全背心
+  - fr: Un manteau sombre
+    en: A dark coat
+    zh: 深色外套
+  - fr: Un casque
+    en: A helmet
+    zh: 头盔
+  - fr: Rien de spécial
+    en: Nothing special
+    zh: 无需特别穿戴
+  answers:
+  - 0
+  explain:
+    fr: Le gilet haute visibilité doit être enfilé avant de sortir du véhicule en cas d'arrêt d'urgence sur la route.
+    en: The high-visibility vest must be put on before leaving the vehicle after an emergency stop on the road.
+    zh: 紧急停车后，下车前必须先穿上高可视反光背心。
+- id: quit-008
+  theme: quitter
+  q:
+    fr: Le conducteur sort en dernier d'un véhicule avec des passagers. Comment faire sortir les enfants ?
+    en: The driver gets out with passengers. How should children get out?
+    zh: 驾驶人带着乘客下车时，孩子应如何下车？
+  choices:
+  - fr: Côté chaussée, vite
+    en: On the road side, quickly
+    zh: 从马路一侧，快点下
+  - fr: Seuls, sans surveillance
+    en: Alone and unsupervised
+    zh: 自己下，无人照看
+  - fr: Côté trottoir, en les accompagnant
+    en: On the kerb side, with you
+    zh: 从路边一侧，由你陪同
+  - fr: Par la fenêtre
+    en: Through the window
+    zh: 从车窗
+  answers:
+  - 2
+  explain:
+    fr: Faites sortir les enfants côté trottoir, en les surveillant, pour les éloigner de la circulation.
+    en: Let children out on the kerb side, supervised, away from traffic.
+    zh: 让孩子从人行道一侧下车并看护好，远离车流。
+- id: usa-001
+  theme: usagers
+  ref: Code de la route, art. R414-4
+  q:
+    fr: Pour dépasser un cycliste hors agglomération, quelle distance latérale minimale devez-vous laisser ?
+    en: To overtake a cyclist outside built-up areas, what minimum lateral distance must you leave?
+    zh: 在市区以外超越骑行者时，至少要保持多大的横向距离？
+  choices:
+  - fr: 0,5 m
+    en: 0,5 m
+    zh: 0,5 m
+  - fr: 1 m
+    en: 1 m
+    zh: 1 m
+  - fr: 1,5 m
+    en: 1,5 m
+    zh: 1,5 m
+  - fr: 2 m
+    en: 2 m
+    zh: 2 m
+  answers:
+  - 2
+  explain:
+    fr: L'intervalle latéral minimum est de 1 m en agglomération et de 1,5 m hors agglomération.
+    en: The minimum lateral gap is 1 m in built-up areas and 1.5 m outside.
+    zh: 最小横向间隔：市区内 1 米，市区外 1.5 米。
+- id: usa-002
+  theme: usagers
+  ref: Code de la route, art. R414-4
+  q:
+    fr: En agglomération, quelle est la distance latérale minimale pour dépasser un cycliste ?
+    en: In a built-up area, what is the minimum lateral distance to overtake a cyclist?
+    zh: 在市区内超越骑行者，最小横向距离是多少？
+  choices:
+  - fr: 0,5 m
+    en: 0,5 m
+    zh: 0,5 m
+  - fr: 1 m
+    en: 1 m
+    zh: 1 m
+  - fr: 1,5 m
+    en: 1,5 m
+    zh: 1,5 m
+  - fr: 2 m
+    en: 2 m
+    zh: 2 m
+  answers:
+  - 1
+  explain:
+    fr: En agglomération il faut laisser au moins 1 m ; hors agglomération au moins 1,5 m.
+    en: In built-up areas leave at least 1 m; outside at least 1.5 m.
+    zh: 市区内至少 1 米；市区外至少 1.5 米。
+- id: usa-003
+  theme: usagers
+  ref: Code de la route, art. R415-11
+  q:
+    fr: Un piéton attend au bord d'un passage pour piétons et manifeste l'intention de traverser. Que faites-vous ?
+    en: A pedestrian waits at a crossing and clearly intends to cross. What do you do?
+    zh: 一名行人在人行横道边等候，明显想要过马路。你应怎么做？
+  choices:
+  - fr: Je m'arrête et je le laisse passer
+    en: I stop and let them cross
+    zh: 停车让行人先过
+  - fr: Je passe s'il y a assez de place
+    en: I go if there is room
+    zh: 有空间就通过
+  - fr: Je ralentis seulement
+    en: I only slow down
+    zh: 只减速
+  - fr: Je klaxonne pour l'avertir
+    en: I sound the horn to warn them
+    zh: 按喇叭提醒
+  answers:
+  - 0
+  explain:
+    fr: Le conducteur doit céder le passage au piéton engagé ou manifestant clairement l'intention de traverser.
+    en: The driver must give way to a pedestrian who is crossing or clearly intends to cross.
+    zh: 驾驶人必须礼让正在过街或明显打算过街的行人。
+- id: usa-004
+  theme: usagers
+  ref: Code de la route, art. R432-1
+  q:
+    fr: Un véhicule prioritaire (ambulance, pompiers, police) approche avec sirène et gyrophare. Que devez-vous faire ?
+    en: An emergency vehicle approaches with siren and beacon. What must you do?
+    zh: 一辆使用警报器和警灯的优先通行车辆（救护车、消防车、警车）驶近，你应该怎么做？
+  choices:
+  - fr: Me ranger et au besoin m'arrêter pour le laisser passer
+    en: Pull over and, if needed, stop to let it pass
+    zh: 靠边，必要时停车让其通过
+  - fr: Klaxonner
+    en: Sound the horn
+    zh: 按喇叭
+  - fr: Ne rien changer
+    en: Change nothing
+    zh: 照常行驶
+  - fr: Accélérer pour le devancer
+    en: Speed up to stay ahead
+    zh: 加速甩开
+  answers:
+  - 0
+  explain:
+    fr: Vous devez faciliter son passage en vous rangeant, sans mettre personne en danger ni griller un feu rouge.
+    en: You must help it through by pulling over, without endangering anyone or running a red light.
+    zh: 应靠边让路，但不得危及他人或闯红灯。
+- id: usa-005
+  theme: usagers
+  ref: Code de la route, art. R422-3
+  q:
+    fr: Vous approchez d'un passage à niveau dont les feux rouges clignotent. Que faites-vous ?
+    en: You approach a level crossing with flashing red lights. What do you do?
+    zh: 你接近铁路道口，红灯闪烁。应怎么做？
+  choices:
+  - fr: Je contourne la barrière
+    en: I go around the barrier
+    zh: 绕过栏杆
+  - fr: Je m'arrête avant le passage à niveau et j'attends
+    en: I stop before the crossing and wait
+    zh: 在道口前停车等待
+  - fr: Je passe vite si je vois que le train est loin
+    en: I cross quickly if the train looks far away
+    zh: 如果火车看起来很远就快速通过
+  - fr: Je ralentis et je passe
+    en: I slow down and cross
+    zh: 减速通过
+  answers:
+  - 1
+  explain:
+    fr: 'Feux rouges clignotants ou barrières qui descendent : arrêt obligatoire. Un train ne peut pas s''arrêter rapidement.'
+    en: Flashing red lights or lowering barriers mean a mandatory stop. A train cannot stop quickly.
+    zh: 红灯闪烁或栏杆放下时必须停车。火车无法迅速刹停。
+- id: usa-006
+  theme: usagers
+  q:
+    fr: Pourquoi faut-il être très prudent près d'un camion à droite ?
+    en: Why take great care beside a lorry on its right?
+    zh: 为什么在货车右侧要格外小心？
+  choices:
+  - fr: Le camion roule toujours très vite
+    en: The lorry always goes very fast
+    zh: 货车总是开得很快
+  - fr: Le camion freine mal
+    en: The lorry brakes badly
+    zh: 货车刹车性能差
+  - fr: Le conducteur a des angles morts importants et ne vous voit pas forcément
+    en: The driver has large blind spots and may not see you
+    zh: 驾驶人有很大的盲区，可能看不到你
+  - fr: C'est interdit de rouler à droite d'un camion
+    en: It is forbidden to be on a lorry's right
+    zh: 禁止在货车右侧行驶
+  answers:
+  - 2
+  explain:
+    fr: Les poids lourds ont de grands angles morts, surtout à droite ; ne restez pas à leur hauteur et gardez des distances.
+    en: Heavy vehicles have large blind spots, especially on the right; do not stay alongside and keep your distance.
+    zh: 重型车辆盲区很大，尤其在右侧；不要并排停留，并保持距离。
+- id: usa-007
+  theme: usagers
+  q:
+    fr: Un car scolaire est arrêté, ses feux de détresse allumés et des enfants descendent. Que faire ?
+    en: A school bus is stopped with hazard lights on and children getting off. What to do?
+    zh: 校车停下，双闪亮着，孩子们正在下车。应怎么做？
+  choices:
+  - fr: Passer au plus près du car
+    en: Pass as close to the bus as possible
+    zh: 贴近校车通过
+  - fr: Ralentir fortement, être prêt à m'arrêter, les enfants peuvent traverser
+    en: Slow right down, be ready to stop; children may cross
+    zh: 大幅减速并随时准备停车，孩子可能横穿
+  - fr: Klaxonner pour les écarter
+    en: Sound the horn to move them
+    zh: 按喇叭驱赶
+  - fr: Passer à vitesse normale
+    en: Pass at normal speed
+    zh: 正常速度通过
+  answers:
+  - 1
+  explain:
+    fr: 'Les enfants sont imprévisibles : réduisez nettement votre vitesse et soyez prêt à vous arrêter.'
+    en: 'Children are unpredictable: cut your speed sharply and be ready to stop.'
+    zh: 孩子的行为难以预料：要明显降速并做好停车准备。
+- id: usa-008
+  theme: usagers
+  q:
+    fr: Les motards peuvent circuler entre les files. Comment éviter un accident ?
+    en: Motorcyclists may filter between lanes. How do you avoid an accident?
+    zh: 摩托车手可能在车道之间穿行。如何避免事故？
+  choices:
+  - fr: Ne regarder que devant
+    en: Only look ahead
+    zh: 只看前方
+  - fr: Regarder dans les rétroviseurs et par-dessus l'épaule avant de changer de file
+    en: Check mirrors and over your shoulder before changing lane
+    zh: 变道前看后视镜并回头确认
+  - fr: Klaxonner avant de se déporter
+    en: Sound the horn then move over
+    zh: 先按喇叭再变道
+  - fr: Se serrer à gauche pour les empêcher de passer
+    en: Hug the left to block them
+    zh: 靠左挡住他们
+  answers:
+  - 1
+  explain:
+    fr: 'Les deux-roues sont peu visibles : contrôle des rétroviseurs et de l''angle mort avant tout changement de file.'
+    en: 'Two-wheelers are hard to see: check mirrors and blind spot before any lane change.'
+    zh: 两轮车不易被看见：变道前必须检查后视镜和盲区。
+- id: mec-001
+  theme: mecanique
+  q:
+    fr: Le voyant de pression d'huile (rouge) s'allume en roulant. Que faire ?
+    en: The red oil pressure warning light comes on while driving. What to do?
+    zh: 行驶中红色机油压力灯亮起，应怎么办？
+  choices:
+  - fr: Accélérer pour refroidir
+    en: Speed up to cool it
+    zh: 加速降温
+  - fr: Continuer jusqu'à destination
+    en: Carry on to my destination
+    zh: 继续开到目的地
+  - fr: M'arrêter dès que possible en sécurité et couper le moteur
+    en: Stop as soon as safely possible and switch off the engine
+    zh: 尽快在安全处停车并熄火
+  - fr: Ajouter du liquide de lave-glace
+    en: Add washer fluid
+    zh: 加玻璃水
+  answers:
+  - 2
+  explain:
+    fr: 'Un voyant rouge signale un danger : arrêtez-vous rapidement. Rouler sans pression d''huile détruit le moteur.'
+    en: 'A red light means danger: stop quickly. Driving without oil pressure destroys the engine.'
+    zh: 红色指示灯表示危险：应尽快停车。没有机油压力继续行驶会毁坏发动机。
+- id: mec-002
+  theme: mecanique
+  q:
+    fr: Une pression de pneus insuffisante entraîne…
+    en: Under-inflated tyres cause…
+    zh: 轮胎气压不足会导致……
+  choices:
+  - fr: une meilleure adhérence
+    en: better grip
+    zh: 抓地力更好
+  - fr: une usure plus rapide, un allongement des distances de freinage et une surconsommation
+    en: faster wear, longer braking distances and higher fuel use
+    zh: 磨损加快、制动距离变长、油耗增加
+  - fr: aucun effet
+    en: no effect
+    zh: 没有影响
+  - fr: des économies de carburant
+    en: fuel savings
+    zh: 省油
+  answers:
+  - 1
+  explain:
+    fr: 'Vérifiez la pression à froid régulièrement : sous-gonflés, les pneus chauffent, s''usent et freinent moins bien.'
+    en: 'Check pressures cold and regularly: under-inflated tyres heat up, wear and brake worse.'
+    zh: 应定期在冷胎时检查气压：气压不足的轮胎会发热、磨损并降低刹车效果。
+- id: mec-003
+  theme: mecanique
+  q:
+    fr: À quel moment doit-on vérifier la pression des pneus ?
+    en: When should tyre pressure be checked?
+    zh: 应在什么时候检查胎压？
+  choices:
+  - fr: Juste après une longue autoroute
+    en: Right after a long motorway drive
+    zh: 长时间高速行驶后立刻
+  - fr: À froid, c'est-à-dire avant de rouler ou après un court trajet
+    en: Cold, i.e. before driving or after a short trip
+    zh: 在冷胎状态，即行车前或短途后
+  - fr: Uniquement après un changement de pneu
+    en: Only after a tyre change
+    zh: 只在换胎之后
+  - fr: Jamais, c'est inutile
+    en: Never, it is useless
+    zh: 不用检查
+  answers:
+  - 1
+  explain:
+    fr: La pression mesurée à chaud est trompeuse ; mesurez à froid et comparez à l'étiquette du constructeur.
+    en: Hot readings mislead; measure cold and compare to the manufacturer's label.
+    zh: 热胎时测量会不准；应在冷胎时测量并对照厂家标签。
+- id: mec-004
+  theme: mecanique
+  q:
+    fr: Les amortisseurs usés ont pour conséquence…
+    en: Worn shock absorbers lead to…
+    zh: 减震器磨损会造成……
+  choices:
+  - fr: une perte d'adhérence et un allongement de la distance de freinage
+    en: loss of grip and longer braking distance
+    zh: 抓地力下降、制动距离变长
+  - fr: une baisse de consommation
+    en: lower fuel use
+    zh: 油耗下降
+  - fr: une meilleure tenue de route
+    en: better road holding
+    zh: 操控更好
+  - fr: rien de notable
+    en: nothing noticeable
+    zh: 没有明显影响
+  answers:
+  - 0
+  explain:
+    fr: 'Des amortisseurs fatigués laissent la roue rebondir : adhérence et freinage se dégradent.'
+    en: 'Tired dampers let the wheel bounce: grip and braking get worse.'
+    zh: 减震器老化会让车轮跳动：抓地力和制动都会变差。
+- id: mec-005
+  theme: mecanique
+  q:
+    fr: Que se passe-t-il si le liquide de frein est insuffisant ou vieux ?
+    en: What happens if brake fluid is low or old?
+    zh: 制动液不足或老化会怎样？
+  choices:
+  - fr: La voiture consomme moins
+    en: The car uses less fuel
+    zh: 车更省油
+  - fr: Les pneus durent plus longtemps
+    en: Tyres last longer
+    zh: 轮胎更耐用
+  - fr: L'efficacité du freinage peut diminuer fortement
+    en: Braking efficiency can drop sharply
+    zh: 制动效能可能大幅下降
+  - fr: Rien, les freins fonctionnent autrement
+    en: Nothing, brakes work differently
+    zh: 没事，刹车靠别的方式工作
+  answers:
+  - 2
+  explain:
+    fr: Un liquide de frein insuffisant ou usé peut provoquer une perte de freinage. Il faut le contrôler et le renouveler.
+    en: Low or worn brake fluid can cause brake loss. Check and renew it.
+    zh: 制动液不足或老化可能导致制动失效，需检查并定期更换。
+- id: mec-006
+  theme: mecanique
+  q:
+    fr: Sur un véhicule équipé d'ABS, en cas de freinage d'urgence, il faut…
+    en: On a vehicle with ABS, in an emergency stop you should…
+    zh: 在装有 ABS 的车上紧急制动时应……
+  choices:
+  - fr: relâcher la pédale dès que ça vibre
+    en: release when it vibrates
+    zh: 一抖动就松开踏板
+  - fr: freiner seulement du frein à main
+    en: brake only with the handbrake
+    zh: 只用手刹
+  - fr: pomper sur la pédale
+    en: pump the pedal
+    zh: 连续点刹
+  - fr: appuyer à fond sur la pédale et la maintenir, en braquant si nécessaire
+    en: press hard and hold the pedal, steering if needed
+    zh: 把踏板踩到底并保持，必要时转向
+  answers:
+  - 3
+  explain:
+    fr: 'L''ABS empêche le blocage des roues : maintenez la pression sur la pédale ; les vibrations sont normales.'
+    en: 'ABS prevents wheel lock: keep pressure on the pedal; vibrations are normal.'
+    zh: ABS 防止车轮抱死：保持踩住踏板，出现抖动是正常的。
+- id: mec-007
+  theme: mecanique
+  q:
+    fr: Le voyant de batterie reste allumé pendant que vous roulez. Cela peut signaler…
+    en: The battery light stays on while driving. This may indicate…
+    zh: 行驶中电池指示灯一直亮着，可能说明……
+  choices:
+  - fr: que le réservoir est plein
+    en: a full tank
+    zh: 油箱已满
+  - fr: que les pneus sont gonflés
+    en: tyres are inflated
+    zh: 轮胎气压正常
+  - fr: un problème de charge (alternateur, courroie)
+    en: a charging problem (alternator, belt)
+    zh: 充电故障（发电机、皮带）
+  - fr: que le moteur est neuf
+    en: the engine is new
+    zh: 发动机是新的
+  answers:
+  - 2
+  explain:
+    fr: 'Voyant de batterie allumé en roulant : la batterie ne se recharge plus, la panne peut survenir rapidement.'
+    en: 'Battery light on while driving: the battery is no longer charging and a breakdown may follow soon.'
+    zh: 行驶中电池灯亮：电池不再充电，很快可能抛锚。
+- id: mec-008
+  theme: mecanique
+  q:
+    fr: Des plaquettes de frein usées…
+    en: Worn brake pads…
+    zh: 制动片磨损会……
+  choices:
+  - fr: réduisent le bruit uniquement
+    en: only reduce noise
+    zh: 只会降低噪音
+  - fr: améliorent le freinage
+    en: improve braking
+    zh: 改善制动
+  - fr: rallongent la distance de freinage et peuvent abîmer les disques
+    en: lengthen braking distance and may damage the discs
+    zh: 使制动距离变长，并可能损坏制动盘
+  - fr: n'ont aucun effet
+    en: have no effect
+    zh: 没有影响
+  answers:
+  - 2
+  explain:
+    fr: 'Plaquettes trop usées : freinage moins efficace, bruit métallique et disques endommagés.'
+    en: 'Over-worn pads: weaker braking, metallic noise and damaged discs.'
+    zh: 制动片过度磨损：制动效果变差，出现金属摩擦声，并损坏制动盘。
+- id: mec-009
+  theme: mecanique
+  q:
+    fr: La température du liquide de refroidissement est trop élevée (voyant rouge). Que faites-vous ?
+    en: The coolant temperature is too high (red light). What do you do?
+    zh: 冷却液温度过高（红灯）。你怎么做？
+  choices:
+  - fr: J'ouvre le bouchon immédiatement
+    en: I open the cap straight away
+    zh: 立刻打开水箱盖
+  - fr: Je continue en ville
+    en: I keep going in town
+    zh: 继续在市区行驶
+  - fr: Je roule plus vite
+    en: I drive faster
+    zh: 开得更快
+  - fr: Je m'arrête, je coupe le moteur et j'attends avant de toucher au bouchon
+    en: I stop, switch off and wait before touching the cap
+    zh: 停车熄火，等待冷却后再碰水箱盖
+  answers:
+  - 3
+  explain:
+    fr: Ouvrir un circuit chaud est dangereux (projection de liquide brûlant). Attendez le refroidissement.
+    en: Opening a hot system is dangerous (scalding liquid). Wait for it to cool.
+    zh: 打开高温系统很危险（会喷出滚烫液体），应等待冷却。
+- id: mec-010
+  theme: mecanique
+  q:
+    fr: Quel est l'effet d'essuie-glaces usés ?
+    en: What is the effect of worn wipers?
+    zh: 雨刷磨损会有什么影响？
+  choices:
+  - fr: Une visibilité réduite sous la pluie, donc un risque accru
+    en: Reduced visibility in rain, so higher risk
+    zh: 雨天视线变差，风险增加
+  - fr: Une baisse de consommation
+    en: Lower fuel use
+    zh: 油耗降低
+  - fr: Une meilleure visibilité
+    en: Better visibility
+    zh: 视线更好
+  - fr: Aucun effet
+    en: No effect
+    zh: 没有影响
+  answers:
+  - 0
+  explain:
+    fr: 'Des balais usés laissent des traces et réduisent la visibilité : remplacez-les régulièrement.'
+    en: 'Worn blades smear and cut visibility: replace them regularly.'
+    zh: 磨损的雨刷会留下水痕并降低视线：应定期更换。
+- id: equ-001
+  theme: equipements
+  ref: Code de la route, art. R412-1
+  q:
+    fr: Un enfant de moins de 10 ans voyage en voiture. Que faut-il utiliser ?
+    en: A child under 10 travels by car. What must be used?
+    zh: 10 岁以下的儿童乘车时必须使用什么？
+  choices:
+  - fr: Rien si l'enfant est sur la banquette arrière
+    en: Nothing if on the back seat
+    zh: 坐后排就不用
+  - fr: Un coussin sans ceinture
+    en: A cushion without a belt
+    zh: 只用坐垫，不系安全带
+  - fr: Un dispositif de retenue adapté à sa taille et à son poids
+    en: A restraint suited to their height and weight
+    zh: 与其身高体重相适应的约束装置
+  - fr: Seulement la ceinture normale
+    en: Only the normal belt
+    zh: 只用普通安全带
+  answers:
+  - 2
+  explain:
+    fr: Les enfants de moins de 10 ans doivent être retenus par un dispositif homologué adapté à leur morphologie.
+    en: Children under 10 must be restrained by an approved device suited to their build.
+    zh: 10 岁以下儿童必须使用经认证、适合其体型的约束装置。
+- id: equ-002
+  theme: equipements
+  q:
+    fr: Comment bien régler l'appui-tête ?
+    en: How to set the headrest properly?
+    zh: 如何正确调整头枕？
+  choices:
+  - fr: Loin derrière la tête
+    en: Far behind the head
+    zh: 离头很远
+  - fr: Le haut de l'appui-tête au niveau du haut du crâne, proche de la tête
+    en: Top of the headrest level with the top of the head, close to it
+    zh: 头枕上沿与头顶齐平，并靠近头部
+  - fr: Le plus bas possible
+    en: As low as possible
+    zh: 尽量调低
+  - fr: Il faut l'enlever
+    en: It should be removed
+    zh: 应该拆掉
+  answers:
+  - 1
+  explain:
+    fr: Bien réglé, l'appui-tête limite fortement le coup du lapin en cas de choc arrière.
+    en: Correctly set, the headrest greatly limits whiplash in a rear impact.
+    zh: 调整得当的头枕可大幅减轻后方碰撞造成的颈部挥鞭伤。
+- id: equ-003
+  theme: equipements
+  ref: Code de la route, art. R412-1
+  q:
+    fr: Quand la ceinture de sécurité est-elle obligatoire ?
+    en: When is the seat belt compulsory?
+    zh: 什么时候必须系安全带？
+  choices:
+  - fr: Uniquement à l'avant
+    en: Only in the front
+    zh: 只限前排
+  - fr: Pour tous les occupants, à toutes les places équipées
+    en: For all occupants in every seat fitted with one
+    zh: 所有乘员，凡装有安全带的座位都必须
+  - fr: Uniquement hors agglomération
+    en: Only outside built-up areas
+    zh: 只限市区以外
+  - fr: Uniquement sur autoroute
+    en: Only on motorways
+    zh: 只限高速公路
+  answers:
+  - 1
+  explain:
+    fr: Le port de la ceinture est obligatoire à toutes les places équipées, en ville comme sur route.
+    en: Seat belts are compulsory in every fitted seat, in town and on the road.
+    zh: 所有装有安全带的座位，无论市区还是公路都必须系。
+- id: equ-004
+  theme: equipements
+  q:
+    fr: Que fait un airbag ?
+    en: What does an airbag do?
+    zh: 安全气囊有什么作用？
+  choices:
+  - fr: Il remplace la ceinture
+    en: It replaces the belt
+    zh: 它可以代替安全带
+  - fr: Il complète la ceinture ; il ne la remplace pas
+    en: It complements the belt; it does not replace it
+    zh: 它是安全带的补充，不能代替安全带
+  - fr: Il évite tout choc
+    en: It prevents any impact
+    zh: 它能避免所有撞击
+  - fr: Il fonctionne seulement à l'arrêt
+    en: It works only when stopped
+    zh: 它只在车辆静止时起作用
+  answers:
+  - 1
+  explain:
+    fr: L'airbag n'est efficace qu'avec la ceinture attachée ; sans elle, il peut même être dangereux.
+    en: An airbag is only effective with the belt fastened; without it, it can even be dangerous.
+    zh: 安全气囊只有在系好安全带时才有效；不系安全带甚至可能有危险。
+- id: equ-005
+  theme: equipements
+  ref: Code de la route, art. R416-19
+  q:
+    fr: Quel équipement doit se trouver dans votre véhicule en cas d'arrêt d'urgence ?
+    en: What equipment must be in your vehicle for an emergency stop?
+    zh: 紧急停车时，车内必须备有什么？
+  choices:
+  - fr: Une lampe de poche seulement
+    en: A torch only
+    zh: 只要手电筒
+  - fr: Un extincteur uniquement
+    en: Only a fire extinguisher
+    zh: 只要灭火器
+  - fr: Une couverture
+    en: A blanket
+    zh: 毯子
+  - fr: Un gilet de haute visibilité et un triangle de présignalisation
+    en: A high-visibility vest and a warning triangle
+    zh: 高可视背心和警告三角牌
+  answers:
+  - 3
+  explain:
+    fr: Le gilet et le triangle de présignalisation sont obligatoires à bord (le gilet à portée de main).
+    en: The vest and warning triangle are compulsory on board (vest within reach).
+    zh: 车上必须有背心和警告三角牌（背心要放在伸手可及处）。
+- id: equ-006
+  theme: equipements
+  q:
+    fr: Le dispositif ESP sert à…
+    en: What does the ESP system do?
+    zh: ESP 系统的作用是……
+  choices:
+  - fr: augmenter la puissance du moteur
+    en: increase engine power
+    zh: 提高发动机功率
+  - fr: remplacer les pneus
+    en: replace the tyres
+    zh: 代替轮胎
+  - fr: réduire la consommation
+    en: lower fuel use
+    zh: 降低油耗
+  - fr: corriger la trajectoire en cas de survirage ou de sous-virage
+    en: correct the trajectory in oversteer or understeer
+    zh: 在转向过度或不足时修正行车轨迹
+  answers:
+  - 3
+  explain:
+    fr: L'ESP détecte une perte d'adhérence et freine certaines roues pour garder le véhicule sur sa trajectoire.
+    en: ESP detects loss of grip and brakes individual wheels to keep the car on course.
+    zh: ESP 检测到抓地力丢失后，会对个别车轮制动，使车辆保持原轨迹。
+- id: equ-007
+  theme: equipements
+  q:
+    fr: La nuit hors agglomération sur route non éclairée, quels feux utiliser ?
+    en: At night outside built-up areas on an unlit road, which lights should you use?
+    zh: 夜间在市区以外无照明的道路上应使用哪种灯？
+  choices:
+  - fr: Les feux de position seuls
+    en: Sidelights only
+    zh: 只开示宽灯
+  - fr: Les feux de route, en les remplaçant par les feux de croisement en cas de croisement
+    en: Main beams, switching to dipped beams when meeting traffic
+    zh: 远光灯，遇到来车时改用近光灯
+  - fr: Aucun feu
+    en: No lights
+    zh: 不开灯
+  - fr: Les antibrouillards seuls
+    en: Fog lamps only
+    zh: 只开雾灯
+  answers:
+  - 1
+  explain:
+    fr: Sur route non éclairée, feux de route ; il faut passer en feux de croisement pour ne pas éblouir les autres usagers.
+    en: On an unlit road use main beams; switch to dipped beams to avoid dazzling others.
+    zh: 在无照明道路用远光灯；要及时切换成近光灯，以免晃到别人。
+- id: equ-008
+  theme: equipements
+  q:
+    fr: Les feux antibrouillard arrière peuvent être utilisés…
+    en: Rear fog lamps may be used…
+    zh: 后雾灯可以在……使用
+  choices:
+  - fr: à chaque fois qu'il pleut
+    en: whenever it rains
+    zh: 一下雨就开
+  - fr: en cas de brouillard ou de chute de neige qui réduit fortement la visibilité
+    en: in fog or snow that sharply reduces visibility
+    zh: 大雾或降雪使能见度严重降低时
+  - fr: en permanence
+    en: all the time
+    zh: 一直开着
+  - fr: la nuit en ville
+    en: at night in town
+    zh: 夜间在市区
+  answers:
+  - 1
+  explain:
+    fr: Ils ne servent que par brouillard ou neige dense ; éteignez-les dès que la visibilité s'améliore pour ne pas éblouir.
+    en: Use them only in fog or heavy snow; switch off when visibility improves so as not to dazzle.
+    zh: 只在大雾或大雪时使用；能见度好转后立即关闭，免得晃到后车。
+- id: equ-009
+  theme: equipements
+  q:
+    fr: Pourquoi faut-il régler correctement ses rétroviseurs ?
+    en: Why adjust mirrors correctly?
+    zh: 为什么要正确调整后视镜？
+  choices:
+  - fr: Ce n'est pas utile
+    en: It is not useful
+    zh: 没有必要
+  - fr: Pour voir les passagers
+    en: To see the passengers
+    zh: 为了看到乘客
+  - fr: Pour voir la carrosserie
+    en: To see the bodywork
+    zh: 为了看到车身
+  - fr: Pour réduire les angles morts et voir ce qui arrive
+    en: To reduce blind spots and see approaching traffic
+    zh: 为了减小盲区、看清来车
+  answers:
+  - 3
+  explain:
+    fr: 'Bien réglés, les rétroviseurs réduisent l''angle mort, mais ne le suppriment pas : regardez aussi par-dessus l''épaule.'
+    en: 'Well set, mirrors reduce but do not remove the blind spot: also look over your shoulder.'
+    zh: 调整得当可以缩小盲区但不能消除：还要回头观察。
+- id: env-001
+  theme: environnement
+  q:
+    fr: Quelle conduite permet de réduire la consommation de carburant ?
+    en: Which driving style cuts fuel consumption?
+    zh: 哪种驾驶方式可以降低油耗？
+  choices:
+  - fr: Accélérer fort puis freiner brusquement
+    en: Accelerate hard then brake suddenly
+    zh: 猛加速再急刹车
+  - fr: Rouler en roue libre en descente moteur coupé
+    en: Coast downhill with the engine off
+    zh: 下坡熄火滑行
+  - fr: 'Conduire souple : anticiper, rouler à vitesse stable, passer les rapports tôt'
+    en: 'Drive smoothly: anticipate, hold a steady speed, shift up early'
+    zh: 平稳驾驶：提前预判、保持稳定车速、及早升挡
+  - fr: Rouler en 2e le plus longtemps possible
+    en: Stay in 2nd gear as long as possible
+    zh: 尽量长时间使用二挡
+  answers:
+  - 2
+  explain:
+    fr: 'L''éco-conduite : anticipation, vitesse régulière, rapport supérieur dès que possible. Ne coupez jamais le moteur en roulant (direction et freins assistés).'
+    en: 'Eco-driving: anticipation, steady speed, upshift early. Never switch off while moving (power steering and brakes).'
+    zh: 经济驾驶：预判、匀速、及早升挡。行驶中绝不能熄火（转向和刹车助力会失效）。
+- id: env-002
+  theme: environnement
+  q:
+    fr: Pourquoi vaut-il mieux éviter de laisser tourner le moteur à l'arrêt ?
+    en: Why avoid leaving the engine running when stopped?
+    zh: 为什么停车时应避免让发动机空转？
+  choices:
+  - fr: Il s'use moins
+    en: It wears less
+    zh: 磨损更小
+  - fr: Il consomme et pollue inutilement
+    en: It uses fuel and pollutes needlessly
+    zh: 白白耗油并造成污染
+  - fr: Cela n'a aucune conséquence
+    en: It has no consequence
+    zh: 没有任何影响
+  - fr: Il se refroidit trop vite
+    en: It cools too quickly
+    zh: 会冷却得太快
+  answers:
+  - 1
+  explain:
+    fr: 'Un moteur au ralenti consomme et émet des polluants sans faire avancer le véhicule : coupez-le lors d''un arrêt prolongé.'
+    en: 'An idling engine burns fuel and emits pollutants without moving: switch off at a long stop.'
+    zh: 怠速发动机耗油并排放污染物却不前进：长时间停车时应熄火。
+- id: env-003
+  theme: environnement
+  q:
+    fr: Quel est l'effet d'un coffre de toit chargé sur la consommation ?
+    en: What effect does a loaded roof box have on fuel use?
+    zh: 加装行李箱的车顶对油耗有什么影响？
+  choices:
+  - fr: Elle augmente à cause de la résistance de l'air
+    en: It increases because of air resistance
+    zh: 会增加，因为空气阻力增大
+  - fr: Elle diminue seulement au-delà de 90 km/h
+    en: It drops only above 90 km/h
+    zh: 只有超过 90 公里/小时才降低
+  - fr: Elle diminue
+    en: It decreases
+    zh: 会降低
+  - fr: Aucun effet
+    en: No effect
+    zh: 没有影响
+  answers:
+  - 0
+  explain:
+    fr: Un coffre de toit dégrade l'aérodynamique et peut faire grimper la consommation de façon sensible. Retirez-le quand il est vide.
+    en: A roof box worsens aerodynamics and can raise consumption noticeably. Remove it when empty.
+    zh: 车顶行李箱会恶化空气动力学，使油耗明显上升。空载时应拆下。
+- id: env-004
+  theme: environnement
+  q:
+    fr: Que faire d'une huile moteur usagée après une vidange ?
+    en: What should be done with used engine oil after an oil change?
+    zh: 换机油后的废机油应怎么处理？
+  choices:
+  - fr: La mettre à la poubelle ordinaire
+    en: Put it in the ordinary bin
+    zh: 扔进普通垃圾桶
+  - fr: La verser dans l'égout
+    en: Pour it down the drain
+    zh: 倒进下水道
+  - fr: La jeter dans la nature
+    en: Dump it outdoors
+    zh: 倒在野外
+  - fr: La déposer dans un point de collecte spécialisé (garage, déchetterie)
+    en: Take it to a specialised collection point (garage, recycling centre)
+    zh: 送到专门的回收点（修车厂、垃圾回收站）
+  answers:
+  - 3
+  explain:
+    fr: 'Un litre d''huile usagée pollue des millions de litres d''eau : elle doit être collectée et recyclée.'
+    en: 'One litre of used oil can pollute huge volumes of water: it must be collected and recycled.'
+    zh: 一升废机油就能污染大量水体：必须回收再利用。
+- id: env-005
+  theme: environnement
+  q:
+    fr: La vignette Crit'Air sert à…
+    en: What is the Crit'Air sticker for?
+    zh: Crit'Air 环保标签的用途是……
+  choices:
+  - fr: remplacer la carte grise
+    en: replacing the registration certificate
+    zh: 代替行驶证
+  - fr: prouver que l'assurance est à jour
+    en: proving insurance is valid
+    zh: 证明保险有效
+  - fr: classer les véhicules selon leurs émissions polluantes pour la circulation dans certaines zones
+    en: classing vehicles by pollutant emissions for access to certain zones
+    zh: 按污染物排放对车辆分级，用于某些区域的通行管理
+  - fr: payer le stationnement
+    en: paying for parking
+    zh: 支付停车费
+  answers:
+  - 2
+  explain:
+    fr: Crit'Air classe les véhicules de 0 à 5 selon leur pollution ; certaines zones à faibles émissions restreignent l'accès.
+    en: Crit'Air rates vehicles from 0 to 5 by pollution; some low-emission zones restrict access.
+    zh: Crit'Air 按污染程度把车辆分为 0 至 5 级；一些低排放区限制部分车辆进入。
+- id: env-006
+  theme: environnement
+  q:
+    fr: Quel entretien aide à limiter la pollution et la consommation ?
+    en: Which maintenance helps limit pollution and fuel use?
+    zh: 哪种保养有助于减少污染和油耗？
+  choices:
+  - fr: Ne jamais faire de révision
+    en: Never servicing
+    zh: 从不做保养
+  - fr: Contrôle régulier du moteur, des pneus et des filtres
+    en: Regular checks of engine, tyres and filters
+    zh: 定期检查发动机、轮胎和滤清器
+  - fr: Remplacer l'huile par de l'eau
+    en: Replacing oil with water
+    zh: 用水代替机油
+  - fr: Enlever le pot d'échappement
+    en: Removing the exhaust
+    zh: 拆掉排气管
+  answers:
+  - 1
+  explain:
+    fr: Un véhicule bien entretenu consomme moins et rejette moins de polluants.
+    en: A well-maintained vehicle uses less fuel and emits fewer pollutants.
+    zh: 保养良好的车辆油耗更低、排放更少。
+- id: env-007
+  theme: environnement
+  q:
+    fr: Parmi ces moyens, lequel réduit le plus l'impact environnemental d'un trajet ?
+    en: Which of these cuts the environmental impact of a trip the most?
+    zh: 下列哪种方式最能减少出行的环境影响？
+  choices:
+  - fr: Le covoiturage
+    en: Car-sharing
+    zh: 拼车
+  - fr: Rouler avec les pneus sous-gonflés
+    en: Driving with under-inflated tyres
+    zh: 胎压不足时行驶
+  - fr: Laisser tourner le moteur pour chauffer
+    en: Leaving the engine running to warm up
+    zh: 发动机空转预热
+  - fr: Rouler seul à vitesse élevée
+    en: Driving alone at high speed
+    zh: 独自高速驾驶
+  answers:
+  - 0
+  explain:
+    fr: Partager le véhicule divise les émissions par personne transportée.
+    en: Sharing a vehicle divides emissions per person carried.
+    zh: 共用车辆能让每个乘客分摊的排放量下降。
+- id: env-008
+  theme: environnement
+  q:
+    fr: À 130 km/h plutôt qu'à 110 km/h, la consommation de carburant…
+    en: At 130 km/h instead of 110 km/h, fuel consumption…
+    zh: 与 110 公里/小时相比，以 130 公里/小时行驶时，油耗……
+  choices:
+  - fr: augmente nettement
+    en: rises significantly
+    zh: 明显增加
+  - fr: reste identique
+    en: stays the same
+    zh: 保持不变
+  - fr: diminue
+    en: falls
+    zh: 下降
+  - fr: diminue sur autoroute seulement
+    en: falls on motorways only
+    zh: 只在高速公路上下降
+  answers:
+  - 0
+  explain:
+    fr: 'La résistance de l''air augmente avec le carré de la vitesse : rouler plus vite coûte beaucoup en carburant.'
+    en: 'Air resistance rises with the square of speed: going faster costs a lot of fuel.'
+    zh: 空气阻力与速度的平方成正比：开得越快越费油。
+- id: sec-001
+  theme: secours
+  q:
+    fr: Vous arrivez sur un accident. Quelle est la bonne succession d'actions ?
+    en: You arrive at an accident. What is the right order of actions?
+    zh: 你遇到一起事故，正确的行动顺序是什么？
+  choices:
+  - fr: Alerter, partir, protéger
+    en: Alert, leave, protect
+    zh: 报警、离开、保护
+  - fr: Filmer, alerter, secourir
+    en: Film, alert, help
+    zh: 拍摄、报警、施救
+  - fr: Secourir, protéger, alerter
+    en: Help, protect, alert
+    zh: 施救、保护、报警
+  - fr: Protéger, alerter, secourir
+    en: Protect, alert, help
+    zh: 保护、报警、施救
+  answers:
+  - 3
+  explain:
+    fr: Protéger d'abord (pour éviter un sur-accident), puis alerter, puis secourir les victimes.
+    en: Protect first (to avoid a second collision), then alert, then help the casualties.
+    zh: 先保护现场（避免二次事故），再报警，然后救助伤者。
+- id: sec-002
+  theme: secours
+  q:
+    fr: Quel numéro européen d'urgence fonctionne dans toute l'Union ?
+    en: Which European emergency number works across the Union?
+    zh: 整个欧盟通用的紧急电话是哪个？
+  choices:
+  - fr: '112'
+    en: '112'
+    zh: '112'
+  - fr: '118'
+    en: '118'
+    zh: '118'
+  - fr: '10'
+    en: '10'
+    zh: '10'
+  - fr: '911'
+    en: '911'
+    zh: '911'
+  answers:
+  - 0
+  explain:
+    fr: Le 112 est gratuit et valable dans toute l'Union européenne ; en France, on peut aussi appeler le 15 (SAMU) ou le 18 (pompiers).
+    en: 112 is free and works across the EU; in France you can also call 15 (SAMU) or 18 (fire brigade).
+    zh: 112 免费，在整个欧盟通用；在法国也可拨 15（急救）或 18（消防）。
+- id: sec-003
+  theme: secours
+  q:
+    fr: Un blessé est inconscient mais respire. Quelle position adopter ?
+    en: An injured person is unconscious but breathing. What position?
+    zh: 伤者昏迷但有呼吸，应让其保持什么体位？
+  choices:
+  - fr: Sur le dos, jambes relevées
+    en: On the back, legs raised
+    zh: 仰卧、抬高双腿
+  - fr: Assis, dos contre un mur
+    en: Sitting against a wall
+    zh: 靠墙坐着
+  - fr: La position latérale de sécurité
+    en: The recovery position
+    zh: 复苏侧卧位
+  - fr: Debout
+    en: Standing
+    zh: 站立
+  answers:
+  - 2
+  explain:
+    fr: La PLS libère les voies aériennes et évite l'étouffement par la langue ou les vomissements.
+    en: The recovery position keeps the airway open and avoids choking on the tongue or vomit.
+    zh: 侧卧位可保持气道通畅，避免舌头后坠或呕吐物造成窒息。
+- id: sec-004
+  theme: secours
+  q:
+    fr: Un blessé ne respire pas. Que faire en attendant les secours ?
+    en: An injured person is not breathing. What to do until help arrives?
+    zh: 伤者没有呼吸，等待救援期间应做什么？
+  choices:
+  - fr: Le mettre en PLS
+    en: Put them in recovery position
+    zh: 让其侧卧
+  - fr: Lui donner à boire
+    en: Give them a drink
+    zh: 给他喝水
+  - fr: Attendre sans rien faire
+    en: Wait and do nothing
+    zh: 什么都不做，等待
+  - fr: Pratiquer un massage cardiaque et utiliser un défibrillateur si possible
+    en: Do chest compressions and use a defibrillator if available
+    zh: 做心脏按压，有条件就使用除颤器
+  answers:
+  - 3
+  explain:
+    fr: En l'absence de respiration, commencez immédiatement le massage cardiaque et utilisez un défibrillateur dès qu'il est disponible.
+    en: If there is no breathing, start chest compressions at once and use a defibrillator as soon as one is available.
+    zh: 没有呼吸时立即开始心脏按压，一旦有除颤器就使用。
+- id: sec-005
+  theme: secours
+  q:
+    fr: Une personne saigne abondamment d'un bras. Que faire ?
+    en: A person is bleeding heavily from an arm. What do you do?
+    zh: 一个人手臂大量出血，应怎么办？
+  choices:
+  - fr: Laver la plaie et attendre
+    en: Wash the wound and wait
+    zh: 冲洗伤口然后等待
+  - fr: Retirer le vêtement collé à la plaie
+    en: Remove clothing stuck to the wound
+    zh: 拔掉粘在伤口上的衣物
+  - fr: Comprimer directement la plaie avec la main ou un tissu propre et alerter
+    en: Press directly on the wound with a hand or clean cloth and call for help
+    zh: 用手或干净布料直接压住伤口并呼救
+  - fr: Faire boire de l'eau
+    en: Give water to drink
+    zh: 给他喝水
+  answers:
+  - 2
+  explain:
+    fr: La compression directe et continue arrête la plupart des hémorragies. Alertez les secours.
+    en: Direct, continuous pressure stops most bleeding. Call emergency services.
+    zh: 持续直接加压能止住大多数出血。同时通知急救。
+- id: sec-006
+  theme: secours
+  q:
+    fr: Un motard est tombé et reste conscient avec son casque. Faut-il le retirer ?
+    en: A motorcyclist has fallen and is conscious with their helmet on. Should you remove it?
+    zh: 一名摩托车手摔倒，戴着头盔但清醒。应该摘掉头盔吗？
+  choices:
+  - fr: Oui, pour qu'il respire mieux
+    en: Yes, so he breathes better
+    zh: 是，让他呼吸更顺畅
+  - fr: Non, sauf nécessité absolue (obstruction des voies aériennes)
+    en: No, unless absolutely necessary (airway blocked)
+    zh: 不应摘，除非绝对必要（气道被堵）
+  - fr: Oui, immédiatement
+    en: Yes, immediately
+    zh: 是，立即摘
+  - fr: Oui, pour le faire boire
+    en: Yes, to give a drink
+    zh: 是，为了给他喝水
+  answers:
+  - 1
+  explain:
+    fr: Le casque protège aussi le cou et le rachis ; on ne l'enlève que s'il empêche de libérer les voies aériennes.
+    en: The helmet also protects the neck and spine; remove it only if it prevents clearing the airway.
+    zh: 头盔同时保护颈椎和脊柱；只有当它妨碍开放气道时才摘。
+- id: sec-007
+  theme: secours
+  q:
+    fr: Vous voyez de la fumée sortir d'un véhicule accidenté avec des blessés. Que faites-vous ?
+    en: You see smoke coming from a crashed vehicle with casualties. What do you do?
+    zh: 你看见一辆出事故的车冒烟，车里有伤者。你怎么做？
+  choices:
+  - fr: J'attends qu'il y ait des flammes
+    en: I wait for flames
+    zh: 等到起火再说
+  - fr: J'alerte les secours, je balise et j'éloigne si possible les personnes valides, en évitant de me mettre en danger
+    en: I call emergency services, mark the scene and move able people away if possible, without endangering myself
+    zh: 通知急救、设置警示，并在不危及自身的前提下尽量带离能行动的人
+  - fr: Je m'éloigne sans prévenir
+    en: I leave without telling anyone
+    zh: 不通知任何人就走开
+  - fr: Je tire tous les blessés sans précaution
+    en: I pull all casualties out carelessly
+    zh: 不加防护地硬拖所有伤者
+  answers:
+  - 1
+  explain:
+    fr: La priorité est de se protéger soi-même, d'alerter, de baliser et d'éloigner les personnes d'un danger immédiat.
+    en: 'Priority: protect yourself, alert, mark the scene and move people out of immediate danger.'
+    zh: 优先保护自己、报警、设置警示，并让众人远离直接危险。
+- id: sec-008
+  theme: secours
+  q:
+    fr: Pour appeler les secours, quelles informations donnez-vous ?
+    en: When calling emergency services, what information do you give?
+    zh: 拨打急救电话时应提供哪些信息？
+  choices:
+  - fr: Le lieu précis, la nature de l'accident, le nombre et l'état des victimes
+    en: The exact place, the nature of the accident, the number and state of casualties
+    zh: 确切地点、事故性质、伤者人数和伤情
+  - fr: Seulement mon nom
+    en: Only my name
+    zh: 只说我的名字
+  - fr: Ce que j'ai mangé
+    en: What I ate
+    zh: 我吃了什么
+  - fr: Le modèle de la voiture
+    en: The car model
+    zh: 车型
+  answers:
+  - 0
+  explain:
+    fr: Soyez précis sur le lieu et la situation, répondez aux questions et ne raccrochez qu'à la demande du régulateur.
+    en: Be precise on location and situation, answer questions and hang up only when told to.
+    zh: 准确说明地点和情况，回答询问，直到对方让你挂断再挂。
+- id: sec-009
+  theme: secours
+  q:
+    fr: Une brûlure légère s'est produite. Que faire ?
+    en: A minor burn has occurred. What should you do?
+    zh: 发生了轻度烧伤，应怎么办？
+  choices:
+  - fr: La refroidir sous l'eau tiède, sans glace ni beurre
+    en: Cool it under lukewarm water, no ice or butter
+    zh: 用温水冲洗降温，不要用冰或黄油
+  - fr: Percer les cloques
+    en: Burst the blisters
+    zh: 挑破水泡
+  - fr: Appliquer du beurre
+    en: Apply butter
+    zh: 涂黄油
+  - fr: Frotter avec de la glace
+    en: Rub with ice
+    zh: 用冰块擦
+  answers:
+  - 0
+  explain:
+    fr: Refroidissez rapidement à l'eau tempérée ; ne percez pas les cloques et n'appliquez aucun corps gras.
+    en: Cool quickly with tepid water; do not burst blisters or apply greasy substances.
+    zh: 立即用温水冷却；不要挑破水泡，也不要涂油脂。
+- id: circ-101
+  theme: circulation
+  ref: Code de la route, art. R412-12
+  q:
+    fr: Quelle distance de sécurité minimale doit-on respecter avec le véhicule qui précède ?
+    en: What minimum safety distance should you keep from the vehicle ahead?
+    zh: 与前车至少应保持多大的安全距离？
+  choices:
+  - fr: Une distance parcourue en au moins 2 secondes
+    en: A distance covered in at least 2 seconds
+    zh: 至少 2 秒行驶的距离
+  - fr: Une longueur de voiture
+    en: One car length
+    zh: 一个车身长度
+  - fr: Aucune, si je roule lentement
+    en: None if I drive slowly
+    zh: 车速慢就不需要
+  - fr: 10 mètres quelle que soit la vitesse
+    en: 10 m whatever the speed
+    zh: 不论速度，10 米
+  answers:
+  - 0
+  explain:
+    fr: 'Respectez au moins l''intervalle de 2 secondes : à 90 km/h cela représente environ 50 m.'
+    en: 'Keep at least a 2-second gap: at 90 km/h that is about 50 m.'
+    zh: 至少保持 2 秒的间隔：在 90 公里/小时下约 50 米。
+- id: circ-102
+  theme: circulation
+  ref: Code de la route, art. R412-10
+  q:
+    fr: Quand faut-il mettre son clignotant ?
+    en: When must you signal with your indicator?
+    zh: 什么时候必须打转向灯？
+  choices:
+  - fr: Assez tôt avant de changer de direction ou de file
+    en: Early enough before changing direction or lane
+    zh: 改变方向或变道前，要提前足够时间
+  - fr: Seulement la nuit
+    en: Only at night
+    zh: 只在夜间
+  - fr: Seulement après avoir tourné
+    en: Only after turning
+    zh: 转弯之后才打
+  - fr: Seulement en ville
+    en: Only in town
+    zh: 只在市区
+  answers:
+  - 0
+  explain:
+    fr: Le clignotant prévient les autres usagers avant la manœuvre ; il ne vous donne pas la priorité pour autant.
+    en: The indicator warns others before the manoeuvre; it does not give you priority.
+    zh: 转向灯在操作前提醒其他道路使用者；但并不因此获得优先权。
+- id: circ-103
+  theme: circulation
+  ref: Code de la route, art. R415-5
+  q:
+    fr: À un carrefour sans panneau ni feu, qui a la priorité ?
+    en: At a junction with no sign or light, who has priority?
+    zh: 在没有标志也没有信号灯的路口，谁有优先权？
+  choices:
+  - fr: Le véhicule qui vient de ma droite
+    en: The vehicle coming from my right
+    zh: 从我右侧来的车辆
+  - fr: Le plus rapide
+    en: The fastest
+    zh: 最快的车辆
+  - fr: Le plus gros véhicule
+    en: The largest vehicle
+    zh: 最大的车辆
+  - fr: Le véhicule qui vient de ma gauche
+    en: The vehicle coming from my left
+    zh: 从我左侧来的车辆
+  answers:
+  - 0
+  explain:
+    fr: La règle de la priorité à droite s'applique en l'absence de signalisation contraire.
+    en: The priority-to-the-right rule applies unless signs say otherwise.
+    zh: 没有相反标志时，适用右侧优先规则。
+- id: circ-104
+  theme: circulation
+  ref: Code de la route, art. R412-30
+  q:
+    fr: Le feu passe à l'orange alors que vous approchez. Que faire ?
+    en: The light turns amber as you approach. What should you do?
+    zh: 接近路口时信号灯变为黄灯，应怎么办？
+  choices:
+  - fr: Accélérer toujours
+    en: Always speed up
+    zh: 总是加速通过
+  - fr: Klaxonner et passer
+    en: Sound the horn and go
+    zh: 按喇叭通过
+  - fr: M'arrêter, sauf si l'arrêt est dangereux
+    en: Stop unless stopping is dangerous
+    zh: 停车，除非刹车会造成危险
+  - fr: Passer sans regarder
+    en: Go without looking
+    zh: 不看直接通过
+  answers:
+  - 2
+  explain:
+    fr: L'orange fixe équivaut à un arrêt obligatoire sauf si le conducteur ne peut plus s'arrêter dans de bonnes conditions de sécurité.
+    en: A steady amber means stop unless you can no longer stop safely.
+    zh: 黄灯常亮表示应停车，除非已无法安全停下。
+- id: circ-105
+  theme: circulation
+  q:
+    fr: Sur autoroute, quelle est la voie à utiliser normalement ?
+    en: On a motorway, which lane do you normally use?
+    zh: 在高速公路上通常使用哪条车道？
+  choices:
+  - fr: La voie du milieu en permanence
+    en: The middle lane permanently
+    zh: 一直用中间车道
+  - fr: La bande d'arrêt d'urgence
+    en: The hard shoulder
+    zh: 应急停车带
+  - fr: La voie la plus à droite, les autres servant à dépasser
+    en: The right-most lane, the others being for overtaking
+    zh: 最右侧车道，其他车道用于超车
+  - fr: La voie de gauche
+    en: The left lane
+    zh: 左侧车道
+  answers:
+  - 2
+  explain:
+    fr: On roule à droite et on ne se rabat qu'une fois le dépassement terminé ; la bande d'arrêt d'urgence est réservée aux urgences.
+    en: Keep right and return to it after overtaking; the hard shoulder is only for emergencies.
+    zh: 靠右行驶，超车结束后回到右侧；应急停车带仅供紧急使用。
+- id: circ-106
+  theme: circulation
+  q:
+    fr: Sur autoroute, peut-on faire demi-tour ou marche arrière ?
+    en: On a motorway, may you U-turn or reverse?
+    zh: 在高速公路上可以掉头或倒车吗？
+  choices:
+  - fr: Oui, sur la bande d'arrêt d'urgence
+    en: Yes, on the hard shoulder
+    zh: 可以，在应急停车带上
+  - fr: Oui, si personne n'arrive
+    en: Yes, if nobody is coming
+    zh: 可以，只要没有来车
+  - fr: Non, c'est interdit
+    en: No, it is forbidden
+    zh: 不可以，禁止
+  - fr: Oui, la nuit
+    en: Yes, at night
+    zh: 可以，夜间
+  answers:
+  - 2
+  explain:
+    fr: Demi-tour et marche arrière sont interdits sur autoroute, y compris sur la bande d'arrêt d'urgence.
+    en: U-turns and reversing are forbidden on motorways, including the hard shoulder.
+    zh: 高速公路上禁止掉头和倒车，应急停车带上也一样。
+- id: rte-001
+  theme: route
+  q:
+    fr: Sur chaussée mouillée, la distance de freinage est…
+    en: On a wet road, braking distance is…
+    zh: 在湿滑路面上，制动距离……
+  choices:
+  - fr: identique
+    en: the same
+    zh: 一样
+  - fr: plus courte
+    en: shorter
+    zh: 更短
+  - fr: environ 2 fois plus longue qu'à sec
+    en: about twice as long as on a dry road
+    zh: 大约是干燥路面的 2 倍
+  - fr: divisée par 2
+    en: halved
+    zh: 减半
+  answers:
+  - 2
+  explain:
+    fr: 'La pluie diminue l''adhérence : la distance de freinage peut doubler. Réduisez la vitesse et augmentez les distances.'
+    en: 'Rain reduces grip: braking distance can double. Slow down and increase gaps.'
+    zh: 雨水降低附着力：制动距离可能翻倍。应降低车速并加大车距。
+- id: rte-002
+  theme: route
+  q:
+    fr: Dans un tunnel, que devez-vous faire ?
+    en: In a tunnel, what must you do?
+    zh: 在隧道里应该怎么做？
+  choices:
+  - fr: Rouler très vite pour sortir
+    en: Drive fast to get out
+    zh: 开快点尽快出去
+  - fr: Éteindre les phares
+    en: Switch off the lights
+    zh: 关灯
+  - fr: S'arrêter pour téléphoner
+    en: Stop to phone
+    zh: 停车打电话
+  - fr: Allumer les feux de croisement, garder les distances et ne pas changer de file inutilement
+    en: Switch on dipped lights, keep your distance and avoid needless lane changes
+    zh: 开近光灯、保持车距，不要无故变道
+  answers:
+  - 3
+  explain:
+    fr: Dans un tunnel, feux de croisement, distances de sécurité et respect strict de la signalisation.
+    en: In a tunnel use dipped lights, keep safety distances and obey signals strictly.
+    zh: 在隧道内：开近光灯、保持安全车距并严格遵守标志。
+- id: rte-003
+  theme: route
+  q:
+    fr: Quel marquage au sol indique que le dépassement est interdit ?
+    en: Which road marking means overtaking is forbidden?
+    zh: 哪种路面标线表示禁止超车？
+  choices:
+  - fr: Une ligne continue
+    en: A continuous line
+    zh: 实线
+  - fr: Des flèches de rabattement
+    en: Merge arrows
+    zh: 并线箭头
+  - fr: Une ligne discontinue
+    en: A dashed line
+    zh: 虚线
+  - fr: Une ligne d'arrêt
+    en: A stop line
+    zh: 停止线
+  answers:
+  - 0
+  explain:
+    fr: Une ligne continue interdit de la franchir ou de la chevaucher.
+    en: A continuous line may not be crossed or straddled.
+    zh: 实线不得跨越或压线。

@@ -1,0 +1,51 @@
+name: Générer des questions du code
+
+# Questions originales du code de la route (Gemini, clé GEMINI_CONTENT_KEY), vérifiées par une seconde passe indépendante.
+# Ouvre une PR, jamais fusionnée automatiquement : un humain (ou un autre AI) relit avant de retirer review: pending.
+on:
+  workflow_dispatch:
+    inputs:
+      max: { description: "Nombre maximal de questions", default: "12" }
+      theme: { description: "Thème (vide = le plus en retard)", default: "" }
+  schedule:
+    - cron: "47 4 * * *"
+
+concurrency:
+  group: gen-code
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: pip install pyyaml && npm ci
+      - name: Vérifier la clé
+        run: test -n "$GEMINI_CONTENT_KEY" || { echo "::error::Secret GEMINI_CONTENT_KEY absent"; exit 1; }
+      - name: Générer
+        run: python3 content-gen/gen_code.py --max "${{ inputs.max || '12' }}" --theme "${{ inputs.theme }}" | tee /tmp/gen.log
+      - name: Contrôles
+        id: check
+        run: |
+          if git diff --quiet -- content; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          npm run validate --silent && npm test && npm run typecheck
+      - name: PR (sans fusion automatique)
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          branch="gen-code/$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"; git add content; git commit -qm "Questions du code générées (à relire)"
+          git push -q origin "$branch"
+          { echo "Questions originales générées par Gemini puis vérifiées par une seconde passe indépendante. Elles portent \`review: pending\` : à relire (article cité, réponses, traductions) avant de retirer ce champ. Ne pas fusionner sans relecture."; echo; grep '^RESULT' /tmp/gen.log | sed 's/^RESULT /- /'; } > /tmp/body.md
+          gh pr create --base main --head "$branch" --title "Questions du code générées (à relire)" --body-file /tmp/body.md
