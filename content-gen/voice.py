@@ -43,14 +43,14 @@ def tts(text, voice, out):
     return p.returncode == 0
 
 STYLE = {
-    'fr': "Dis avec joie et fierté, d'une voix chaude et enjouée de mascotte pour enfants, diction très claire. Le nom de la mascotte, Couyaya, se prononce « kou-ya-ya », avec l'accent sur le « ya » du milieu : ",
-    'zh': "用开心、自豪、温暖活泼的语气说，像儿童动画里的吉祥物，吐字清晰。吉祥物的名字 Couyaya 读作“酷-呀-呀”：",
+    'fr': "Dis avec beaucoup de joie et de fierté : ",
+    'zh': "用非常开心、自豪的语气说：",
 }
 
 def preview():
     out = os.path.join(HERE, 'voice-preview'); os.makedirs(out, exist_ok=True)
     voices = ['Leda', 'Zephyr', 'Puck', 'Aoede']
-    jobs = [(v, 'fr', 'fier', 'Couyaya est fier de toi !') for v in voices] + [('Leda', 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！')]
+    jobs = [(v, 'fr', 'fier', 'Couyaya est fier de toi !') for v in ['Leda', 'Zephyr', 'Puck']] + [('Leda', 'zh', 'bang', 'Couyaya 为你骄傲！你真棒！'), ('Aoede', 'fr', 'fier', 'Couyaya est fier de toi !')]
     for v, lang, tag, text in jobs:
         f = f'{v}-{lang}-{tag}.mp3'
         ok = tts(STYLE[lang] + text, v, os.path.join(out, f))
@@ -68,7 +68,7 @@ def build():
             text = texts[lang]
             key = f'{lang}/{pid}'
             if manifest.get(key) == text and os.path.exists(os.path.join(out, key + '.mp3')): continue
-            if tts(STYLE[lang].replace('Couyaya', cfg.get('spell', {}).get(lang, 'Couyaya')) + text.replace('Couyaya', cfg.get('spell', {}).get(lang, 'Couyaya')), cfg['voice'], os.path.join(out, key + '.mp3')):
+            if tts(STYLE[lang] + text.replace('Couyaya', cfg.get('spell', {}).get(lang, 'Couyaya')), cfg['voice'], os.path.join(out, key + '.mp3')):
                 manifest[key] = text
             else:
                 print('échec', key)
