@@ -7,7 +7,7 @@ name: Générer du contenu
 on:
   workflow_dispatch:
     inputs:
-      line: { description: "Ligne de contenu (lines.yaml)", default: primaire }
+      line: { description: "Ligne de contenu (lines.yaml)", default: auto }
       grade: { description: "Niveau (ex. CM2, GS) ; vide = tous", default: "" }
       subject: { description: "Matière (ex. math, french) ; vide = toutes", default: "" }
       max: { description: "Nombre maximal de modules", default: "6" }
@@ -31,7 +31,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
-      LINE: ${{ inputs.line || 'primaire' }}
+      LINE: ${{ inputs.line || 'auto' }}
       GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +48,7 @@ jobs:
           [ -n "${{ inputs.subject }}" ] && args="$args --subject ${{ inputs.subject }}"
           args="$args --max ${{ inputs.max || '6' }}"
           python3 content-gen/gen.py $args | tee /tmp/gen.log
+          echo "LINE=$(grep -o 'RESULT line=.*' /tmp/gen.log | head -1 | cut -d= -f2)" >> "$GITHUB_ENV"
       - name: Contrôles
         id: check
         run: |

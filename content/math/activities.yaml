@@ -51,6 +51,15 @@ objectives:
   - { id: o.g-reperage, conceptId: geo.reperage, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.g-volumes, conceptId: geo.volumes, band: extension, ageRange: [9, 12], minutes: 8 }
   - { id: o.g-aires-unites, conceptId: geo.aires-unites, band: extension, ageRange: [9, 12], minutes: 8 }
+  - { id: o.col-priorites, conceptId: col.priorites, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-decimaux, conceptId: col.decimaux, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-proportion, conceptId: col.proportion, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-fraction, conceptId: col.fraction, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-multiple, conceptId: col.multiple, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-division, conceptId: col.division, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-etapes, conceptId: col.etapes, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-angle, conceptId: col.angle-triangle, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.col-aire-triangle, conceptId: col.aire-triangle, band: core, ageRange: [11, 13], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -116,3 +125,12 @@ activities:
   - { id: g-reperage, step: 9, wave: 4, objectiveId: o.g-reperage, mode: mission, stage: practise, difficulty: 3, templates: [geo-reperage], count: 6 }
   - { id: g-volumes, step: 10, wave: 4, objectiveId: o.g-volumes, mode: mission, stage: practise, difficulty: 4, templates: [geo-volumes, geo-volumes-assoc], count: 6 }
   - { id: g-aires-unites, step: 11, wave: 4, objectiveId: o.g-aires-unites, mode: mission, stage: practise, difficulty: 4, templates: [geo-aires-unites], count: 6 }
+  - { id: col-priorites, step: 12, wave: 4, objectiveId: o.col-priorites, mode: mission, stage: practise, difficulty: 2, templates: [col-priorites], count: 6 }
+  - { id: col-decimaux, step: 13, wave: 4, objectiveId: o.col-decimaux, mode: mission, stage: practise, difficulty: 2, templates: [col-decimaux], count: 6 }
+  - { id: col-proportion, step: 14, wave: 4, objectiveId: o.col-proportion, mode: mission, stage: practise, difficulty: 2, templates: [col-proportion], count: 6 }
+  - { id: col-fraction, step: 15, wave: 4, objectiveId: o.col-fraction, mode: mission, stage: practise, difficulty: 2, templates: [col-fraction], count: 6 }
+  - { id: col-multiple, step: 16, wave: 4, objectiveId: o.col-multiple, mode: mission, stage: practise, difficulty: 2, templates: [col-multiple], count: 6 }
+  - { id: col-division, step: 17, wave: 4, objectiveId: o.col-division, mode: mission, stage: practise, difficulty: 2, templates: [col-division], count: 6 }
+  - { id: col-etapes, step: 18, wave: 4, objectiveId: o.col-etapes, mode: mission, stage: practise, difficulty: 2, templates: [col-etapes], count: 6 }
+  - { id: col-angle, step: 19, wave: 4, objectiveId: o.col-angle, mode: mission, stage: practise, difficulty: 2, templates: [col-angle], count: 6 }
+  - { id: col-aire-triangle, step: 20, wave: 4, objectiveId: o.col-aire-triangle, mode: mission, stage: practise, difficulty: 2, templates: [col-aire-triangle], count: 6 }

@@ -12,6 +12,9 @@ topics:
   - { id: nombres, order: 6 }
   - { id: logique, order: 7 }
   - { id: figures, parentId: geometrie, order: 2 }
+  - { id: college, order: 8 }
+  - { id: calcul-col, parentId: college, order: 1 }
+  - { id: geometrie-col, parentId: college, order: 2 }
 concepts:
   - { id: logique.labyrinthe, topicId: logique, kind: skill, grade: CM1 }
   - { id: logique.puzzle, topicId: logique, kind: skill, grade: CM1 }
@@ -67,6 +70,15 @@ concepts:
   - { id: geo.reperage, topicId: figures, kind: skill, grade: CM2 }
   - { id: geo.volumes, topicId: figures, kind: method, grade: CM2 }
   - { id: geo.aires-unites, topicId: figures, kind: method, grade: CM2 }
+  - { id: col.priorites, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.decimaux, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.proportion, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.fraction, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.multiple, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.division, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.etapes, topicId: calcul-col, kind: skill, grade: 6e }
+  - { id: col.angle-triangle, topicId: geometrie-col, kind: skill, grade: 6e }
+  - { id: col.aire-triangle, topicId: geometrie-col, kind: skill, grade: 6e }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

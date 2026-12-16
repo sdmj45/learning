@@ -3,8 +3,8 @@ import type { Edge } from './select';
 /** Niveaux du programme officiel français ; le rang sert à ordonner. */
 export const GRADES = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e'] as const;
 export type Grade = (typeof GRADES)[number];
-/** Niveaux proposés dans les listes : le collège n'a pas encore de contenu, il est donc ramené à CM2. */
-export const PICKABLE = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2'] as const;
+/** Niveaux proposés dans les listes : la 6e s'ouvre (exercices de collège de base) ; 5e à 3e restent fermées, ramenées à CM2. */
+export const PICKABLE = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e'] as const;
 export const pickable = (level: string | undefined) => {
   const g = GRADES.find((x) => x.toLowerCase() === (level ?? '').trim().toLowerCase());
   return g ? (PICKABLE as readonly string[]).includes(g) ? g : 'CM2' : '';

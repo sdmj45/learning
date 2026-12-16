@@ -1,0 +1,225 @@
+# Lacunes du collège (6e d'abord) : traitées seulement quand le primaire n'a plus de lacune (voir lines.yaml, ligne « auto »).
+# Les modèles numériques (priorités, décimaux, proportionnalité, étapes…) sont écrits à la main (src/modules/college.ts) ; ici : questions à choix, rangement, classement, associations.
+- id: m-6e-fractions
+  subject: math
+  grade: 6e
+  topic: calcul-col
+  concept: col6.fractions-comp
+  name: Comparer et simplifier des fractions
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: sort
+  brief: Comparer des fractions de même dénominateur ou à un entier, fractions égales, simplifier (nombres petits), placer sur une demi-droite graduée (en texte), fraction décimale.
+- id: m-6e-decimaux
+  subject: math
+  grade: 6e
+  topic: calcul-col
+  concept: col6.decimaux-lire
+  name: Lire et ranger les nombres décimaux
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: sort
+  - kind: match
+  brief: Valeur des chiffres (dixièmes, centièmes), écritures fractionnaires et décimales, comparer et ranger des décimaux, encadrer, arrondir au dixième.
+- id: m-6e-symetrie
+  subject: math
+  grade: 6e
+  topic: geometrie-col
+  concept: col6.symetrie-axiale
+  name: La symétrie axiale
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: classify
+  brief: Symétrique d'un point, d'une figure, axes de symétrie de figures usuelles (carré, rectangle, losange, triangle isocèle, cercle), propriétés de conservation (longueurs, angles).
+- id: m-6e-droites
+  subject: math
+  grade: 6e
+  topic: geometrie-col
+  concept: col6.droites
+  name: Parallèles et perpendiculaires
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: match
+  brief: Droites perpendiculaires et parallèles, médiatrice, vocabulaire (segment, demi-droite, droite), propriétés ; utilisation de l'équerre et de la règle.
+- id: m-6e-perim-aire
+  subject: math
+  grade: 6e
+  topic: geometrie-col
+  concept: col6.perimetre-aire
+  name: Périmètres et aires
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: match
+  brief: Périmètre et aire du rectangle, carré, triangle rectangle, disque (périmètre = 2×π×r, π≈3,14 en texte), conversion d'unités d'aire.
+- id: m-6e-durees
+  subject: math
+  grade: 6e
+  topic: calcul-col
+  concept: col6.durees
+  name: Durées et unités
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: match
+  brief: Calculs de durées (heures, minutes), conversions de longueurs, masses, contenances, problèmes à une étape.
+- id: m-6e-stats
+  subject: math
+  grade: 6e
+  topic: calcul-col
+  concept: col6.donnees
+  name: Lire des données et des graphiques
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  brief: Lire un tableau, un diagramme en barres, un graphique cartésien ; effectifs, fréquences simples, moyenne de petits ensembles.
+- id: m-6e-nombres-ent
+  subject: math
+  grade: 6e
+  topic: calcul-col
+  concept: col6.grands-nombres
+  name: Grands nombres entiers
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: sort
+  brief: Lire et écrire des nombres jusqu'au milliard, valeur des chiffres, comparer, ranger, décomposer.
+- id: f-6e-nature-fonction
+  subject: french
+  grade: 6e
+  topic: fr-grammaire
+  concept: fr6.nature-fonction
+  name: Nature et fonction des mots
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: classify
+  brief: Distinguer la nature (nom, verbe, adjectif, déterminant, pronom, adverbe, préposition) et la fonction (sujet, COD, COI, complément circonstanciel, attribut du sujet).
+- id: f-6e-cod-coi
+  subject: french
+  grade: 6e
+  topic: fr-grammaire
+  concept: fr6.cod-coi
+  name: COD et COI
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: classify
+  brief: Repérer le complément d'objet direct et indirect (questions quoi/qui, à quoi/à qui), pronoms le/la/les/lui/leur.
+- id: f-6e-imparfait-ps
+  subject: french
+  grade: 6e
+  topic: fr-conjugaison
+  concept: fr6.imparfait-passe-simple
+  name: Imparfait et passé simple
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: match
+  brief: Conjuguer et reconnaître imparfait et passé simple (verbes en -er, être, avoir, aller, faire, dire), emploi dans un récit.
+- id: f-6e-part-passe
+  subject: french
+  grade: 6e
+  topic: fr-orthographe
+  concept: fr6.participe-passe
+  name: Accord du participe passé
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  brief: Participe passé employé avec être (accord avec le sujet) et avec avoir (COD placé avant) ; cas simples.
+- id: f-6e-lexique
+  subject: french
+  grade: 6e
+  topic: fr-vocabulaire
+  concept: fr6.champ-lexical
+  name: Champ lexical et registres
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: classify
+  brief: Champ lexical, familles de mots, préfixes et suffixes, niveaux de langue (familier, courant, soutenu).
+- id: f-6e-figures
+  subject: french
+  grade: 6e
+  topic: fr-vocabulaire
+  concept: fr6.figures
+  name: Comparaison et métaphore
+  kind: skill
+  ages:
+  - 11
+  - 13
+  band: core
+  diff: 3
+  templates:
+  - kind: items
+  - kind: match
+  brief: Reconnaître et distinguer comparaison, métaphore, personnification, hyperbole dans de courtes phrases.

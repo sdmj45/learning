@@ -5,3 +5,8 @@ primaire:
   gaps: gaps/primaire.yaml
   dailyBatch: 6
   autoMerge: true
+# Collège : 6e d'abord. autoMerge désactivé : les PR de cette ligne restent ouvertes pour contrôle (à confirmer avec le propriétaire).
+college:
+  gaps: gaps/college.yaml
+  dailyBatch: 6
+  autoMerge: false

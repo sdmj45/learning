@@ -50,6 +50,8 @@ export interface Template {
   /** Écoute seule : ni le mot étranger ni le texte lu ne sont écrits à l'écran. */
   listen?(p: Params): boolean;
   choices?(p: Params): Choice[];
+  /** Réponse en plusieurs étapes : une case numérique par ligne ; la réponse est « v1,v2,… ». */
+  steps?(p: Params): string[];
   /** Saisie libre d'une unité exigée. */
   units?: Unit[];
   /** Façon de répondre : toucher (défaut), glisser le bon choix sur la cible, remettre des cartes dans l'ordre (« sort ») les ranger dans des paniers (« classify ») ou les associer une à une (« match »). */

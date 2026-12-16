@@ -78,6 +78,15 @@
   let shownAt = 0;
   let answer = $state('');
   let unit = $state<Unit>();
+  /** Réponse en plusieurs étapes : une saisie par ligne ; `answer` en est la suite « v1,v2,… ». */
+  let stepValues = $state<string[]>([]);
+  function setStep(i: number, text: string) {
+    stepValues[i] = text;
+    const n = v?.steps?.length ?? 0;
+    const nums = Array.from({ length: n }, (_, k) => parseNumber(stepValues[k] ?? ''));
+    answer = nums.every((x) => !Number.isNaN(x)) ? nums.join(',') : '';
+    feedback = null;
+  }
   let hints = $state(0);
   let wrongs = $state(0);
   let feedback = $state<'correct' | ErrorType | null>(null);
@@ -105,7 +114,7 @@
     const timer = setTimeout(() => (endless ? location.assign(forward) : goto(back)), 6000);
     return () => clearTimeout(timer);
   });
-  const canCheck = $derived(!!v && (v.choices || v.cards || v.maze ? answer !== '' : !Number.isNaN(parseNumber(answer)) && !!unit));
+  const canCheck = $derived(!!v && (v.choices || v.cards || v.maze ? answer !== '' : v.steps ? answer !== '' : !Number.isNaN(parseNumber(answer)) && (!v.units?.length || !!unit)));
   const young = $derived(!!activity && activity.ageRange[1] <= 7);
   const back = `/enfant/${childId}`;
   let girl = $state(false);
@@ -246,6 +255,7 @@
     redoId = undefined;
     shownAt = Date.now();
     answer = '';
+    stepValues = [];
     unit = undefined;
     hints = 0;
     wrongs = 0;
@@ -574,11 +584,19 @@
             </button>
           {/each}
         </div>
+      {:else if v.steps}
+        <div class="steps">
+          {#each v.steps as label, i (i)}
+            <p class="row"><span>{tr(label)}</span>
+              <input inputmode="decimal" enterkeyhint={i === v.steps.length - 1 ? 'done' : 'next'} value={stepValues[i] ?? ''} oninput={(e) => setStep(i, e.currentTarget.value)} onkeydown={(e) => e.key === 'Enter' && canCheck && !saving && feedback === null && check()} disabled={feedback === 'correct'} size="6" aria-label={tr(label)} />
+            </p>
+          {/each}
+        </div>
       {:else}
         <p class="row">
           <input inputmode="decimal" enterkeyhint="done" onkeydown={(e) => e.key === 'Enter' && canCheck && !saving && feedback === null && check()} bind:value={answer} oninput={() => (feedback = null)} disabled={feedback === 'correct'} size="6" aria-label="Réponse" />
-          <span>{tr('play.unit')}</span>
-          {#each v.units! as u (u)}
+          {#if v.units?.length}<span>{tr('play.unit')}</span>{/if}
+          {#each v.units ?? [] as u (u)}
             <button class:selected={unit === u} disabled={feedback === 'correct'} onclick={() => ((unit = u), (feedback = null))}>{u}</button>
           {/each}
         </p>
