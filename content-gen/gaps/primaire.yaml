@@ -1,0 +1,651 @@
+# Lacunes à combler, dans l'ordre de priorité : CM2 → GS → autres niveaux. Chaque entrée = un module (notion + activité + modèles).
+# Anglais : pas encore géré par le générateur (il faut aussi les chaînes en.yaml).
+- id: m-cm2-grands-nombres
+  subject: math
+  grade: CM2
+  topic: nombres
+  concept: nombres.grands
+  name: Les grands nombres
+  kind: skill
+  ages: &id001 [9, 12]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Lire, écrire, décomposer et comparer les nombres jusqu'au milliard ; valeur des chiffres (classes, millions, milliards) ; arrondir à la dizaine, centaine, millier ; ranger.
+- id: m-cm2-fractions-dec
+  subject: math
+  grade: CM2
+  topic: nombres
+  concept: nombres.fractions-dec
+  name: Fractions et nombres décimaux
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  - {kind: match}
+  brief: Fractions décimales (dixièmes, centièmes), passage fraction↔écriture décimale, fractions égales, fraction d'une quantité, comparer et ranger des décimaux, fraction supérieure à 1.
+- id: m-cm2-calcul-mental
+  subject: math
+  grade: CM2
+  topic: calcul
+  concept: calc.mental
+  name: Calcul mental et opérations
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: Multiplier et diviser par 10, 100, 1000 ; astuces (×5, ×25, ×99) ; division euclidienne (quotient, reste) ; ordre de grandeur ; multiples et diviseurs.
+- id: m-cm2-proportionnalite
+  subject: math
+  grade: CM2
+  topic: calcul
+  concept: calc.proportionnalite
+  name: Proportionnalité et pourcentages
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Situations de proportionnalité (recettes, prix, vitesse constante), tableaux, pourcentages simples (10 %, 25 %, 50 %, 75 %), échelles.
+- id: m-cm2-conversions
+  subject: math
+  grade: CM2
+  topic: mesures
+  concept: grand.conversions
+  name: Convertir les unités
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: sort}
+  brief: Conversions de longueurs, masses, contenances, durées (km/m/cm, kg/g/t, L/cL/mL, h/min/s) y compris avec des décimaux.
+- id: m-cm2-durees
+  subject: math
+  grade: CM2
+  topic: mesures
+  concept: grand.durees-problemes
+  name: Durées et horaires
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Calculer une durée entre deux horaires, ajouter une durée à un horaire, convertir h/min, lire un emploi du temps ou un horaire de train.
+- id: m-cm2-problemes
+  subject: math
+  grade: CM2
+  topic: nombres
+  concept: nombres.problemes
+  name: Problèmes à étapes
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  brief: Problèmes de la vie courante à une ou deux étapes (argent, partage, groupements, rendu de monnaie, prix à l'unité), choix de l'opération.
+- id: m-cm2-donnees
+  subject: math
+  grade: CM2
+  topic: nombres
+  concept: nombres.donnees
+  name: Tableaux, graphiques et probabilités
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Lire un tableau, un diagramme en barres, une courbe ; moyenne simple ; vocabulaire du hasard (certain, impossible, probable).
+- id: f-cm2-homophones
+  subject: french
+  grade: CM2
+  topic: fr-orthographe
+  concept: fr.homophones
+  name: Les homophones
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: 'Homophones grammaticaux : a/à, et/est, on/ont, son/sont, ce/se, ces/ses, ou/où, leur/leurs, la/là/l''a ; astuces de remplacement.'
+- id: f-cm2-attribut
+  subject: french
+  grade: CM2
+  topic: fr-grammaire
+  concept: fr.attribut
+  name: L'attribut du sujet
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  brief: Verbes d'état (être, sembler, paraître, devenir, rester), attribut du sujet et son accord, différence avec le COD.
+- id: f-cm2-classes
+  subject: french
+  grade: CM2
+  topic: fr-grammaire
+  concept: fr.classes-mots
+  name: Les classes de mots
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: 'Nature des mots : déterminant, adjectif, pronom, adverbe, préposition, conjonction ; mots variables et invariables.'
+- id: f-cm2-phrases
+  subject: french
+  grade: CM2
+  topic: fr-grammaire
+  concept: fr.formes-phrase
+  name: Types et formes de phrase
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Phrases déclarative, interrogative, exclamative, injonctive ; forme affirmative et négative (ne… pas, jamais, plus, rien).
+- id: f-cm2-temps
+  subject: french
+  grade: CM2
+  topic: fr-conjugaison
+  concept: fr.temps-cm2
+  name: Les temps de l'indicatif et le conditionnel
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Présent, imparfait, futur, passé composé, plus-que-parfait, conditionnel présent, subjonctif présent des verbes courants ; reconnaître le temps.
+- id: f-cm2-expressions
+  subject: french
+  grade: CM2
+  topic: fr-vocabulaire
+  concept: fr.expressions
+  name: Sens propre, sens figuré, expressions
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Expressions imagées courantes (avoir le cafard, poser un lapin…), sens propre et figuré, polysémie.
+- id: f-cm2-familles
+  subject: french
+  grade: CM2
+  topic: fr-vocabulaire
+  concept: fr.familles
+  name: Familles de mots et suffixes
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Mots de la même famille, radical, suffixes (-eur, -able, -tion, -ment), préfixes (in-, re-, dé-), formation de mots.
+- id: f-cm2-ponctuation
+  subject: french
+  grade: CM2
+  topic: fr-grammaire
+  concept: fr.ponctuation
+  name: La ponctuation et les majuscules
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  brief: Point, virgule, deux-points, guillemets, tirets de dialogue, points de suspension ; majuscules.
+- id: f-cm2-accords
+  subject: french
+  grade: CM2
+  topic: fr-orthographe
+  concept: fr.accords-cm2
+  name: Accords dans le groupe nominal et pluriels particuliers
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Pluriel des noms (-al/-aux, -eau/-eaux, -ail, -ou, noms composés simples), accord de l'adjectif, féminin des noms et adjectifs.
+- id: s-cm2-corps
+  subject: science
+  grade: CM2
+  topic: sc-cm
+  concept: sc.digestion
+  name: 'Le corps humain : digestion, respiration, circulation'
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: 'Fonctions du corps au programme de cycle 3 : digestion, respiration, circulation, rôle des organes.'
+- id: s-cm2-etats
+  subject: science
+  grade: CM2
+  topic: sc-cm
+  concept: sc.changements-etat
+  name: Changements d'état et mélanges
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: États de la matière, fusion, solidification, vaporisation, condensation, mélanges et solutions, cycle de l'eau.
+- id: s-cm2-technologie
+  subject: science
+  grade: CM2
+  topic: sc-cm
+  concept: sc.technologie
+  name: Objets techniques et énergie
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Objets techniques, fonctions, sources d'énergie renouvelables ou non, circuits électriques.
+- id: h-cm2-xviii
+  subject: history
+  grade: CM2
+  topic: hi-cm
+  concept: hi.lumieres
+  name: Les Lumières et la Révolution
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: sort}
+  - {kind: match}
+  brief: Siècle des Lumières, Louis XIV, Révolution française, Déclaration des droits de l'homme, Napoléon.
+- id: h-cm2-xx
+  subject: history
+  grade: CM2
+  topic: hi-cm
+  concept: hi.xxe-siecle
+  name: Le XXe siècle
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: sort}
+  - {kind: match}
+  brief: Guerres mondiales, Résistance, construction européenne, décolonisation, repères chronologiques.
+- id: g-cm2-france-europe
+  subject: geography
+  grade: CM2
+  topic: ge-lieu
+  concept: ge.europe
+  name: La France, l'Europe et le monde
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Localiser pays, capitales, mers et reliefs d'Europe, l'Union européenne, la France d'outre-mer, grands repères mondiaux.
+- id: e-cm2-lois
+  subject: emc
+  grade: CM2
+  topic: emc-droit
+  concept: emc.lois
+  name: Lois, droits et devoirs
+  kind: skill
+  ages: *id001
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Valeurs de la République (liberté, égalité, fraternité, laïcité), droits et devoirs, justice, élections, sécurité numérique.
+- id: m-gs-quantites
+  subject: math
+  grade: GS
+  topic: formes-nombres
+  concept: eveil.quantites-10
+  name: Quantités jusqu'à 10
+  kind: skill
+  ages: &id002 [4, 6]
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Dénombrer des collections de 1 à 10, comparer des quantités, plus/moins/autant, compléter jusqu'à 5. Réponses numériques simples.
+- id: m-gs-espace
+  subject: math
+  grade: GS
+  topic: formes-nombres
+  concept: eveil.espace
+  name: Se repérer dans l'espace
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Dessus/dessous, devant/derrière, à gauche/à droite, entre, près/loin, dans/sur.
+- id: m-gs-grandeurs
+  subject: math
+  grade: GS
+  topic: formes-nombres
+  concept: eveil.grandeurs
+  name: Comparer et ranger des grandeurs
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Plus grand/plus petit, plus long/plus court, plus lourd/plus léger, du plus petit au plus grand ; objets du quotidien en emojis.
+- id: m-gs-formes
+  subject: math
+  grade: GS
+  topic: formes-nombres
+  concept: eveil.formes-solides
+  name: Formes et objets
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Reconnaître carré, rond, triangle, rectangle ; objets de la maison qui ont ces formes ; cube, boule.
+- id: f-gs-phonologie
+  subject: french
+  grade: GS
+  topic: fr-vocabulaire
+  concept: fr.phonologie
+  name: Les sons et les syllabes
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Rimes (mots qui finissent pareil), nombre de syllabes (chat, école, bicyclette), mot qui commence par le même son. Mots courts.
+- id: f-gs-lettres
+  subject: french
+  grade: GS
+  topic: fr-orthographe
+  concept: fr.lettres
+  name: Les lettres
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Majuscules et minuscules, lettres de l'alphabet, ordre alphabétique des premières lettres, première lettre d'un mot.
+- id: f-gs-vocab
+  subject: french
+  grade: GS
+  topic: fr-vocabulaire
+  concept: fr.vocab-gs
+  name: Les mots de tous les jours
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: Vocabulaire de la maison, de l'école, des vêtements, des animaux, des métiers ; contraires simples ; catégories.
+- id: s-gs-vivant
+  subject: science
+  grade: GS
+  topic: sc-eveil
+  concept: sc.vivant-gs
+  name: Le monde du vivant
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Animaux et plantes, où ils vivent, ce qu'ils mangent, les saisons, les 5 sens ; vocabulaire simple.
+- id: e-gs-vivre
+  subject: emc
+  grade: GS
+  topic: emc-sens
+  concept: emc.vivre-gs
+  name: Vivre ensemble
+  kind: skill
+  ages: *id002
+  band: core
+  diff: 1
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Émotions de base, politesse, partage, règles de la classe, aider les autres.
+- id: m-cp-nombres
+  subject: math
+  grade: CP
+  topic: nombres
+  concept: nombres.cp
+  name: Les nombres jusqu'à 100
+  kind: skill
+  ages: [6, 7]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Lire, écrire, comparer, ranger les nombres jusqu'à 100 ; dizaines et unités ; nombres pairs et impairs ; suite de nombres.
+- id: m-cp-calcul
+  subject: math
+  grade: CP
+  topic: calcul
+  concept: calc.cp
+  name: Additions et soustractions simples
+  kind: skill
+  ages: [6, 7]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Additions et soustractions avec des nombres jusqu'à 20 ; doubles ; compléments à 10 ; petits problèmes.
+- id: m-cp-geo
+  subject: math
+  grade: CP
+  topic: figures
+  concept: geo.cp-formes
+  name: Figures et solides du CP
+  kind: skill
+  ages: [6, 7]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: Carré, rectangle, triangle, cercle ; cube, pavé, boule ; vocabulaire de la géométrie (côté, sommet).
+- id: m-ce1-nombres
+  subject: math
+  grade: CE1
+  topic: nombres
+  concept: nombres.ce1
+  name: Les nombres jusqu'à 1000
+  kind: skill
+  ages: [7, 8]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Centaines, dizaines, unités ; comparer et ranger ; doubles et moitiés ; multiplication comme addition répétée.
+- id: m-ce1-mesures
+  subject: math
+  grade: CE1
+  topic: mesures
+  concept: grand.ce1
+  name: Mesures du CE1
+  kind: skill
+  ages: [7, 8]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: match}
+  brief: Euro et centimes, heure, longueurs (m, cm), masses (kg, g), litre.
+- id: m-ce2-calcul
+  subject: math
+  grade: CE2
+  topic: calcul
+  concept: calc.ce2
+  name: Calcul du CE2
+  kind: skill
+  ages: [8, 9]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Tables de multiplication, multiplication posée simple, division par 2, 3, 4, 5 ; problèmes à une étape.
+- id: m-ce2-geo
+  subject: math
+  grade: CE2
+  topic: figures
+  concept: geo.ce2-formes
+  name: Géométrie du CE2
+  kind: skill
+  ages: [8, 9]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: Alignement, angle droit, carré, rectangle, triangle rectangle, cercle, axe de symétrie simple.
+- id: m-cm1-nombres
+  subject: math
+  grade: CM1
+  topic: nombres
+  concept: nombres.cm1
+  name: Nombres du CM1
+  kind: skill
+  ages: [9, 10]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: sort}
+  brief: Nombres jusqu'à 100 000, fractions simples, décimaux (dixièmes, centièmes), comparer et ranger.
+- id: m-cm1-geo
+  subject: math
+  grade: CM1
+  topic: figures
+  concept: geo.cm1-formes
+  name: Géométrie du CM1
+  kind: skill
+  ages: [9, 10]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: match}
+  - {kind: classify}
+  brief: Parallèles et perpendiculaires, angles, triangles particuliers, symétrie, cercle.
+- id: f-cp-lecture
+  subject: french
+  grade: CP
+  topic: fr-grammaire
+  concept: fr.cp-lecture
+  name: Lire des mots et des phrases
+  kind: skill
+  ages: [6, 7]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Syllabes, mots courts, phrase simple, majuscule et point, sons courants (ou, on, an, ch).
+- id: f-ce1-grammaire
+  subject: french
+  grade: CE1
+  topic: fr-grammaire
+  concept: fr.ce1-gram
+  name: Grammaire du CE1
+  kind: skill
+  ages: [7, 8]
+  band: core
+  diff: 2
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Nom, verbe, adjectif, déterminant, pluriel, féminin, sujet et verbe, type de phrase.
+- id: f-ce2-conjugaison
+  subject: french
+  grade: CE2
+  topic: fr-conjugaison
+  concept: fr.ce2-conj
+  name: Conjugaison du CE2
+  kind: skill
+  ages: [8, 9]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Présent des verbes en -er, être, avoir, aller, faire ; passé composé ; futur simple.
+- id: f-cm1-orthographe
+  subject: french
+  grade: CM1
+  topic: fr-orthographe
+  concept: fr.cm1-ortho
+  name: Orthographe du CM1
+  kind: skill
+  ages: [9, 10]
+  band: core
+  diff: 3
+  templates:
+  - {kind: items}
+  - {kind: classify}
+  brief: Accord du participe passé avec être, homophones courants, pluriels et féminins, accents.

@@ -1,0 +1,7 @@
+# Une ligne de contenu = un fichier de lacunes + des réglages.
+# autoMerge : le workflow fusionne et publie seul la PR quand validate, tests, typecheck et build passent.
+# Ajouter une ligne (collège, code de la route…) : une entrée ici + un fichier gaps/<ligne>.yaml, puis confirmer autoMerge avec le propriétaire.
+primaire:
+  gaps: gaps/primaire.yaml
+  dailyBatch: 6
+  autoMerge: true

@@ -1,0 +1,75 @@
+name: Générer du contenu
+
+# Génère des exercices avec Gemini (clé : secret GEMINI_CONTENT_KEY) pour les lacunes de content-gen/gaps/<ligne>.yaml.
+# Chaque exécution traite un lot, s'arrête dès qu'une limite de débit ou de quota est atteinte, note l'avancement dans
+# content-gen/progress.json et ouvre une PR. Si la ligne a autoMerge: true (content-gen/lines.yaml) et que tout est vert,
+# la PR est fusionnée et le site est publié ; sinon elle reste ouverte.
+on:
+  workflow_dispatch:
+    inputs:
+      line: { description: "Ligne de contenu (lines.yaml)", default: primaire }
+      grade: { description: "Niveau (ex. CM2, GS) ; vide = tous", default: "" }
+      subject: { description: "Matière (ex. math, french) ; vide = toutes", default: "" }
+      max: { description: "Nombre maximal de modules", default: "6" }
+  schedule:
+    - cron: "17 4 * * *"
+
+concurrency:
+  group: gen-content
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
+      LINE: ${{ inputs.line || 'primaire' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: pip install pyyaml && npm ci
+      - name: Vérifier la clé
+        run: test -n "$GEMINI_CONTENT_KEY" || { echo "::error::Secret GEMINI_CONTENT_KEY absent"; exit 1; }
+      - name: Générer un lot
+        id: gen
+        run: |
+          args="--line $LINE"
+          [ -n "${{ inputs.grade }}" ] && args="$args --grade ${{ inputs.grade }}"
+          [ -n "${{ inputs.subject }}" ] && args="$args --subject ${{ inputs.subject }}"
+          args="$args --max ${{ inputs.max || '6' }}"
+          python3 content-gen/gen.py $args | tee /tmp/gen.log
+      - name: Contrôles
+        id: check
+        run: |
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          ok=true
+          npm run validate --silent && npm test && npm run typecheck && npm run build || ok=false
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+      - name: PR (et fusion si autorisée et verte)
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          branch="gen/$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"; git add content content-gen/progress.json; git commit -qm "Contenu généré ($LINE) : $(grep -o 'ids=.*' /tmp/gen.log | head -1)"
+          git push -q origin "$branch"
+          { echo "Lot généré par Gemini (ligne \`$LINE\`), vérifié par seconde passe indépendante puis par validate, tests, typecheck et build."; echo; grep '^RESULT' /tmp/gen.log | sed 's/^RESULT /- /'; } > /tmp/body.md
+          auto=$(python3 -c "import yaml;print(yaml.safe_load(open('content-gen/lines.yaml'))['$LINE'].get('autoMerge',False))")
+          title="Contenu généré ($LINE)"
+          [ "${{ steps.check.outputs.ok }}" = "true" ] || title="$title — ÉCHEC DES CONTRÔLES"
+          if ! url=$(gh pr create --base main --head "$branch" --title "$title" --body-file /tmp/body.md); then
+            echo "::error::Création de PR refusée : activer Settings > Actions > General > Allow GitHub Actions to create and approve pull requests"; exit 1
+          fi
+          if [ "${{ steps.check.outputs.ok }}" = "true" ] && [ "$auto" = "True" ]; then
+            gh pr merge "$url" --squash --delete-branch
+            # Un push fait avec GITHUB_TOKEN ne déclenche pas le workflow de déploiement : on le lance explicitement.
+            gh workflow run deploy.yml --ref main
+          fi
