@@ -66,3 +66,8 @@ Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache
 ## Code de la route — pack v4
 Utilisées : panneaux A13b, A15a, A15b, A16, A17, A18, A1b, A20, A21, AB5, AB25, B3, B6d, B9a, B9b, B14-130, B22a, B21b, B30, C20a ; feux amber, amber-flash, red ; voyants oil, battery, coolant, brake, abs, airbag, belt, engine, esp, fuel, hazard, highbeam, lowbeam, tyre ; schémas prio-right-1/2, stop, cedez, roundabout, ped-turn, tram ; dist-braking, dist-braking-wet, dist-safe, overtake-cyclist(-town) ; eq-triangle, eq-vest ; aid-aed, aid-alert, aid-pls, aid-cpr, aid-bleeding, aid-protect ; env-critair ; scènes tunnel-light, nightcyclist, parked-door, hazard-stop, ice, sunset, truck-blind, slow-vehicle, wetroad, ped-crossing-night, motorbike-filter, schoolbus, rail.
 À refaire ou ajouter : voir `docs/muse-code-v4b-prompt.md` (B8, B7a, B10, CE2, B15, B21a1, A2a, A7a, marquages mark-*, cop-*, etc.).
+
+## Code de la route — pack v4b
+Intégrées : panneaux A2a, A3, A7a, A9, A20, A21, B10, B15, B17, B21a1, B28, C13, CE2 ; voyants fog, fogrear, dpf ; marquages continuous, dashed, double, hatched, kerb-yellow(-dashed), stop-line(-yield), zebra, arrows, cyclelane ; priorités emergency, merge, narrow ; agent cop-slow, cop-stop-side ; eq-lights, eq-mirrors ; overtake-blind, scène contresens et zone-rencontre ; aid-burn ; env-idle.
+Codes IISR : Muse signale que plusieurs noms de fichiers ne sont pas les codes officiels (B8=B11, B7a=B8, B10=B7a, CE2=EB20, B21a1=B21-2, A2a=A1c, A7a=A16, A20=A7, A21=A18, A9=A2b, B17=B2c, B28=B18c, A4→A3). Les codes ne sont jamais affichés dans l'app ; à renommer avant tout affichage.
+Restent à refaire : voir `docs/muse-code-v4c-prompt.md`.

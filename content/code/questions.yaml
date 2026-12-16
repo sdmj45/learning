@@ -2458,6 +2458,7 @@ questions:
     fr: 'Bien réglés, les rétroviseurs réduisent l''angle mort, mais ne le suppriment pas : regardez aussi par-dessus l''épaule.'
     en: 'Well set, mirrors reduce but do not remove the blind spot: also look over your shoulder.'
     zh: 调整得当可以缩小盲区但不能消除：还要回头观察。
+  img: /code-img/v4-eq-mirrors.webp
 - id: env-001
   theme: environnement
   q:
@@ -2508,6 +2509,7 @@ questions:
     fr: 'Un moteur au ralenti consomme et émet des polluants sans faire avancer le véhicule : coupez-le lors d''un arrêt prolongé.'
     en: 'An idling engine burns fuel and emits pollutants without moving: switch off at a long stop.'
     zh: 怠速发动机耗油并排放污染物却不前进：长时间停车时应熄火。
+  img: /code-img/v4-env-idle.webp
 - id: env-003
   theme: environnement
   q:
@@ -2887,6 +2889,7 @@ questions:
     fr: Refroidissez rapidement à l'eau tempérée ; ne percez pas les cloques et n'appliquez aucun corps gras.
     en: Cool quickly with tepid water; do not burst blisters or apply greasy substances.
     zh: 立即用温水冷却；不要挑破水泡，也不要涂油脂。
+  img: /code-img/v4-aid-burn.webp
 - id: circ-101
   theme: circulation
   ref: Code de la route, art. R412-12
@@ -4738,3 +4741,935 @@ questions:
     en: 15 for medical emergencies, 18 for the fire brigade, 112 for any emergency in Europe.
     zh: 15 用于医疗急救，18 用于消防，112 在欧洲通用于任何紧急情况。
   img: /code-img/v4-aid-alert.webp
+- id: sg-a2a
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Route glissante
+    en: Slippery road
+    zh: 路面湿滑
+  - fr: Succession de virages, le premier vers la droite
+    en: A series of bends, the first to the right
+    zh: 连续弯道，第一个向右
+  - fr: Descente dangereuse
+    en: Dangerous descent
+    zh: 陡坡下行
+  - fr: Autoroute
+    en: Motorway
+    zh: 高速公路
+  answers:
+  - 1
+  explain:
+    fr: Ralentissez avant le premier virage et restez bien à droite.
+    en: Slow before the first bend and keep well to the right.
+    zh: 进入第一个弯道前减速，并保持靠右行驶。
+  img: /code-img/v4-sign-A2a.webp
+- id: sg-a3
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Chaussée rétrécie
+    en: Road narrows
+    zh: 前方路面变窄
+  - fr: Route à deux chaussées
+    en: Dual carriageway
+    zh: 双向分隔道路
+  - fr: Pont
+    en: Bridge
+    zh: 桥梁
+  - fr: Tunnel
+    en: Tunnel
+    zh: 隧道
+  answers:
+  - 0
+  explain:
+    fr: 'La largeur disponible diminue : soyez prêt à céder le passage selon la signalisation.'
+    en: 'The available width shrinks: be ready to give way as signed.'
+    zh: 可用路宽变窄：按标志要求做好让行准备。
+  img: /code-img/v4-sign-A3.webp
+- id: sg-a7a
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Limitation à 10 km/h
+    en: 10 km/h limit
+    zh: 限速 10 公里/小时
+  - fr: Montée à 10 %
+    en: 10 % climb
+    zh: 10% 的上坡
+  - fr: Chute de pierres
+    en: Falling rocks
+    zh: 落石
+  - fr: Descente dangereuse (pente de 10 %)
+    en: Dangerous descent (10 % gradient)
+    zh: 陡坡下行（坡度 10%）
+  answers:
+  - 3
+  explain:
+    fr: Utilisez le frein moteur en rétrogradant plutôt que de freiner longtemps.
+    en: Use engine braking by changing down rather than braking for long.
+    zh: 下坡时用降挡发动机制动，不要长时间踩刹车。
+  img: /code-img/v4-sign-A7a.webp
+- id: sg-a9
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Pont étroit
+    en: Narrow bridge
+    zh: 窄桥
+  - fr: Dos d'âne ou cassis
+    en: Speed bump or dip
+    zh: 减速带或路面凹凸
+  - fr: Fin de chantier
+    en: End of roadworks
+    zh: 施工结束
+  - fr: Zone d'arrêt de bus
+    en: Bus stop
+    zh: 公交站
+  answers:
+  - 1
+  explain:
+    fr: Réduisez la vitesse pour éviter de perdre le contrôle ou d'abîmer le véhicule.
+    en: Reduce speed to avoid losing control or damaging the vehicle.
+    zh: 降低车速，避免失控或损伤车辆。
+  img: /code-img/v4-sign-A9.webp
+- id: sg-b10
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Parking voitures et motos
+    en: Car and motorbike parking
+    zh: 汽车与摩托车停车场
+  - fr: Accès interdit aux véhicules à moteur
+    en: No motor vehicles
+    zh: 禁止机动车通行
+  - fr: Autoroute
+    en: Motorway
+    zh: 高速公路
+  - fr: Voie réservée aux motos
+    en: Motorcycle-only lane
+    zh: 摩托车专用道
+  answers:
+  - 1
+  explain:
+    fr: Le disque rouge avec une voiture et une moto interdit l'accès aux véhicules à moteur.
+    en: The red disc with a car and a motorbike bans motor vehicles.
+    zh: 画有汽车和摩托车的红圈标志禁止机动车通行。
+  img: /code-img/v4-sign-B10.webp
+- id: sg-b15
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Dépassement interdit
+    en: No overtaking
+    zh: 禁止超车
+  - fr: Route à sens unique
+    en: One-way road
+    zh: 单行道
+  - fr: Vous avez la priorité sur la circulation en sens inverse
+    en: You have priority over oncoming traffic
+    zh: 你对对向来车享有优先权
+  - fr: Cédez le passage à la circulation venant en sens inverse
+    en: Give way to oncoming traffic
+    zh: 要让对向来车先行
+  answers:
+  - 3
+  explain:
+    fr: 'Ce panneau est placé là où la route se rétrécit : les véhicules en face passent d''abord.'
+    en: 'This sign is used where the road narrows: oncoming vehicles go first.'
+    zh: 此标志设在路面变窄处：对向来车先通过。
+  img: /code-img/v4-sign-B15.webp
+- id: sg-b17
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Demi-tour interdit
+    en: No U-turn
+    zh: 禁止掉头
+  - fr: Impasse
+    en: Dead end
+    zh: 死胡同
+  - fr: Tourner à gauche obligatoire
+    en: Turn left compulsory
+    zh: 必须左转
+  - fr: Sens interdit
+    en: No entry
+    zh: 禁止驶入
+  answers:
+  - 0
+  explain:
+    fr: Il est interdit de faire demi-tour à partir de ce panneau.
+    en: U-turns are forbidden from this sign onwards.
+    zh: 从此标志起禁止掉头。
+  img: /code-img/v4-sign-B17.webp
+- id: sg-b21a1
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Sens unique vers la gauche
+    en: One-way to the left
+    zh: 向左单行
+  - fr: Interdiction de tourner à gauche
+    en: No left turn
+    zh: 禁止左转
+  - fr: Priorité à gauche
+    en: Priority to the left
+    zh: 左侧优先
+  - fr: Obligation de tourner à gauche
+    en: Turn left compulsory
+    zh: 必须左转
+  answers:
+  - 3
+  explain:
+    fr: Le disque bleu avec une flèche courbe impose le changement de direction indiqué.
+    en: A blue disc with a curved arrow requires the indicated turn.
+    zh: 带弯曲箭头的蓝色圆牌要求按箭头方向转弯。
+  img: /code-img/v4-sign-B21a1.webp
+- id: sg-b28
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Camion de pompiers autorisé
+    en: Fire engines allowed
+    zh: 允许消防车通行
+  - fr: Zone industrielle
+    en: Industrial area
+    zh: 工业区
+  - fr: Livraison interdite
+    en: No deliveries
+    zh: 禁止送货
+  - fr: Accès interdit aux véhicules transportant des matières dangereuses
+    en: No vehicles carrying dangerous goods
+    zh: 禁止运载危险品的车辆通行
+  answers:
+  - 3
+  explain:
+    fr: Ces véhicules doivent emprunter un autre itinéraire.
+    en: These vehicles must use another route.
+    zh: 这类车辆必须改走其他路线。
+  img: /code-img/v4-sign-B28.webp
+- id: sg-c13
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Parking à droite
+    en: Parking on the right
+    zh: 右侧有停车场
+  - fr: Prochain carrefour à feux
+    en: Signals ahead
+    zh: 前方有信号灯
+  - fr: Fin de route
+    en: End of route
+    zh: 道路尽头标志，之后无路
+  - fr: Voie sans issue (impasse)
+    en: Dead end
+    zh: 此路不通（死路）
+  answers:
+  - 3
+  explain:
+    fr: 'Il n''y a pas d''autre sortie que l''entrée : ne vous y engagez que si c''est votre destination.'
+    en: 'There is no way out except back: enter only if it is your destination.'
+    zh: 除原路返回外没有出口：除非目的地在此，否则不要驶入。
+  img: /code-img/v4-sign-C13.webp
+- id: sg-ce2
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: 'Sortie d''agglomération : la vitesse maximale n''est plus de 50 km/h par défaut'
+    en: 'Leaving a built-up area: the default 50 km/h no longer applies'
+    zh: 驶出市区：不再默认限速 50 公里/小时
+  - fr: Zone de stationnement payant
+    en: Paid parking zone
+    zh: 收费停车区
+  - fr: Fin de limitation de vitesse sur autoroute
+    en: End of motorway speed limit
+    zh: 高速公路限速结束
+  - fr: Entrée en agglomération
+    en: Entering a built-up area
+    zh: 进入市区
+  answers:
+  - 0
+  explain:
+    fr: Le panneau barré de rouge marque la sortie de l'agglomération ; respectez la limite de la route.
+    en: The red-slashed name sign marks leaving the built-up area; follow the road's limit.
+    zh: 红斜杠的地名牌表示驶出市区；应遵守所在道路的限速。
+  img: /code-img/v4-sign-CE2.webp
+- id: tel-fog
+  theme: mecanique
+  q:
+    fr: Que signale ce voyant du tableau de bord ?
+    en: What does this dashboard warning light indicate?
+    zh: 仪表盘上的这个指示灯表示什么？
+  choices:
+  - fr: Antibrouillard arrière
+    en: Rear fog lamp
+    zh: 后雾灯
+  - fr: Feux antibrouillard avant allumés
+    en: Front fog lamps on
+    zh: 前雾灯已开
+  - fr: Feux de détresse
+    en: Hazard lights
+    zh: 双闪
+  - fr: Feux de route
+    en: Main beams
+    zh: 远光灯
+  answers:
+  - 1
+  explain:
+    fr: Le voyant vert indique les antibrouillards avant ; éteignez-les quand la visibilité redevient bonne.
+    en: The green light shows front fog lamps; switch them off when visibility improves.
+    zh: 绿色指示灯表示前雾灯；能见度恢复后应关闭。
+  img: /code-img/v4-tell-fog.webp
+- id: tel-fogrear
+  theme: mecanique
+  q:
+    fr: Que signale ce voyant du tableau de bord ?
+    en: What does this dashboard warning light indicate?
+    zh: 仪表盘上的这个指示灯表示什么？
+  choices:
+  - fr: Antibrouillard arrière allumé
+    en: Rear fog lamp on
+    zh: 后雾灯已开
+  - fr: Feux de croisement
+    en: Dipped beams
+    zh: 近光灯
+  - fr: Feux de recul
+    en: Reversing lights
+    zh: 倒车灯
+  - fr: Défaut de freinage
+    en: Brake fault
+    zh: 制动故障
+  answers:
+  - 0
+  explain:
+    fr: Le voyant orange rappelle de couper l'antibrouillard arrière dès que la visibilité s'améliore.
+    en: The orange light reminds you to switch off the rear fog lamp as visibility improves.
+    zh: 橙色指示灯提醒：能见度好转时要关后雾灯。
+  img: /code-img/v4-tell-fogrear.webp
+- id: tel-dpf
+  theme: mecanique
+  q:
+    fr: Que signale ce voyant du tableau de bord ?
+    en: What does this dashboard warning light indicate?
+    zh: 仪表盘上的这个指示灯表示什么？
+  choices:
+  - fr: Pression d'huile
+    en: Oil pressure
+    zh: 机油压力
+  - fr: Niveau de lave-glace
+    en: Washer fluid level
+    zh: 玻璃水液位
+  - fr: 'Filtre à particules (FAP) encrassé : demander un contrôle'
+    en: 'Particulate filter (DPF) clogged: have it checked'
+    zh: 颗粒过滤器（DPF）堵塞：需检修
+  - fr: Dégivrage de la vitre
+    en: Window demister
+    zh: 车窗除雾
+  answers:
+  - 2
+  explain:
+    fr: Un FAP encrassé augmente la pollution et peut endommager le moteur ; roulez quelque temps à régime soutenu ou consultez un garage.
+    en: A clogged DPF raises pollution and can damage the engine; drive at steady speed for a while or see a garage.
+    zh: 颗粒过滤器堵塞会增加污染并可能损坏发动机；可持续较高转速行驶一段时间，或到修理厂处理。
+  img: /code-img/v4-tell-dpf.webp
+- id: mrk-continuous
+  theme: route
+  q:
+    fr: Une ligne continue sépare votre voie de la voie opposée. Que devez-vous faire ?
+    en: A continuous line separates your lane from the opposite lane. What must you do?
+    zh: 一条实线把你的车道与对向车道隔开。你该怎么做？
+  choices:
+  - fr: La franchir si la route est libre
+    en: Cross it if the road is clear
+    zh: 路上没车就可以跨越
+  - fr: Ne pas la franchir ni la chevaucher
+    en: Not cross or straddle it
+    zh: 不得跨越或压线
+  - fr: La franchir pour dépasser un cycliste
+    en: Cross it to overtake a cyclist
+    zh: 为超越骑行者可以跨越
+  - fr: La chevaucher pour mieux voir
+    en: Straddle it to see better
+    zh: 压线以获得更好视野
+  answers:
+  - 1
+  explain:
+    fr: Une ligne continue interdit de la franchir ou de la chevaucher.
+    en: A continuous line may not be crossed or straddled.
+    zh: 实线不得跨越或压线。
+  img: /code-img/v4-mark-axis-continuous.webp
+- id: mrk-dashed
+  theme: route
+  ref: Code de la route, art. R414-4
+  q:
+    fr: La ligne médiane est discontinue. Que permet-elle ?
+    en: The centre line is dashed. What does it allow?
+    zh: 中线是虚线，它允许什么？
+  choices:
+  - fr: La franchir pour dépasser si la voie est libre et la visibilité suffisante
+    en: Crossing it to overtake if the road is clear and visibility is enough
+    zh: 在对向无车且视线足够时跨越以超车
+  - fr: Faire demi-tour dans tous les cas
+    en: U-turns in all cases
+    zh: 任何情况下都可以掉头
+  - fr: Rouler à cheval sur la ligne
+    en: Driving astride the line
+    zh: 骑线行驶
+  - fr: Dépasser même sans visibilité
+    en: Overtaking without visibility
+    zh: 没有视线也可以超车
+  answers:
+  - 0
+  explain:
+    fr: La ligne discontinue autorise à la franchir pour dépasser, sans gêner les autres usagers.
+    en: A dashed line may be crossed to overtake without hindering others.
+    zh: 虚线允许跨越超车，但不得妨碍其他道路使用者。
+  img: /code-img/v4-mark-axis-dashed.webp
+- id: mrk-double
+  theme: route
+  q:
+    fr: 'Deux lignes côte à côte : à votre côté une ligne discontinue, de l''autre côté une continue. Pouvez-vous dépasser ?'
+    en: 'Two lines side by side: dashed on your side, continuous on the other. May you overtake?'
+    zh: 两条线并排：你这一侧是虚线，另一侧是实线。可以超车吗？
+  choices:
+  - fr: Non, jamais
+    en: No, never
+    zh: 不可以，永远不行
+  - fr: Oui, mais seulement la nuit
+    en: Yes, but only at night
+    zh: 可以，但只限夜间
+  - fr: Oui, sans regarder
+    en: Yes, without looking
+    zh: 可以，不必看
+  - fr: Oui, car la ligne discontinue est de mon côté, si la voie est libre
+    en: Yes, since the dashed line is on my side, if the road is clear
+    zh: 可以，因为虚线在我这一侧，前提是前方无车
+  answers:
+  - 3
+  explain:
+    fr: Seule la ligne la plus proche de votre voie s'applique à vous.
+    en: Only the line nearest your lane applies to you.
+    zh: 只有靠近你车道的那条线对你适用。
+  img: /code-img/v4-mark-axis-double.webp
+- id: mrk-hatch
+  theme: route
+  q:
+    fr: Vous voyez au sol une zone de hachures blanches. Que faire ?
+    en: You see a white hatched area on the road. What should you do?
+    zh: 路面上有白色斜纹区域，应怎么办？
+  choices:
+  - fr: S'y arrêter pour téléphoner
+    en: Stop there to phone
+    zh: 在那里停车打电话
+  - fr: Rouler dessus pour dépasser
+    en: Drive on it to overtake
+    zh: 驶入以便超车
+  - fr: Ne pas rouler dessus
+    en: Not drive onto it
+    zh: 不要驶入
+  - fr: La traverser à grande vitesse
+    en: Cross it fast
+    zh: 高速穿过
+  answers:
+  - 2
+  explain:
+    fr: 'Ces zébras servent à séparer les flux ou protéger un obstacle : ne les franchissez pas.'
+    en: 'Hatched zones separate flows or protect an obstacle: do not enter them.'
+    zh: 斜纹区用于分隔车流或保护障碍物：不得驶入。
+  img: /code-img/v4-mark-hatched.webp
+- id: mrk-kerb
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Une ligne jaune continue longe le trottoir. Que signifie-t-elle ?
+    en: A continuous yellow line runs along the kerb. What does it mean?
+    zh: 路缘旁有一条黄色实线，它表示什么？
+  choices:
+  - fr: Livraisons obligatoires
+    en: Compulsory loading
+    zh: 必须卸货
+  - fr: L'arrêt et le stationnement sont interdits
+    en: Stopping and parking are forbidden
+    zh: 禁止停车和驻车
+  - fr: Stationnement autorisé 2 heures
+    en: Parking allowed for 2 hours
+    zh: 允许停放 2 小时
+  - fr: Zone bleue
+    en: Blue zone
+    zh: 蓝色时限区
+  answers:
+  - 1
+  explain:
+    fr: Une ligne jaune continue en bordure de chaussée interdit de s'arrêter et de stationner.
+    en: A continuous yellow edge line forbids stopping and parking.
+    zh: 路缘黄色实线禁止停车和驻车。
+  img: /code-img/v4-mark-kerb-yellow.webp
+- id: mrk-kerb2
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Une ligne jaune discontinue longe le trottoir. Que signifie-t-elle ?
+    en: A dashed yellow line runs along the kerb. What does it mean?
+    zh: 路缘旁有一条黄色虚线，它表示什么？
+  choices:
+  - fr: Réservé aux taxis
+    en: Reserved for taxis
+    zh: 出租车专用
+  - fr: Le stationnement est interdit (l'arrêt reste possible)
+    en: Parking is forbidden (stopping is still allowed)
+    zh: 禁止驻车（可以临时停车）
+  - fr: Stationnement gratuit
+    en: Free parking
+    zh: 免费停车
+  - fr: Arrêt interdit aussi
+    en: Stopping forbidden too
+    zh: 也禁止临时停车
+  answers:
+  - 1
+  explain:
+    fr: 'Ligne jaune discontinue : stationnement interdit ; seule la ligne continue interdit aussi l''arrêt.'
+    en: 'Dashed yellow: parking forbidden; only a continuous line also forbids stopping.'
+    zh: 黄色虚线：禁止驻车；只有实线才同时禁止临时停车。
+  img: /code-img/v4-mark-kerb-yellow-dashed.webp
+- id: mrk-stop
+  theme: route
+  ref: Code de la route, art. R415-7
+  q:
+    fr: Vous arrivez à un Stop avec une ligne continue au sol. Où vous arrêtez-vous ?
+    en: You reach a Stop with a continuous line on the road. Where do you stop?
+    zh: 你来到有停止标志的路口，地面有一条实线。应停在哪里？
+  choices:
+  - fr: Après la ligne, au milieu du carrefour
+    en: Beyond the line, in the junction
+    zh: 越过实线，停在路口中间
+  - fr: Juste derrière la ligne continue
+    en: Just behind the continuous line
+    zh: 紧贴实线之后
+  - fr: Sur la ligne
+    en: On the line
+    zh: 压在线上
+  - fr: N'importe où avant
+    en: Anywhere before
+    zh: 之前任何位置
+  answers:
+  - 1
+  explain:
+    fr: Au Stop, on s'arrête derrière la ligne d'arrêt, à l'endroit d'où l'on voit bien.
+    en: At a Stop you halt behind the stop line, where you can see well.
+    zh: 遇到停车标志，要停在停止线后面能看清路口的位置。
+  img: /code-img/v4-mark-stop-line.webp
+- id: mrk-yield
+  theme: route
+  q:
+    fr: Des triangles blancs sont peints devant vous. Que signifient-ils ?
+    en: White triangles are painted ahead of you. What do they mean?
+    zh: 你前方地面画着白色三角形，表示什么？
+  choices:
+  - fr: Je dois m'arrêter complètement
+    en: I must make a full stop
+    zh: 必须完全停车
+  - fr: Je dois céder le passage
+    en: I must give way
+    zh: 我必须让行
+  - fr: J'ai la priorité
+    en: I have priority
+    zh: 我有优先权
+  - fr: Zone de stationnement
+    en: Parking area
+    zh: 停车区
+  answers:
+  - 1
+  explain:
+    fr: 'Les triangles au sol annoncent un cédez-le-passage : ralentissez et laissez passer les véhicules prioritaires.'
+    en: 'Triangles on the road announce a Give Way: slow and let priority vehicles pass.'
+    zh: 路面的三角形预告让行：减速并让优先车辆先过。
+  img: /code-img/v4-mark-stop-line-yield.webp
+- id: mrk-zebra
+  theme: route
+  ref: Code de la route, art. R417-11
+  q:
+    fr: Vous approchez d'un passage pour piétons. Où devez-vous vous arrêter si nécessaire ?
+    en: You approach a pedestrian crossing. Where must you stop if necessary?
+    zh: 你接近人行横道，必要时应停在哪里？
+  choices:
+  - fr: Au milieu du passage
+    en: Halfway across
+    zh: 停在人行横道中间
+  - fr: Derrière la ligne d'arrêt, avant les bandes
+    en: Behind the stop line, before the stripes
+    zh: 停在停止线后、斑马线之前
+  - fr: Sur les bandes blanches
+    en: On the white stripes
+    zh: 压在白色斑马线上
+  - fr: Juste après le passage
+    en: Just beyond the crossing
+    zh: 刚过人行横道的位置
+  answers:
+  - 1
+  explain:
+    fr: 'Ne vous arrêtez jamais sur le passage : cela gêne ou met en danger les piétons.'
+    en: 'Never stop on the crossing: it blocks or endangers pedestrians.'
+    zh: 不要停在人行横道上：这会妨碍或危及行人。
+  img: /code-img/v4-mark-zebra.webp
+- id: mrk-arrow
+  theme: route
+  q:
+    fr: Une flèche au sol indique « tourner à droite » dans votre voie. Que devez-vous faire ?
+    en: A road arrow says “turn right” in your lane. What must you do?
+    zh: 你所在车道的地面箭头指示“右转”。应怎么做？
+  choices:
+  - fr: Faire demi-tour
+    en: Make a U-turn
+    zh: 掉头
+  - fr: Tourner à gauche
+    en: Turn left
+    zh: 左转
+  - fr: Suivre la direction indiquée par la flèche
+    en: Follow the direction shown by the arrow
+    zh: 按箭头指示的方向行驶
+  - fr: Aller tout droit quand même
+    en: Go straight on anyway
+    zh: 仍然直行
+  answers:
+  - 2
+  explain:
+    fr: Les flèches de sélection imposent de suivre la direction qu'elles indiquent.
+    en: Lane arrows require you to follow the direction they show.
+    zh: 车道导向箭头要求按其所示方向行驶。
+  img: /code-img/v4-mark-arrows.webp
+- id: mrk-cycle
+  theme: route
+  q:
+    fr: Une bande verte avec un vélo est tracée à droite de votre voie. Que devez-vous faire ?
+    en: A green lane with a bicycle is marked to the right of your lane. What must you do?
+    zh: 你车道右侧画着带自行车图案的绿色车道，应怎么做？
+  choices:
+  - fr: M'y garer en cas de besoin
+    en: Park there if needed
+    zh: 需要时可以停在里面
+  - fr: Y rouler si la route est vide
+    en: Drive on it if the road is empty
+    zh: 路上没车就可以开上去
+  - fr: L'utiliser pour doubler
+    en: Use it to overtake
+    zh: 用它来超车
+  - fr: Ne pas y rouler ni m'y arrêter, elle est réservée aux cycles
+    en: 'Not drive or stop on it: it is reserved for cycles'
+    zh: 不要在上面行驶或停车，它是自行车专用的
+  answers:
+  - 3
+  explain:
+    fr: La bande cyclable est réservée aux cycles ; ne la franchissez que pour tourner ou accéder à un stationnement autorisé.
+    en: The cycle lane is for cycles; cross it only to turn or reach permitted parking.
+    zh: 自行车道只供自行车使用；仅在转弯或进入允许的停车位时才可跨越。
+  img: /code-img/v4-mark-cyclelane.webp
+- id: pri-emerg
+  theme: circulation
+  ref: Code de la route, art. R432-1
+  q:
+    fr: Vous conduisez A. Une ambulance avec gyrophare arrive derrière vous. Que faites-vous ?
+    en: You drive A. An ambulance with its beacon on comes up behind you. What do you do?
+    zh: 你驾驶 A 车。一辆开着警灯的救护车从后面驶来。你怎么做？
+  choices:
+  - fr: Me ranger à droite pour la laisser passer
+    en: Pull over to the right to let it pass
+    zh: 靠右让它通过
+  - fr: Rester au milieu
+    en: Stay in the middle
+    zh: 停在路中间
+  - fr: Freiner brutalement sans me ranger
+    en: Brake hard without pulling over
+    zh: 急刹车但不靠边
+  - fr: Accélérer
+    en: Speed up
+    zh: 加速
+  answers:
+  - 0
+  explain:
+    fr: Facilitez le passage d'un véhicule prioritaire dès que vous le pouvez sans danger.
+    en: Make way for an emergency vehicle as soon as you can do so safely.
+    zh: 在安全的前提下，应尽快为优先通行车辆让路。
+  img: /code-img/v4-prio-emergency.webp
+- id: pri-merge
+  theme: circulation
+  q:
+    fr: Vous conduisez A sur la voie d'accélération. B circule sur la voie de droite de l'autoroute. Qui doit céder ?
+    en: You drive A on the acceleration lane. B is in the motorway's right lane. Who gives way?
+    zh: 你驾驶 A 车在加速车道，B 车在高速公路最右侧车道。谁要让行？
+  choices:
+  - fr: B, qui doit me laisser entrer
+    en: B, who must let me in
+    zh: B 车，必须让我进入
+  - fr: Le plus rapide
+    en: The faster one
+    zh: 更快的那辆
+  - fr: Personne, c'est au hasard
+    en: Nobody, it is random
+    zh: 谁都不用让，看运气
+  - fr: Moi (A), qui m'insère
+    en: Me (A), as I merge
+    zh: 我（A），因为我在并入
+  answers:
+  - 3
+  explain:
+    fr: Le véhicule qui s'insère cède le passage à ceux qui circulent déjà sur la chaussée.
+    en: A merging vehicle gives way to those already on the carriageway.
+    zh: 并入的车辆要让已在主路行驶的车辆先行。
+  img: /code-img/v4-prio-merge.webp
+- id: pri-narrow
+  theme: circulation
+  q:
+    fr: Vous conduisez A. Un obstacle est de votre côté et B arrive en face. Qui passe en premier ?
+    en: You drive A. An obstacle is on your side and B comes towards you. Who goes first?
+    zh: 你驾驶 A 车。障碍物在你这一侧，B 车从对面驶来。谁先通过？
+  choices:
+  - fr: Moi, car j'étais là avant
+    en: Me, because I was here first
+    zh: 我，因为我先到
+  - fr: Je klaxonne et je passe
+    en: I sound the horn and go
+    zh: 我按喇叭后直接通过
+  - fr: B, car l'obstacle est de mon côté
+    en: B, because the obstacle is on my side
+    zh: B 车，因为障碍物在我这一侧
+  - fr: Le plus rapide
+    en: The faster one
+    zh: 更快的那辆
+  answers:
+  - 2
+  explain:
+    fr: Sans signalisation, c'est le véhicule qui a l'obstacle de son côté qui cède le passage.
+    en: Without signs, the vehicle with the obstacle on its side gives way.
+    zh: 没有标志时，障碍物在自己这一侧的车辆要让行。
+  img: /code-img/v4-prio-narrow.webp
+- id: cop-slow
+  theme: circulation
+  ref: Code de la route, art. R412-28
+  q:
+    fr: Un agent de la circulation lève un bras verticalement. Que signifie ce geste ?
+    en: A traffic officer raises one arm vertically. What does this signal mean?
+    zh: 交通警察举起一只手臂竖直向上，这个手势表示什么？
+  choices:
+  - fr: Tournez à gauche
+    en: Turn left
+    zh: 向左转
+  - fr: Fin de contrôle
+    en: End of check
+    zh: 检查结束
+  - fr: Passez rapidement
+    en: Go quickly
+    zh: 快速通过
+  - fr: Attention, arrêt imminent pour tous
+    en: 'Attention: stop imminent for all'
+    zh: 注意，即将对所有车辆示意停车
+  answers:
+  - 3
+  explain:
+    fr: 'Le bras levé verticalement avertit qu''un arrêt va être ordonné : ralentissez.'
+    en: 'An arm raised vertically warns that a stop will be ordered: slow down.'
+    zh: 手臂竖直上举表示将要下令停车：请减速。
+  img: /code-img/v4-cop-slow.webp
+- id: cop-stop
+  theme: circulation
+  ref: Code de la route, art. R412-28
+  q:
+    fr: Un agent de la circulation, face à vous, tend les deux bras à l'horizontale. Que devez-vous faire ?
+    en: A traffic officer facing you holds both arms out horizontally. What must you do?
+    zh: 一名交警面对你，双臂水平伸直。你应怎么做？
+  choices:
+  - fr: Accélérer
+    en: Speed up
+    zh: 加速
+  - fr: M'arrêter
+    en: Stop
+    zh: 停车
+  - fr: Klaxonner
+    en: Sound the horn
+    zh: 按喇叭
+  - fr: Passer lentement
+    en: Pass slowly
+    zh: 缓慢通过
+  answers:
+  - 1
+  explain:
+    fr: Les ordres de l'agent l'emportent sur les feux et les panneaux ; bras tendus, les véhicules qui lui font face s'arrêtent.
+    en: An officer's orders override lights and signs; with arms out, vehicles facing them stop.
+    zh: 警察的指挥优先于信号灯和标志；双臂平伸时，面对他的车辆应停车。
+  img: /code-img/v4-cop-stop-side.webp
+- id: ovt-blind
+  theme: circulation
+  ref: Code de la route, art. R414-4
+  q:
+    fr: Vous suivez un véhicule. Devant, la route monte jusqu'à un sommet et une ligne continue est tracée. Pouvez-vous dépasser ?
+    en: You follow a vehicle. Ahead the road rises to a crest and a continuous line is marked. May you overtake?
+    zh: 你正跟着一辆车。前方道路爬升到坡顶，且画着实线。可以超车吗？
+  choices:
+  - fr: Oui, si je klaxonne
+    en: Yes, if I sound the horn
+    zh: 可以，按喇叭就行
+  - fr: Oui, en accélérant
+    en: Yes, by speeding up
+    zh: 可以，加速超车
+  - fr: Oui, la nuit seulement
+    en: Yes, at night only
+    zh: 可以，仅限夜间
+  - fr: Non, je ne vois pas la route et la ligne est continue
+    en: No, I cannot see the road ahead and the line is continuous
+    zh: 不可以，我看不到前方道路，而且是实线
+  answers:
+  - 3
+  explain:
+    fr: 'Ne dépassez jamais sans voir une portion de route libre suffisante : sommet de côte et virage sont à proscrire.'
+    en: 'Never overtake without enough clear road in view: crests and bends are out.'
+    zh: 视线内没有足够的空旷路段时绝不能超车：坡顶和弯道禁止超车。
+  img: /code-img/v4-overtake-blind.webp
+- id: opp-overtake
+  theme: circulation
+  q:
+    fr: Un véhicule arrive en face en dépassant un autre sur votre voie. Que faites-vous ?
+    en: A vehicle comes towards you overtaking another in your lane. What do you do?
+    zh: 对向有车辆超车，占用了你的车道朝你驶来。你怎么做？
+  choices:
+  - fr: Ralentir, serrer à droite et me tenir prêt à freiner
+    en: Slow down, move right and be ready to brake
+    zh: 减速、靠右并做好刹车准备
+  - fr: Éteindre mes phares
+    en: Switch off my lights
+    zh: 关掉车灯
+  - fr: Accélérer pour passer avant
+    en: Speed up to get by first
+    zh: 加速抢先通过
+  - fr: Me déporter à gauche
+    en: Move left
+    zh: 向左偏
+  answers:
+  - 0
+  explain:
+    fr: Réduisez la vitesse, serrez à droite et évitez toute manœuvre brusque.
+    en: Cut speed, keep right and avoid sudden moves.
+    zh: 降低车速并靠右，避免突然操作。
+  img: /code-img/v4-scene-contresens.webp
+- id: zr-speed
+  theme: circulation
+  ref: Code de la route, art. R110-2
+  q:
+    fr: Vous entrez dans une zone de rencontre signalée par ce panneau. Quelle est la vitesse maximale ?
+    en: You enter a shared-space zone with this sign. What is the maximum speed?
+    zh: 你进入了设有此标志的共享街区（zone de rencontre）。最高限速是多少？
+  choices:
+  - fr: 30 km/h
+    en: 30 km/h
+    zh: 30 km/h
+  - fr: 10 km/h
+    en: 10 km/h
+    zh: 10 km/h
+  - fr: 20 km/h
+    en: 20 km/h
+    zh: 20 公里/小时
+  - fr: 50 km/h
+    en: 50 km/h
+    zh: 50 km/h
+  answers:
+  - 2
+  explain:
+    fr: En zone de rencontre, la vitesse est limitée à 20 km/h et les piétons peuvent circuler sur la chaussée.
+    en: In a shared-space zone the limit is 20 km/h and pedestrians may use the roadway.
+    zh: 共享街区限速 20 公里/小时，行人可以在车行道上通行。
+  img: /code-img/v4-scene-zone-rencontre.webp
+- id: zr-prio
+  theme: usagers
+  ref: Code de la route, art. R110-2
+  q:
+    fr: Dans une zone de rencontre, qui est prioritaire sur la chaussée ?
+    en: In a shared-space zone, who has priority on the roadway?
+    zh: 在共享街区里，车行道上谁享有优先权？
+  choices:
+  - fr: Les piétons, sur tous les véhicules
+    en: Pedestrians, over all vehicles
+    zh: 行人，优先于所有车辆
+  - fr: Les voitures
+    en: Cars
+    zh: 汽车
+  - fr: Les cyclistes seulement
+    en: Cyclists only
+    zh: 仅骑行者
+  - fr: Aucun
+    en: No one
+    zh: 无人有优先权
+  answers:
+  - 0
+  explain:
+    fr: Les piétons peuvent circuler sur la chaussée et sont prioritaires sur les véhicules, sauf tramways.
+    en: Pedestrians may use the roadway and have priority over vehicles, except trams.
+    zh: 行人可在车行道上通行，并优先于车辆（有轨电车除外）。
+  img: /code-img/v4-scene-zone-rencontre.webp
+- id: eq-lights
+  theme: equipements
+  q:
+    fr: Parmi ces feux, lesquels éclairent le plus loin ?
+    en: Which of these lights shine furthest?
+    zh: 这些灯中哪种照得最远？
+  choices:
+  - fr: Les feux de détresse
+    en: Hazard lights
+    zh: 双闪
+  - fr: Les feux de croisement
+    en: Dipped beams
+    zh: 近光灯
+  - fr: Les feux de position
+    en: Sidelights
+    zh: 示宽灯
+  - fr: Les feux de route
+    en: Main beams
+    zh: 远光灯
+  answers:
+  - 3
+  explain:
+    fr: 'Les feux de route portent le plus loin mais éblouissent : à utiliser seulement s''il n''y a personne en face.'
+    en: 'Main beams reach furthest but dazzle: use only when nobody is oncoming.'
+    zh: 远光灯照得最远但会晃眼：仅在对向无来车时使用。
+  img: /code-img/v4-eq-lights.webp
