@@ -5,6 +5,7 @@ export interface Me {
   email: string;
   ai: boolean;
   admin: boolean;
+  products?: string[];
   plan?: string;
   planName?: string;
   priceNote?: string;
@@ -15,9 +16,9 @@ const CACHE = 'couyaya.acct';
 const GRACE = 30 * 86_400_000;
 
 import { db } from './db';
-import { hasPass, isValidInvite, savePass, SOFT_GATE } from './softGate';
+import { type Product, inviteProducts, passProducts, savePass, SOFT_GATE } from './softGate';
 
-export const account = $state({ passed: false, soft: false, ready: false, accounts: false, gate: false, mail: true, captcha: '', me: null as Me | null });
+export const account = $state({ passed: false, passes: [] as Product[], soft: false, ready: false, accounts: false, gate: false, mail: true, captcha: '', me: null as Me | null });
 
 async function api<T>(path: string, data?: unknown, method?: string): Promise<{ ok: boolean; status: number; body: T & { error?: string } }> {
   const response = await fetch(path, {
@@ -67,19 +68,29 @@ export async function refresh() {
     }
   }
   // Portail provisoire : actif tant que le serveur n'impose pas le sien ; un appareil qui a déjà une famille (ou un code valide) passe.
-  account.passed = hasPass() || (await db.family.count().catch(() => 0)) > 0;
-  if (account.passed) savePass();
+  // Un appareil qui a déjà une famille a déjà utilisé Couyaya Learn : ce produit-là est ouvert (jamais le Code de la route).
+  if ((await db.family.count().catch(() => 0)) > 0) savePass(['learn']);
+  account.passes = passProducts();
+  account.passed = account.passes.includes('learn');
   account.soft = SOFT_GATE && !account.gate;
   account.ready = true;
 }
 
 /** Entre avec un code d'invitation (portail provisoire). */
-export async function useInvite(code: string): Promise<boolean> {
-  if (!(await isValidInvite(code))) return false;
-  savePass();
-  account.passed = true;
-  return true;
+export async function useInvite(code: string, product: Product = 'learn'): Promise<'ok' | 'invalid' | 'product'> {
+  const products = await inviteProducts(code);
+  if (!products.length) return 'invalid';
+  savePass(products);
+  account.passes = passProducts();
+  account.passed = account.passes.includes('learn');
+  return products.includes(product) ? 'ok' : 'product';
 }
+
+/** Le visiteur peut-il utiliser ce produit ? Serveur actif : selon ses accès (sans information, ouvert) ; sinon selon le portail provisoire. */
+export const hasProduct = (product: Product): boolean => {
+  if (account.gate) return !!account.me && (account.me.products ? account.me.products.includes(product) : true);
+  return !account.soft || account.passes.includes(product);
+};
 
 export const directLogin = async (email: string, invite: string, secret: string) => {
   const r = await api<Me>('/api/auth/direct', { email, invite, secret });
@@ -117,8 +128,9 @@ export const adminApi = {
   session: () => api<Me>('/api/admin/session', {}),
   feedback: () => api<{ feedback: { id: number; created_at: number; email: string; rating: number; message: string; image: string | null }[] }>('/api/admin/feedback'),
   deleteFeedback: (id: number) => api('/api/admin/feedback/delete', { id }),
-  overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number; plan?: string; extra_tokens?: number; tokens_in?: number; tokens_out?: number }[]; invites: { code: string; note: string; max_uses: number; uses: number; created_at?: number; sent_to?: string | null; sent_at?: number | null }[]; mail?: boolean; plans?: { id: string; name: string; monthly_tokens: number; price_note?: string; public?: number; active?: number; stripe_price_id?: string | null; features?: string }[] }>('/api/admin/overview'),
-  invites: (count: number, maxUses: number, note: string) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note }),
+  overview: () => api<{ users: { id: number; email: string; created_at: number; ai_enabled: number; disabled: number; access?: { product: string; expires_at: number | null }[]; plan?: string; extra_tokens?: number; tokens_in?: number; tokens_out?: number }[]; invites: { code: string; note: string; max_uses: number; uses: number; products?: string; created_at?: number; sent_to?: string | null; sent_at?: number | null }[]; mail?: boolean; plans?: { id: string; name: string; monthly_tokens: number; price_note?: string; public?: number; active?: number; stripe_price_id?: string | null; features?: string }[] }>('/api/admin/overview'),
+  invites: (count: number, maxUses: number, note: string, products: string[]) => api<{ codes: string[] }>('/api/admin/invites', { count, maxUses, note, products }),
+  access: (userId: number, product: string, enabled: boolean, days?: number) => api('/api/admin/users/access', { userId, product, enabled, days }),
   sendInvite: (code: string, to: string, lang: string, o: { preview?: boolean; force?: boolean } = {}) => api<{ subject: string; text: string; canSend?: boolean; ok?: boolean; marked?: boolean }>('/api/admin/invites/send', { code, to, lang, ...o }),
   ai: (userId: number, enabled: boolean) => api('/api/admin/users/ai', { userId, enabled }),
   savePlan: (p: { id: string; name: string; monthlyTokens: number; priceNote: string; public: boolean; active: boolean; stripePriceId: string; features: Features }) => api('/api/admin/plans', p),

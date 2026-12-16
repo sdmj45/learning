@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { handle, type D1, type Env } from '../src/server/api';
 
 /** Petit D1 de test au-dessus de node:sqlite. */
-function fakeD1(): D1 {
+function fakeD1(withProducts = true): D1 {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync('migrations/0001_init.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0002_beta.sql', 'utf8'));
@@ -14,6 +14,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0006_quota_alerts.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0007_code_waitlist.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0008_invite_sent.sql', 'utf8'));
+  if (withProducts) sqlite.exec(readFileSync('migrations/0009_product_access.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -420,4 +421,53 @@ it('invitation par e-mail : aperçu, envoi une seule fois, langue, réservé à 
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+it('produits : un code ouvre Learn, Code ou les deux ; l\'admin ajoute ou retire un produit ; un second code ajoute un produit', async () => {
+  cookie = '';
+  await login('boss@example.com');
+  const make = async (products: string[]) => (await call('/api/admin/invites', { count: 1, maxUses: 1, note: '', products })).body.codes[0] as string;
+  const codeOnly = await make(['code']);
+  const learnOnly = await make(['learn']);
+  const both = await make([]);
+  const list = (await call('/api/admin/overview')).body;
+  expect(list.invites.find((i: any) => i.code === codeOnly).products).toBe('code');
+  expect(list.invites.find((i: any) => i.code === both).products).toBe('learn,code');
+  cookie = '';
+  expect((await login('p@example.com', codeOnly)).body.products).toEqual(['code']);
+  expect((await call('/api/me')).body.products).toEqual(['code']);
+  // un second code ajoute l'autre produit, une utilisation seulement
+  cookie = '';
+  expect((await login('p@example.com', learnOnly)).body.products).toEqual(['learn', 'code']);
+  cookie = '';
+  expect((await login('q@example.com', learnOnly)).status).toBe(403);
+  // les deux : tout ; l'admin retire puis rend un produit avec une durée
+  expect((await login('both@example.com', both)).body.products).toEqual(['learn', 'code']);
+  cookie = '';
+  await login('boss@example.com');
+  const user = (await call('/api/admin/overview')).body.users.find((u: any) => u.email === 'both@example.com');
+  expect((await call('/api/admin/users/access', { userId: user.id, product: 'code', enabled: false })).status).toBe(200);
+  expect((await call('/api/admin/users/access', { userId: user.id, product: 'learn', enabled: true, days: 30 })).status).toBe(200);
+  const after = (await call('/api/admin/overview')).body.users.find((u: any) => u.email === 'both@example.com');
+  expect(after.access.map((a: any) => a.product)).toEqual(['learn']);
+  expect(after.access[0].expires_at).toBe(now + 30 * 86_400_000);
+  // à l'échéance l'accès s'arrête (futur abonnement)
+  now += 31 * 86_400_000;
+  cookie = '';
+  await login('boss@example.com');
+  const gone = (await call('/api/admin/overview')).body.users.find((u: any) => u.email === 'both@example.com');
+  expect(gone.access).toEqual([]);
+  now -= 31 * 86_400_000;
+  // l'admin garde toujours les deux
+  expect((await call('/api/me')).body.products).toEqual(['learn', 'code']);
+});
+
+it('produits : sans la migration 0009 tout reste ouvert (comme avant)', async () => {
+  env = { ...env, DB: fakeD1(false) };
+  cookie = '';
+  await login('boss@example.com');
+  const code = (await call('/api/admin/invites', { count: 1, maxUses: 1, note: '' })).body.codes[0] as string;
+  expect((await call('/api/admin/invites', { count: 1, maxUses: 1, note: '', products: ['code'] })).status).toBe(503);
+  cookie = '';
+  expect((await login('z@example.com', code)).body.products).toEqual(['learn', 'code']);
 });

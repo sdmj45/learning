@@ -147,6 +147,65 @@ async function inviteOk(db: D1, code: string, now: number) {
   return !!row && row.uses < row.max_uses && (!row.expires_at || row.expires_at > now);
 }
 
+export const PRODUCTS = ['learn', 'code'] as const;
+const cleanProducts = (raw: unknown): string[] => {
+  const list = (Array.isArray(raw) ? raw : String(raw ?? '').split(',')).map((p) => String(p).trim()).filter((p) => (PRODUCTS as readonly string[]).includes(p));
+  return PRODUCTS.filter((p) => list.includes(p));
+};
+
+/** Produits ouverts par un code d'invitation (sans la migration 0009 : les deux). */
+async function inviteProducts(db: D1, code: string): Promise<string[]> {
+  try {
+    const row = await db.prepare('SELECT products FROM invites WHERE code = ?').bind(code).first<{ products: string }>();
+    const list = cleanProducts(row?.products);
+    return list.length ? list : [...PRODUCTS];
+  } catch {
+    return [...PRODUCTS];
+  }
+}
+
+/** Accorde l'accès à des produits. expiresAt = null : sans échéance ; un abonnement y mettra la fin de la période payée. Ne raccourcit jamais un accès existant. */
+async function grantProducts(db: D1, userId: number, products: string[], source: string, now: number, expiresAt: number | null = null) {
+  try {
+    for (const product of products) {
+      await db
+        .prepare('INSERT INTO product_access (user_id, product, source, expires_at, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(user_id, product) DO UPDATE SET expires_at = CASE WHEN product_access.expires_at IS NULL OR excluded.expires_at IS NULL THEN NULL ELSE MAX(product_access.expires_at, excluded.expires_at) END')
+        .bind(userId, product, source, expiresAt, now)
+        .run();
+    }
+  } catch {
+    /* migration 0009 absente */
+  }
+}
+
+/** Produits actifs du compte ; null si la migration 0009 n'est pas appliquée (tout est alors ouvert, comme avant). */
+async function activeProducts(db: D1, userId: number, now: number): Promise<string[] | null> {
+  try {
+    const rows = await db.prepare('SELECT product FROM product_access WHERE user_id = ? AND (expires_at IS NULL OR expires_at > ?)').bind(userId, now).all<{ product: string }>();
+    return cleanProducts(rows.results.map((r) => r.product));
+  } catch {
+    return null;
+  }
+}
+
+async function userProducts(db: D1, env: Env, user: User, now: number): Promise<string[]> {
+  if (admins(env).includes(user.email)) return [...PRODUCTS];
+  return (await activeProducts(db, user.id, now)) ?? [...PRODUCTS];
+}
+
+/** Un compte existant ajoute un produit avec un nouveau code d'invitation (consomme une utilisation seulement si cela ouvre quelque chose de nouveau). */
+async function redeemExtra(db: D1, user: User, invite: string, now: number): Promise<boolean> {
+  if (!invite) return false;
+  const have = await activeProducts(db, user.id, now);
+  if (!have) return false;
+  const need = (await inviteProducts(db, invite)).filter((p) => !have.includes(p));
+  if (!need.length || !(await inviteOk(db, invite, now))) return false;
+  const used = await db.prepare('UPDATE invites SET uses = uses + 1 WHERE code = ? AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?)').bind(invite, now).run();
+  if (!used.meta.changes) return false;
+  await grantProducts(db, user.id, need, 'invite', now);
+  return true;
+}
+
 async function requestCode(db: D1, env: Env, data: Record<string, unknown>, now: number) {
   const email = normEmail(data.email);
   if (!validEmail(email)) return fail(400, 'E-mail invalide');
@@ -189,6 +248,9 @@ async function verifyCode(db: D1, env: Env, data: Record<string, unknown>, now: 
     }
     await db.prepare('INSERT INTO users (email, created_at, ai_enabled, invite_code) VALUES (?, ?, ?, ?)').bind(email, now, isAdmin ? 1 : 0, isAdmin ? null : invite).run();
     user = await db.prepare('SELECT id, email, ai_enabled, disabled FROM users WHERE email = ?').bind(email).first<User>();
+    if (user) await grantProducts(db, user.id, isAdmin ? [...PRODUCTS] : await inviteProducts(db, invite), isAdmin ? 'admin' : 'invite', now);
+  } else if (!user.disabled && !admins(env).includes(email)) {
+    await redeemExtra(db, user, normInvite(data.invite), now);
   }
   if (!user || user.disabled) return fail(403, 'Compte désactivé');
   await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(email).run();
@@ -205,7 +267,7 @@ async function startSession(db: D1, env: Env, user: User, now: number) {
   const token = randomFrom('abcdefghijklmnopqrstuvwxyz0123456789', 48);
   await db.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)').bind(await sha256(token), user.id, now + SESSION_TTL).run();
   const cookie = `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL / 1000}`;
-  return json({ ok: true, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email) }, 200, { 'set-cookie': cookie });
+  return json({ ok: true, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), products: await userProducts(db, env, user, now) }, 200, { 'set-cookie': cookie });
 }
 
 /** Connexion sans e-mail (tant que l'envoi de mails n'est pas configuré) : le code d'invitation sert de clé personnelle ; l'administrateur utilise sa phrase secrète. */
@@ -225,14 +287,16 @@ async function direct(db: D1, env: Env, data: Record<string, unknown>, now: numb
     if (!user) {
       await db.prepare('INSERT INTO users (email, created_at, ai_enabled) VALUES (?, ?, 1)').bind(email, now).run();
       user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+      if (user) await grantProducts(db, user.id, [...PRODUCTS], 'admin', now);
     }
   } else if (user) {
-    if (!user.invite_code || user.invite_code !== invite) return fail(403, "Code d'invitation incorrect pour ce compte");
+    if ((!user.invite_code || user.invite_code !== invite) && !(await redeemExtra(db, user, invite, now))) return fail(403, "Code d'invitation incorrect pour ce compte");
   } else {
     const used = await db.prepare('UPDATE invites SET uses = uses + 1 WHERE code = ? AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?)').bind(invite, now).run();
     if (!used.meta.changes) return fail(403, "Code d'invitation invalide ou épuisé");
     await db.prepare('INSERT INTO users (email, created_at, ai_enabled, invite_code) VALUES (?, ?, 0, ?)').bind(email, now, invite).run();
     user = await db.prepare('SELECT id, email, ai_enabled, disabled, invite_code FROM users WHERE email = ?').bind(email).first<User & { invite_code: string | null }>();
+    if (user) await grantProducts(db, user.id, await inviteProducts(db, invite), 'invite', now);
   }
   if (!user || user.disabled) return fail(403, 'Compte désactivé');
   return startSession(db, env, user, now);
@@ -321,9 +385,21 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     }
     let invites: { results: unknown[] };
     try {
-      invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at, sent_to, sent_at FROM invites ORDER BY created_at DESC').all();
+      invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at, sent_to, sent_at, products FROM invites ORDER BY created_at DESC').all();
     } catch {
-      invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
+      try {
+        invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at, sent_to, sent_at FROM invites ORDER BY created_at DESC').all();
+      } catch {
+        invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
+      }
+    }
+    try {
+      const access = await db.prepare('SELECT user_id, product, expires_at FROM product_access WHERE expires_at IS NULL OR expires_at > ?').bind(now).all<{ user_id: number; product: string; expires_at: number | null }>();
+      const byUser = new Map<number, { product: string; expires_at: number | null }[]>();
+      for (const a of access.results) byUser.set(a.user_id, [...(byUser.get(a.user_id) ?? []), { product: a.product, expires_at: a.expires_at }]);
+      users = { results: (users.results as { id: number }[]).map((u) => ({ ...u, access: byUser.get(u.id) ?? [] })) };
+    } catch {
+      /* migration 0009 absente */
     }
     return json({ users: users.results, invites: invites.results, plans, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM) });
   }
@@ -343,10 +419,17 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     const count = Math.min(20, Math.max(1, Math.floor(Number(data.count) || 1)));
     const maxUses = Math.min(100, Math.max(1, Math.floor(Number(data.maxUses) || 1)));
     const note = String(data.note ?? '').slice(0, 80);
+    const wanted = cleanProducts(data.products);
+    const products = (wanted.length ? wanted : [...PRODUCTS]).join(',');
     const codes: string[] = [];
     for (let i = 0; i < count; i++) {
       const code = newInviteCode();
-      await db.prepare('INSERT INTO invites (code, note, max_uses, uses, created_at) VALUES (?, ?, ?, 0, ?)').bind(code, note, maxUses, now).run();
+      try {
+        await db.prepare('INSERT INTO invites (code, note, max_uses, uses, created_at, products) VALUES (?, ?, ?, 0, ?, ?)').bind(code, note, maxUses, now, products).run();
+      } catch {
+        if (products !== PRODUCTS.join(',')) return fail(503, 'Migration 0009 manquante : impossible de créer un code limité à un produit');
+        await db.prepare('INSERT INTO invites (code, note, max_uses, uses, created_at) VALUES (?, ?, ?, 0, ?)').bind(code, note, maxUses, now).run();
+      }
       codes.push(code);
     }
     return json({ codes });
@@ -357,7 +440,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || to.length > 120) return fail(400, 'Adresse e-mail invalide');
     const row = await db.prepare('SELECT code FROM invites WHERE code = ?').bind(code).first<{ code: string }>();
     if (!row) return fail(404, 'Code inconnu');
-    const mail = inviteMail(code, normLang(data.lang));
+    const mail = inviteMail(code, normLang(data.lang), await inviteProducts(db, code));
     const canSend = !!(env.RESEND_API_KEY && env.MAIL_FROM);
     if (data.preview) return json({ ...mail, to, canSend });
     if (!canSend) return fail(503, "L'envoi d'e-mails n'est pas configuré");
@@ -398,6 +481,24 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
   }
   const id = Math.floor(Number(data.userId));
   if (!id) return fail(400, 'Utilisateur invalide');
+  if (path === '/api/admin/users/access') {
+    const product = String(data.product ?? '');
+    if (!(PRODUCTS as readonly string[]).includes(product)) return fail(400, 'Produit inconnu');
+    if (data.enabled) {
+      const days = Math.floor(Number(data.days) || 0);
+      await db.prepare('DELETE FROM product_access WHERE user_id = ? AND product = ?').bind(id, product).run().catch(() => null);
+      await grantProducts(db, id, [product], 'admin', now, days > 0 ? now + Math.min(days, 3650) * 86_400_000 : null);
+    } else {
+      const target = await db.prepare('SELECT email FROM users WHERE id = ?').bind(id).first<{ email: string }>();
+      if (target && admins(env).includes(target.email)) return fail(400, "Impossible de retirer l'accès d'un administrateur");
+      try {
+        await db.prepare('DELETE FROM product_access WHERE user_id = ? AND product = ?').bind(id, product).run();
+      } catch {
+        return fail(503, 'Migration 0009 manquante');
+      }
+    }
+    return json({ ok: true });
+  }
   if (path === '/api/admin/users/ai') {
     await db.prepare('UPDATE users SET ai_enabled = ? WHERE id = ?').bind(data.enabled ? 1 : 0, id).run();
     return json({ ok: true });
@@ -841,7 +942,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
   if (path === '/api/me') {
     const q = await tokenQuota(db, env, user, now);
     const ent = await entitlements(db, env, user);
-    return json({ ...ent, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100, remainingCalls: await remainingCalls(db, user, q, now), resetAt: nextReset(now), mail: await quotaMailOn(db, user) } } : {}) });
+    return json({ ...ent, email: user.email, ai: !!user.ai_enabled, admin: admins(env).includes(user.email), products: await userProducts(db, env, user, now), ...(q ? { quota: { used: q.used, limit: q.limit, percent: q.limit ? Math.min(100, Math.round((q.used / q.limit) * 100)) : 100, remainingCalls: await remainingCalls(db, user, q, now), resetAt: nextReset(now), mail: await quotaMailOn(db, user) } } : {}) });
   }
   if (path === '/api/me/prefs' && request.method === 'PUT') {
     const data = await body(request);

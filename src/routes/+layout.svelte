@@ -7,7 +7,7 @@
   import UpdateBanner from '$lib/components/UpdateBanner.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { account, refresh } from '$lib/account.svelte';
+  import { account, hasProduct, refresh } from '$lib/account.svelte';
   import { onMount } from 'svelte';
   let { children } = $props();
 
@@ -16,7 +16,7 @@
   /** Pages qui gèrent elles-mêmes leur accès (portail d'invitation propre). */
   const SELF_GATED = ['/code/app'];
   const adult = $derived(page.url.pathname.startsWith('/code/'));
-  const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
+  const blocked = $derived(account.ready && (account.gate ? !hasProduct('learn') : account.soft && !account.passed));
   onMount(async () => {
     // Mesure d'audience sans cookie (Cloudflare Web Analytics) : seulement sur les pages publiques, jamais dans l'espace enfant ni parents.
     const beacon = import.meta.env.VITE_CF_BEACON as string | undefined;
@@ -32,7 +32,7 @@
     if (account.me) void import('$lib/weeklyPush').then((m) => m.pushWeeklyIfDue());
   });
   $effect(() => {
-    if (blocked && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
+    if (blocked && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)) void goto(account.gate && !account.me ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
   });
 </script>
 

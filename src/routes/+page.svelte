@@ -12,7 +12,7 @@
   import { currentChild, login } from '$lib/session';
   import { page } from '$app/state';
   import Landing from '$lib/components/Landing.svelte';
-  import { account } from '$lib/account.svelte';
+  import { account, hasProduct } from '$lib/account.svelte';
   import InviteGate from '$lib/components/InviteGate.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
 
@@ -101,6 +101,12 @@
   <InviteGate />
 {:else if loaded && account.ready && account.gate && !account.me}
   <Landing onstart={() => goto('/connexion')} />
+{:else if account.ready && account.gate && account.me && !hasProduct('learn')}
+  <section class="card">
+    <h2>🔒 {t('gate.title')}</h2>
+    <p>{t('gate.noAccess')}</p>
+    <p><a href="/code/app">Code de la route</a> · <a href="/contact?sujet=invite">{t('gate.contact')}</a></p>
+  </section>
 {:else if recovery}
   <section class="card">
     <h2>{t('p.rec.make')}</h2>

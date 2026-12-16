@@ -98,3 +98,7 @@ Contrôle sur la demande de code (`/api/auth/request`) et le formulaire de conta
 - `TURNSTILE_SITEKEY` (clé publique, renvoyée par `/api/status` dans `captcha`) et `TURNSTILE_SECRET` (secret Pages).
 - Le serveur vérifie le jeton via `siteverify` ; échec → 400 sans lire la base ni envoyer d'e-mail. Les limites de débit restent actives.
 - Le navigateur charge `challenges.cloudflare.com` (CSP : script, frame, connect) uniquement sur `/connexion` et `/contact`.
+
+## Accès par produit (learn / code)
+Migration `0009_product_access.sql` : table `product_access (user_id, product, source, expires_at)` + colonne `invites.products` (défaut `learn,code`). Les comptes existants reçoivent les deux produits. Un produit = une ligne ; un futur abonnement n'aura qu'à écrire la ligne avec `expires_at` = fin de période (l'accès s'arrête seul). `/api/me` renvoie `products`. Un code peut ouvrir Learn, Code ou les deux (choix à la création dans /admin) ; un compte existant ajoute un produit en saisissant un autre code ; /admin permet d'activer/retirer chaque produit par compte. Sans la migration, tout reste ouvert (comportement d'avant). Portail provisoire (avant GATE=on) : `LEARN_ONLY_HASHES` / `CODE_ONLY_HASHES` dans `src/lib/softGate.ts` ; les 6 codes actuels ouvrent les deux.
+Commande : `npx wrangler d1 execute couyaya --remote --file migrations/0009_product_access.sql` (à exécuter une seule fois, après 0008).
