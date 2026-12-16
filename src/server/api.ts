@@ -1,6 +1,7 @@
 /** API des comptes Couyaya (Cloudflare Pages Functions + D1). Les progrès des enfants ne passent jamais ici : seuls
  *  l'e-mail du parent, les invitations, les sessions et l'usage de l'IA sont stockés. */
 import { buildPrompt } from '../lib/ai/prompt';
+import { inviteMail, normLang } from './inviteMail';
 
 export interface D1Statement {
   bind(...values: unknown[]): D1Statement;
@@ -318,8 +319,13 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     } catch {
       users = await db.prepare('SELECT id, email, created_at, ai_enabled, disabled FROM users ORDER BY id').all();
     }
-    const invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
-    return json({ users: users.results, invites: invites.results, plans });
+    let invites: { results: unknown[] };
+    try {
+      invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at, sent_to, sent_at FROM invites ORDER BY created_at DESC').all();
+    } catch {
+      invites = await db.prepare('SELECT code, note, max_uses, uses, created_at, expires_at FROM invites ORDER BY created_at DESC').all();
+    }
+    return json({ users: users.results, invites: invites.results, plans, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM) });
   }
   if (path === '/api/admin/feedback' && request.method === 'GET') {
     const rows = await db.prepare('SELECT id, created_at, email, rating, message, image FROM feedback ORDER BY id DESC LIMIT 100').all();
@@ -344,6 +350,37 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
       codes.push(code);
     }
     return json({ codes });
+  }
+  if (path === '/api/admin/invites/send') {
+    const code = normInvite(String(data.code ?? ''));
+    const to = String(data.to ?? '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || to.length > 120) return fail(400, 'Adresse e-mail invalide');
+    const row = await db.prepare('SELECT code FROM invites WHERE code = ?').bind(code).first<{ code: string }>();
+    if (!row) return fail(404, 'Code inconnu');
+    const mail = inviteMail(code, normLang(data.lang));
+    const canSend = !!(env.RESEND_API_KEY && env.MAIL_FROM);
+    if (data.preview) return json({ ...mail, to, canSend });
+    if (!canSend) return fail(503, "L'envoi d'e-mails n'est pas configuré");
+    let already: { sent_to: string | null; sent_at: number | null } | null = null;
+    try {
+      already = await db.prepare('SELECT sent_to, sent_at FROM invites WHERE code = ?').bind(code).first();
+    } catch {
+      /* migration 0008 absente : envoi possible, mais sans marque « envoyé » */
+    }
+    if (already?.sent_at && !data.force) return fail(409, `Déjà envoyé à ${already.sent_to ?? 'un destinataire'}`);
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], reply_to: 'contact@couyaya.com', subject: mail.subject, text: mail.text })
+    });
+    if (!response.ok) return fail(502, "L'envoi a échoué");
+    let marked = true;
+    try {
+      await db.prepare('UPDATE invites SET sent_to = ?, sent_at = ? WHERE code = ?').bind(to, now, code).run();
+    } catch {
+      marked = false; // migration 0008 absente
+    }
+    return json({ ok: true, sentTo: to, marked });
   }
   if (path === '/api/admin/plans') {
     const planId = String(data.id ?? '').trim().toLowerCase();
