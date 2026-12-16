@@ -80,3 +80,4 @@ Intégrées : aid-helmet, prio-roundabout-exit, cop-go, cop-stop-front (versions
 - v5（验证报告后的重画清单）：docs/muse-code-v5-prompt.md
 - v6（v5 核对后）：docs/muse-code-v6-prompt.md；v5 图已接入为 static/code-img/v5-*.webp
 - v7（第二轮核查后）：docs/muse-code-v7-prompt.md（sg-b7b、sg-b18c、usa-007）
+- v7 接入完成（B7b、B18c、usa-007）；B7a/B7b 依据：B7a=汽车+摩托（轻便摩托除外），B7b=汽车+摩托+轻便摩托，均有红斜杠。未用旧图已清理。

@@ -1973,6 +1973,7 @@ questions:
     fr: 'Les enfants sont imprévisibles : réduisez nettement votre vitesse et soyez prêt à vous arrêter.'
     en: 'Children are unpredictable: cut your speed sharply and be ready to stop.'
     zh: 孩子的行为难以预料：要明显降速并做好停车准备。
+  img: /code-img/v7-usa-007.webp
 - id: usa-008
   theme: usagers
   ref: "Code de la route, art. R412-11-3"
@@ -4899,11 +4900,10 @@ questions:
   answers:
   - 1
   explain:
-    fr: Le disque rouge avec une voiture et une moto interdit l'accès aux véhicules à moteur.
-    en: The red disc with a car and a motorbike bans motor vehicles.
-    zh: 画有汽车和摩托车的红圈标志禁止机动车通行。
-  img: /code-img/v5-sign-B7b.webp
-  review: pending
+    fr: "Le disque blanc bordé de rouge, avec une voiture, une moto et un cyclomoteur barrés d'une diagonale rouge, interdit l'accès à tous les véhicules à moteur."
+    en: "The white disc with a red border, showing a car, a motorbike and a moped crossed by a red diagonal, bans all motor vehicles."
+    zh: "白底红圈、红色斜杠下画有汽车、摩托车和轻便摩托车的标志，禁止所有机动车通行。"
+  img: /code-img/v7-sg-b7b.webp
 - id: sg-b15
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -5011,8 +5011,7 @@ questions:
     fr: Ces véhicules doivent emprunter un autre itinéraire.
     en: These vehicles must use another route.
     zh: 这类车辆必须改走其他路线。
-  img: /code-img/v5-sign-B18c.webp
-  review: pending
+  img: /code-img/v7-sg-b18c.webp
 - id: sg-c13
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
