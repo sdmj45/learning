@@ -13,6 +13,8 @@
 
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
   const PUBLIC = ['/', '/decouvrir', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
+  /** Seules ces pages peuvent être indexées (aussi réglé côté serveur dans static/_headers) ; tout le reste est noindex. */
+  const INDEXABLE = ['/decouvrir', '/contact'];
   const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
   onMount(async () => {
     // Mesure d'audience sans cookie (Cloudflare Web Analytics) : seulement sur les pages publiques, jamais dans l'espace enfant ni parents.
@@ -32,6 +34,10 @@
     if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
   });
 </script>
+
+<svelte:head>
+  {#if !INDEXABLE.includes(page.url.pathname)}<meta name="robots" content="noindex, nofollow" />{/if}
+</svelte:head>
 
 <Scenery />
 <MusicButton />

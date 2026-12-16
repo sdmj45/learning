@@ -1,7 +1,11 @@
-<script lang="ts"></script>
+<script lang="ts">
+  /** `couyaya` : ajoute un lien discret vers le site Couyaya (pages parents et pages publiques seulement, jamais l'interface enfant). */
+  let { couyaya = false }: { couyaya?: boolean } = $props();
+</script>
 
 <footer class="legal-links noprint">
   <a href="/decouvrir">Découvrir Couyaya</a> · <a href="/contact">Nous contacter</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/conditions">Conditions d'utilisation</a>
+  {#if couyaya}<br /><a href="https://couyaya.com/fr/">Couyaya — toilettes, eau, wifi près de vous</a>{/if}
 </footer>
 
 <style>

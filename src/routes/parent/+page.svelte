@@ -660,7 +660,7 @@
   <BetaTools />
   <Share />
 {/if}
-<LegalLinks />
+<LegalLinks couyaya />
 
 <style>
   .alerts { margin: 0.8rem 0; padding: 0.4rem 1rem; border-radius: 1.2rem; background: #fff3d6; font-size: 1rem; }

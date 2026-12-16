@@ -61,7 +61,7 @@
   {/if}
 </section>
 <Share />
-<LegalLinks />
+<LegalLinks couyaya />
 
 <style>
   .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; margin: 1rem 0 1.5rem; }
