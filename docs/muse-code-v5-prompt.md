@@ -22,3 +22,9 @@
 
 ## C. 保留但请顺手优化（可选）
 circ-101 / dis-2s（压线）、mrk-double、scn-tunnel、scn-hazard-stop、scn-truck-blind、scn-wet、scn-motofile、rte-001 / dis-stop90（标注重叠）、eq-triangle、tel-oil、sg-b6d（红边）、equ-005（实心三角）。
+
+## D. 补充（完整报告后新增；文件名已按官方编号改名）
+- 隐藏中待重画：A3（上窄下宽）、B8+M4f、B31、tel-oil（油壶要有滴落的油滴）。
+- 已去图、待重画场景：mrk-double（B 车不能在目标车道迎面）、scn-tunnel（人字形路标指向右、出口弯道标志同向）、scn-hazard-stop（三角警示牌放在车后约 30 m）、scn-wet（A14 感叹号或不要牌）、scn-motofile（摩托沿车流方向，去掉 A4 与蓝牌）。
+- 标志细节：B25、B21b、B22a、B21-2 加白色细边（listel blanc）；sg-b6d 加红边；B18c 卡车头与挂车要连在一起。
+- 场景小修：pri-stop / pri-cedez 的标志放在 A 车进入方向的右侧；pri-roundabout 标志放右侧、B 车朝向与虚线轨迹一致；equ-005 三角为红边空心；eq-triangle 距离箭头改白色；rte-001 / dis-stop90 的 50 km/h 标签不要重叠，rte-001 标题写“chaussée mouillée”；circ-101 / dis-2s 车辆完全在自己车道内；scn-truck-blind 货车要在侧旁；circ-015 行人已踏上人行横道；pri-stop 同上。
