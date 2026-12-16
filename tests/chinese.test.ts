@@ -31,14 +31,14 @@ describe('chinois (matière facultative)', () => {
   });
 
   it('chaque question a une seule bonne réponse, la première option, et des options différentes', () => {
-    const zh = templates.filter((t) => t.id.startsWith('zh-'));
+    const zh = templates.filter((t) => t.id.startsWith('zh-') && t.items);
     expect(zh.length).toBeGreaterThan(20);
     for (const t of zh) {
       for (let seed = 1; seed <= 25; seed++) {
         const ex = generate(t, 1, seed, 'test');
         const v = view(ex);
         expect(v.choices!.length).toBeGreaterThanOrEqual(3);
-        expect(new Set(v.choices!.map((c) => c.label)).size).toBe(v.choices!.length);
+        expect(new Set(v.choices!.map((c) => c.label ?? c.pic)).size).toBe(v.choices!.length);
         const right = v.choices!.find((c) => c.id === '0')!;
         expect(validate(ex, right.id).correct, `${t.id} ${seed}`).toBe(true);
         expect(validate(ex, v.choices!.find((c) => c.id !== '0')!.id).correct).toBe(false);
@@ -48,7 +48,7 @@ describe('chinois (matière facultative)', () => {
 
   it('assez de questions par niveau pour ne pas répéter', () => {
     for (const a of activities.filter((x) => x.subject === 'chinese')) {
-      const n = a.templates.reduce((sum, id) => sum + (templates.find((t) => t.id === id)!.items?.length ?? 0), 0);
+      const n = a.templates.reduce((sum, id) => sum + (() => { const t = templates.find((x) => x.id === id)!; return t.items?.length ?? (t.match ?? t.classify ?? t.sort ?? []).reduce((n: number, i: any) => n + (i.pairs ?? i.cards).length, 0); })(), 0);
       expect(n, a.id).toBeGreaterThanOrEqual(a.count + 3);
     }
   });

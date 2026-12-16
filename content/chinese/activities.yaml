@@ -17,8 +17,17 @@ objectives:
   - { id: o.zh-connecteurs, conceptId: zh.connecteurs, band: core, ageRange: [9, 13], minutes: 5 }
   - { id: o.zh-rhetorique, conceptId: zh.rhetorique, band: core, ageRange: [9, 13], minutes: 5 }
   - { id: o.zh-chengyu, conceptId: zh.chengyu, band: core, ageRange: [10, 13], minutes: 5 }
+  - { id: o.zh-ecoute, conceptId: zh.ecoute, band: core, ageRange: [3, 6], minutes: 5 }
+  - { id: o.zh-image-hanzi, conceptId: zh.image-hanzi, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.zh-identique, conceptId: zh.identique, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.zh-comptine, conceptId: zh.comptine, band: core, ageRange: [3, 7], minutes: 5 }
+  - { id: o.zh-image-pinyin, conceptId: zh.image-pinyin, band: core, ageRange: [5, 9], minutes: 5 }
+  - { id: o.zh-initiales, conceptId: zh.initiales, band: core, ageRange: [5, 9], minutes: 5 }
+  - { id: o.zh-bihua, conceptId: zh.bihua, band: core, ageRange: [6, 10], minutes: 5 }
+  - { id: o.zh-zuci, conceptId: zh.zuci, band: core, ageRange: [6, 10], minutes: 5 }
+  - { id: o.zh-scene, conceptId: zh.scene, band: core, ageRange: [6, 10], minutes: 5 }
 activities:
-  - { id: zh-nombres, step: 1, objectiveId: o.zh-nombres, mode: training, stage: practise, difficulty: 1, templates: [zh-nombres, zh-nombres-inv], count: 6 }
+  - { id: zh-nombres, step: 1, objectiveId: o.zh-nombres, mode: training, stage: practise, difficulty: 1, templates: [zh-nombres, zh-nombres-inv, zh-nombres-ecoute], count: 6 }
   - { id: zh-couleurs, step: 2, objectiveId: o.zh-couleurs, mode: training, stage: practise, difficulty: 1, templates: [zh-couleurs, zh-couleurs-inv], count: 6 }
   - { id: zh-animaux, step: 3, objectiveId: o.zh-animaux, mode: training, stage: practise, difficulty: 1, templates: [zh-animaux, zh-animaux-inv], count: 6 }
   - { id: zh-famille, step: 4, objectiveId: o.zh-famille, mode: training, stage: practise, difficulty: 1, templates: [zh-famille, zh-famille-inv], count: 6 }
@@ -26,13 +35,22 @@ activities:
   - { id: zh-pinyin, step: 6, objectiveId: o.zh-pinyin, mode: training, stage: practise, difficulty: 2, templates: [zh-pinyin-sheng, zh-pinyin-yun, zh-pinyin-global], count: 6 }
   - { id: zh-tons, step: 9, objectiveId: o.zh-tons, mode: training, stage: practise, difficulty: 2, templates: [zh-tons], count: 6 }
   - { id: zh-caracteres, step: 10, objectiveId: o.zh-caracteres, mode: training, stage: practise, difficulty: 2, templates: [zh-caracteres, zh-caracteres-inv], count: 6 }
-  - { id: zh-radicaux, step: 11, objectiveId: o.zh-radicaux, mode: training, stage: practise, difficulty: 3, templates: [zh-radicaux], count: 6 }
-  - { id: zh-contraires, step: 12, objectiveId: o.zh-contraires, mode: training, stage: practise, difficulty: 2, templates: [zh-contraires], count: 6 }
-  - { id: zh-liangci, step: 13, objectiveId: o.zh-liangci, mode: training, stage: practise, difficulty: 3, templates: [zh-liangci], count: 6 }
+  - { id: zh-radicaux, step: 11, objectiveId: o.zh-radicaux, mode: training, stage: practise, difficulty: 3, templates: [zh-radicaux, zh-radicaux-classer], count: 6 }
+  - { id: zh-contraires, step: 12, objectiveId: o.zh-contraires, mode: training, stage: practise, difficulty: 2, templates: [zh-contraires, zh-contraires-match], count: 6 }
+  - { id: zh-liangci, step: 13, objectiveId: o.zh-liangci, mode: training, stage: practise, difficulty: 3, templates: [zh-liangci, zh-liangci-match], count: 6 }
   - { id: zh-ponctuation, step: 14, objectiveId: o.zh-ponctuation, mode: training, stage: practise, difficulty: 3, templates: [zh-ponctuation], count: 6 }
-  - { id: zh-phrases, step: 15, objectiveId: o.zh-phrases, mode: training, stage: practise, difficulty: 3, templates: [zh-phrases, zh-phrases-trou], count: 6 }
-  - { id: zh-synonymes, step: 16, objectiveId: o.zh-synonymes, mode: training, stage: practise, difficulty: 3, templates: [zh-synonymes], count: 6 }
+  - { id: zh-phrases, step: 15, objectiveId: o.zh-phrases, mode: training, stage: practise, difficulty: 3, templates: [zh-phrases, zh-phrases-trou, zh-phrases-ordre], count: 6 }
+  - { id: zh-synonymes, step: 16, objectiveId: o.zh-synonymes, mode: training, stage: practise, difficulty: 3, templates: [zh-synonymes, zh-synonymes-match], count: 6 }
   - { id: zh-poemes, step: 17, objectiveId: o.zh-poemes, mode: training, stage: practise, difficulty: 4, templates: [zh-poemes], count: 6 }
   - { id: zh-connecteurs, step: 18, objectiveId: o.zh-connecteurs, mode: training, stage: practise, difficulty: 4, templates: [zh-connecteurs], count: 6 }
   - { id: zh-rhetorique, step: 19, objectiveId: o.zh-rhetorique, mode: training, stage: practise, difficulty: 4, templates: [zh-rhetorique], count: 6 }
   - { id: zh-chengyu, step: 20, objectiveId: o.zh-chengyu, mode: training, stage: practise, difficulty: 4, templates: [zh-chengyu], count: 6 }
+  - { id: zh-ecoute, step: 21, objectiveId: o.zh-ecoute, mode: training, stage: practise, difficulty: 1, templates: [zh-ecoute], count: 6 }
+  - { id: zh-image-hanzi, step: 22, objectiveId: o.zh-image-hanzi, mode: training, stage: practise, difficulty: 1, templates: [zh-image-hanzi], count: 6 }
+  - { id: zh-identique, step: 23, objectiveId: o.zh-identique, mode: training, stage: practise, difficulty: 1, templates: [zh-identique], count: 6 }
+  - { id: zh-comptine, step: 24, objectiveId: o.zh-comptine, mode: training, stage: practise, difficulty: 1, templates: [zh-comptine], count: 6 }
+  - { id: zh-image-pinyin, step: 27, objectiveId: o.zh-image-pinyin, mode: training, stage: practise, difficulty: 2, templates: [zh-image-pinyin], count: 6 }
+  - { id: zh-initiales, step: 28, objectiveId: o.zh-initiales, mode: training, stage: practise, difficulty: 2, templates: [zh-initiales], count: 6 }
+  - { id: zh-bihua, step: 32, objectiveId: o.zh-bihua, mode: training, stage: practise, difficulty: 2, templates: [zh-bihua], count: 6 }
+  - { id: zh-zuci, step: 33, objectiveId: o.zh-zuci, mode: training, stage: practise, difficulty: 2, templates: [zh-zuci], count: 6 }
+  - { id: zh-scene, step: 34, objectiveId: o.zh-scene, mode: training, stage: practise, difficulty: 2, templates: [zh-scene], count: 6 }

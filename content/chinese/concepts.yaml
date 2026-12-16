@@ -24,5 +24,14 @@ concepts:
   - { id: zh.connecteurs, topicId: zh-langue, kind: skill, grade: CM1 }
   - { id: zh.rhetorique, topicId: zh-langue, kind: skill, grade: CM1 }
   - { id: zh.chengyu, topicId: zh-langue, kind: skill, grade: CM2 }
+  - { id: zh.ecoute, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.image-hanzi, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.identique, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.comptine, topicId: zh-eveil, kind: skill, grade: GS }
+  - { id: zh.image-pinyin, topicId: zh-pinyin, kind: skill, grade: CP }
+  - { id: zh.initiales, topicId: zh-pinyin, kind: skill, grade: CP }
+  - { id: zh.bihua, topicId: zh-hanzi, kind: skill, grade: CP }
+  - { id: zh.zuci, topicId: zh-hanzi, kind: skill, grade: CP }
+  - { id: zh.scene, topicId: zh-langue, kind: skill, grade: CE1 }
 edges: []
 curriculumRefs: []

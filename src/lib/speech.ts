@@ -3,6 +3,7 @@ let manifest: Promise<Record<string, string>> | null = null;
 
 /** Voix françaises fiables, par ordre de préférence. */
 const PREFERRED = ['Google français', 'Thomas', 'Marie', 'Amélie', 'Jacques'];
+const PREFERRED_ZH = ['Google 普通话（中国大陆）', 'Tingting', 'Ting-Ting', 'Meijia', 'Lili', 'Huihui'];
 const PREFERRED_EN = ['Google UK English Female', 'Google US English', 'Samantha', 'Daniel'];
 /**
  * Ce qu'on fait réentendre après une bonne réponse : la phrase complétée, sinon la réponse
@@ -14,7 +15,8 @@ export function echo(word: string | undefined, answer: string): string {
 }
 
 /** Débit de lecture ; nettement plus lent pour les plus jeunes. */
-export const rate = (lang: 'fr' | 'en', slow: boolean) => (slow ? { fr: 0.8, en: 0.65 } : { fr: 1, en: 0.9 })[lang];
+export type SpeechLang = 'fr' | 'en' | 'zh';
+export const rate = (lang: SpeechLang, slow: boolean) => (slow ? { fr: 0.8, en: 0.65, zh: 0.7 } : { fr: 1, en: 0.9, zh: 0.9 })[lang];
 
 /** Voix haute qualité téléchargées sur l'appareil, les plus naturelles. */
 const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure|natural|neural|online|wavenet|network/i;
@@ -25,17 +27,18 @@ const HIGH_QUALITY = /premium|enhanced|améliorée|supérieure|natural|neural|on
 export function pickVoice<V extends { name: string; lang: string; localService: boolean }>(
   voices: V[],
   online = true,
-  lang: 'fr' | 'en' = 'fr'
+  lang: SpeechLang = 'fr'
 ): V | undefined {
   // Une voix distante ne fonctionne pas hors connexion.
   const french = voices.filter((v) => v.lang.replace('_', '-').startsWith(lang) && (online || v.localService));
   const best = french.find((v) => HIGH_QUALITY.test(v.name));
   if (best) return best;
-  for (const name of lang === 'fr' ? PREFERRED : PREFERRED_EN) {
+  for (const name of lang === 'fr' ? PREFERRED : lang === 'zh' ? PREFERRED_ZH : PREFERRED_EN) {
     const found = french.find((v) => v.name === name);
     if (found) return found;
   }
-  return french.find((v) => v.localService && v.lang.replace('_', '-') === (lang === 'fr' ? 'fr-FR' : 'en-GB')) ?? french[0];
+  const exact = lang === 'fr' ? 'fr-FR' : lang === 'zh' ? 'zh-CN' : 'en-GB';
+  return french.find((v) => v.localService && v.lang.replace('_', '-') === exact) ?? french.find((v) => v.lang.replace('_', '-') === exact) ?? french[0];
 }
 
 /** Écrit les unités en toutes lettres pour qu'elles soient lues correctement. */
@@ -71,13 +74,13 @@ function prepareSegment(text: string): string[] {
     .replace(/\s+\/\s+|\/+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  const parts = clean.match(/[^.!?;:]+[.!?;:]*/g) ?? [clean];
+  const parts = clean.match(/[^.!?;:。！？；：]+[.!?;:。！？；：]*/g) ?? [clean];
   const out: string[] = [];
   for (const raw of parts) {
     const part = raw.replace(/^[,\s]+|[,\s]+$/g, '').trim();
     if (!part || !/\p{L}|\d/u.test(part)) continue;
     // Un morceau trop court se colle au précédent ; un trop long est coupé à une virgule.
-    if (out.length && part.length < 14 && !/[.!?]$/.test(out[out.length - 1])) out[out.length - 1] += ` ${part}`;
+    if (out.length && part.length < 14 && !/[.!?。！？]$/.test(out[out.length - 1])) out[out.length - 1] += ` ${part}`;
     else if (part.length > 160) out.push(...part.split(/(?<=,) /).reduce<string[]>((acc, w) => (acc.length && acc[acc.length - 1].length + w.length < 150 ? ((acc[acc.length - 1] += ` ${w}`), acc) : [...acc, w]), []));
     else out.push(part);
   }
@@ -87,9 +90,9 @@ function prepareSegment(text: string): string[] {
 // Chrome charge la liste des voix en différé : on la demande dès l'ouverture.
 globalThis.speechSynthesis?.getVoices();
 
-function utterance(text: string, lang: 'fr' | 'en', slow: boolean) {
+function utterance(text: string, lang: SpeechLang, slow: boolean) {
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+  u.lang = lang === 'fr' ? 'fr-FR' : lang === 'zh' ? 'zh-CN' : 'en-GB';
   const voice = pickVoice(speechSynthesis.getVoices(), navigator.onLine, lang);
   if (voice) u.voice = voice;
   u.rate = rate(lang, slow);
@@ -100,7 +103,7 @@ function utterance(text: string, lang: 'fr' | 'en', slow: boolean) {
  * Lit la consigne (en français, ou en anglais pendant le cours d'anglais) puis, s'il y en a un, le mot ou la phrase en anglais.
  * Audio pré-généré s'il existe (npm run audio), sinon synthèse vocale du navigateur.
  */
-export async function speak(text: string, english?: string, slow = false, lang: 'fr' | 'en' = 'fr') {
+export async function speak(text: string, english?: string, slow = false, lang: SpeechLang = 'fr') {
   manifest ??= fetch('/audio/manifest.json')
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
