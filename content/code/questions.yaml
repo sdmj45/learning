@@ -2280,6 +2280,7 @@ questions:
     fr: Bien réglé, l'appui-tête limite fortement le coup du lapin en cas de choc arrière.
     en: Correctly set, the headrest greatly limits whiplash in a rear impact.
     zh: 调整得当的头枕可大幅减轻后方碰撞造成的颈部挥鞭伤。
+  img: /code-img/v4-eq-headrest.webp
 - id: equ-003
   theme: equipements
   ref: Code de la route, art. R412-1
@@ -5539,7 +5540,7 @@ questions:
     fr: Les ordres de l'agent l'emportent sur les feux et les panneaux ; bras tendus, les véhicules qui lui font face s'arrêtent.
     en: An officer's orders override lights and signs; with arms out, vehicles facing them stop.
     zh: 警察的指挥优先于信号灯和标志；双臂平伸时，面对他的车辆应停车。
-  img: /code-img/v4-cop-stop-side.webp
+  img: /code-img/v4-cop-stop-front.webp
 - id: ovt-blind
   theme: circulation
   ref: Code de la route, art. R414-4
@@ -5673,3 +5674,138 @@ questions:
     en: 'Main beams reach furthest but dazzle: use only when nobody is oncoming.'
     zh: 远光灯照得最远但会晃眼：仅在对向无来车时使用。
   img: /code-img/v4-eq-lights.webp
+- id: sg-b8
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Hauteur limitée à 3,5 m
+    en: Height limited to 3.5 m
+    zh: 限高 3.5 米
+  - fr: Vitesse limitée à 3,5 km/h
+    en: Speed limited to 3.5 km/h
+    zh: 限速 3.5 公里/小时
+  - fr: Stationnement des camions autorisé
+    en: Lorry parking allowed
+    zh: 允许货车停放
+  - fr: Accès interdit aux véhicules dont le poids total en charge dépasse 3,5 t
+    en: No vehicles over 3.5 t gross weight
+    zh: 禁止总重超过 3.5 吨的车辆通行
+  answers:
+  - 3
+  explain:
+    fr: 'Le chiffre indique le poids maximal autorisé : les véhicules plus lourds doivent changer d''itinéraire.'
+    en: 'The figure is the weight limit: heavier vehicles must take another route.'
+    zh: 数字是允许的最大重量：更重的车辆必须改道。
+  img: /code-img/v4-sign-B8.webp
+- id: sg-b11
+  theme: route
+  ref: Instruction interministérielle sur la signalisation routière (IISR)
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Voie à 2 mètres de large
+    en: Lane 2 m wide
+    zh: 车道宽 2 米
+  - fr: Accès interdit aux véhicules dont la largeur dépasse 2 m
+    en: No vehicles wider than 2 m
+    zh: 禁止宽度超过 2 米的车辆通行
+  - fr: Limitation de vitesse à 2 km/h
+    en: Speed limit 2 km/h
+    zh: 限速 2 公里/小时
+  - fr: Distance de sécurité de 2 m
+    en: 2 m safety distance
+    zh: 安全距离 2 米
+  answers:
+  - 1
+  explain:
+    fr: La flèche horizontale et le chiffre indiquent la largeur maximale autorisée.
+    en: The horizontal arrow and figure show the maximum width allowed.
+    zh: 水平箭头和数字表示允许通过的最大宽度。
+  img: /code-img/v4-sign-B11.webp
+- id: mrk-bau
+  theme: route
+  ref: Code de la route, art. R421-2
+  q:
+    fr: Sur ce schéma, que représente la zone grise à droite, marquée B.A.U. ?
+    en: In this diagram, what is the grey area on the right marked B.A.U.?
+    zh: 在这张图中，右侧标有 B.A.U. 的灰色区域是什么？
+  choices:
+  - fr: Une aire de stationnement
+    en: A parking area
+    zh: 停车区
+  - fr: Une voie réservée aux camions
+    en: A lorry lane
+    zh: 货车专用道
+  - fr: La bande d'arrêt d'urgence, réservée aux arrêts d'urgence
+    en: The hard shoulder, reserved for emergency stops
+    zh: 应急停车带，仅供紧急停车使用
+  - fr: Une voie de circulation supplémentaire
+    en: An extra traffic lane
+    zh: 多出的一条行车道
+  answers:
+  - 2
+  explain:
+    fr: La BAU sert aux véhicules en difficulté ; on n'y roule pas et on ne s'y arrête pas sans nécessité.
+    en: The hard shoulder is for vehicles in trouble; do not drive on it or stop there without need.
+    zh: 应急停车带供故障车辆使用；不得在上面行驶或无故停车。
+  img: /code-img/v4-mark-edge.webp
+- id: pri-oncoming
+  theme: circulation
+  ref: Code de la route, art. R415-2
+  q:
+    fr: Vous conduisez A et allez tout droit. C arrive en face et tourne à gauche. Qui doit céder le passage ?
+    en: You drive A straight on. C comes from the opposite direction and turns left. Who must give way?
+    zh: 你驾驶 A 车直行，C 车从对面驶来并左转。谁要让行？
+  choices:
+  - fr: 'Personne : chacun passe'
+    en: 'Nobody: both go'
+    zh: 谁都不用让，各走各的
+  - fr: Le plus rapide
+    en: The faster one
+    zh: 更快的那辆
+  - fr: C, qui coupe la route de A en tournant à gauche
+    en: C, who crosses A's path when turning left
+    zh: C 车，它左转时会切断 A 的路线
+  - fr: A, car C est plus petit
+    en: A, because C is smaller
+    zh: A 车，因为 C 更小
+  answers:
+  - 2
+  explain:
+    fr: Le véhicule qui tourne à gauche cède le passage à celui qui arrive en face et poursuit tout droit.
+    en: A vehicle turning left gives way to oncoming traffic going straight on.
+    zh: 左转车辆要让对向直行的车辆先行。
+  img: /code-img/v4-prio-oncoming-left.webp
+- id: cop-side
+  theme: circulation
+  ref: Code de la route, art. R412-28
+  q:
+    fr: Un agent de la circulation tend les deux bras à l'horizontale ; vous arrivez sur son côté (il est de profil pour vous). Que signifie ce geste ?
+    en: A traffic officer holds both arms out horizontally and you approach from the officer's side. What does this signal mean?
+    zh: 交警双臂水平伸直，你是从他的侧面驶来的。这个手势对你表示什么？
+  choices:
+  - fr: Je dois faire demi-tour
+    en: I must turn back
+    zh: 我必须掉头
+  - fr: Je dois klaxonner
+    en: I must sound the horn
+    zh: 我必须按喇叭
+  - fr: 'Je peux passer avec prudence : l''arrêt vaut pour ceux de face et de dos'
+    en: 'I may proceed with care: the stop applies to those facing the officer front and back'
+    zh: 我可以谨慎通过：停车指示针对面对和背对警察的车辆
+  - fr: Je dois m'arrêter
+    en: I must stop
+    zh: 我必须停车
+  answers:
+  - 2
+  explain:
+    fr: 'Bras tendus : arrêt pour les usagers qui voient l''agent de face ou de dos ; ceux placés sur ses côtés peuvent avancer, avec prudence.'
+    en: 'Arms out: stop for road users seeing the officer from front or back; those on the sides may proceed, with care.'
+    zh: 双臂平伸：面对或背对警察的车辆停车；位于其两侧的车辆可以谨慎通行。
+  img: /code-img/v4-cop-go.webp
