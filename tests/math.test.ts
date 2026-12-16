@@ -8,7 +8,7 @@ const impl = { ...geometry, ...toddler };
 
 describe('générateurs et validateurs', () => {
   // Les questions à glisser-déposer (cartes, pas de choix) sont testées dans drag.test.ts.
-  it.each(templates.filter((t) => !t.items && !t.sort && !t.classify && !t.match && !/^(toddler-(order|size-order|sort-|maze|puzzle|memory|diff)|(sc|en)-(maze|puzzle)|logic-(maze|puzzle)|(sc|en)-(maze|puzzle)-cm)/.test(t.id)))('$id : exercices valides à tous les niveaux', (config) => {
+  it.each(templates.filter((t) => !t.items && !t.sort && !t.classify && !t.match && !/^(col-|toddler-(order|size-order|sort-|maze|puzzle|memory|diff)|(sc|en)-(maze|puzzle)|logic-(maze|puzzle)|(sc|en)-(maze|puzzle)-cm)/.test(t.id)))('$id : exercices valides à tous les niveaux', (config) => {
     for (let difficulty = 1; difficulty <= 6; difficulty++) {
       for (let seed = 0; seed < 300; seed++) {
         const ex = generate(config, difficulty, seed, 'test');

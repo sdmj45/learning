@@ -6,8 +6,9 @@ import { journey } from '../src/engine/journey';
 import { generate, validate, view } from '../src/modules';
 import { templates as geometry } from '../src/modules/math-geometry/templates';
 import { templates as toddler } from '../src/modules/toddler';
+import { templates as college } from '../src/modules/college';
 
-const implemented = { ...geometry, ...toddler };
+const implemented = { ...geometry, ...toddler, ...college };
 
 describe('questions à choix', () => {
   it.each(templates.filter((t) => t.items))('$id : chaque tirage a exactement une bonne réponse', (config) => {

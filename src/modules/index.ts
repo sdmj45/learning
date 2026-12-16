@@ -4,6 +4,7 @@ import { templates as generators, type Template } from './math-geometry/template
 import { quiz } from './quiz';
 import { classifyQuiz, matchQuiz, sortQuiz } from './drag';
 import { templates as toddlerTemplates } from './toddler';
+import { templates as collegeTemplates } from './college';
 import { templates as contentTemplates } from '../lib/content';
 import { kinds } from 'virtual:packs';
 import { onPackLoaded } from '../lib/content/packs.svelte';
@@ -15,6 +16,7 @@ const declarative = (t: (typeof contentTemplates)[number]): [string, Template][]
 const templates: Record<string, Template> = {
   ...generators,
   ...toddlerTemplates,
+  ...collegeTemplates,
   ...Object.fromEntries(contentTemplates.flatMap(declarative))
 };
 onPackLoaded((ids) => {
@@ -60,6 +62,7 @@ export function view(exercise: ExerciseInstance) {
     say: t.say?.(p),
     listen: t.listen?.(p) ?? false,
     units: t.units,
+    steps: t.steps?.(p),
     key: exerciseKey(exercise)
   };
 }

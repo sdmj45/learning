@@ -40,8 +40,9 @@ describe('contenu étiqueté', () => {
 });
 
 import { gradeOf as gradeOfLevel, pickable } from '../src/engine/curriculum';
-it('liste de classes : le collège est ramené à CM2', () => {
-  expect(pickable('6e')).toBe('CM2');
+it('liste de classes : la 6e est ouverte, 5e à 3e ramenées à CM2', () => {
+  expect(pickable('6e')).toBe('6e');
+  expect(pickable('5e')).toBe('CM2');
   expect(pickable('ce1')).toBe('CE1');
   expect(pickable('')).toBe('');
   expect(gradeOfLevel({ birthYear: 2010, schoolLevel: '4e' })).toBe('CM2');

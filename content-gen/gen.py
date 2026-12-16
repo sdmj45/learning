@@ -168,10 +168,17 @@ def restore(snap):
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--line',default='primaire'); ap.add_argument('--grade'); ap.add_argument('--subject'); ap.add_argument('--max',type=int); ap.add_argument('--dry',action='store_true')
     a=ap.parse_args()
-    cfg=yaml.safe_load(open(f'{HERE}/lines.yaml'))[a.line]
-    gaps=yaml.safe_load(open(f"{HERE}/{cfg['gaps']}"))
+    lines=yaml.safe_load(open(f'{HERE}/lines.yaml'))
     pf=f'{HERE}/progress.json'
     prog=json.load(open(pf)) if os.path.exists(pf) else {'done':[],'failed':{}}
+    def remaining(name):
+        gs=yaml.safe_load(open(f"{HERE}/{lines[name]['gaps']}"))
+        return [g for g in gs if g['id'] not in prog['done'] and (a.grade is None or g['grade']==a.grade) and (a.subject is None or g['subject']==a.subject) and prog['failed'].get(g['id'],{}).get('tries',0)<2]
+    # « auto » : première ligne (dans l'ordre de lines.yaml) qui a encore des lacunes ; le collège ne démarre qu'après le primaire.
+    if a.line=='auto': a.line=next((n for n in lines if remaining(n)),'primaire')
+    print(f'RESULT line={a.line}')
+    cfg=lines[a.line]
+    gaps=yaml.safe_load(open(f"{HERE}/{cfg['gaps']}"))
     todo=[g for g in gaps if g['id'] not in prog['done'] and (a.grade is None or g['grade']==a.grade) and (a.subject is None or g['subject']==a.subject) and prog['failed'].get(g['id'],{}).get('tries',0)<2]
     todo=todo[:a.max or cfg.get('dailyBatch',6)]
     print(f'RESULT pending={len(todo)}')

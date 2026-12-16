@@ -15,6 +15,15 @@ templates:
   - { id: count-10, conceptId: eveil.compter-10, range: [4, 10], grow: 0, hints: 2 }
   - { id: more, conceptId: eveil.comparer, range: [1, 6], grow: 0, hints: 2 }
   - { id: toddler-count, conceptId: eveil.compter-5, range: [1, 5], grow: 1, hints: 2 }
+  - { id: col-priorites, conceptId: col.priorites, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-decimaux, conceptId: col.decimaux, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-proportion, conceptId: col.proportion, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-fraction, conceptId: col.fraction, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-multiple, conceptId: col.multiple, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-division, conceptId: col.division, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-etapes, conceptId: col.etapes, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-angle, conceptId: col.angle-triangle, range: [1, 1], grow: 1, hints: 2 }
+  - { id: col-aire-triangle, conceptId: col.aire-triangle, range: [1, 1], grow: 1, hints: 2 }
   - { id: toddler-compare, conceptId: eveil.comparer, range: [1, 6], grow: 1, hints: 2 }
   - { id: toddler-color, conceptId: eveil.couleurs, range: [3, 3], grow: 0, hints: 2 }
   - { id: toddler-match, conceptId: eveil.associer, range: [3, 4], grow: 1, hints: 2 }

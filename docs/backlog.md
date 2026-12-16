@@ -134,3 +134,8 @@
 ## 中文科目改版（2026-12-16）
 - 已做：中文题干/提示/反馈/TTS 全用中文（`content/chinese/zh.yaml`，zh-CN 语音）；60 张识字卡 + 6 张场景图放 `static/zh/`（懒加载，不预缓存）；新题型：听音选图、看图选字、找相同的字、儿歌听选、数字听选、看图认拼音、声母配对、偏旁归类、数笔画、组词、量词/反义/近义配对、句子排序、看图选句；古诗新增 6 句。5 岁可由家长页开启中文（默认关，年龄区间 3–7 的活动才出现）。
 - 未做：笔顺跟写（需要第三方笔画数据 hanzi-writer-data，Arphic 许可，需在 licences 署名），现用数笔画题代替；中文接入出题 pipeline（lib.module 目前只写 fr.yaml，需支持 zh.yaml 与中文提示词）；未使用的卡片图：zh-scene 全部已用，60 张卡中 zh-wan/zh-dao/zh-zhuo/zh-yi-chair/zh-chuang/zh-bi/zh-deng/zh-qiu/zh-xuexiao 等暂未入题。
+
+## 初中（collège）起步（2026-12-16）
+- 已做：新题型「数字输入」（`units: []`，只填数字）与「分步计算」（`steps`，多格依次填写）；`src/modules/college.ts` 9 个 6e 数学模块（运算顺序、小数加减、比例、分数、倍数、带余除法、分步计算、三角形内角、三角形面积），6e 年级对家长页/建档开放（5e–3e 仍关闭，归为 CM2）。
+- pipeline：`content-gen/gaps/college.yaml`（8 个 6e 数学 + 6 个 6e 法语缺口），`lines.yaml` 的 `college` 线（autoMerge 关闭）；workflow 默认 `line=auto`，小学缺口全部补完后才轮到 collège。
+- 未做：6e 数学需要更多手写样板（几何作图类）；5e–3e；histoire-géo、SVT、physique-chimie；初中界面风格；初中英语。

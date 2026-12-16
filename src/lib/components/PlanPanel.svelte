@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Grade } from '../../engine/curriculum';
-  import { GRADES, cycleOf, gradeOf } from '../../engine/curriculum';
+  import { GRADES, PICKABLE, cycleOf, gradeOf } from '../../engine/curriculum';
   import { confirm, planOf, reject, setMode, setTier, toggleConcept, toggleSchoolConcept, type Plan, type Tier } from '../../engine/plan';
   import { applySuggestion, markReviewed, planReview, reviewDue, type PlanSuggestion } from '../../engine/planReview';
   import { INTERESTS, type Child } from '$lib/db';
@@ -39,7 +39,7 @@
   <p class="row">
     <label>{t('plan.grade')}
       <select value={grade} onchange={(e) => save({ grade: e.currentTarget.value as Grade })}>
-        {#each GRADES as g (g)}<option value={g}>{g}</option>{/each}
+        {#each GRADES.filter((x) => (PICKABLE as readonly string[]).includes(x) || x === grade) as g (g)}<option value={g}>{g}</option>{/each}
       </select>
     </label>
     <label>{t('plan.mode')}
