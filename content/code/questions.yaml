@@ -413,9 +413,9 @@ questions:
 - id: circ-015
   theme: circulation
   q:
-    fr: Un piéton s'engage sur un passage pour piétons devant moi. Que dois-je faire ?
-    en: A pedestrian steps onto a crossing in front of me. What must I do?
-    zh: 一名行人走上我前方的人行横道。我应该怎么做？
+    fr: Un piéton manifeste clairement son intention de traverser sur un passage pour piétons devant moi. Que dois-je faire ?
+    en: A pedestrian clearly shows the intention to cross at a pedestrian crossing in front of me. What must I do?
+    zh: 一名行人明显表示要在我前方的人行横道上过马路。我应该怎么做？
   choices:
   - fr: Accélérer pour passer avant lui
     en: Speed up to pass before him
@@ -491,7 +491,6 @@ questions:
     zh: 孩子的行为难以预料：要减速、高度警惕并随时准备停车。
 - id: sc-019
   theme: route
-  img: /code-img/code-scene-13.webp
   q:
     fr: Les feux rouges clignotent et les barrières sont baissées à un passage à niveau. Que dois-je faire ?
     en: The red lights are flashing and the barriers are down at a level crossing. What must I do?
@@ -861,9 +860,9 @@ questions:
     en: What does this sign (blue disc) mean?
     zh: 这个蓝色圆形标志是什么意思？
   choices:
-  - fr: 'Direction obligatoire : tout droit'
-    en: 'Compulsory direction: straight ahead'
-    zh: 必须直行
+  - fr: Obligation de tourner à droite
+    en: Turn right ahead only
+    zh: 必须右转
   - fr: Fin d'interdiction
     en: End of prohibition
     zh: 禁令解除
@@ -876,9 +875,9 @@ questions:
   answers:
   - 0
   explain:
-    fr: 'Un disque bleu est une obligation : ici, il faut aller tout droit.'
-    en: 'A blue disc is an obligation: here you must go straight ahead.'
-    zh: 蓝色圆形表示强制：这里必须直行。
+    fr: 'Un disque bleu est une obligation : ici, il faut tourner à droite.'
+    en: 'A blue disc is an obligation: here you must turn right.'
+    zh: 蓝色圆形表示强制：这里必须右转。
 - id: sg-b6a1
   theme: route
   img: /code-img/sign-B6a1.webp
@@ -968,9 +967,9 @@ questions:
   - fr: Zone piétonne
     en: Pedestrian zone
     zh: 步行区
-  - fr: Passage pour piétons à proximité
-    en: Pedestrian crossing ahead
-    zh: 前方有人行横道
+  - fr: Endroit fréquenté par des enfants
+    en: Place frequented by children
+    zh: 儿童经常出没的地方
   - fr: Travaux
     en: Road works
     zh: 施工
@@ -980,9 +979,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: 'Un triangle à bord rouge avertit d''un danger : ici, un passage pour piétons proche.'
-    en: 'A red-bordered triangle warns of a danger: here a pedestrian crossing nearby.'
-    zh: 红边三角形用于警告危险：此处表示附近有人行横道。
+    fr: 'Un triangle à bord rouge avertit d''un danger : ici, un endroit fréquenté par des enfants (école, aire de jeux).'
+    en: 'A red-bordered triangle warns of a danger: here a place frequented by children (school, playground).'
+    zh: 红边三角形用于警告危险：此处表示儿童经常出没的地方（学校、游乐场附近）。
 - id: sg-a1a
   theme: route
   img: /code-img/sign-A1a.webp
@@ -1061,6 +1060,7 @@ questions:
     fr: Le disque blanc barré de noir annule les interdictions locales imposées par les panneaux précédents.
     en: The white disc crossed with black bars cancels the local prohibitions set by the previous signs.
     zh: 白底黑色斜杠的圆形标志取消先前标志设定的局部禁令。
+  review: pending
 - id: cond-001
   theme: conducteur
   ref: Code de la route, art. R234-1
@@ -1079,8 +1079,8 @@ questions:
     en: 0,5 g/l
     zh: 0,5 g/l
   - fr: Aucun taux, tolérance zéro
-    en: No limit applies
-    zh: 没有限制
+    en: Zero tolerance, no alcohol at all
+    zh: 零容忍，完全不能有酒精
   answers:
   - 2
   explain:
@@ -1377,9 +1377,9 @@ questions:
   - fr: La dernière quittance d'assurance et le passeport
     en: Last insurance receipt and passport
     zh: 最近的保险收据和护照
-  - fr: Permis de conduire, carte grise et attestation d'assurance
-    en: Driving licence, registration certificate and proof of insurance
-    zh: 驾照、行驶证和保险证明
+  - fr: Permis de conduire et carte grise (l'assurance est vérifiée par le FVA)
+    en: Driving licence and registration certificate (insurance is checked via the FVA)
+    zh: 驾照和行驶证（保险通过 FVA 系统核查）
   - fr: Seulement le permis de conduire
     en: Only the driving licence
     zh: 只有驾照
@@ -1389,9 +1389,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: Vous devez pouvoir présenter votre permis, le certificat d'immatriculation (carte grise) et l'attestation d'assurance.
-    en: You must be able to show your licence, the registration certificate and proof of insurance.
-    zh: 必须能出示驾照、车辆登记证（行驶证）和保险证明。
+    fr: Vous devez pouvoir présenter votre permis et le certificat d'immatriculation (carte grise). Depuis le 1er avril 2024, l'attestation d'assurance papier n'est plus exigée, l'assurance étant vérifiée via le fichier des véhicules assurés (FVA).
+    en: You must be able to show your licence and the registration certificate. Since 1 April 2024 a paper insurance certificate is no longer required, as insurance is checked through the insured-vehicles file (FVA).
+    zh: 必须能出示驾照和车辆登记证（行驶证）。自 2024 年 4 月 1 日起不再要求出示纸质保险证明，保险通过机动车保险档案（FVA）核查。
 - id: reg-003
   theme: reglementation
   q:
@@ -1796,7 +1796,6 @@ questions:
     fr: L'intervalle latéral minimum est de 1 m en agglomération et de 1,5 m hors agglomération.
     en: The minimum lateral gap is 1 m in built-up areas and 1.5 m outside.
     zh: 最小横向间隔：市区内 1 米，市区外 1.5 米。
-  img: /code-img/v4-overtake-cyclist.webp
 - id: usa-002
   theme: usagers
   ref: Code de la route, art. R414-4
@@ -1823,7 +1822,6 @@ questions:
     fr: En agglomération il faut laisser au moins 1 m ; hors agglomération au moins 1,5 m.
     en: In built-up areas leave at least 1 m; outside at least 1.5 m.
     zh: 市区内至少 1 米；市区外至少 1.5 米。
-  img: /code-img/v4-overtake-cyclist-town.webp
 - id: usa-003
   theme: usagers
   ref: Code de la route, art. R415-11
@@ -1902,7 +1900,6 @@ questions:
     fr: 'Feux rouges clignotants ou barrières qui descendent : arrêt obligatoire. Un train ne peut pas s''arrêter rapidement.'
     en: Flashing red lights or lowering barriers mean a mandatory stop. A train cannot stop quickly.
     zh: 红灯闪烁或栏杆放下时必须停车。火车无法迅速刹停。
-  img: /code-img/v4-scene-rail.webp
 - id: usa-006
   theme: usagers
   q:
@@ -1953,7 +1950,6 @@ questions:
     fr: 'Les enfants sont imprévisibles : réduisez nettement votre vitesse et soyez prêt à vous arrêter.'
     en: 'Children are unpredictable: cut your speed sharply and be ready to stop.'
     zh: 孩子的行为难以预料：要明显降速并做好停车准备。
-  img: /code-img/v4-scene-schoolbus.webp
 - id: usa-008
   theme: usagers
   q:
@@ -2510,7 +2506,6 @@ questions:
     fr: 'Un moteur au ralenti consomme et émet des polluants sans faire avancer le véhicule : coupez-le lors d''un arrêt prolongé.'
     en: 'An idling engine burns fuel and emits pollutants without moving: switch off at a long stop.'
     zh: 怠速发动机耗油并排放污染物却不前进：长时间停车时应熄火。
-  img: /code-img/v4-env-idle.webp
 - id: env-003
   theme: environnement
   q:
@@ -2737,7 +2732,6 @@ questions:
     fr: La PLS libère les voies aériennes et évite l'étouffement par la langue ou les vomissements.
     en: The recovery position keeps the airway open and avoids choking on the tongue or vomit.
     zh: 侧卧位可保持气道通畅，避免舌头后坠或呕吐物造成窒息。
-  img: /code-img/v4-aid-pls.webp
 - id: sec-004
   theme: secours
   q:
@@ -4716,7 +4710,6 @@ questions:
     fr: 'Le DAE analyse le rythme cardiaque et guide les gestes : ouvrez-le, suivez les consignes vocales et posez les électrodes.'
     en: 'The AED analyses the heart rhythm and guides you: open it, follow the voice prompts and place the pads.'
     zh: AED 会分析心律并提示操作：打开后按语音指示贴电极片。
-  img: /code-img/v4-aid-aed.webp
 - id: aid-numbers
   theme: secours
   q:
@@ -4797,6 +4790,7 @@ questions:
     en: 'The available width shrinks: be ready to give way as signed.'
     zh: 可用路宽变窄：按标志要求做好让行准备。
   img: /code-img/v4-sign-A3.webp
+  review: pending
 - id: sg-a7a
   theme: route
   ref: Instruction interministérielle sur la signalisation routière (IISR)
@@ -4835,9 +4829,9 @@ questions:
   - fr: Pont étroit
     en: Narrow bridge
     zh: 窄桥
-  - fr: Dos d'âne ou cassis
-    en: Speed bump or dip
-    zh: 减速带或路面凹凸
+  - fr: Ralentisseur de type dos-d'âne
+    en: Speed bump (hump) ahead
+    zh: 前方有减速带（拱形）
   - fr: Fin de chantier
     en: End of roadworks
     zh: 施工结束
@@ -5568,7 +5562,6 @@ questions:
     fr: 'Ne dépassez jamais sans voir une portion de route libre suffisante : sommet de côte et virage sont à proscrire.'
     en: 'Never overtake without enough clear road in view: crests and bends are out.'
     zh: 视线内没有足够的空旷路段时绝不能超车：坡顶和弯道禁止超车。
-  img: /code-img/v4-overtake-blind.webp
 - id: opp-overtake
   theme: circulation
   q:
@@ -5692,15 +5685,15 @@ questions:
   - fr: Stationnement des camions autorisé
     en: Lorry parking allowed
     zh: 允许货车停放
-  - fr: Accès interdit aux véhicules dont le poids total en charge dépasse 3,5 t
-    en: No vehicles over 3.5 t gross weight
-    zh: 禁止总重超过 3.5 吨的车辆通行
+  - fr: Accès interdit aux véhicules de transport de marchandises de plus de 3,5 t
+    en: No goods vehicles over 3.5 t
+    zh: 禁止超过 3.5 吨的货运车辆通行
   answers:
   - 3
   explain:
-    fr: 'Le chiffre indique le poids maximal autorisé : les véhicules plus lourds doivent changer d''itinéraire.'
-    en: 'The figure is the weight limit: heavier vehicles must take another route.'
-    zh: 数字是允许的最大重量：更重的车辆必须改道。
+    fr: 'Le panneau interdit l''accès aux véhicules de transport de marchandises de plus de 3,5 t.'
+    en: 'The sign bans goods vehicles heavier than 3.5 t.'
+    zh: 该标志禁止超过 3.5 吨的货运车辆通行。
   img: /code-img/v4-sign-B8.webp
 - id: sg-b11
   theme: route
@@ -5782,7 +5775,6 @@ questions:
     fr: Le véhicule qui tourne à gauche cède le passage à celui qui arrive en face et poursuit tout droit.
     en: A vehicle turning left gives way to oncoming traffic going straight on.
     zh: 左转车辆要让对向直行的车辆先行。
-  img: /code-img/v4-prio-oncoming-left.webp
 - id: cop-side
   theme: circulation
   ref: Code de la route, art. R412-28

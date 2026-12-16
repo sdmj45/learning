@@ -77,3 +77,4 @@ Intégrées : B8 (3,5 t), B11 (2 m), mark-edge (BAU), prio-oncoming-left, eq-hea
 
 ## Code de la route — pack v4d
 Intégrées : aid-helmet, prio-roundabout-exit, cop-go, cop-stop-front (versions refaites). Plus rien à redessiner pour l'instant ; voir `docs/muse-code-v4b-prompt.md` pour les idées d'images non encore demandées.
+- v5（验证报告后的重画清单）：docs/muse-code-v5-prompt.md
