@@ -35,7 +35,7 @@
     if (account.ready && account.gate && !account.me) void goto('/connexion?next=/code/app', { replaceState: true });
   });
   $effect(() => {
-    if (allowed && !pack) void import('../../../../content/code/questions.yaml').then((m) => (pack = m.default as unknown as CodePack));
+    if (allowed && !pack) void import('../../../../content/code/questions.yaml').then((m) => { const p = m.default as unknown as CodePack; pack = { ...p, questions: p.questions.filter((q) => q.review !== 'pending') }; });
   });
   function save() {
     try {

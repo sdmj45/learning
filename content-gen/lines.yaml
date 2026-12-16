@@ -10,3 +10,5 @@ college:
   gaps: gaps/college.yaml
   dailyBatch: 6
   autoMerge: false
+# Code de la route : pipeline séparé (gen_code.py, workflow gen-code.yml, objectifs dans gaps/code.yaml). Jamais de fusion automatique ;
+# les questions générées portent review: pending (non proposées dans l'app) jusqu'à relecture.
