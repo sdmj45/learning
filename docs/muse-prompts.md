@@ -62,3 +62,7 @@ Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache
 - Utilisées : scènes 01,02,03,04,08,10,13,14,17,19,21,27,28 ; panneaux A13a, A1a, AB3a, AB4, AB6, B1, B14-50, B21-1, B2a, B34, B6a1, C12.
 - AB7 et B31 ajoutés dans le second envoi v2 (questions rétablies).
 - Non utilisées : AB1/AB2 (distinction à vérifier avant d'écrire la question), B33, B14-90, A14, C1a, J5, M9z, scènes 05,06,07,09,11,12,15,16,18,20,22,24,25,26,29,30 (pas encore de question), scène 23 (panneau vierge).
+
+## Code de la route — pack v4
+Utilisées : panneaux A13b, A15a, A15b, A16, A17, A18, A1b, A20, A21, AB5, AB25, B3, B6d, B9a, B9b, B14-130, B22a, B21b, B30, C20a ; feux amber, amber-flash, red ; voyants oil, battery, coolant, brake, abs, airbag, belt, engine, esp, fuel, hazard, highbeam, lowbeam, tyre ; schémas prio-right-1/2, stop, cedez, roundabout, ped-turn, tram ; dist-braking, dist-braking-wet, dist-safe, overtake-cyclist(-town) ; eq-triangle, eq-vest ; aid-aed, aid-alert, aid-pls, aid-cpr, aid-bleeding, aid-protect ; env-critair ; scènes tunnel-light, nightcyclist, parked-door, hazard-stop, ice, sunset, truck-blind, slow-vehicle, wetroad, ped-crossing-night, motorbike-filter, schoolbus, rail.
+À refaire ou ajouter : voir `docs/muse-code-v4b-prompt.md` (B8, B7a, B10, CE2, B15, B21a1, A2a, A7a, marquages mark-*, cop-*, etc.).
