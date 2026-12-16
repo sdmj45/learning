@@ -25,8 +25,8 @@ for q in d['questions']:
     md.append(f"Explication : {q['explain']['fr']}\n")
     md.append(f"**EN** {q['q']['en']}  \n" + '  \n'.join(f"{L[i]}. {c['en']}" for i, c in enumerate(q['choices'])) + f"  \nExplanation: {q['explain']['en']}\n")
     md.append(f"**ZH** {q['q']['zh']}  \n" + '  \n'.join(f"{L[i]}. {c['zh']}" for i, c in enumerate(q['choices'])) + f"  \n说明：{q['explain']['zh']}\n")
-    md.append(f"Référence : {ref or '(aucune — à justifier)'}" + (f" — {LEGI}" if ref else '') + "\n")
-    rows.append([q['id'], q['theme'], q['q']['fr']] + [c['fr'] for c in q['choices']] + [''] * (4 - len(q['choices'])) + [good, q['explain']['fr'], ref, LEGI if ref else '', img, q['q']['en'], q['q']['zh']])
+    md.append(f"Référence : {ref or '(aucune — à justifier)'}" + (f" — {LEGI}" if ref.startswith('Code de la route') else '') + "\n")
+    rows.append([q['id'], q['theme'], q['q']['fr']] + [c['fr'] for c in q['choices']] + [''] * (4 - len(q['choices'])) + [good, q['explain']['fr'], ref, LEGI if ref.startswith('Code de la route') else '', img, q['q']['en'], q['q']['zh']])
 open(os.path.join(out, 'questions.md'), 'w', encoding='utf8').write('\n'.join(md))
 with open(os.path.join(out, 'questions.csv'), 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.writer(f); w.writerow(['id', 'theme', 'question_fr', 'A', 'B', 'C', 'D', 'bonne_reponse', 'explication_fr', 'reference', 'lien', 'image', 'question_en', 'question_zh']); w.writerows(rows)
