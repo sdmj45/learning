@@ -10,7 +10,14 @@ const MIN_WRONG = 2;
 const MIN_RATE = 0.4;
 
 /** `recent` : premières réponses de l'enfant, de la plus ancienne à la plus récente ; `roll` : nombre aléatoire dans [0, 1). */
-export function pickTemplate(ids: string[], index: number, recent: Outcome[], roll: number): string {
+export function pickTemplate(ids: string[], index: number, recent: Outcome[], roll: number, last?: string): string {
+  const picked = pickRaw(ids, index, recent, roll);
+  // Jamais deux fois de suite le même type d'exercice quand il y en a plusieurs.
+  if (ids.length > 1 && picked === last) return ids[(ids.indexOf(picked) + 1) % ids.length];
+  return picked;
+}
+
+function pickRaw(ids: string[], index: number, recent: Outcome[], roll: number): string {
   const rotation = ids[index % ids.length];
   if (ids.length < 2) return rotation;
   const window = recent.filter((o) => ids.includes(o.templateId)).slice(-WINDOW);

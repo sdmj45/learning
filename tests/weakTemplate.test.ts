@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { pickTemplate, type Outcome } from '../src/engine/weakTemplate';
 
 const ids = ['a', 'b', 'c'];
@@ -26,4 +26,12 @@ import { weakKeys } from '../src/engine/weakTemplate';
 it('weakKeys : seules les questions dont la dernière première réponse est fausse', () => {
   expect(weakKeys([{ key: 'a', correct: false }, { key: 'b', correct: false }, { key: 'a', correct: true }])).toEqual(['b']);
   expect(weakKeys([{ key: 'a', correct: true }, { key: 'a', correct: false }])).toEqual(['a']);
+});
+
+describe('pas deux fois le même type de suite', () => {
+  it('passe au type suivant si le tirage donne le même qu\'avant', () => {
+    expect(pickTemplate(['a', 'b', 'c'], 0, [], 0.9, 'a')).toBe('b');
+    expect(pickTemplate(['a', 'b', 'c'], 0, [], 0.9, 'c')).toBe('a');
+    expect(pickTemplate(['a'], 0, [], 0.9, 'a')).toBe('a');
+  });
 });

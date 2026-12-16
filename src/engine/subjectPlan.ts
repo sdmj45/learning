@@ -35,7 +35,8 @@ export function pickMixed<L extends MixLevel>(
   let best: string | undefined;
   let bestScore = Infinity;
   for (const s of candidates) {
-    const score = recentSubjects.filter((x) => x === s).length / weightOf(prefs, s);
+    // Petite pénalité pour la matière faite juste avant : on alterne quand c'est possible.
+    const score = (recentSubjects.filter((x) => x === s).length + (recentSubjects[recentSubjects.length - 1] === s ? 0.5 : 0)) / weightOf(prefs, s);
     if (score < bestScore) {
       best = s;
       bestScore = score;
