@@ -20,21 +20,27 @@ def pick_model():
     c = [m['name'].split('/')[-1] for m in ms if 'tts' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods', [])]
     print('modèles TTS :', c)
     c.sort(key=lambda n: ('flash' not in n, 'lite' in n, 'preview' in n, n))
-    return c[0]
+    return c
 
+MODELS = []
 MODEL = None
+print('clé utilisée :', 'GEMINI_VOICE_KEY' if os.environ.get('GEMINI_VOICE_KEY') else 'GEMINI_CONTENT_KEY', flush=True)
 def tts(text, voice, out):
-    global MODEL
-    MODEL = MODEL or os.environ.get('TTS_MODEL') or pick_model()
+    global MODEL, MODELS
+    if not MODEL:
+        MODELS = [os.environ['TTS_MODEL']] if os.environ.get('TTS_MODEL') else pick_model()
+        MODEL = MODELS.pop(0); print('modèle :', MODEL, 'autres :', MODELS, flush=True)
     body = {'contents': [{'parts': [{'text': text}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             d = api(f'models/{MODEL}:generateContent', body)
             pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             time.sleep(PAUSE)
             break
         except urllib.error.HTTPError as e:
-            print('HTTP', e.code, e.read()[:300], flush=True); time.sleep(75)
+            print('HTTP', e.code, MODEL, e.read()[:1500].decode('utf8', 'replace').replace(chr(10), ' '), flush=True)
+            if e.code == 429 and MODELS: MODEL = MODELS.pop(0); print('modèle suivant :', MODEL, flush=True); continue
+            time.sleep(75)
         except (KeyError, IndexError):
             print('réponse sans audio', text); time.sleep(PAUSE)
     else:
