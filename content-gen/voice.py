@@ -19,7 +19,7 @@ def pick_model():
     ms = api('models?pageSize=200')['models']
     c = [m['name'].split('/')[-1] for m in ms if 'tts' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods', [])]
     print('modèles TTS :', c)
-    c.sort(key=lambda n: ('flash' not in n, 'preview' in n, n))
+    c.sort(key=lambda n: ('flash' not in n, 'lite' in n, 'preview' in n, n))
     return c[0]
 
 MODEL = None

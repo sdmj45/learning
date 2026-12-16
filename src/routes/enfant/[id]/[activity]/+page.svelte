@@ -29,7 +29,7 @@
   import { ageMode } from '../../../../engine/ageMode';
   import { endlessActivity, endlessId, endlessLevel, endlessLevelOf, endlessSubject, isEndless, schoolPool } from '$lib/endless';
   import { quietFor, setTrack } from '$lib/music';
-  import { petName } from '$lib/pet';
+  import { BRAND, petName } from '$lib/pet';
   import BodyPicture from '$lib/components/BodyPicture.svelte';
   import { BODY_PARTS } from '$lib/bodyParts';
   import { needed } from '../../../../engine/journey';
@@ -136,7 +136,7 @@
   function petSays(key: string) {
     if (petSaid >= 3) return;
     petSaid++;
-    setTimeout(() => speak(tr(key, { pet }), undefined, young, lang), 1400);
+    setTimeout(() => speak(tr(key, { pet: BRAND }), undefined, young, lang), 1400);
   }
   /** Questions déjà posées aujourd'hui à cet enfant (toutes activités) : on évite de les reposer le même jour. */
   let today = new Set<string>();
@@ -406,6 +406,7 @@
     const current = view(exercise);
     if (verdict.correct) {
       if (wrongs === 0 && hints === 0 && ++run === 5) petSays('pet.cheer.streak');
+      else if (wrongs === 0 && hints === 0 && Math.random() < 0.25 && !english) petSays(`pet.praise.${1 + Math.floor(Math.random() * 10)}`);
       // En anglais, on réentend la bonne réponse pour la mémoriser.
       const chosen = current.choices?.find((c) => c.id === answer)?.label;
       if (english && chosen) speak(tr('play.correct'), echo(current.foreign, tr(chosen)), young, lang);

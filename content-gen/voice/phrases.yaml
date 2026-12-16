@@ -1,0 +1,55 @@
+# Phrases enregistrées par Gemini TTS (voice.py build). Le texte = la chaîne i18n avec {pet} = Couyaya (test : tests/voice.test.ts).
+pet.cheer.done:
+  fr: Bravo ! Couyaya est fier de toi !
+  zh: 太棒了！Couyaya为你骄傲！
+pet.cheer.streak:
+  fr: Couyaya ! Tu es en feu !
+  zh: Couyaya！你太厉害了！
+pet.cheer.hello:
+  fr: Couyaya ! Coucou, on y va ?
+  zh: Couyaya！你好呀，我们开始吧？
+pet.cheer.wait:
+  fr: Couyaya t'attend sur l'île !
+  zh: Couyaya在小岛上等你！
+pet.cheer.up:
+  fr: Couyaya ! Je viens de grandir grâce à toi !
+  zh: Couyaya！我因为你长大了！
+pet.cheer.level:
+  fr: Niveau réussi ! Couyaya saute de joie !
+  zh: 过关啦！Couyaya高兴得跳起来！
+pet.cheer.try:
+  fr: Pas grave, on réessaie ! Couyaya est avec toi !
+  zh: 没关系，再试一次！Couyaya陪着你！
+pet.praise.1:
+  fr: Couyaya ! Bravo !
+  zh: Couyaya！真棒！
+pet.praise.2:
+  fr: Couyaya est fier de toi !
+  zh: Couyaya为你骄傲！
+pet.praise.3:
+  fr: Super, quel champion ! Couyaya applaudit !
+  zh: 太厉害了，小冠军！Couyaya为你鼓掌！
+pet.praise.4:
+  fr: Couyaya adore ça !
+  zh: Couyaya最喜欢这样了！
+pet.praise.5:
+  fr: Génial ! Couyaya danse de joie !
+  zh: 太好了！Couyaya开心得跳舞！
+pet.praise.6:
+  fr: Couyaya ! Encore une réussie !
+  zh: Couyaya！又答对一题！
+pet.praise.7:
+  fr: Waouh, tu es trop fort ! Couyaya est content !
+  zh: 哇，你好棒！Couyaya好开心！
+pet.praise.8:
+  fr: Couyaya ! Continue comme ça !
+  zh: Couyaya！继续加油！
+pet.praise.9:
+  fr: Quelle belle réponse ! Couyaya est ravi !
+  zh: 答得真好！Couyaya好高兴！
+pet.praise.10:
+  fr: Couyaya Couyaya ! On a réussi !
+  zh: Couyaya，Couyaya！我们成功啦！
+timer.soon.minutes:
+  fr: Attention ! Plus que deux minutes avant la sieste de Couyaya.
+  zh: 注意啦！还有两分钟就到Couyaya的休息时间了。

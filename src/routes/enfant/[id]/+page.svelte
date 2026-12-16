@@ -21,7 +21,7 @@
   import { endlessLevel } from '$lib/endless';
   import { ageMode } from '../../../engine/ageMode';
   import { logout } from '$lib/session';
-  import { petName, petTitle } from '$lib/pet';
+  import { BRAND, petName, petTitle } from '$lib/pet';
   import { STARS_PER_STICKER, STICKERS, level, levelPoints, stickerCount } from '$lib/fun';
   import { childRewards } from '$lib/stars';
   import { childAttempts, db, type BaselineRow, type Child } from '$lib/db';
@@ -76,7 +76,7 @@
     if (seen !== undefined && now > seen) {
       grew = true;
       setTimeout(() => (grew = false), 3500);
-      setTimeout(() => void speak(tr('pet.cheer.up', { pet }), undefined, young), 800);
+      setTimeout(() => void speak(tr('pet.cheer.up', { pet: BRAND }), undefined, young), 800);
     }
     void db.children.update(child.id, { seenLevel: now }).catch(() => {});
     child.seenLevel = now;
@@ -91,7 +91,7 @@
     const key = `couyaya.hello.${child.id}`;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
-    setTimeout(() => void speak(tr(attempts.length ? 'pet.cheer.wait' : 'pet.cheer.hello', { pet }), undefined, young), 1200);
+    setTimeout(() => void speak(tr(attempts.length ? 'pet.cheer.wait' : 'pet.cheer.hello', { pet: BRAND }), undefined, young), 1200);
   });
 </script>
 

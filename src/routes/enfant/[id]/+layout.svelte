@@ -11,7 +11,7 @@
   import { setCustomTrack } from '$lib/music';
   import { chosen, wornNow } from '../../../engine/shop';
   import { speak } from '$lib/speech';
-  import { petName } from '$lib/pet';
+  import { BRAND } from '$lib/pet';
   import { ageMode } from '../../../engine/ageMode';
   import { gradeOf } from '../../../engine/curriculum';
   import { isOn } from '../../../engine/subjectPlan';
@@ -50,7 +50,7 @@
     const passed = warning(before, left);
     before = left;
     if (!passed) return;
-    const message = t(passed > 60 ? 'timer.soon.minutes' : 'timer.soon.seconds', { pet: petName(child) });
+    const message = t(passed > 60 ? 'timer.soon.minutes' : 'timer.soon.seconds', { pet: BRAND });
     alert = message;
     bell();
     clearTimeout(hide);
