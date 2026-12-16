@@ -62,6 +62,7 @@ def build():
     phrases = yaml.safe_load(open(os.path.join(HERE, 'voice', 'phrases.yaml')))
     out = os.path.join(ROOT, 'static', 'voice'); mf = os.path.join(out, 'manifest.json')
     manifest = json.load(open(mf)) if os.path.exists(mf) else {}
+    fails = 0
     for lang in ('fr', 'zh'):
         os.makedirs(os.path.join(out, lang), exist_ok=True)
         for pid, texts in phrases.items():
@@ -71,7 +72,8 @@ def build():
             if tts(STYLE[lang] + text.replace('Couyaya', cfg.get('spell', {}).get(lang, 'Couyaya')), cfg['voice'], os.path.join(out, key + '.mp3')):
                 manifest[key] = text
             else:
-                print('échec', key)
+                print('échec', key); fails += 1
+                if fails >= 3: print('quota atteint, relancer plus tard'); return
             json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0)
 
 if __name__ == '__main__':
