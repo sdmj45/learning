@@ -57,7 +57,8 @@ Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache
 - Non utilisés : part-* (16 pièces : murs, toits, drapeaux, pont, douves, porte, fenêtres, tours). Les cinq étapes du château sont des images complètes ; superposer des pièces à un emplacement précis les désaligne. À reprendre pour un mode « atelier » où l'enfant assemble sa propre tour. Non copiés dans static/ (≈1,9 Mo économisés).
 - Les meubles existants (home-*) restent placés dans les salles ; les anciennes données (owned, rooms) sont conservées, le placement est stocké dans `child.layout`.
 
-## Code de la route — images (pack Muse)
-- Utilisées : scènes 01,02,03,04,08,10,13,14,17,19,21,27,28 ; panneaux A13a, A1a, AB1, AB3a, AB4, AB6, B1, B14-50, B21-1, B2a, B33, B34, B6a1, C12.
-- Noms de fichiers ≠ code officiel (image correcte, nom décalé) : `sign-AB1` = AB6 (route prioritaire), `sign-AB6` = AB7 (fin de route prioritaire), `sign-B33` = B34 (fin d'interdiction de dépasser), `sign-B34` = B31 (fin de toutes interdictions). Les questions utilisent les codes officiels.
-- Non utilisées : `sign-AB2` (distinction AB1/AB2 incertaine), `sign-J5`, `sign-M9z` (incertains), `sign-C1a`, `sign-A14` (pas encore de question) ; scènes 05,06,07,09,11,12,15,16,18,20,22,24,25,26,29,30 (pas encore de question) ; scène 23 (panneau vierge, inutilisable).
+## Code de la route — images (pack Muse v2, corrigé)
+- Le pack v1 a été remplacé par v2 : noms de fichiers = codes officiels. Les 30 scènes sont inchangées.
+- Utilisées : scènes 01,02,03,04,08,10,13,14,17,19,21,27,28 ; panneaux A13a, A1a, AB3a, AB4, AB6, B1, B14-50, B21-1, B2a, B34, B6a1, C12.
+- Questions retirées faute d'image : AB7 (fin de route prioritaire), B31 (fin de toutes interdictions). À demander à Muse si besoin.
+- Non utilisées : AB1/AB2 (distinction à vérifier avant d'écrire la question), B33, B14-90, A14, C1a, J5, M9z, scènes 05,06,07,09,11,12,15,16,18,20,22,24,25,26,29,30 (pas encore de question), scène 23 (panneau vierge).
