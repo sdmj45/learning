@@ -4,7 +4,7 @@
   import LegalLinks from './LegalLinks.svelte';
   import { account } from '$lib/account.svelte';
   import { t } from '$lib/i18n';
-  let { onstart }: { onstart?: () => void } = $props();
+  let { onstart, children }: { onstart?: () => void; children?: import('svelte').Snippet } = $props();
 </script>
 
 {#if account.gate}<p class="notice invite" role="status"><strong>{t('acctlogin.gate')}</strong> <a href="/connexion">Se connecter</a></p>{/if}
@@ -45,7 +45,7 @@
 
 <section class="card">
   <h2>Un programme pensé pour l'école</h2>
-  <p>Des exercices du CP à la 3<sup>e</sup>, inspirés des programmes de l'Éducation nationale : mathématiques, français, anglais (avec lecture à voix haute et note de prononciation), sciences, histoire, géographie et éducation civique. Plus de 1 300 questions, avec indices et explications ; chaque enfant a son propre parcours, adapté à son niveau et à ses envies.</p>
+  <p>Des exercices de la maternelle au CM2, inspirés des programmes de l'Éducation nationale : mathématiques, français, anglais (avec lecture à voix haute et note de prononciation), sciences, histoire, géographie et éducation civique. Plus de 1 300 questions, avec indices et explications ; chaque enfant a son propre parcours, adapté à son niveau et à ses envies.</p>
 </section>
 
 <section class="card">
@@ -60,6 +60,7 @@
     <a class="button primary big" href="/?start=1">Commencer avec mes enfants</a>
   {/if}
 </section>
+{@render children?.()}
 <Share />
 <LegalLinks />
 

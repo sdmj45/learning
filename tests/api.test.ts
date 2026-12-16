@@ -12,6 +12,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0004_tokens.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0005_plans.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0006_quota_alerts.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0007_code_waitlist.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -383,4 +384,14 @@ it('codes d’invitation : 4-4 ou 5-5, avec ou sans tiret, minuscules ou espaces
     const r = await call('/api/auth/request', { email: `u${form.length}@example.com`, invite: form });
     expect(r.status, form).toBe(200);
   }
+});
+
+it("liste d'attente code : e-mail valide + consentement, doublons ignorés, piège anti-robot", async () => {
+  expect((await call('/api/waitlist', { email: 'nope', consent: true })).status).toBe(400);
+  expect((await call('/api/waitlist', { email: 'a@b.fr' })).status).toBe(400);
+  expect((await call('/api/waitlist', { email: 'a@b.fr', consent: true, website: 'x' })).body.ok).toBe(true);
+  expect((await call('/api/waitlist', { email: 'A@b.fr', consent: true, lang: 'zh' })).body.ok).toBe(true);
+  expect((await call('/api/waitlist', { email: 'a@b.fr', consent: true })).body.ok).toBe(true);
+  const rows = await (env.DB as D1).prepare('SELECT COUNT(*) AS n FROM code_waitlist').first<{ n: number }>();
+  expect(rows?.n).toBe(1);
 });

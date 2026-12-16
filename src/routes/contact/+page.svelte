@@ -1,6 +1,5 @@
 <script lang="ts">
   import LegalLinks from '$lib/components/LegalLinks.svelte';
-  import { page } from '$app/state';
   import { onMount } from 'svelte';
   import Turnstile from '$lib/components/Turnstile.svelte';
 
@@ -11,8 +10,7 @@
     ['bug', 'Signaler un problème'],
     ['autre', 'Autre']
   ];
-  const first = page.url.searchParams.get('sujet');
-  let topic = $state(TOPICS.some(([k]) => k === first) ? first! : 'question');
+  let topic = $state('question');
   let name = $state('');
   let email = $state('');
   let message = $state('');
@@ -24,6 +22,8 @@
   let captcha = $state('');
   let captchaReset = $state(0);
   onMount(async () => {
+    const first = new URLSearchParams(location.search).get('sujet');
+    if (TOPICS.some(([k]) => k === first)) topic = first!;
     try {
       sitekey = ((await (await fetch('/api/status')).json()) as { captcha?: string }).captcha ?? '';
     } catch {
@@ -63,7 +63,14 @@
   }
 </script>
 
-<svelte:head><title>Nous contacter — Couyaya</title></svelte:head>
+<svelte:head>
+  <title>Nous contacter — Couyaya Learn</title>
+  <meta name="description" content="Une question, un code d'invitation pour la bêta de Couyaya Learn, un problème à signaler ? Écrivez-nous par e-mail ou avec le formulaire." />
+  <link rel="canonical" href="https://learn.couyaya.com/contact" />
+  <meta property="og:title" content="Nous contacter — Couyaya Learn" />
+  <meta property="og:description" content="Une question ou une demande de code d'invitation pour la bêta de Couyaya Learn : écrivez-nous." />
+  <meta property="og:url" content="https://learn.couyaya.com/contact" />
+</svelte:head>
 <p><a href="/">← Couyaya</a></p>
 <article class="card">
   <h1>Nous contacter</h1>

@@ -1,10 +1,11 @@
 // Écrit build/_headers (en-têtes de sécurité + CSP) et build/_routes.json après le build.
 // La CSP autorise le script d'amorçage de SvelteKit par son empreinte (elle change à chaque build).
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-const html = readFileSync('build/index.html', 'utf8');
-const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+// Les pages prérendues (/decouvrir, /contact, /code) ont leur propre script d'amorçage : on autorise l'empreinte de chacune.
+const pages = ['index.html', ...readdirSync('build').filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== '200.html')];
+const inline = [...new Set(pages.flatMap((f) => [...readFileSync(`build/${f}`, 'utf8').matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)))];
 if (!inline.length) throw new Error('script d’amorçage introuvable dans build/index.html');
 
 const csp = [

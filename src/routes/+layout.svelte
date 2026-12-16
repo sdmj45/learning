@@ -12,7 +12,7 @@
   let { children } = $props();
 
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
-  const PUBLIC = ['/', '/decouvrir', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
+  const PUBLIC = ['/', '/decouvrir', '/code', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
   const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
   onMount(async () => {
     // Mesure d'audience sans cookie (Cloudflare Web Analytics) : seulement sur les pages publiques, jamais dans l'espace enfant ni parents.

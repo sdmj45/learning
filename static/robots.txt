@@ -1,0 +1,5 @@
+# Les pages de l'application sont protégées par « noindex, nofollow » : elles doivent rester explorables pour que Google lise cette directive.
+User-agent: *
+Allow: /
+
+Sitemap: https://learn.couyaya.com/sitemap.xml
