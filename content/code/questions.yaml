@@ -439,7 +439,7 @@ questions:
     fr: Le conducteur doit céder le passage au piéton régulièrement engagé sur un passage protégé, et s'arrêter si nécessaire.
     en: The driver must give way to a pedestrian who has stepped onto a marked crossing, stopping if necessary.
     zh: 驾驶人必须让已上人行横道的行人先行，必要时停车。
-  img: /code-img/code-scene-03.webp
+  img: /code-img/v5-circ-015.webp
 - id: circ-016
   theme: circulation
   ref: "Code de la route, art. R415-10"
@@ -519,6 +519,7 @@ questions:
     fr: 'Feux rouges clignotants ou barrières baissées : l''arrêt est obligatoire, un train peut arriver à grande vitesse sans être visible.'
     en: 'Flashing red lights or lowered barriers: stopping is compulsory; a train can arrive at high speed without being visible.'
     zh: 红灯闪烁或栏杆放下：必须停车，火车可能高速驶来而你看不到。
+  img: /code-img/v5-sc-019.webp
 - id: sc-020
   theme: circulation
   img: /code-img/code-scene-19.webp
@@ -866,7 +867,7 @@ questions:
 - id: sg-b21-1
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
-  img: /code-img/sign-B21-1.webp
+  img: /code-img/v5-sign-B21-1.webp
   q:
     fr: Que signifie ce panneau (disque bleu) ?
     en: What does this sign (blue disc) mean?
@@ -974,7 +975,7 @@ questions:
 - id: sg-a13a
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
-  img: /code-img/sign-A13a.webp
+  img: /code-img/v5-sign-A13a.webp
   q:
     fr: Que signifie ce panneau triangulaire ?
     en: What does this triangular sign mean?
@@ -1055,7 +1056,7 @@ questions:
 - id: sg-b31
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
-  img: /code-img/sign-B31.webp
+  img: /code-img/v5-sign-B31.webp
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -1079,7 +1080,6 @@ questions:
     fr: Le disque blanc barré de noir annule les interdictions locales imposées par les panneaux précédents.
     en: The white disc crossed with black bars cancels the local prohibitions set by the previous signs.
     zh: 白底黑色斜杠的圆形标志取消先前标志设定的局部禁令。
-  review: pending
 - id: cond-001
   theme: conducteur
   ref: Code de la route, art. R234-1
@@ -1816,6 +1816,7 @@ questions:
     fr: L'intervalle latéral minimum est de 1 m en agglomération et de 1,5 m hors agglomération.
     en: The minimum lateral gap is 1 m in built-up areas and 1.5 m outside.
     zh: 最小横向间隔：市区内 1 米，市区外 1.5 米。
+  img: /code-img/v5-usa-001.webp
 - id: usa-002
   theme: usagers
   ref: "Code de la route, art. R414-4"
@@ -1842,6 +1843,7 @@ questions:
     fr: En agglomération il faut laisser au moins 1 m ; hors agglomération au moins 1,5 m.
     en: In built-up areas leave at least 1 m; outside at least 1.5 m.
     zh: 市区内至少 1 米；市区外至少 1.5 米。
+  img: /code-img/v5-usa-002.webp
 - id: usa-003
   theme: usagers
   ref: Code de la route, art. R415-11
@@ -1920,6 +1922,7 @@ questions:
     fr: 'Feux rouges clignotants ou barrières qui descendent : arrêt obligatoire. Un train ne peut pas s''arrêter rapidement.'
     en: Flashing red lights or lowering barriers mean a mandatory stop. A train cannot stop quickly.
     zh: 红灯闪烁或栏杆放下时必须停车。火车无法迅速刹停。
+  img: /code-img/v5-usa-005.webp
 - id: usa-006
   theme: usagers
   q:
@@ -1970,6 +1973,7 @@ questions:
     fr: 'Les enfants sont imprévisibles : réduisez nettement votre vitesse et soyez prêt à vous arrêter.'
     en: 'Children are unpredictable: cut your speed sharply and be ready to stop.'
     zh: 孩子的行为难以预料：要明显降速并做好停车准备。
+  img: /code-img/v5-usa-007.webp
 - id: usa-008
   theme: usagers
   ref: "Code de la route, art. R412-11-3"
@@ -2375,7 +2379,7 @@ questions:
     fr: Le gilet et le triangle de présignalisation sont obligatoires à bord (le gilet à portée de main).
     en: The vest and warning triangle are compulsory on board (vest within reach).
     zh: 车上必须有背心和警告三角牌（背心要放在伸手可及处）。
-  img: /code-img/v4-eq-vest.webp
+  img: /code-img/v5-equ-005.webp
 - id: equ-006
   theme: equipements
   q:
@@ -2753,6 +2757,7 @@ questions:
     fr: La PLS libère les voies aériennes et évite l'étouffement par la langue ou les vomissements.
     en: The recovery position keeps the airway open and avoids choking on the tongue or vomit.
     zh: 侧卧位可保持气道通畅，避免舌头后坠或呕吐物造成窒息。
+  img: /code-img/v5-sec-003.webp
 - id: sec-004
   theme: secours
   q:
@@ -2933,7 +2938,7 @@ questions:
     fr: 'Respectez au moins l''intervalle de 2 secondes : à 90 km/h cela représente environ 50 m.'
     en: 'Keep at least a 2-second gap: at 90 km/h that is about 50 m.'
     zh: 至少保持 2 秒的间隔：在 90 公里/小时下约 50 米。
-  img: /code-img/v4-dist-safe.webp
+  img: /code-img/v5-circ-101.webp
 - id: circ-102
   theme: circulation
   ref: Code de la route, art. R412-10
@@ -3087,7 +3092,7 @@ questions:
     fr: 'La pluie diminue l''adhérence : la distance de freinage peut doubler. Réduisez la vitesse et augmentez les distances.'
     en: 'Rain reduces grip: braking distance can double. Slow down and increase gaps.'
     zh: 雨水降低附着力：制动距离可能翻倍。应降低车速并加大车距。
-  img: /code-img/v4-dist-braking-wet.webp
+  img: /code-img/v5-rte-001.webp
 - id: rte-002
   theme: route
   q:
@@ -3597,7 +3602,7 @@ questions:
     fr: Le disque bleu impose une vitesse minimale ; on peut rouler moins vite seulement si les circonstances l'exigent.
     en: The blue disc sets a minimum speed; you may go slower only if circumstances require.
     zh: 蓝色圆牌规定最低车速；只有情况需要时才可以更慢。
-  img: /code-img/v4-sign-B25.webp
+  img: /code-img/v5-sign-B25.webp
 - id: sg-b21b
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -3624,7 +3629,7 @@ questions:
     fr: La flèche vers le haut sur fond bleu impose d'aller tout droit.
     en: An upward arrow on blue requires you to go straight on.
     zh: 蓝底向上箭头要求直行。
-  img: /code-img/v4-sign-B21b.webp
+  img: /code-img/v5-sign-B21b.webp
 - id: sg-b22a
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -3651,7 +3656,7 @@ questions:
     fr: Les cyclistes doivent emprunter cette piste ; elle leur est réservée.
     en: Cyclists must use this track; it is reserved for them.
     zh: 骑行者必须使用这条专用道，其他车辆不得驶入。
-  img: /code-img/v4-sign-B22a.webp
+  img: /code-img/v5-sign-B22a.webp
 - id: sg-c20a
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
@@ -3784,8 +3789,7 @@ questions:
     fr: 'Voyant rouge : arrêtez-vous dès que possible et coupez le moteur.'
     en: 'Red light: stop as soon as possible and switch off.'
     zh: 红色指示灯：应尽快停车并熄火。
-  img: /code-img/v4-tell-oil.webp
-  review: pending
+  img: /code-img/v5-tel-oil.webp
 - id: tel-battery
   theme: mecanique
   q:
@@ -4204,7 +4208,7 @@ questions:
     fr: Au Stop, l'arrêt est obligatoire même si la route semble libre, puis il faut céder le passage.
     en: At a Stop you must stop even if the road looks clear, then give way.
     zh: 遇到停车标志必须完全停车，即使路上看似没车，然后让行。
-  img: /code-img/v4-prio-stop.webp
+  img: /code-img/v5-pri-stop.webp
 - id: pri-cedez
   theme: circulation
   ref: Code de la route, art. R415-7
@@ -4231,7 +4235,7 @@ questions:
     fr: Au cédez-le-passage, on laisse passer les véhicules de la route prioritaire, sans arrêt obligatoire s'ils sont loin.
     en: At a Give Way you let priority-road vehicles pass; a stop is only needed if necessary.
     zh: 遇到让行标志要让主路车辆先行；不一定要停车，必要时才停。
-  img: /code-img/v4-prio-cedez.webp
+  img: /code-img/v5-pri-cedez.webp
 - id: pri-roundabout
   theme: circulation
   ref: Code de la route, art. R415-10
@@ -4258,7 +4262,7 @@ questions:
     fr: Dans un carrefour à sens giratoire signalé par un cédez-le-passage, les véhicules déjà engagés sont prioritaires.
     en: On a roundabout with a Give Way sign, vehicles already on it have priority.
     zh: 在设有让行标志的环岛，已在环岛内的车辆享有优先权。
-  img: /code-img/v4-prio-roundabout.webp
+  img: /code-img/v5-pri-roundabout.webp
 - id: pri-ped-turn
   theme: circulation
   ref: Code de la route, art. R415-11
@@ -4338,6 +4342,7 @@ questions:
     fr: 'Le passage de l''ombre à la lumière éblouit : réduisez votre vitesse et gardez les distances.'
     en: 'Going from shade to light dazzles: slow down and keep your distance.'
     zh: 从暗处到亮处会晃眼：降低车速并保持车距。
+  img: /code-img/v5-scn-tunnel.webp
 - id: scn-nightcyclist
   theme: usagers
   ref: Code de la route, art. R414-4
@@ -4416,6 +4421,7 @@ questions:
     fr: 'Signalez-vous aux autres et ralentissez : des personnes peuvent se trouver sur la chaussée.'
     en: 'Signal to others and slow down: people may be on the road.'
     zh: 提醒后车并减速：路上可能有人。
+  img: /code-img/v5-scn-hazard-stop.webp
 - id: scn-ice
   theme: route
   q:
@@ -4493,7 +4499,7 @@ questions:
     fr: 'Restez visible : ne stationnez pas dans l''angle mort du camion et dépassez sans traîner.'
     en: 'Stay visible: do not linger in the lorry''s blind spot and overtake without delay.'
     zh: 要让自己被看见：不要停留在货车盲区，超车要尽快完成。
-  img: /code-img/v4-scene-truck-blind.webp
+  img: /code-img/v5-scn-truck-blind.webp
 - id: scn-slow
   theme: circulation
   ref: Code de la route, art. R414-4
@@ -4546,6 +4552,7 @@ questions:
     fr: 'L''adhérence diminue fortement : la distance de freinage peut doubler.'
     en: 'Grip drops sharply: braking distance can double.'
     zh: 附着力大幅下降：制动距离可能翻倍。
+  img: /code-img/v5-scn-wet.webp
 - id: scn-pednight
   theme: usagers
   ref: Code de la route, art. R415-11
@@ -4598,6 +4605,7 @@ questions:
     fr: 'Les motos sont étroites et rapides : un contrôle complet évite l''accident.'
     en: 'Motorbikes are narrow and fast: a thorough check prevents a crash.'
     zh: 摩托车体积小、速度快：全面检查能避免事故。
+  img: /code-img/v5-scn-motofile.webp
 - id: dis-stop90
   theme: route
   q:
@@ -4620,10 +4628,10 @@ questions:
   answers:
   - 0
   explain:
-    fr: 'La distance d''arrêt est la distance de réaction (environ 1 s) plus la distance de freinage : environ 25 m + 45 m.'
+    fr: 'La distance d''arrêt est la distance de réaction (environ 1 s) plus la distance de freinage : environ 27 m + 41 m.'
     en: 'Stopping distance is reaction distance (about 1 s) plus braking distance: roughly 25 m + 45 m.'
     zh: 停车距离 = 反应距离（约 1 秒）+ 制动距离：大约 25 米 + 45 米。
-  img: /code-img/v4-dist-braking.webp
+  img: /code-img/v5-dis-stop90.webp
 - id: dis-2s
   theme: circulation
   ref: Code de la route, art. R412-12
@@ -4650,7 +4658,7 @@ questions:
     fr: 'Deux secondes minimum : choisissez un repère fixe et comptez le temps entre le passage de B et le vôtre.'
     en: 'Two seconds minimum: pick a fixed mark and count the time between B passing it and you.'
     zh: 至少 2 秒：选一个固定参照物，数 B 车经过到你经过的时间。
-  img: /code-img/v4-dist-safe.webp
+  img: /code-img/v5-dis-2s.webp
 - id: env-critair
   theme: environnement
   q:
@@ -4703,7 +4711,7 @@ questions:
     fr: Placez le triangle à au moins 30 m, davantage encore dans une courbe ou sur route rapide, après avoir enfilé le gilet.
     en: Place the triangle at least 30 m back, further in a bend or on a fast road, after putting on the vest.
     zh: 三角牌至少放在 30 米外，弯道或快速路上要更远；先穿好反光背心。
-  img: /code-img/v4-eq-triangle.webp
+  img: /code-img/v5-eq-triangle.webp
 - id: aid-aed
   theme: secours
   q:
@@ -4729,6 +4737,7 @@ questions:
     fr: 'Le DAE analyse le rythme cardiaque et guide les gestes : ouvrez-le, suivez les consignes vocales et posez les électrodes.'
     en: 'The AED analyses the heart rhythm and guides you: open it, follow the voice prompts and place the pads.'
     zh: AED 会分析心律并提示操作：打开后按语音指示贴电极片。
+  img: /code-img/v5-aid-aed.webp
 - id: aid-numbers
   theme: secours
   q:
@@ -4808,8 +4817,7 @@ questions:
     fr: 'La largeur disponible diminue : soyez prêt à céder le passage selon la signalisation.'
     en: 'The available width shrinks: be ready to give way as signed.'
     zh: 可用路宽变窄：按标志要求做好让行准备。
-  img: /code-img/v4-sign-A3.webp
-  review: pending
+  img: /code-img/v5-sign-A3.webp
 - id: sg-a16
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
@@ -4890,7 +4898,7 @@ questions:
     fr: Le disque rouge avec une voiture et une moto interdit l'accès aux véhicules à moteur.
     en: The red disc with a car and a motorbike bans motor vehicles.
     zh: 画有汽车和摩托车的红圈标志禁止机动车通行。
-  img: /code-img/v4-sign-B7b.webp
+  img: /code-img/v5-sign-B7b.webp
 - id: sg-b15
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -4971,7 +4979,7 @@ questions:
     fr: Le disque bleu avec une flèche courbe impose le changement de direction indiqué.
     en: A blue disc with a curved arrow requires the indicated turn.
     zh: 带弯曲箭头的蓝色圆牌要求按箭头方向转弯。
-  img: /code-img/v4-sign-B21-2.webp
+  img: /code-img/v5-sign-B21-2.webp
 - id: sg-b18c
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -4998,7 +5006,7 @@ questions:
     fr: Ces véhicules doivent emprunter un autre itinéraire.
     en: These vehicles must use another route.
     zh: 这类车辆必须改走其他路线。
-  img: /code-img/v4-sign-B18c.webp
+  img: /code-img/v5-sign-B18c.webp
 - id: sg-c13
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
@@ -5211,6 +5219,7 @@ questions:
     fr: "Seule la ligne la plus proche de votre voie s'applique à vous : terminez le dépassement avant la fin de la discontinue."
     en: "Only the line nearest your lane applies to you: finish overtaking before the broken line ends."
     zh: "只有靠近你车道的那条线对你适用：须在虚线结束前完成超车。"
+  img: /code-img/v5-mrk-double.webp
 - id: mrk-hatch
   theme: route
   q:
@@ -5560,9 +5569,9 @@ questions:
   theme: circulation
   ref: Code de la route, art. R414-4
   q:
-    fr: Vous suivez un véhicule. Devant, la route monte jusqu'à un sommet et une ligne continue est tracée. Pouvez-vous dépasser ?
-    en: You follow a vehicle. Ahead the road rises to a crest and a continuous line is marked. May you overtake?
-    zh: 你正跟着一辆车。前方道路爬升到坡顶，且画着实线。可以超车吗？
+    fr: Vous voulez dépasser. Devant, la route monte jusqu'à un sommet et une ligne continue est tracée. Pouvez-vous dépasser ?
+    en: You want to overtake. Ahead the road rises to a crest and a continuous line is marked. May you overtake?
+    zh: 你想超车。前方道路爬升到坡顶，且画着实线。可以超车吗？
   choices:
   - fr: Oui, si je klaxonne
     en: Yes, if I sound the horn
@@ -5582,6 +5591,7 @@ questions:
     fr: 'Ne dépassez jamais sans voir une portion de route libre suffisante : sommet de côte et virage sont à proscrire.'
     en: 'Never overtake without enough clear road in view: crests and bends are out.'
     zh: 视线内没有足够的空旷路段时绝不能超车：坡顶和弯道禁止超车。
+  img: /code-img/v5-ovt-blind.webp
 - id: opp-overtake
   theme: circulation
   q:
@@ -5714,8 +5724,7 @@ questions:
     fr: 'Le panneau interdit l''accès aux véhicules de transport de marchandises de plus de 3,5 t.'
     en: 'The sign bans goods vehicles heavier than 3.5 t.'
     zh: 该标志禁止超过 3.5 吨的货运车辆通行。
-  img: /code-img/v4-sign-B8.webp
-  review: pending
+  img: /code-img/v5-sign-B8-M4f.webp
 - id: sg-b11
   theme: route
   ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
@@ -5796,6 +5805,7 @@ questions:
     fr: Le véhicule qui tourne à gauche cède le passage à celui qui arrive en face et poursuit tout droit.
     en: A vehicle turning left gives way to oncoming traffic going straight on.
     zh: 左转车辆要让对向直行的车辆先行。
+  img: /code-img/v5-pri-oncoming.webp
 - id: cop-side
   theme: circulation
   ref: "Code de la route, art. R411-28"
