@@ -60,5 +60,5 @@ Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache
 ## Code de la route — images (pack Muse v2, corrigé)
 - Le pack v1 a été remplacé par v2 : noms de fichiers = codes officiels. Les 30 scènes sont inchangées.
 - Utilisées : scènes 01,02,03,04,08,10,13,14,17,19,21,27,28 ; panneaux A13a, A1a, AB3a, AB4, AB6, B1, B14-50, B21-1, B2a, B34, B6a1, C12.
-- Questions retirées faute d'image : AB7 (fin de route prioritaire), B31 (fin de toutes interdictions). À demander à Muse si besoin.
+- AB7 et B31 ajoutés dans le second envoi v2 (questions rétablies).
 - Non utilisées : AB1/AB2 (distinction à vérifier avant d'écrire la question), B33, B14-90, A14, C1a, J5, M9z, scènes 05,06,07,09,11,12,15,16,18,20,22,24,25,26,29,30 (pas encore de question), scène 23 (panneau vierge).
