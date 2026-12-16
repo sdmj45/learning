@@ -10,7 +10,7 @@ const CACHE = `learnnest-${version}`;
 // Le .wasm d'ONNX est retiré du build (trop gros pour Pages) et chargé depuis un CDN.
 // Les images des jeux (/games/) ne sont pas précachées : gardées en cache à la première utilisation.
 // Le paquet Android n'est pas mis en cache : on télécharge toujours la version en ligne.
-const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm') && f !== '/content-packs.json'), ...files.filter((f) => !f.endsWith('.apk') && !f.startsWith('/games/') && !f.startsWith('/zh/') && !f.endsWith('.mp3'))];
+const ASSETS = ['/', ...build.filter((f) => !f.endsWith('.wasm') && f !== '/content-packs.json'), ...files.filter((f) => !f.endsWith('.apk') && !f.startsWith('/games/') && !f.startsWith('/zh/') && !f.startsWith('/castle/') && !f.endsWith('.mp3'))];
 /** Paquets de questions par classe : pas précachés (on ne télécharge que ce dont l'enfant a besoin), mais gardés en cache dès qu'ils sont reçus. */
 async function packFiles(): Promise<string[]> {
   try {
@@ -85,7 +85,7 @@ sw.addEventListener('fetch', (event) => {
       if (cached && (event.request.mode === 'navigate' || !wrong(url.pathname, cached))) return cached;
       const res = await fetch(event.request, cached ? { cache: 'reload' } : undefined);
       // Un paquet de questions reçu reste disponible hors ligne.
-      if (res.ok && !cached && (url.pathname.startsWith('/_app/immutable/') || url.pathname.startsWith('/games/') || url.pathname.startsWith('/zh/')) && !wrong(url.pathname, res)) await cache.put(url.pathname, res.clone());
+      if (res.ok && !cached && (url.pathname.startsWith('/_app/immutable/') || url.pathname.startsWith('/games/') || url.pathname.startsWith('/zh/') || url.pathname.startsWith('/castle/')) && !wrong(url.pathname, res)) await cache.put(url.pathname, res.clone());
       return res;
     })
   );

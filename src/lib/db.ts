@@ -45,6 +45,8 @@ export interface Child {
   subjects?: SubjectPrefs;
   /** Part des questions (en %) faites à la voix seule, écran au repos ; 0 par défaut (la reconnaissance vocale et la voix de lecture ne sont pas assez fiables pour les enfants), réglable par le parent. */
   voiceShare?: number;
+  /** Château : place des meubles et décors, par pièce (clé « room:1 », « room:2 »… ou « garden »), en % de l'image. */
+  layout?: Record<string, { id: string; x: number; y: number }[]>;
   /** Boutique : accessoires achetés avec les étoiles, et ceux que Couyaya porte (voir engine/shop.ts). */
   owned?: string[];
   /** Prix payés à l'achat (étoiles) : une hausse de tarifs ne change pas le solde des objets déjà possédés. */
