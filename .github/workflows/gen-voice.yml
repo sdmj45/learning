@@ -1,6 +1,6 @@
 name: Voix de Couyaya
 
-# Génère des enregistrements avec Gemini TTS (secret GEMINI_CONTENT_KEY).
+# Génère des enregistrements avec Gemini TTS (secret GEMINI_VOICE_KEY, sinon GEMINI_CONTENT_KEY).
 # preview : pousse des essais de voix sur la branche voice/preview. build : génère static/voice/ et ouvre une PR.
 on:
   workflow_dispatch:
@@ -21,6 +21,7 @@ jobs:
         run: git fetch origin voice/${{ inputs.mode }} && git checkout FETCH_HEAD -- static/voice || true
       - run: python3 content-gen/voice.py ${{ inputs.mode }}
         env:
+          GEMINI_VOICE_KEY: ${{ secrets.GEMINI_VOICE_KEY }}
           GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
       - name: Publier
         if: always()

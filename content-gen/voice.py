@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Voix de Couyaya avec Gemini TTS (clé : GEMINI_CONTENT_KEY).
+"""Voix de Couyaya avec Gemini TTS (clé : GEMINI_VOICE_KEY, sinon GEMINI_CONTENT_KEY).
   voice.py preview            -> content-gen/voice-preview/*.mp3 (essais de voix et de lecture du nom « Couyaya »)
   voice.py build              -> static/voice/<fr|zh>/<id>.mp3 + static/voice/manifest.json (phrases : content-gen/voice/phrases.yaml, voix : voice.json)
 """
 import base64, json, os, re, subprocess, sys, time, urllib.request, urllib.error
-KEY = os.environ['GEMINI_CONTENT_KEY']
+KEY = os.environ.get('GEMINI_VOICE_KEY') or os.environ['GEMINI_CONTENT_KEY']
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 PAUSE = 22
