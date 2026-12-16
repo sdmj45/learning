@@ -4,4 +4,4 @@
   let { t }: { t: string | number } = $props();
 </script>
 
-{#each pieces(String(t)) as p, i (i)}{#if p.icon}<img class="emo" src={CLAY[p.icon] ? `/clay/${CLAY[p.icon]}.webp` : `/fluent/${p.icon}.webp`} alt={p.text} draggable="false" />{:else}{p.text}{/if}{/each}
+{#if String(t).startsWith('/games/')}<img class="emo game" src={String(t)} alt="" draggable="false" />{:else}{#each pieces(String(t)) as p, i (i)}{#if p.icon}<img class="emo" src={CLAY[p.icon] ? `/clay/${CLAY[p.icon]}.webp` : `/fluent/${p.icon}.webp`} alt={p.text} draggable="false" />{:else}{p.text}{/if}{/each}{/if}

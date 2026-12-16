@@ -301,6 +301,11 @@ templates:
         pairs: [["🐰", "🥕"], ["🐵", "🍌"], ["🐱", "🐟"], ["🐶", "🦴"], ["🐻", "🍯"], ["🐭", "🧀"]]
   - { id: toddler-maze, conceptId: eveil.labyrinthe, range: [3, 3], grow: 1, hints: 2 }
   - { id: toddler-puzzle, conceptId: eveil.puzzle, range: [4, 4], grow: 2, hints: 2 }
+  - { id: toddler-puzzle-img, conceptId: eveil.puzzle, range: [4, 4], grow: 2, hints: 2 }
+  - { id: toddler-maze-img, conceptId: eveil.labyrinthe, range: [3, 3], grow: 1, hints: 2 }
+  - { id: toddler-memory, conceptId: eveil.memoire, range: [3, 3], grow: 1, hints: 2 }
+  - { id: toddler-diff, conceptId: eveil.differences, range: [1, 1], grow: 0, hints: 2 }
+  - { id: toddler-pattern, conceptId: eveil.regles, range: [1, 1], grow: 1, hints: 2 }
   - { id: logic-maze, conceptId: logique.labyrinthe, range: [5, 5], grow: 1, hints: 2 }
   - { id: logic-puzzle, conceptId: logique.puzzle, range: [6, 6], grow: 3, hints: 2 }
   - id: calc-ordre-nombres
@@ -536,3 +541,11 @@ templates:
       - { id: q6, q: geo-aires-unites.q6, options: ["rectangle", "carré", "cercle"] }
       - { id: q7, q: geo-aires-unites.q7, options: ["12 cm²", "24 cm²", "10 cm²"] }
       - { id: q8, q: geo-aires-unites.q8, options: ["l'hectare ou le m²", "le cm", "le mL"] }
+  - id: toddler-shadow-img
+    conceptId: eveil.associer
+    hints: 2
+    match:
+      - id: ombres-argile
+        shadow: true
+        pick: 3
+        pairs: [["/games/shadow-01.webp", "/games/shadow-01.webp"], ["/games/shadow-02.webp", "/games/shadow-02.webp"], ["/games/shadow-03.webp", "/games/shadow-03.webp"], ["/games/shadow-04.webp", "/games/shadow-04.webp"], ["/games/shadow-05.webp", "/games/shadow-05.webp"], ["/games/shadow-06.webp", "/games/shadow-06.webp"], ["/games/shadow-07.webp", "/games/shadow-07.webp"], ["/games/shadow-08.webp", "/games/shadow-08.webp"], ["/games/shadow-09.webp", "/games/shadow-09.webp"], ["/games/shadow-10.webp", "/games/shadow-10.webp"], ["/games/shadow-11.webp", "/games/shadow-11.webp"], ["/games/shadow-12.webp", "/games/shadow-12.webp"]]

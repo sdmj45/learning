@@ -30,7 +30,69 @@ const n = (v: number | string) => Number(v);
 /** La bonne valeur et deux voisines strictement positives. */
 const numbers = (v: number): Choice[] => (v === 1 ? [1, 2, 3] : [v - 1, v, v + 1]).map((x) => ({ id: String(x), label: String(x) }));
 
+const G = '/games';
+/** Cartes du mémo : 12 images d'argile. */
+const MEMORY_IDS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+/** Jeu des différences : six scènes, trois différences chacune (x, y, rayon dans l'image de 1024 × 768). */
+const DIFF_SCENES: Record<string, [number, number, number][]> = {
+  '01': [[110, 512, 98], [862, 117, 116], [255, 314, 58]],
+  '02': [[899, 633, 86], [865, 223, 66], [218, 700, 58]],
+  '03': [[132, 347, 139], [164, 119, 64], [182, 637, 80]],
+  '04': [[145, 107, 77], [701, 434, 124], [118, 418, 35]],
+  '05': [[399, 436, 81], [826, 323, 95], [846, 648, 128]],
+  '06': [[162, 104, 103], [176, 578, 92], [502, 678, 140]]
+};
+const TOKENS = ['circle-red', 'square-blue', 'triangle-yellow', 'star-green', 'heart', 'moon', 'leaf', 'drop'];
+const token = (id: string) => `${G}/token-${id}.webp`;
+export const GAME_PUZZLES = Array.from({ length: 6 }, (_, i) => `${G}/puzzle-0${i + 1}.webp`);
+export const GAME_SHADOWS = Array.from({ length: 12 }, (_, i) => `${G}/shadow-${String(i + 1).padStart(2, '0')}.webp`);
+/** Motifs de la suite logique : la lettre est la pièce, la suite se répète. */
+const PATTERNS = ['AB', 'AAB', 'ABB', 'ABC'];
+
 export const templates: Record<string, Template> = {
+  // Mémo : retourner deux cartes à la fois, retrouver toutes les paires. Rien n'est « faux » : on réussit en finissant.
+  'toddler-memory': {
+    interaction: 'memory',
+    sample: (r, min, max) => {
+      const pairs = Math.min(6, Math.max(3, max));
+      void min;
+      const ids = r.shuffle(MEMORY_IDS).slice(0, pairs);
+      return { cards: r.shuffle([...ids, ...ids]).join(',') };
+    },
+    solve: () => ({ choice: 'done' }),
+    key: (p) => [...new Set(String(p.cards).split(','))].sort().join('-'),
+    memory: (p) => ({ cards: String(p.cards).split(',').map((id) => `${G}/memory-${id}.webp`), back: `${G}/memory-back.webp` })
+  },
+  // Trois différences à trouver entre deux images.
+  'toddler-diff': {
+    interaction: 'diff',
+    sample: (r) => ({ scene: r.pick(Object.keys(DIFF_SCENES)) }),
+    solve: () => ({ choice: 'done' }),
+    key: (p) => String(p.scene),
+    diff: (p) => ({ a: `${G}/diff-${p.scene}-a.webp`, b: `${G}/diff-${p.scene}-b.webp`, width: 1024, height: 768, spots: DIFF_SCENES[String(p.scene)] })
+  },
+  // Suite logique : on touche la pièce qui continue le motif.
+  'toddler-pattern': {
+    sample: (r, min, max) => {
+      const kinds = max <= 1 ? ['AB'] : max === 2 ? ['AB', 'AAB', 'ABB'] : PATTERNS;
+      void min;
+      const kind = r.pick(kinds);
+      const parts = r.shuffle(TOKENS).slice(0, new Set(kind).size);
+      const unit = [...kind].map((c) => parts[c.charCodeAt(0) - 65]);
+      const len = kind.length * 2 + (kind.length === 2 ? 1 : 2) > 7 ? 7 : kind.length * 2 + (kind.length === 2 ? 1 : 2);
+      const seq = Array.from({ length: len }, (_, i) => unit[i % unit.length]);
+      const answer = unit[len % unit.length];
+      const others = r.shuffle(TOKENS.filter((t) => t !== answer)).slice(0, 2);
+      return { seq: seq.join(','), answer, options: r.shuffle([answer, ...others]).join(',') };
+    },
+    solve: (p) => ({ choice: String(p.answer) }),
+    key: (p) => `${p.seq}`,
+    row: (p) => String(p.seq).split(',').map(token),
+    choices: (p) => String(p.options).split(',').map((id) => ({ id, pic: token(id) }))
+  },
+  'toddler-maze-img': mazeTemplate('q.toddler-maze-img', [`${G}/maze-duck.webp`, `${G}/maze-goal.webp`], ['grass', 'sand', 'snow'].map((t) => `${G}/maze-bg-${t}.webp`)),
+  'toddler-puzzle-img': puzzleTemplate('q.toddler-puzzle-img', GAME_PUZZLES),
+
   // Additionner : deux groupes d'images, on touche le total.
   'toddler-add': {
     sample: (r, min, max) => {

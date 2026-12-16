@@ -16,6 +16,9 @@ objectives:
   - { id: o.plus, conceptId: eveil.comparer, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.trier, conceptId: eveil.trier-formes, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.labyrinthe, conceptId: eveil.labyrinthe, band: extension, ageRange: [4, 7], minutes: 5 }
+  - { id: o.memoire, conceptId: eveil.memoire, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.differences, conceptId: eveil.differences, band: core, ageRange: [4, 7], minutes: 5 }
+  - { id: o.regles, conceptId: eveil.regles, band: core, ageRange: [4, 7], minutes: 5 }
   - { id: o.puzzle, conceptId: eveil.puzzle, band: extension, ageRange: [4, 7], minutes: 5 }
   - { id: o.logique-labyrinthe, conceptId: logique.labyrinthe, band: extension, ageRange: [8, 12], minutes: 8 }
   - { id: o.logique-puzzle, conceptId: logique.puzzle, band: extension, ageRange: [8, 12], minutes: 8 }
@@ -78,9 +81,9 @@ activities:
   - { id: e15-toddler-grandeur, step: 15, wave: 2, objectiveId: o.plus, mode: training, stage: apply, difficulty: 1, templates: [toddler-size-order], count: 5 }
   - { id: e16-toddler-trier-formes, step: 16, wave: 2, objectiveId: o.trier, mode: training, stage: practise, difficulty: 1, templates: [toddler-sort-shapes], count: 5 }
   - { id: e17-toddler-trier-couleurs, step: 17, wave: 2, objectiveId: o.trier-couleurs, mode: training, stage: practise, difficulty: 1, templates: [toddler-sort-colors], count: 5 }
-  - { id: e18-toddler-ombres, step: 18, wave: 2, objectiveId: o.associer, mode: mission, stage: apply, difficulty: 1, templates: [toddler-shadow, toddler-who-eats], count: 5 }
-  - { id: e19-toddler-puzzle, step: 19, wave: 2, objectiveId: o.puzzle, mode: mission, stage: apply, difficulty: 2, templates: [toddler-puzzle], count: 5 }
-  - { id: e20-toddler-labyrinthe, step: 20, wave: 2, objectiveId: o.labyrinthe, mode: mission, stage: apply, difficulty: 2, templates: [toddler-maze], count: 5 }
+  - { id: e18-toddler-ombres, step: 18, wave: 2, objectiveId: o.associer, mode: mission, stage: apply, difficulty: 1, templates: [toddler-shadow, toddler-shadow-img, toddler-who-eats], count: 5 }
+  - { id: e19-toddler-puzzle, step: 19, wave: 2, objectiveId: o.puzzle, mode: mission, stage: apply, difficulty: 2, templates: [toddler-puzzle-img, toddler-puzzle], count: 5 }
+  - { id: e20-toddler-labyrinthe, step: 20, wave: 2, objectiveId: o.labyrinthe, mode: mission, stage: apply, difficulty: 2, templates: [toddler-maze-img, toddler-maze], count: 5 }
   - { id: calc-moins, step: 1, wave: 2, objectiveId: o.calc-moins, mode: mission, stage: practise, difficulty: 1, templates: [calc-moins], count: 6 }
   - { id: calc-nombres, step: 2, wave: 2, objectiveId: o.calc-nombres, mode: mission, stage: practise, difficulty: 2, templates: [calc-nombres, calc-ordre-nombres], count: 6 }
   - { id: calc-tables, step: 3, wave: 2, objectiveId: o.calc-tables, mode: mission, stage: practise, difficulty: 2, templates: [calc-tables, calc-tables-assoc], count: 6 }
@@ -95,6 +98,10 @@ activities:
   - { id: fractions-simples, step: 7, wave: 3, objectiveId: o.fractions-simples, mode: mission, stage: practise, difficulty: 2, templates: [fractions-simples], count: 6 }
   - { id: decimaux, step: 8, wave: 3, objectiveId: o.decimaux, mode: mission, stage: practise, difficulty: 3, templates: [decimaux, nombres-decimaux-ordre], count: 6 }
   - { id: unites-cm, step: 9, wave: 3, objectiveId: o.unites-cm, mode: mission, stage: practise, difficulty: 3, templates: [unites-cm], count: 6 }
+  # Petits jeux d'esprit (5 ans) : mémo, suites logiques, différences
+  - { id: e21-toddler-memoire, step: 21, wave: 2, objectiveId: o.memoire, mode: mission, stage: practise, difficulty: 2, templates: [toddler-memory], count: 4 }
+  - { id: e22-toddler-regles, step: 22, wave: 2, objectiveId: o.regles, mode: mission, stage: practise, difficulty: 1, templates: [toddler-pattern], count: 5 }
+  - { id: e23-toddler-differences, step: 23, wave: 2, objectiveId: o.differences, mode: mission, stage: apply, difficulty: 2, templates: [toddler-diff], count: 3 }
   # Logique, 8-12 ans
   - { id: l1-labyrinthe, step: 30, wave: 2, objectiveId: o.logique-labyrinthe, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-maze], count: 5 }
   - { id: l2-puzzle, step: 31, wave: 2, objectiveId: o.logique-puzzle, mode: challenge, stage: challenge, difficulty: 3, templates: [logic-puzzle], count: 5 }
