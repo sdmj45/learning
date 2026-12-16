@@ -7,7 +7,7 @@
   let { onstart, children }: { onstart?: () => void; children?: import('svelte').Snippet } = $props();
 </script>
 
-{#if account.gate}<p class="notice invite" role="status"><strong>{t('acctlogin.gate')}</strong> <a href="/connexion">Se connecter</a></p>{/if}
+{#if account.gate}<p class="notice invite" role="status"><strong>{t('acctlogin.gate')}</strong> Vous pouvez demander un code via notre <a href="/contact">page de contact</a>. <a href="/connexion">Se connecter</a></p>{/if}
 <section class="hero">
   <img class="banner" src="/clay/hero-landing.webp" alt="Couyaya, le petit canard, sur ses îles flottantes" width="1600" height="900" />
   <h1>Apprendre en jouant, sans passer sa vie devant l'écran</h1>
