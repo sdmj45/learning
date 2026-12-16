@@ -1009,3 +1009,55 @@ questions:
     fr: 'Le triangle annonce un danger : un virage à droite à aborder avec prudence.'
     en: 'The triangle announces a hazard: a right-hand bend to take with care.'
     zh: 三角形提示危险：前方有右弯，要小心驶入。
+- id: sg-ab7
+  theme: route
+  img: /code-img/sign-AB7.webp
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Fin de route prioritaire
+    en: End of priority road
+    zh: 优先道路结束
+  - fr: Route prioritaire
+    en: Priority road
+    zh: 优先道路
+  - fr: Fin de limitation de vitesse
+    en: End of speed limit
+    zh: 限速结束
+  - fr: Sens interdit
+    en: No entry
+    zh: 禁止驶入
+  answers:
+  - 0
+  explain:
+    fr: 'Le losange jaune barré signale la fin du caractère prioritaire de la route : la priorité à droite s''applique de nouveau si rien d''autre n''est indiqué.'
+    en: 'The crossed-out yellow diamond marks the end of the priority road: priority to the right applies again unless otherwise indicated.'
+    zh: 带斜线的黄色菱形表示优先道路结束：若无其他标示，恢复“右侧优先”。
+- id: sg-b31
+  theme: route
+  img: /code-img/sign-B31.webp
+  q:
+    fr: Que signifie ce panneau ?
+    en: What does this sign mean?
+    zh: 这个标志是什么意思？
+  choices:
+  - fr: Fin de toutes les interdictions
+    en: End of all prohibitions
+    zh: 所有禁令解除
+  - fr: Début d'une zone interdite
+    en: Start of a prohibited zone
+    zh: 禁行区开始
+  - fr: Sens interdit
+    en: No entry
+    zh: 禁止驶入
+  - fr: Route glissante
+    en: Slippery road
+    zh: 路面湿滑
+  answers:
+  - 0
+  explain:
+    fr: Le disque blanc barré de noir annule les interdictions locales imposées par les panneaux précédents.
+    en: The white disc crossed with black bars cancels the local prohibitions set by the previous signs.
+    zh: 白底黑色斜杠的圆形标志取消先前标志设定的局部禁令。
