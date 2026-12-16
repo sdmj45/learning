@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { account, useInvite } from '$lib/account.svelte';
+  import { account, hasProduct, useInvite } from '$lib/account.svelte';
   import { formatInvite } from '$lib/softGate';
   import { emptyProgress, isCorrect, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
@@ -12,7 +12,8 @@
   let pack = $state<CodePack>();
   const t = (k: Parameters<typeof text>[1], v: Record<string, string | number> = {}) => text(lang, k, v);
 
-  const allowed = $derived(account.ready && (account.gate ? !!account.me : !account.soft || account.passed));
+  const allowed = $derived(account.ready && hasProduct('code'));
+  let wrongProduct = $state(false);
   let invite = $state('');
   let wrong = $state(false);
   let busy = $state(false);
@@ -51,7 +52,9 @@
   async function enter(event: SubmitEvent) {
     event.preventDefault();
     busy = true;
-    wrong = !(await useInvite(invite));
+    const r = await useInvite(invite, 'code');
+    wrong = r !== 'ok';
+    wrongProduct = r === 'product';
     busy = false;
   }
 
@@ -125,7 +128,13 @@
           <label>{t('code')} <input value={invite} oninput={(e) => (invite = e.currentTarget.value = formatInvite(e.currentTarget.value))} autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX" maxlength="11" /></label>
           <button class="primary" disabled={busy || !invite.trim()}>{t('gateGo')}</button>
         </form>
-        {#if wrong}<p class="err" role="alert">{t('gateWrong')}</p>{/if}
+        {#if wrong}<p class="err" role="alert">{wrongProduct ? t('gateWrongProduct') : t('gateWrong')}</p>{/if}
+        <p><a href="/contact?sujet=invite-code">{t('gateAsk')}</a></p>
+      </section>
+    {:else if account.me}
+      <section class="panel">
+        <h2>🔒 {t('gateTitle')}</h2>
+        <p>{t('noAccess')}</p>
         <p><a href="/contact?sujet=invite-code">{t('gateAsk')}</a></p>
       </section>
     {/if}

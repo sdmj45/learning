@@ -9,6 +9,10 @@
   let count = $state(1);
   let maxUses = $state(1);
   let note = $state('');
+  let wantLearn = $state(true);
+  let wantCode = $state(true);
+  const PRODUCT_NAMES: Record<string, string> = { learn: 'Learn', code: 'Code' };
+  const productsLabel = (raw?: string) => (raw ?? 'learn,code').split(',').map((p) => PRODUCT_NAMES[p] ?? p).join(' + ');
   let error = $state('');
   type Tab = 'users' | 'invites' | 'ai' | 'feedback' | 'plans';
   let tab = $state<Tab>('users');
@@ -64,7 +68,7 @@
   onMount(() => void start());
 
   async function create() {
-    const r = await adminApi.invites(count, maxUses, note);
+    const r = await adminApi.invites(count, maxUses, note, [wantLearn && 'learn', wantCode && 'code'].filter(Boolean) as string[]);
     if (r.ok) {
       fresh = r.body.codes;
       await load();
@@ -180,7 +184,7 @@
       {#if data}
         <div class="scroll">
           <table>
-            <thead><tr><th>E-mail</th><th>Inscrit le</th><th>Forfait</th><th>Accès</th><th>IA</th></tr></thead>
+            <thead><tr><th>E-mail</th><th>Inscrit le</th><th>Forfait</th><th>Produits</th><th>Accès</th><th>IA</th></tr></thead>
             <tbody>
               {#each users as u (u.id)}
                 <tr class:off={!!u.disabled}>
@@ -193,11 +197,19 @@
                       </select>
                     {:else}—{/if}
                   </td>
+                  <td>
+                    {#if u.access}
+                      {#each ['learn', 'code'] as p (p)}
+                        {@const a = u.access.find((x) => x.product === p)}
+                        <label class="sw" title={a?.expires_at ? `jusqu'au ${date(a.expires_at)}` : ''}><input type="checkbox" checked={!!a} onchange={async (e) => { await adminApi.access(u.id, p, e.currentTarget.checked); await load(); }} /> {PRODUCT_NAMES[p]}{#if a?.expires_at} ⏳{/if}</label>{' '}
+                      {/each}
+                    {:else}<span class="small">(migration 0009)</span>{/if}
+                  </td>
                   <td><label class="sw"><input type="checkbox" checked={!u.disabled} onchange={(e) => toggleAccess(u, e.currentTarget.checked, e.currentTarget)} /> {u.disabled ? 'non' : 'oui'}</label></td>
                   <td><label class="sw"><input type="checkbox" checked={!!u.ai_enabled} onchange={async (e) => { await adminApi.ai(u.id, e.currentTarget.checked); await load(); }} /> {u.ai_enabled ? 'oui' : 'non'}</label></td>
                 </tr>
               {:else}
-                <tr><td colspan="5" class="small">Aucun compte{search ? ' ne correspond' : ''}.</td></tr>
+                <tr><td colspan="6" class="small">Aucun compte{search ? ' ne correspond' : ''}.</td></tr>
               {/each}
             </tbody>
           </table>
@@ -211,7 +223,11 @@
         <label>Nombre <input type="number" min="1" max="20" bind:value={count} /></label>
         <label>Utilisations par code <input type="number" min="1" max="100" bind:value={maxUses} /></label>
         <label>Pour qui ? <input bind:value={note} maxlength="80" placeholder="ex. famille Martin" /></label>
-        <button class="primary">Créer</button>
+        <fieldset class="products"><legend>Ouvre</legend>
+          <label class="sw"><input type="checkbox" bind:checked={wantLearn} /> Couyaya Learn</label>
+          <label class="sw"><input type="checkbox" bind:checked={wantCode} /> Code de la route</label>
+        </fieldset>
+        <button class="primary" disabled={!wantLearn && !wantCode}>Créer</button>
       </form>
       {#if fresh.length}
         <div class="fresh">
@@ -254,18 +270,19 @@
       <h2>Codes disponibles ({free.length})</h2>
       <div class="scroll">
         <table>
-          <thead><tr><th>Code</th><th>Pour</th><th>Utilisé</th><th>Envoyé</th><th></th></tr></thead>
+          <thead><tr><th>Code</th><th>Ouvre</th><th>Pour</th><th>Utilisé</th><th>Envoyé</th><th></th></tr></thead>
           <tbody>
             {#each free as i (i.code)}
               <tr>
                 <td><button class="code" onclick={() => copy(i.code)}>{i.code} {copied === i.code ? '✓' : '📋'}</button></td>
+                <td><span class="badge ok">{productsLabel(i.products)}</span></td>
                 <td>{i.note || '—'}</td>
                 <td>{i.uses}/{i.max_uses}</td>
                 <td>{#if i.sent_at}<span class="badge ok">✓ {i.sent_to} · {date(i.sent_at)}</span>{:else}<span class="small">non</span>{/if}</td>
                 <td><button onclick={() => openMail(i.code)}>✉️ {i.sent_at ? 'Renvoyer' : 'Envoyer'}</button></td>
               </tr>
             {:else}
-              <tr><td colspan="5" class="small">Aucun code disponible : créez-en ci-dessus.</td></tr>
+              <tr><td colspan="6" class="small">Aucun code disponible : créez-en ci-dessus.</td></tr>
             {/each}
           </tbody>
         </table>
@@ -275,7 +292,7 @@
           <summary>Déjà utilisés ({used.length})</summary>
           <div class="scroll">
             <table class="gone">
-              <tbody>{#each used as i (i.code)}<tr><td class="code">{i.code}</td><td>{i.note || '—'}</td><td>{i.uses}/{i.max_uses}</td></tr>{/each}</tbody>
+              <tbody>{#each used as i (i.code)}<tr><td class="code">{i.code}</td><td>{productsLabel(i.products)}</td><td>{i.note || '—'}</td><td>{i.uses}/{i.max_uses}</td></tr>{/each}</tbody>
             </table>
           </div>
         </details>

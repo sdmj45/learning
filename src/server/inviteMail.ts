@@ -5,7 +5,26 @@ export const CONTACT = 'contact@couyaya.com';
 
 export const normLang = (l: unknown): InviteLang => (l === 'en' || l === 'zh' ? l : 'fr');
 
-export function inviteMail(code: string, lang: InviteLang): { subject: string; text: string } {
+export const CODE_SITE = 'https://learn.couyaya.com/code';
+
+/** products : produits ouverts par le code (par défaut Couyaya Learn seul, comme avant). Un code « code » seul reçoit un message sur le Code de la route. */
+export function inviteMail(code: string, lang: InviteLang, products: string[] = ['learn']): { subject: string; text: string } {
+  if (products.length === 1 && products[0] === 'code') return codeMail(code, lang);
+  const mail = learnMail(code, lang);
+  if (!products.includes('code')) return mail;
+  const extra = { fr: `\n\nCe code ouvre aussi l'entraînement au Code de la route : ${CODE_SITE}`, en: `\n\nThis code also opens the Highway Code practice (France): ${CODE_SITE}`, zh: `\n\n此邀请码同时可使用法国交规练习：${CODE_SITE}` }[lang];
+  return { ...mail, text: mail.text.replace(`\n${CONTACT}`, `${extra}\n${CONTACT}`) };
+}
+
+function codeMail(code: string, lang: InviteLang): { subject: string; text: string } {
+  if (lang === 'en')
+    return { subject: 'Your invitation code for Couyaya Highway Code practice', text: `Hello,\n\nHere is your invitation code for Couyaya's French Highway Code practice (private testing): ${code}\n\nOpen ${CODE_SITE}, tap "J'ai un code d'invitation" and enter the code. The questions are being reviewed and your feedback is welcome: just reply to this e-mail.\n\nBest regards,\nThe Couyaya team\n${CONTACT}` };
+  if (lang === 'zh')
+    return { subject: '您的 Couyaya 交规练习邀请码', text: `您好，\n\n这是 Couyaya 法国交规练习（内测）的邀请码：${code}\n\n请打开 ${CODE_SITE}，点击“J'ai un code d'invitation”并输入邀请码。题目仍在审核中，欢迎直接回复此邮件反馈。\n\n此致\nCouyaya 团队\n${CONTACT}` };
+  return { subject: "Votre code d'invitation Couyaya pour le Code de la route", text: `Bonjour,\n\nVoici votre code d'invitation pour l'entraînement au Code de la route de Couyaya (test privé) : ${code}\n\nOuvrez ${CODE_SITE}, touchez « J'ai un code d'invitation » et saisissez le code. Les questions sont en cours de relecture : vos retours sont les bienvenus, répondez simplement à ce message.\n\nBien cordialement,\nL'équipe Couyaya\n${CONTACT}` };
+}
+
+function learnMail(code: string, lang: InviteLang): { subject: string; text: string } {
   if (lang === 'en')
     return {
       subject: 'Your Couyaya invitation code',

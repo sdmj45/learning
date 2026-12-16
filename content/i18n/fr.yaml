@@ -86,6 +86,8 @@ strings:
   gate.text: "Couyaya est en phase de test avant son ouverture au public. Entrez votre code d'invitation pour accéder à l'application."
   gate.go: "Entrer"
   gate.wrong: "Ce code d'invitation n'est pas valide."
+  gate.noAccess: "Ce compte n'a pas accès à Couyaya Learn."
+  gate.wrongProduct: "Ce code ouvre une autre partie de Couyaya (pas Couyaya Learn)."
   gate.contact: "Pas de code ?"
   acctlogin.private: "Couyaya est en test privé : un code d'invitation est nécessaire. Entrez votre e-mail et votre code d'invitation (gardez-le : il vous sert aussi à vous reconnecter)."
   acctlogin.admin: "Administrateur"

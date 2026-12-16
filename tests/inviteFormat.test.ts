@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { formatInvite, isValidInvite, normalizeInvite } from '../src/lib/softGate';
 
 it('formatInvite ajoute le tiret tout seul et accepte collage avec ou sans tiret', () => {
@@ -30,4 +30,28 @@ d2('handle robustesse', () => {
     e2(r.status).toBeGreaterThanOrEqual(500);
     e2(((await r.json()) as { error?: string }).error).toBeTruthy();
   });
+});
+
+import { inviteMail } from '../src/server/inviteMail';
+import { passProducts, savePass, inviteProducts } from '../src/lib/softGate';
+
+it('courriel : un code réservé au Code de la route pointe vers /code, un code Learn+Code mentionne les deux', () => {
+  expect(inviteMail('AAAA-BBBB', 'fr', ['code']).text).toContain('learn.couyaya.com/code');
+  expect(inviteMail('AAAA-BBBB', 'fr', ['code']).subject).toContain('Code de la route');
+  expect(inviteMail('AAAA-BBBB', 'fr').text).not.toContain('/code');
+  expect(inviteMail('AAAA-BBBB', 'en', ['learn', 'code']).text).toContain('Highway Code');
+});
+
+it('portail provisoire : codes inconnus refusés, produits cumulés sur l’appareil, ancienne valeur « 1 » = les deux', async () => {
+  const store = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) });
+  expect(await inviteProducts('AAAAA-AAAAA')).toEqual([]);
+  expect(passProducts()).toEqual([]);
+  savePass(['learn']);
+  expect(passProducts()).toEqual(['learn']);
+  savePass(['code']);
+  expect(passProducts()).toEqual(['learn', 'code']);
+  store.set('couyaya.pass', '1');
+  expect(passProducts()).toEqual(['learn', 'code']);
+  vi.unstubAllGlobals();
 });

@@ -9,6 +9,8 @@ export const STR = {
   gateText: s("Cette formation est en test privé. Saisissez votre code d'invitation pour entrer.", 'This course is in private testing. Enter your invitation code to continue.', '本练习正在内测。请输入邀请码进入。'),
   gateGo: s('Entrer', 'Enter', '进入'),
   gateWrong: s("Ce code n'est pas valide.", 'This code is not valid.', '邀请码无效。'),
+  gateWrongProduct: s("Ce code ouvre une autre partie de Couyaya, pas le Code de la route.", 'This code opens another part of Couyaya, not the Highway Code.', '此邀请码属于 Couyaya 的其他部分，不能用于交规练习。'),
+  noAccess: s("Ce compte n'a pas accès au Code de la route.", 'This account does not have access to Highway Code practice.', '此账号没有交规练习的使用权限。'),
   gateAsk: s("Demander un code d'invitation", 'Request an invitation code', '申请邀请码'),
   code: s("Code d'invitation", 'Invitation code', '邀请码'),
   themes: s('Séries thématiques', 'Topic practice', '分类练习'),

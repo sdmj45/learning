@@ -31,17 +31,37 @@ export async function inviteHash(code: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export const isValidInvite = async (code: string) => INVITE_HASHES.includes(await inviteHash(code));
-export const hasPass = () => {
+export type Product = 'learn' | 'code';
+export const ALL_PRODUCTS: Product[] = ['learn', 'code'];
+/** Codes qui n'ouvrent qu'un produit (empreintes). Les codes de INVITE_HASHES ouvrent les deux. */
+export const LEARN_ONLY_HASHES: string[] = [];
+export const CODE_ONLY_HASHES: string[] = [];
+
+/** Produits ouverts par un code d'invitation du portail provisoire ([] si le code est inconnu). */
+export async function inviteProducts(code: string): Promise<Product[]> {
+  const hash = await inviteHash(code);
+  if (INVITE_HASHES.includes(hash)) return [...ALL_PRODUCTS];
+  if (LEARN_ONLY_HASHES.includes(hash)) return ['learn'];
+  if (CODE_ONLY_HASHES.includes(hash)) return ['code'];
+  return [];
+}
+export const isValidInvite = async (code: string) => (await inviteProducts(code)).length > 0;
+
+/** Produits déjà débloqués sur cet appareil (ancienne valeur « 1 » = les deux). */
+export const passProducts = (): Product[] => {
   try {
-    return localStorage.getItem(KEY) === '1';
+    const raw = localStorage.getItem(KEY);
+    if (raw === '1') return [...ALL_PRODUCTS];
+    const list = JSON.parse(raw ?? '[]') as unknown;
+    return Array.isArray(list) ? ALL_PRODUCTS.filter((p) => list.includes(p)) : [];
   } catch {
-    return false;
+    return [];
   }
 };
-export const savePass = () => {
+export const hasPass = (product: Product = 'learn') => passProducts().includes(product);
+export const savePass = (products: Product[] = ALL_PRODUCTS) => {
   try {
-    localStorage.setItem(KEY, '1');
+    localStorage.setItem(KEY, JSON.stringify(ALL_PRODUCTS.filter((p) => products.includes(p) || passProducts().includes(p))));
   } catch {
     /* stockage indisponible */
   }
