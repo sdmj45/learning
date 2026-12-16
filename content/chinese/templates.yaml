@@ -401,6 +401,12 @@ templates:
       - { id: zh-poemes10, pic: "离离原上草，一岁一枯（　）。", options: ["荣", "黄", "绿"] }
       - { id: zh-poemes11, pic: "红豆生南国，春来发几（　）。", options: ["枝", "花", "朵"] }
       - { id: zh-poemes12, pic: "夜来风雨声，花落知多（　）。", options: ["少", "大", "高"] }
+      - { id: zh-poemes13, pic: "鹅鹅鹅，曲项向天（　）。", options: ["歌", "哭", "走"] }
+      - { id: zh-poemes14, pic: "锄禾日当午，汗滴禾下（　）。", options: ["土", "水", "田"] }
+      - { id: zh-poemes15, pic: "白日依山尽，黄河入海（　）。", options: ["流", "走", "飞"] }
+      - { id: zh-poemes16, pic: "日照香炉生紫（　），遥看瀑布挂前川。", options: ["烟", "云", "花"] }
+      - { id: zh-poemes17, pic: "春风又绿江南（　）。", options: ["岸", "山", "水"] }
+      - { id: zh-poemes18, pic: "离离原上草，一岁一枯（　）。", options: ["荣", "花", "干"] }
   - id: zh-connecteurs
     conceptId: zh.connecteurs
     hints: 2
@@ -444,3 +450,259 @@ templates:
       - { id: zh-chengyu8, pic: "半途而废", options: ["abandonner en chemin", "se tromper soi-même", "faire d'une pierre deux coups"] }
       - { id: zh-chengyu9, pic: "一举两得", options: ["faire d'une pierre deux coups", "mieux vaut tard que jamais", "attendre la chance sans agir"] }
       - { id: zh-chengyu10, pic: "狐假虎威", options: ["profiter de l'autorité d'un autre", "avoir une vue étroite", "abandonner en chemin"] }
+  - id: zh-ecoute
+    conceptId: zh.ecoute
+    hints: 2
+    items:
+      - { id: zh-ecoute1, say: "人", options: ["/zh/zh-ren.webp", "/zh/zh-kou.webp", "/zh/zh-shou.webp"] }
+      - { id: zh-ecoute2, say: "嘴巴", options: ["/zh/zh-kou.webp", "/zh/zh-er.webp", "/zh/zh-mu.webp"] }
+      - { id: zh-ecoute3, say: "手", options: ["/zh/zh-shou.webp", "/zh/zh-zu.webp", "/zh/zh-er.webp"] }
+      - { id: zh-ecoute4, say: "耳朵", options: ["/zh/zh-er.webp", "/zh/zh-shou.webp", "/zh/zh-kou.webp"] }
+      - { id: zh-ecoute5, say: "眼睛", options: ["/zh/zh-mu.webp", "/zh/zh-er.webp", "/zh/zh-shou.webp"] }
+      - { id: zh-ecoute6, say: "太阳", options: ["/zh/zh-taiyang.webp", "/zh/zh-yue.webp", "/zh/zh-xingxing.webp"] }
+      - { id: zh-ecoute7, say: "月亮", options: ["/zh/zh-yue.webp", "/zh/zh-taiyang.webp", "/zh/zh-yun.webp"] }
+      - { id: zh-ecoute8, say: "星星", options: ["/zh/zh-xingxing.webp", "/zh/zh-taiyang.webp", "/zh/zh-qiu.webp"] }
+      - { id: zh-ecoute9, say: "小猫", options: ["/zh/zh-mao.webp", "/zh/zh-gou.webp", "/zh/zh-yu.webp"] }
+      - { id: zh-ecoute10, say: "小狗", options: ["/zh/zh-gou.webp", "/zh/zh-mao.webp", "/zh/zh-ma.webp"] }
+      - { id: zh-ecoute11, say: "小鸟", options: ["/zh/zh-niao.webp", "/zh/zh-yu.webp", "/zh/zh-chong.webp"] }
+      - { id: zh-ecoute12, say: "鱼", options: ["/zh/zh-yu.webp", "/zh/zh-niao.webp", "/zh/zh-niu.webp"] }
+      - { id: zh-ecoute13, say: "小鸭子", options: ["/zh/zh-ya.webp", "/zh/zh-niao.webp", "/zh/zh-yang.webp"] }
+      - { id: zh-ecoute14, say: "小马", options: ["/zh/zh-ma.webp", "/zh/zh-niu.webp", "/zh/zh-yang.webp"] }
+      - { id: zh-ecoute15, say: "小羊", options: ["/zh/zh-yang.webp", "/zh/zh-niu.webp", "/zh/zh-ma.webp"] }
+      - { id: zh-ecoute16, say: "花", options: ["/zh/zh-hua.webp", "/zh/zh-cao.webp", "/zh/zh-shu-tree.webp"] }
+      - { id: zh-ecoute17, say: "苹果", options: ["/zh/zh-pingguo.webp", "/zh/zh-xiangjiao.webp", "/zh/zh-xigua.webp"] }
+      - { id: zh-ecoute18, say: "香蕉", options: ["/zh/zh-xiangjiao.webp", "/zh/zh-pingguo.webp", "/zh/zh-mianbao.webp"] }
+      - { id: zh-ecoute19, say: "西瓜", options: ["/zh/zh-xigua.webp", "/zh/zh-pingguo.webp", "/zh/zh-qiu.webp"] }
+      - { id: zh-ecoute20, say: "面包", options: ["/zh/zh-mianbao.webp", "/zh/zh-xigua.webp", "/zh/zh-bei.webp"] }
+      - { id: zh-ecoute21, say: "书", options: ["/zh/zh-shu.webp", "/zh/zh-bi.webp", "/zh/zh-wan.webp"] }
+      - { id: zh-ecoute22, say: "杯子", options: ["/zh/zh-bei.webp", "/zh/zh-wan.webp", "/zh/zh-bi.webp"] }
+      - { id: zh-ecoute23, say: "小船", options: ["/zh/zh-chuan.webp", "/zh/zh-che.webp", "/zh/zh-fangzi.webp"] }
+      - { id: zh-ecoute24, say: "汽车", options: ["/zh/zh-che.webp", "/zh/zh-chuan.webp", "/zh/zh-men.webp"] }
+      - { id: zh-ecoute25, say: "房子", options: ["/zh/zh-fangzi.webp", "/zh/zh-men.webp", "/zh/zh-jia.webp"] }
+      - { id: zh-ecoute26, say: "雨", options: ["/zh/zh-yu-rain.webp", "/zh/zh-yun.webp", "/zh/zh-shui.webp"] }
+      - { id: zh-ecoute27, say: "云", options: ["/zh/zh-yun.webp", "/zh/zh-yu-rain.webp", "/zh/zh-shan.webp"] }
+      - { id: zh-ecoute28, say: "山", options: ["/zh/zh-shan.webp", "/zh/zh-shui.webp", "/zh/zh-tian.webp"] }
+      - { id: zh-ecoute29, say: "水", options: ["/zh/zh-shui.webp", "/zh/zh-huo.webp", "/zh/zh-yu-rain.webp"] }
+      - { id: zh-ecoute30, say: "火", options: ["/zh/zh-huo.webp", "/zh/zh-shui.webp", "/zh/zh-taiyang.webp"] }
+      - { id: zh-ecoute31, say: "妈妈", options: ["/zh/zh-mama.webp", "/zh/zh-baba.webp", "/zh/zh-laoshi.webp"] }
+      - { id: zh-ecoute32, say: "爸爸", options: ["/zh/zh-baba.webp", "/zh/zh-mama.webp", "/zh/zh-laoshi.webp"] }
+      - { id: zh-ecoute33, say: "老师", options: ["/zh/zh-laoshi.webp", "/zh/zh-mama.webp", "/zh/zh-baba.webp"] }
+      - { id: zh-ecoute34, say: "学校", options: ["/zh/zh-xuexiao.webp", "/zh/zh-jia.webp", "/zh/zh-fangzi.webp"] }
+      - { id: zh-ecoute35, say: "雨伞", options: ["/zh/zh-san.webp", "/zh/zh-mao-hat.webp", "/zh/zh-xie.webp"] }
+      - { id: zh-ecoute36, say: "帽子", options: ["/zh/zh-mao-hat.webp", "/zh/zh-san.webp", "/zh/zh-xie.webp"] }
+      - { id: zh-ecoute37, say: "鞋子", options: ["/zh/zh-xie.webp", "/zh/zh-mao-hat.webp", "/zh/zh-yi.webp"] }
+  - id: zh-image-hanzi
+    conceptId: zh.image-hanzi
+    hints: 2
+    items:
+      - { id: zh-image-hanzi1, pic: "/zh/zh-ren.webp", options: ["人", "口", "大", "木"] }
+      - { id: zh-image-hanzi2, pic: "/zh/zh-kou.webp", options: ["口", "日", "田", "目"] }
+      - { id: zh-image-hanzi3, pic: "/zh/zh-shou.webp", options: ["手", "木", "水", "禾"] }
+      - { id: zh-image-hanzi4, pic: "/zh/zh-mu.webp", options: ["目", "日", "月", "田"] }
+      - { id: zh-image-hanzi5, pic: "/zh/zh-er.webp", options: ["耳", "目", "口", "手"] }
+      - { id: zh-image-hanzi6, pic: "/zh/zh-ri.webp", options: ["日", "月", "田", "目"] }
+      - { id: zh-image-hanzi7, pic: "/zh/zh-yue.webp", options: ["月", "日", "山", "水"] }
+      - { id: zh-image-hanzi8, pic: "/zh/zh-shan.webp", options: ["山", "水", "火", "田"] }
+      - { id: zh-image-hanzi9, pic: "/zh/zh-shui.webp", options: ["水", "火", "木", "山"] }
+      - { id: zh-image-hanzi10, pic: "/zh/zh-huo.webp", options: ["火", "水", "木", "山"] }
+      - { id: zh-image-hanzi11, pic: "/zh/zh-mu-tree.webp", options: ["木", "水", "禾", "火"] }
+      - { id: zh-image-hanzi12, pic: "/zh/zh-tian.webp", options: ["田", "口", "日", "山"] }
+      - { id: zh-image-hanzi13, pic: "/zh/zh-yun.webp", options: ["云", "雨", "山", "水"] }
+      - { id: zh-image-hanzi14, pic: "/zh/zh-yu-rain.webp", options: ["雨", "云", "水", "山"] }
+      - { id: zh-image-hanzi15, pic: "/zh/zh-shi.webp", options: ["石", "口", "日", "山"] }
+      - { id: zh-image-hanzi16, pic: "/zh/zh-mi.webp", options: ["米", "木", "禾", "水"] }
+      - { id: zh-image-hanzi17, pic: "/zh/zh-zhu.webp", options: ["竹", "木", "草", "花"] }
+      - { id: zh-image-hanzi18, pic: "/zh/zh-niao.webp", options: ["鸟", "鱼", "马", "牛"] }
+      - { id: zh-image-hanzi19, pic: "/zh/zh-yu.webp", options: ["鱼", "鸟", "马", "羊"] }
+      - { id: zh-image-hanzi20, pic: "/zh/zh-ma.webp", options: ["马", "鸟", "牛", "羊"] }
+      - { id: zh-image-hanzi21, pic: "/zh/zh-niu.webp", options: ["牛", "羊", "马", "鱼"] }
+      - { id: zh-image-hanzi22, pic: "/zh/zh-yang.webp", options: ["羊", "牛", "马", "鸟"] }
+      - { id: zh-image-hanzi23, pic: "/zh/zh-men.webp", options: ["门", "口", "日", "月"] }
+      - { id: zh-image-hanzi24, pic: "/zh/zh-che.webp", options: ["车", "牛", "马", "门"] }
+  - id: zh-identique
+    conceptId: zh.identique
+    hints: 2
+    items:
+      - { id: zh-identique1, pic: "人", options: ["人", "手", "上"] }
+      - { id: zh-identique2, pic: "口", options: ["口", "三", "人"] }
+      - { id: zh-identique3, pic: "山", options: ["山", "五", "田"] }
+      - { id: zh-identique4, pic: "水", options: ["水", "口", "日"] }
+      - { id: zh-identique5, pic: "火", options: ["火", "水", "上"] }
+      - { id: zh-identique6, pic: "木", options: ["木", "十", "田"] }
+      - { id: zh-identique7, pic: "日", options: ["日", "下", "水"] }
+      - { id: zh-identique8, pic: "月", options: ["月", "田", "人"] }
+      - { id: zh-identique9, pic: "田", options: ["田", "日", "中"] }
+      - { id: zh-identique10, pic: "手", options: ["手", "田", "木"] }
+      - { id: zh-identique11, pic: "大", options: ["大", "下", "木"] }
+      - { id: zh-identique12, pic: "小", options: ["小", "山", "火"] }
+      - { id: zh-identique13, pic: "上", options: ["上", "五", "火"] }
+      - { id: zh-identique14, pic: "下", options: ["下", "火", "人"] }
+      - { id: zh-identique15, pic: "中", options: ["中", "人", "日"] }
+      - { id: zh-identique16, pic: "五", options: ["五", "日", "木"] }
+      - { id: zh-identique17, pic: "十", options: ["十", "木", "手"] }
+      - { id: zh-identique18, pic: "三", options: ["三", "大", "日"] }
+  - id: zh-nombres-ecoute
+    conceptId: zh.nombres
+    hints: 2
+    items:
+      - { id: zh-nombres-ecoute1, say: "一", options: ["一", "十", "五"] }
+      - { id: zh-nombres-ecoute2, say: "二", options: ["二", "四", "五"] }
+      - { id: zh-nombres-ecoute3, say: "三", options: ["三", "八", "六"] }
+      - { id: zh-nombres-ecoute4, say: "四", options: ["四", "一", "七"] }
+      - { id: zh-nombres-ecoute5, say: "五", options: ["五", "八", "三"] }
+      - { id: zh-nombres-ecoute6, say: "六", options: ["六", "三", "五"] }
+      - { id: zh-nombres-ecoute7, say: "七", options: ["七", "二", "六"] }
+      - { id: zh-nombres-ecoute8, say: "八", options: ["八", "五", "一"] }
+      - { id: zh-nombres-ecoute9, say: "九", options: ["九", "六", "二"] }
+      - { id: zh-nombres-ecoute10, say: "十", options: ["十", "五", "六"] }
+  - id: zh-comptine
+    conceptId: zh.comptine
+    hints: 2
+    items:
+      - { id: zh-comptine1, say: "一闪一闪亮晶晶，满天都是小星星。", options: ["/zh/zh-xingxing.webp", "/zh/zh-taiyang.webp", "/zh/zh-yue.webp"] }
+      - { id: zh-comptine2, say: "数鸭子，门前大桥下，游过一群鸭。", options: ["/zh/zh-ya.webp", "/zh/zh-niao.webp", "/zh/zh-yu.webp"] }
+      - { id: zh-comptine3, say: "世上只有妈妈好，有妈的孩子像块宝。", options: ["/zh/zh-mama.webp", "/zh/zh-baba.webp", "/zh/zh-laoshi.webp"] }
+      - { id: zh-comptine4, say: "小小的船儿两头尖，弯弯的月儿像小船。", options: ["/zh/zh-yue.webp", "/zh/zh-taiyang.webp", "/zh/zh-yun.webp"] }
+      - { id: zh-comptine5, say: "我爱我的家，有爸爸妈妈。", options: ["/zh/zh-jia.webp", "/zh/zh-xuexiao.webp", "/zh/zh-fangzi.webp"] }
+      - { id: zh-comptine6, say: "小鸟小鸟树上唱歌。", options: ["/zh/zh-niao.webp", "/zh/zh-yu.webp", "/zh/zh-chong.webp"] }
+      - { id: zh-comptine7, say: "大雨哗啦啦，下个不停。", options: ["/zh/zh-yu-rain.webp", "/zh/zh-yun.webp", "/zh/zh-shui.webp"] }
+      - { id: zh-comptine8, say: "太阳公公，早上起床。", options: ["/zh/zh-taiyang.webp", "/zh/zh-xingxing.webp", "/zh/zh-yue.webp"] }
+      - { id: zh-comptine9, say: "鱼儿鱼儿水里游。", options: ["/zh/zh-yu.webp", "/zh/zh-niao.webp", "/zh/zh-ma.webp"] }
+      - { id: zh-comptine10, say: "大树大树，长得高高。", options: ["/zh/zh-shu-tree.webp", "/zh/zh-hua.webp", "/zh/zh-cao.webp"] }
+  - id: zh-image-pinyin
+    conceptId: zh.image-pinyin
+    hints: 2
+    items:
+      - { id: zh-image-pinyin1, pic: "/zh/zh-ren.webp", options: ["rén", "rěn", "rèn"] }
+      - { id: zh-image-pinyin2, pic: "/zh/zh-kou.webp", options: ["kǒu", "kóu", "kōu"] }
+      - { id: zh-image-pinyin3, pic: "/zh/zh-shou.webp", options: ["shǒu", "shōu", "shóu"] }
+      - { id: zh-image-pinyin4, pic: "/zh/zh-mu.webp", options: ["mù", "mǔ", "mū"] }
+      - { id: zh-image-pinyin5, pic: "/zh/zh-er.webp", options: ["ěr", "èr", "ēr"] }
+      - { id: zh-image-pinyin6, pic: "/zh/zh-ri.webp", options: ["rì", "rī", "rí"] }
+      - { id: zh-image-pinyin7, pic: "/zh/zh-yue.webp", options: ["yuè", "yuě", "yuē"] }
+      - { id: zh-image-pinyin8, pic: "/zh/zh-shan.webp", options: ["shān", "shǎn", "shàn"] }
+      - { id: zh-image-pinyin9, pic: "/zh/zh-shui.webp", options: ["shuǐ", "shuí", "shuì"] }
+      - { id: zh-image-pinyin10, pic: "/zh/zh-huo.webp", options: ["huǒ", "huō", "huò"] }
+      - { id: zh-image-pinyin11, pic: "/zh/zh-tian.webp", options: ["tián", "tiān", "tiǎn"] }
+      - { id: zh-image-pinyin12, pic: "/zh/zh-niao.webp", options: ["niǎo", "niāo", "niào"] }
+      - { id: zh-image-pinyin13, pic: "/zh/zh-mao.webp", options: ["māo", "máo", "mǎo"] }
+      - { id: zh-image-pinyin14, pic: "/zh/zh-gou.webp", options: ["gǒu", "gōu", "gòu"] }
+      - { id: zh-image-pinyin15, pic: "/zh/zh-yu.webp", options: ["yú", "yū", "yù"] }
+      - { id: zh-image-pinyin16, pic: "/zh/zh-ma.webp", options: ["mǎ", "mā", "mà"] }
+      - { id: zh-image-pinyin17, pic: "/zh/zh-niu.webp", options: ["niú", "niū", "niù"] }
+      - { id: zh-image-pinyin18, pic: "/zh/zh-yang.webp", options: ["yáng", "yāng", "yàng"] }
+      - { id: zh-image-pinyin19, pic: "/zh/zh-hua.webp", options: ["huā", "huá", "huà"] }
+      - { id: zh-image-pinyin20, pic: "/zh/zh-shu.webp", options: ["shū", "shú", "shù"] }
+      - { id: zh-image-pinyin21, pic: "/zh/zh-che.webp", options: ["chē", "chě", "chè"] }
+      - { id: zh-image-pinyin22, pic: "/zh/zh-men.webp", options: ["mén", "mēn", "mèn"] }
+      - { id: zh-image-pinyin23, pic: "/zh/zh-mama.webp", options: ["māma", "máma", "mǎma"] }
+      - { id: zh-image-pinyin24, pic: "/zh/zh-baba.webp", options: ["bàba", "bāba", "bǎba"] }
+      - { id: zh-image-pinyin25, pic: "/zh/zh-deng.webp", options: ["dēng", "déng", "dèng"] }
+      - { id: zh-image-pinyin26, pic: "/zh/zh-bei.webp", options: ["bēi", "béi", "bèi"] }
+  - id: zh-initiales
+    conceptId: zh.initiales
+    hints: 2
+    match:
+      - id: initiales
+        pick: 3
+        pairs: [["b", "爸"], ["m", "妈"], ["d", "灯"], ["h", "花"], ["sh", "书"], ["zh", "竹"], ["n", "牛"], ["g", "狗"], ["y", "鱼"], ["j", "家"]]
+  - id: zh-radicaux-classer
+    conceptId: zh.radicaux
+    hints: 2
+    classify:
+      - id: a
+        bins: ["氵", "木"]
+        pick: 4
+        cards: [["河", 0], ["湖", 0], ["海", 0], ["汗", 0], ["林", 1], ["树", 1], ["桌", 1], ["椅", 1]]
+      - id: b
+        bins: ["口", "扌"]
+        pick: 4
+        cards: [["吃", 0], ["喝", 0], ["叫", 0], ["唱", 0], ["打", 1], ["拍", 1], ["提", 1], ["推", 1]]
+      - id: c
+        bins: ["讠", "艹"]
+        pick: 4
+        cards: [["说", 0], ["话", 0], ["读", 0], ["请", 0], ["花", 1], ["草", 1], ["菜", 1], ["苹", 1]]
+  - id: zh-bihua
+    conceptId: zh.bihua
+    hints: 2
+    items:
+      - { id: zh-bihua1, pic: "十", options: ["2", "1", "3"] }
+      - { id: zh-bihua2, pic: "人", options: ["2", "1", "3"] }
+      - { id: zh-bihua3, pic: "大", options: ["3", "2", "4"] }
+      - { id: zh-bihua4, pic: "口", options: ["3", "2", "4"] }
+      - { id: zh-bihua5, pic: "山", options: ["3", "2", "4"] }
+      - { id: zh-bihua6, pic: "小", options: ["3", "2", "4"] }
+      - { id: zh-bihua7, pic: "上", options: ["3", "2", "4"] }
+      - { id: zh-bihua8, pic: "下", options: ["3", "2", "4"] }
+      - { id: zh-bihua9, pic: "门", options: ["3", "2", "4"] }
+      - { id: zh-bihua10, pic: "日", options: ["4", "3", "5"] }
+      - { id: zh-bihua11, pic: "木", options: ["4", "3", "5"] }
+      - { id: zh-bihua12, pic: "水", options: ["4", "3", "5"] }
+      - { id: zh-bihua13, pic: "火", options: ["4", "3", "5"] }
+      - { id: zh-bihua14, pic: "月", options: ["4", "3", "5"] }
+      - { id: zh-bihua15, pic: "手", options: ["4", "3", "5"] }
+      - { id: zh-bihua16, pic: "中", options: ["4", "3", "5"] }
+      - { id: zh-bihua17, pic: "车", options: ["4", "3", "5"] }
+      - { id: zh-bihua18, pic: "书", options: ["4", "3", "5"] }
+      - { id: zh-bihua19, pic: "田", options: ["5", "4", "6"] }
+      - { id: zh-bihua20, pic: "目", options: ["5", "4", "6"] }
+      - { id: zh-bihua21, pic: "白", options: ["5", "4", "6"] }
+      - { id: zh-bihua22, pic: "石", options: ["5", "4", "6"] }
+      - { id: zh-bihua23, pic: "鸟", options: ["5", "4", "6"] }
+      - { id: zh-bihua24, pic: "鱼", options: ["8", "7", "9"] }
+  - id: zh-zuci
+    conceptId: zh.zuci
+    hints: 2
+    match:
+      - id: zuci
+        pick: 3
+        pairs: [["苹", "果"], ["太", "阳"], ["老", "师"], ["学", "校"], ["面", "包"], ["西", "瓜"], ["香", "蕉"], ["星", "星"], ["妈", "妈"], ["月", "亮"]]
+  - id: zh-liangci-match
+    conceptId: zh.liangci
+    hints: 2
+    match:
+      - id: liangci-match
+        pick: 3
+        pairs: [["一本", "书"], ["一只", "猫"], ["一条", "鱼"], ["一张", "纸"], ["一把", "伞"], ["一辆", "车"], ["一朵", "花"], ["一棵", "树"], ["一支", "笔"], ["一匹", "马"], ["一头", "牛"], ["一双", "鞋"]]
+  - id: zh-contraires-match
+    conceptId: zh.contraires
+    hints: 2
+    match:
+      - id: contraires-match
+        pick: 3
+        pairs: [["大", "小"], ["多", "少"], ["高", "矮"], ["长", "短"], ["上", "下"], ["前", "后"], ["左", "右"], ["快", "慢"], ["冷", "热"], ["黑", "白"]]
+  - id: zh-synonymes-match
+    conceptId: zh.synonymes
+    hints: 2
+    match:
+      - id: synonymes-match
+        pick: 3
+        pairs: [["高兴", "快乐"], ["漂亮", "美丽"], ["安静", "宁静"], ["迅速", "快速"], ["马上", "立刻"], ["认真", "仔细"]]
+  - id: zh-phrases-ordre
+    conceptId: zh.phrases
+    hints: 2
+    sort:
+      - { id: s1, cards: ["我", "爱", "妈妈"] }
+      - { id: s2, cards: ["小鸟", "在", "树上", "唱歌"] }
+      - { id: s3, cards: ["今天", "天气", "很", "好"] }
+      - { id: s4, cards: ["我们", "去", "公园", "玩"] }
+      - { id: s5, cards: ["太阳", "从", "东方", "升起"] }
+      - { id: s6, cards: ["弟弟", "在", "吃", "苹果"] }
+      - { id: s7, cards: ["我", "喜欢", "画画"] }
+      - { id: s8, cards: ["小鸭子", "在", "水里", "游泳"] }
+  - id: zh-scene
+    conceptId: zh.scene
+    hints: 2
+    items:
+      - { id: zh-scene1, pic: "/zh/zh-scene-01.webp", options: ["公园里有池塘、长椅和花。", "教室里有书桌、黑板和书架。", "厨房里有水果和炉子。"] }
+      - { id: zh-scene2, pic: "/zh/zh-scene-02.webp", options: ["教室里有书桌、黑板和书架。", "沙滩上有沙堡和小船。", "公园里有池塘、长椅和花。"] }
+      - { id: zh-scene3, pic: "/zh/zh-scene-03.webp", options: ["厨房里有水果和炉子。", "雪地里有一个雪人。", "教室里有书桌、黑板和书架。"] }
+      - { id: zh-scene4, pic: "/zh/zh-scene-04.webp", options: ["沙滩上有沙堡和小船。", "桌上有生日蛋糕和气球。", "教室里有书桌、黑板和书架。"] }
+      - { id: zh-scene5, pic: "/zh/zh-scene-05.webp", options: ["雪地里有一个雪人。", "教室里有书桌、黑板和书架。", "公园里有池塘、长椅和花。"] }
+      - { id: zh-scene6, pic: "/zh/zh-scene-06.webp", options: ["桌上有生日蛋糕和气球。", "教室里有书桌、黑板和书架。", "雪地里有一个雪人。"] }
+      - { id: zh-scene7, pic: "/zh/zh-scene-01.webp", options: ["天上有太阳，地上有花。", "教室里有一个地球仪。", "桌上有一碗水果。"] }
+      - { id: zh-scene8, pic: "/zh/zh-scene-02.webp", options: ["教室里有一个地球仪。", "天上有太阳，地上有花。", "桌上有一碗水果。"] }
+      - { id: zh-scene9, pic: "/zh/zh-scene-03.webp", options: ["桌上有一碗水果。", "天上有太阳，地上有花。", "教室里有一个地球仪。"] }
+      - { id: zh-scene10, pic: "/zh/zh-scene-04.webp", options: ["沙滩上有一把伞和一只螃蟹。", "天上有太阳，地上有花。", "教室里有一个地球仪。"] }
+      - { id: zh-scene11, pic: "/zh/zh-scene-05.webp", options: ["雪人围着围巾，旁边有松树。", "天上有太阳，地上有花。", "教室里有一个地球仪。"] }
+      - { id: zh-scene12, pic: "/zh/zh-scene-06.webp", options: ["蛋糕上插着蜡烛，还有礼物。", "天上有太阳，地上有花。", "教室里有一个地球仪。"] }

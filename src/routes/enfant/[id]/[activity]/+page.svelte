@@ -53,7 +53,8 @@
   /** Thème des énoncés choisi par un parent. */
   let interest = $state<string>();
   const english = activities.find((a) => a.id === page.params.activity)?.subject === 'english';
-  const lang = $derived<'en' | 'fr'>(english && immersion ? 'en' : 'fr');
+  const chinese = (activities.find((a) => a.id === page.params.activity)?.subject ?? endlessOf) === 'chinese';
+  const lang = $derived<'en' | 'fr' | 'zh'>(chinese ? 'zh' : english && immersion ? 'en' : 'fr');
   const tr = (key: string, vars?: Record<string, string | number>) => t(key, vars, lang);
   const session = { id: crypto.randomUUID(), childId, startedAt: Date.now(), durationMs: 0 };
 
@@ -535,7 +536,7 @@
       <p><strong>{prompt}</strong></p>
       <button onclick={read}><E t="🔊" /> {tr('play.listen')}</button>
       <!-- Les longues suites d'images restent sur une ou deux lignes. -->
-      {#if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '3.5rem' : '5.5rem'}>{v.pic}</p>{/if}
+      {#if v.pic?.startsWith('/zh/')}<p class="picture"><img class="zhpic" src={v.pic} alt="" draggable="false" /></p>{:else if v.pic}<p class="picture" style:font-size={[...v.pic].length > 6 ? '3.5rem' : '5.5rem'}>{v.pic}</p>{/if}
       {#if v.foreign}
         <!-- Pour les plus jeunes le mot n'est qu'entendu : c'est l'écoute qu'on travaille. -->
         {#if !young && !v.listen}<p lang="en" style="font-size:1.6rem">{v.foreign}</p>{/if}
@@ -627,6 +628,7 @@
 {/if}
 
 <style>
+  .zhpic { max-width: min(100%, 26rem); max-height: 18rem; border-radius: 1rem; object-fit: contain; }
   .seq { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; font-size: 3.4rem; margin: 0.4rem 0; }
   .seq .slot { background: #fff8; border: 3px dashed #7aa; border-radius: 1rem; padding: 0 0.5rem; }
   .burst { display: flex; justify-content: center; margin-bottom: -2rem; }

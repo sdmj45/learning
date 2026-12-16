@@ -9,7 +9,7 @@ import type { Choice, MazeSpec, Template } from './math-geometry/templates';
  */
 
 /** Une chaîne avec un émoji devient une image ; sinon c'est un texte (ou une clé de traduction). */
-export const cardOf = (id: string, text: string): Choice => (text.startsWith('/games/') || /\p{Extended_Pictographic}/u.test(text) ? { id, pic: text } : { id, label: text });
+export const cardOf = (id: string, text: string): Choice => (text.startsWith('/games/') || text.startsWith('/zh/') || /\p{Extended_Pictographic}/u.test(text) ? { id, pic: text } : { id, label: text });
 
 export const sortAnswer = (ids: string[]) => ids.join(',');
 export const classifyAnswer = (pairs: [string, string][]) => pairs.map(([card, bin]) => `${card}:${bin}`).join(',');

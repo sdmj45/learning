@@ -28,7 +28,10 @@ export function quiz(templateId: string, items: QuizItem[]): Template {
     choices: (p) =>
       String(p.order)
         .split(',')
-        .map((i) => ({ id: i, label: item(p).options[Number(i)] })),
+        .map((i) => {
+        const o = item(p).options[Number(i)];
+        return o.startsWith('/zh/') ? { id: i, pic: o } : { id: i, label: o };
+      }),
     pic: (p) => item(p).pic,
     // La voix ne lit pas le trou : une courte pause à la place.
     foreign: (p) => item(p).word,

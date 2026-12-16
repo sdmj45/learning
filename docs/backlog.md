@@ -130,3 +130,7 @@
 - Types : `sort` (remettre dans l'ordre), `classify` (ranger dans des paniers), `match` (associer une à une, option « ombres »), déclarés en YAML (`sort:` / `classify:` / `match:` dans `templates.yaml`) ou en code (`src/modules/toddler.ts`). Moteur : `src/modules/drag.ts` ; composant : `DragBoard.svelte` (glisser, ou toucher puis toucher la case).
 - Réponse = chaîne (ordre `a,b,c` ou `carte:panier`), jugée par le validateur déterministe.
 - Pour 5 ans : niveaux `e14`–`e20` (dont puzzle `e19` et labyrinthe `e20`, `MazeBoard.svelte`) (maths), `sc-habitat`/`sc-repas`/`sc-croissance`, `en-match-*`/`en-order-numbers`. Idées suivantes : labyrinthe, puzzle à pièces, motifs à compléter par glisser.
+
+## 中文科目改版（2026-12-16）
+- 已做：中文题干/提示/反馈/TTS 全用中文（`content/chinese/zh.yaml`，zh-CN 语音）；60 张识字卡 + 6 张场景图放 `static/zh/`（懒加载，不预缓存）；新题型：听音选图、看图选字、找相同的字、儿歌听选、数字听选、看图认拼音、声母配对、偏旁归类、数笔画、组词、量词/反义/近义配对、句子排序、看图选句；古诗新增 6 句。5 岁可由家长页开启中文（默认关，年龄区间 3–7 的活动才出现）。
+- 未做：笔顺跟写（需要第三方笔画数据 hanzi-writer-data，Arphic 许可，需在 licences 署名），现用数笔画题代替；中文接入出题 pipeline（lib.module 目前只写 fr.yaml，需支持 zh.yaml 与中文提示词）；未使用的卡片图：zh-scene 全部已用，60 张卡中 zh-wan/zh-dao/zh-zhuo/zh-yi-chair/zh-chuang/zh-bi/zh-deng/zh-qiu/zh-xuexiao 等暂未入题。
