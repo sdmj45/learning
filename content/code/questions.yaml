@@ -1343,7 +1343,7 @@ questions:
     zh: 良好视力至关重要。视力下降应去检查，并在每次驾驶时佩戴处方矫正眼镜。
 - id: reg-001
   theme: reglementation
-  ref: Code de la route, art. L211-1
+  ref: Code des assurances, art. L211-1 (Code de la route, art. L324-1)
   q:
     fr: L'assurance responsabilité civile d'un véhicule à moteur est-elle obligatoire ?
     en: Is third-party liability insurance for a motor vehicle compulsory?
@@ -2967,7 +2967,7 @@ questions:
     zh: 没有相反标志时，适用右侧优先规则。
 - id: circ-104
   theme: circulation
-  ref: Code de la route, art. R412-30
+  ref: Code de la route, art. R412-31
   q:
     fr: Le feu passe à l'orange alors que vous approchez. Que faire ?
     en: The light turns amber as you approach. What should you do?
@@ -3659,7 +3659,7 @@ questions:
   img: /code-img/v4-sign-C20a.webp
 - id: lig-amber
   theme: circulation
-  ref: Code de la route, art. R412-30
+  ref: Code de la route, art. R412-31
   q:
     fr: Ce feu est orange fixe. Que devez-vous faire ?
     en: This light is steady amber. What must you do?
@@ -4157,7 +4157,7 @@ questions:
   img: /code-img/v4-prio-right-2.webp
 - id: pri-stop
   theme: circulation
-  ref: Code de la route, art. R415-7
+  ref: Code de la route, art. R415-6
   q:
     fr: Vous conduisez le véhicule A. Un panneau Stop est face à moi, B arrive par la gauche. Que dois-je faire ?
     en: You drive vehicle A. A Stop sign faces me and B arrives from the left. What must I do?
@@ -4184,7 +4184,7 @@ questions:
   img: /code-img/v4-prio-stop.webp
 - id: pri-cedez
   theme: circulation
-  ref: Code de la route, art. R415-6
+  ref: Code de la route, art. R415-7
   q:
     fr: Vous conduisez le véhicule A. Je suis face à un « Cédez le passage », B arrive par ma droite. Que dois-je faire ?
     en: You drive vehicle A. I face a Give Way sign and B comes from my right. What must I do?
@@ -5273,7 +5273,7 @@ questions:
   img: /code-img/v4-mark-kerb-yellow-dashed.webp
 - id: mrk-stop
   theme: route
-  ref: Code de la route, art. R415-7
+  ref: Code de la route, art. R415-6
   q:
     fr: Vous arrivez à un Stop avec une ligne continue au sol. Où vous arrêtez-vous ?
     en: You reach a Stop with a continuous line on the road. Where do you stop?
