@@ -27,7 +27,7 @@ def next_model(why):
     global MODEL,CANDS
     if not CANDS: CANDS=[m for m in candidates() if m!=MODEL]
     if not CANDS: raise Limit('aucun autre modèle : '+why)
-    MODEL=CANDS.pop(0); print('RESULT model',MODEL,'après',why); 
+    MODEL=CANDS.pop(0); print('RESULT model',MODEL,'après',why,'| restent',CANDS[:6]); 
 
 def call(prompt,temp=0.4):
     global MODEL,WORKED
@@ -36,7 +36,7 @@ def call(prompt,temp=0.4):
         url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
         req=urllib.request.Request(url,body,{'Content-Type':'application/json','x-goog-api-key':KEY})
         try:
-            with urllib.request.urlopen(req,timeout=300) as r:
+            with urllib.request.urlopen(req,timeout=(300 if WORKED else 100)) as r:
                 d=json.load(r)
             WORKED=True; time.sleep(PAUSE)
             return json.loads(d['candidates'][0]['content']['parts'][0]['text'])
@@ -48,6 +48,7 @@ def call(prompt,temp=0.4):
             if e.code>=500 and attempt<3: time.sleep(20); continue
             raise Limit(f'HTTP {e.code} {detail}')
         except (TimeoutError,urllib.error.URLError,OSError) as e:
+            if not WORKED and attempt<5: next_model('délai dépassé'); continue
             if attempt>=2: raise Limit('réseau : '+str(e)[:100])
             time.sleep(PAUSE)
         except (json.JSONDecodeError,KeyError,IndexError):

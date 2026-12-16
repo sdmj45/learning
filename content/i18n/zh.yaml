@@ -8,3 +8,9 @@ strings:
   play.hint: 提示
   play.next: 下一题
   play.listen: 朗读
+  pet.cheer.done: "太棒了！{pet}为你骄傲！"
+  pet.cheer.streak: "Couyaya！你太厉害了，{pet}好开心！"
+  pet.cheer.hello: "Couyaya！{pet}来啦，我们开始吧？"
+  pet.cheer.wait: "{pet}在小岛上等你！"
+  pet.cheer.up: "Couyaya！{pet}因为你长大了！"
+  shop.acc.sfx-duck: "Couyaya！"

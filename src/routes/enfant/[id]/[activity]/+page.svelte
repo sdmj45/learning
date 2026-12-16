@@ -127,6 +127,14 @@
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
   let lastTemplate: string | undefined;
+  /** Série de bonnes réponses du niveau et phrases de la mascotte déjà dites (quelques-unes par niveau, pas à chaque question). */
+  let run = 0;
+  let petSaid = 0;
+  function petSays(key: string) {
+    if (petSaid >= 3) return;
+    petSaid++;
+    setTimeout(() => speak(tr(key, { pet }), undefined, young, lang), 1400);
+  }
   /** Questions déjà posées aujourd'hui à cet enfant (toutes activités) : on évite de les reposer le même jour. */
   let today = new Set<string>();
   /** Rang de la dernière question à revoir reposée : on les espace d'au moins 3 questions. */
@@ -388,11 +396,13 @@
     }
     if (!verdict.correct) {
       wrongs++;
+      run = 0;
       oops();
     }
     saving = false;
     const current = view(exercise);
     if (verdict.correct) {
+      if (wrongs === 0 && hints === 0 && ++run === 5) petSays('pet.cheer.streak');
       // En anglais, on réentend la bonne réponse pour la mémoriser.
       const chosen = current.choices?.find((c) => c.id === answer)?.label;
       if (english && chosen) speak(tr('play.correct'), echo(current.foreign, tr(chosen)), young, lang);
@@ -418,6 +428,8 @@
     if (activity && index >= activity.count && good >= needed(activity.count)) {
       quietFor(4000);
       fanfare();
+      petSaid = 0;
+      petSays('pet.cheer.done');
     }
     feedback = null;
     load();

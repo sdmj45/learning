@@ -26,6 +26,7 @@
   import { childRewards } from '$lib/stars';
   import { childAttempts, db, type BaselineRow, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
+  import { speak } from '$lib/speech';
 
   let child = $state<Child>();
   /** Le cours d'anglais se déroule entièrement en anglais. */
@@ -75,11 +76,23 @@
     if (seen !== undefined && now > seen) {
       grew = true;
       setTimeout(() => (grew = false), 3500);
+      setTimeout(() => void speak(tr('pet.cheer.up', { pet }), undefined, young), 800);
     }
     void db.children.update(child.id, { seenLevel: now }).catch(() => {});
     child.seenLevel = now;
   });
   const domains = $derived([...new Set(shown.map((a) => a.domain))]);
+  const young = $derived(!!child && new Date().getFullYear() - child.birthYear < 7);
+  /** La mascotte se présente une fois par visite (pas à chaque retour sur l'accueil). */
+  let greeted = false;
+  $effect(() => {
+    if (!child || greeted || grew) return;
+    greeted = true;
+    const key = `couyaya.hello.${child.id}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    setTimeout(() => void speak(tr(attempts.length ? 'pet.cheer.wait' : 'pet.cheer.hello', { pet }), undefined, young), 1200);
+  });
 </script>
 
 <!-- Tout l'en-tête tient sur une ligne : la carte doit rester visible. -->
