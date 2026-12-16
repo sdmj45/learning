@@ -10,7 +10,7 @@ import lib
 from lib import R
 KEY=os.environ.get('GEMINI_CONTENT_KEY','')
 MODEL=os.environ.get('GEMINI_MODEL','gemini-2.5-flash')
-PAUSE=float(os.environ.get('GEN_PAUSE','7'))
+PAUSE=float(os.environ.get('GEN_PAUSE','13'))
 class Limit(Exception): pass
 
 CANDS=[]; WORKED=False
@@ -31,7 +31,7 @@ def next_model(why):
 
 def call(prompt,temp=0.4):
     global MODEL,WORKED
-    body=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':temp,'responseMimeType':'application/json'}}).encode()
+    body=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':temp,'responseMimeType':'application/json','maxOutputTokens':16384}}).encode()
     for attempt in range(6):
         url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
         req=urllib.request.Request(url,body,{'Content-Type':'application/json','x-goog-api-key':KEY})
@@ -39,11 +39,14 @@ def call(prompt,temp=0.4):
             with urllib.request.urlopen(req,timeout=(300 if WORKED else 100)) as r:
                 d=json.load(r)
             WORKED=True; time.sleep(PAUSE)
-            return json.loads(d['candidates'][0]['content']['parts'][0]['text'])
+            txt=d['candidates'][0]['content']['parts'][0]['text'].strip()
+            txt=re.sub(r'^```(?:json)?\s*|\s*```$','',txt)
+            return json.loads(txt)
         except urllib.error.HTTPError as e:
             detail=e.read().decode('utf8','replace')[:200].replace("\n"," ").replace(KEY,'***') if KEY else ''
             if (e.code==404 or (e.code==429 and not WORKED)) and attempt<5:
                 next_model(f'HTTP {e.code}'); url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'; continue
+            if e.code==429 and WORKED and attempt<2: time.sleep(65); continue
             if e.code in (429,403): raise Limit(f'HTTP {e.code} {detail}')
             if e.code>=500 and attempt<3: time.sleep(20); continue
             raise Limit(f'HTTP {e.code} {detail}')
@@ -73,7 +76,8 @@ Réponds uniquement en JSON : {{"templates":[{{"kind":"items","hints":["",""],"d
 def check_struct(t,g):
     k=t['kind']; keylike=re.compile(r'^[\w-]+\.[\w.-]+$')
     ok=lambda s:isinstance(s,str) and 0<len(s.strip())<=80 and not keylike.match(s.strip())
-    if len(t.get('hints',[]))!=2 or not all(ok(h) for h in t['hints']): raise ValueError('indices')
+    hs=t.get('hints',[])
+    if len(hs)!=2 or not all(isinstance(h,str) and 0<len(h.strip())<=200 for h in hs): raise ValueError('indices : '+json.dumps(hs,ensure_ascii=False)[:120])
     if k=='items':
         out=[];seen=set()
         for it in t['data']:
