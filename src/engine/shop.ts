@@ -1,6 +1,6 @@
 /** Boutique : les étoiles gagnées s'échangent contre des objets (habits, auras, décors, collection). Tout est dérivé : les étoiles gagnées ne baissent jamais, seul le solde disponible diminue. */
 export type Slot = 'head' | 'face' | 'neck' | 'back' | 'aura' | 'scene' | 'pet' | 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame' | 'none';
-export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest' | 'pet' | 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame' | 'home' | 'room' | 'giftsent';
+export type Kind = 'gear' | 'aura' | 'scene' | 'collect' | 'chest' | 'pet' | 'music' | 'sfx' | 'fx' | 'theme' | 'move' | 'frame' | 'home' | 'room' | 'giftsent' | 'castle' | 'deco';
 export interface Accessory {
   id: string;
   kind: Kind;
@@ -213,6 +213,26 @@ export const roomsOf = (owned: string[]) => owned.filter(isRoom);
 export const nextRoom = (owned: string[]) => `room:${roomsOf(owned).length + 2}`;
 export const roomPrice = (id: string) => 300 + Number(id.slice(5)) * 150;
 export const ROOM_ICONS = ['🛋️', '🍳', '🛁', '🎮', '📖', '🎨', '🧪', '🌳'];
+/** Château : cinq étapes (cabane → palais). L'étape 1 est offerte ; chaque étape suivante s'achète avec les étoiles, dans l'ordre. */
+export const CASTLE_PRICES = [0, 400, 1500, 4000, 9000];
+export const CASTLE_STAGES = CASTLE_PRICES.length;
+export const isCastle = (id: string) => id.startsWith('castle:');
+export const castleStage = (owned: string[]) => 1 + owned.filter(isCastle).length;
+export const nextCastle = (owned: string[]) => (castleStage(owned) < CASTLE_STAGES ? `castle:${castleStage(owned) + 1}` : undefined);
+/** Décors du jardin : chacun s'ouvre à une étape du château (img = fichier dans static/castle). */
+export interface Deco { id: string; price: number; stage: number; img: string }
+export const DECOS: Deco[] = [
+  { id: 'deco-flowerbed', price: 60, stage: 1, img: 'deco-flowerbed' },
+  { id: 'deco-tree', price: 90, stage: 1, img: 'deco-tree' },
+  { id: 'deco-bench', price: 150, stage: 2, img: 'deco-bench' },
+  { id: 'deco-lantern', price: 200, stage: 2, img: 'deco-lantern' },
+  { id: 'deco-pond', price: 400, stage: 3, img: 'deco-pond' },
+  { id: 'deco-swing', price: 600, stage: 3, img: 'deco-swing' },
+  { id: 'deco-fountain', price: 1200, stage: 4, img: 'deco-fountain' },
+  { id: 'deco-statue-duck', price: 2500, stage: 5, img: 'deco-statue-duck' }
+];
+export const decoOf = (id: string) => DECOS.find((d) => d.id === id);
+export const decosOf = (owned: string[]) => DECOS.filter((d) => owned.includes(d.id));
 /** Cadeau pour le Couyaya d'un frère ou d'une sœur. */
 export const GIFT_PRICE = 100;
 export const isGiftSent = (id: string) => id.startsWith('giftsent:');
@@ -226,7 +246,11 @@ export const accessory = (id: string): Accessory | undefined =>
       ? { id, kind: 'room', slot: 'none', price: roomPrice(id), aspect: 1, emoji: ROOM_ICONS[(Number(id.slice(5)) - 2) % ROOM_ICONS.length] }
       : isGiftSent(id)
         ? { id, kind: 'giftsent', slot: 'none', price: GIFT_PRICE, aspect: 1, emoji: '🎁' }
-        : CATALOG.find((a) => a.id === id);
+        : isCastle(id)
+          ? { id, kind: 'castle', slot: 'none', price: CASTLE_PRICES[Number(id.slice(7)) - 1] ?? 0, aspect: 1, emoji: '🏰' }
+          : decoOf(id)
+            ? { id, kind: 'deco', slot: 'none', price: decoOf(id)!.price, aspect: 1, emoji: '🌳' }
+            : CATALOG.find((a) => a.id === id);
 
 /** L'objet porté ou choisi d'un genre donné (musique, cadre…), s'il y en a un. */
 export const chosen = (worn: string[] = [], kind: Kind): Accessory | undefined => worn.map(accessory).find((a) => a?.kind === kind);
@@ -239,12 +263,13 @@ export const spent = (owned: string[], paid: Paid = {}) => owned.reduce((sum, id
 export const balance = (earned: number, owned: string[], paid: Paid = {}) => Math.max(0, earned - spent(owned, paid));
 
 /** Achats répétables : un numéro de suite à chaque fois (coffres, pièces, cadeaux). */
-const repeatable = (id: string, owned: string[]) => (isChest(id) ? id === nextChest(owned) : isRoom(id) ? id === nextRoom(owned) : isGiftSent(id) ? id === nextGiftSent(owned) : undefined);
+const repeatable = (id: string, owned: string[]) => (isChest(id) ? id === nextChest(owned) : isRoom(id) ? id === nextRoom(owned) : isGiftSent(id) ? id === nextGiftSent(owned) : isCastle(id) ? id === nextCastle(owned) : undefined);
 
 export function canBuy(id: string, earned: number, owned: string[], paid: Paid = {}): boolean {
   const item = accessory(id);
   const again = repeatable(id, owned);
   if (!item || (again === undefined && owned.includes(id)) || again === false) return false;
+  if (decoOf(id) && decoOf(id)!.stage > castleStage(owned)) return false;
   return balance(earned, owned, paid) >= item.price;
 }
 

@@ -132,6 +132,7 @@
         <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
       </a>
       <div>
+        <p style="margin:0"><a class="button" href="/enfant/{child.id}/chateau">🏰 {tr('castle.go')}</a></p>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
         <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:min(14rem, 100%); height:1.2rem" aria-label={tr('pet.hello', { pet })}></progress>
         <p>{grew ? tr('pet.grew', { pet }) : reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>

@@ -51,3 +51,8 @@ Non intégrés : growth-* (propres et lisses, mais Couyaya garde ses 7 étapes `
 Images dans `static/games/` (68 fichiers, chargés à la demande et mis en cache à la première utilisation, pas précachés). Jeux : mémo (`memory-01..12` + `memory-back`, activité `e21-toddler-memoire`, 3 à 6 paires selon le niveau), ombres (`shadow-01..12`, modèle `toddler-shadow-img`), suites logiques (`token-*`, `e22-toddler-regles`), labyrinthe (`maze-duck`, `maze-goal`, 3 fonds ; `toddler-maze-img`), différences (`diff-01..06-a/b`, zones du fichier README du paquet, `e23-toddler-differences`), puzzle (`puzzle-01..06`, 2×2 à 3×3 ; `toddler-puzzle-img`).
 - Non utilisés : `shadow-XX-sil.webp` (les ombres sont dessinées à partir de l'image en couleur par un filtre CSS, au même contour : même rendu, moitié moins de fichiers à charger). Gardés dans le dépôt au cas où.
 - Dans `diff-05`, le ballon vert garde une ficelle bleue (signalé par Muse) : sans effet sur le jeu.
+
+## Pack château (2026-12-16)
+- Utilisés (`static/castle/`, 25 fichiers, chargés à la demande) : castle-1…5, room-hall/bedroom/kitchen/library/throne, garden-base, deco-* (8), build-01…06 (animation à chaque agrandissement).
+- Non utilisés : part-* (16 pièces : murs, toits, drapeaux, pont, douves, porte, fenêtres, tours). Les cinq étapes du château sont des images complètes ; superposer des pièces à un emplacement précis les désaligne. À reprendre pour un mode « atelier » où l'enfant assemble sa propre tour. Non copiés dans static/ (≈1,9 Mo économisés).
+- Les meubles existants (home-*) restent placés dans les salles ; les anciennes données (owned, rooms) sont conservées, le placement est stocké dans `child.layout`.
