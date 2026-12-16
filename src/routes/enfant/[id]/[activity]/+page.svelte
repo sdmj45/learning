@@ -126,6 +126,11 @@
   let outcomes: { templateId: string; correct: boolean }[] = [];
   let keyed: { key: string; correct: boolean }[] = [];
   const seen = new Set<string>();
+  let lastTemplate: string | undefined;
+  /** Questions déjà posées aujourd'hui à cet enfant (toutes activités) : on évite de les reposer le même jour. */
+  let today = new Set<string>();
+  /** Rang de la dernière question à revoir reposée : on les espace d'au moins 3 questions. */
+  let lastWeakAt = -99;
 
   /** Mots anglais à faire entendre : celui de la question, ou tous les mots à associer. */
   const foreignOf = (c: ReturnType<typeof view>) => c.foreign ?? (english && c.interaction === 'match' ? c.bins?.map((b) => b.label).filter(Boolean).join('. ') : undefined);
@@ -194,7 +199,8 @@
 
   function load() {
     if (!activity || index >= activity.count) return;
-    const id = pickTemplate(activity.templates, index, outcomes, Math.random());
+    const id = pickTemplate(activity.templates, index, outcomes, Math.random(), lastTemplate);
+    lastTemplate = id;
     const template = templates.find((c) => c.id === id)!;
     const draw = () => {
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
@@ -203,19 +209,20 @@
     // Une question précise souvent ratée revient de temps en temps (hors question vue juste avant).
     const weak = new Set(weakKeys(keyed));
     let next: ReturnType<typeof draw> | undefined;
-    if (weak.size && Math.random() < WEAK_ITEM_SHARE) {
+    if (weak.size && index - lastWeakAt >= 3 && Math.random() < WEAK_ITEM_SHARE) {
       for (let i = 0; i < 80 && !next; i++) {
         const c = draw();
         const k = exerciseKey(c);
-        if (weak.has(k) && k !== history[history.length - 1]) next = c;
+        if (weak.has(k) && !history.slice(-2).includes(k)) next = c;
       }
     }
+    if (next) lastWeakAt = index;
     // Refaire exactement une question du cahier d'erreurs : même énoncé, même présentation (elle sera marquée résolue si réussie).
     if (redo) {
       next = redo.exercise;
       redo = undefined;
     }
-    next ??= freshest(draw, (e) => view(e).key, history);
+    next ??= freshest(draw, (e) => view(e).key, history, 60, today);
     history.push(view(next).key);
     exercise = next;
     voiceTurn = share > 0 && speakable(next) && isVoiceTurn(index, share);
@@ -293,6 +300,8 @@
       levelAtStart = level(best);
       correctIds = new Set(past.filter((a) => a.activityId === activity.id && a.correct).map((a) => a.instanceId));
       good = correctIds.size;
+      const midnight = new Date().setHours(0, 0, 0, 0);
+      today = new Set(past.filter((a) => a.at >= midnight).map((a) => exerciseKey(a.exercise)));
       solved = new Set(past.filter((a) => a.correct).map((a) => exerciseKey(a.exercise)));
       for (const a of firstAttempts(past)) {
         seen.add(a.instanceId);
