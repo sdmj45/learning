@@ -9,3 +9,4 @@ coverage/
 .DS_Store
 static/audio/
 .wrangler/
+__pycache__/

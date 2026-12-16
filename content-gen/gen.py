@@ -13,20 +13,33 @@ MODEL=os.environ.get('GEMINI_MODEL','gemini-2.5-flash')
 PAUSE=float(os.environ.get('GEN_PAUSE','7'))
 class Limit(Exception): pass
 
+def pick_model():
+    """Modèle introuvable (404) : prend le « flash » stable le plus récent proposé par l'API."""
+    req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',headers={'x-goog-api-key':KEY})
+    ms=json.load(urllib.request.urlopen(req,timeout=60))['models']
+    ok=[m['name'].split('/')[-1] for m in ms if 'generateContent' in m.get('supportedGenerationMethods',[])]
+    ok=[n for n in ok if re.fullmatch(r'gemini-[\d.]+-flash',n)]
+    ok.sort(key=lambda n:[int(x) for x in re.findall(r'\d+',n)],reverse=True)
+    if not ok: raise Limit('aucun modèle flash disponible')
+    print('RESULT model',ok[0]); return ok[0]
+
 def call(prompt,temp=0.4):
-    url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
+    global MODEL
     body=json.dumps({'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'temperature':temp,'responseMimeType':'application/json'}}).encode()
-    req=urllib.request.Request(url,body,{'Content-Type':'application/json','x-goog-api-key':KEY})
     for attempt in range(3):
+        url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
+        req=urllib.request.Request(url,body,{'Content-Type':'application/json','x-goog-api-key':KEY})
         try:
             with urllib.request.urlopen(req,timeout=120) as r:
                 d=json.load(r)
             time.sleep(PAUSE)
             return json.loads(d['candidates'][0]['content']['parts'][0]['text'])
         except urllib.error.HTTPError as e:
-            if e.code in (429,403): raise Limit(f'HTTP {e.code}')
+            if e.code==404 and attempt==0: MODEL=pick_model(); continue
+            detail=e.read().decode('utf8','replace')[:200].replace(KEY,'***') if KEY else ''
+            if e.code in (429,403): raise Limit(f'HTTP {e.code} {detail}')
             if e.code>=500 and attempt<2: time.sleep(20); continue
-            raise Limit(f'HTTP {e.code}')
+            raise Limit(f'HTTP {e.code} {detail}')
         except (json.JSONDecodeError,KeyError,IndexError):
             if attempt==2: raise ValueError('réponse illisible')
             time.sleep(PAUSE)
