@@ -36,7 +36,7 @@ def call(prompt,temp=0.4):
         url=f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
         req=urllib.request.Request(url,body,{'Content-Type':'application/json','x-goog-api-key':KEY})
         try:
-            with urllib.request.urlopen(req,timeout=120) as r:
+            with urllib.request.urlopen(req,timeout=300) as r:
                 d=json.load(r)
             WORKED=True; time.sleep(PAUSE)
             return json.loads(d['candidates'][0]['content']['parts'][0]['text'])
@@ -47,6 +47,9 @@ def call(prompt,temp=0.4):
             if e.code in (429,403): raise Limit(f'HTTP {e.code} {detail}')
             if e.code>=500 and attempt<3: time.sleep(20); continue
             raise Limit(f'HTTP {e.code} {detail}')
+        except (TimeoutError,urllib.error.URLError,OSError) as e:
+            if attempt>=2: raise Limit('réseau : '+str(e)[:100])
+            time.sleep(PAUSE)
         except (json.JSONDecodeError,KeyError,IndexError):
             if attempt>=2: raise ValueError('réponse illisible')
             time.sleep(PAUSE)
