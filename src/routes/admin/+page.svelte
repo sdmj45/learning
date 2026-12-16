@@ -10,7 +10,7 @@
   let maxUses = $state(1);
   let note = $state('');
   let error = $state('');
-  type Tab = 'users' | 'invites' | 'feedback' | 'plans';
+  type Tab = 'users' | 'invites' | 'ai' | 'feedback' | 'plans';
   let tab = $state<Tab>('users');
   let search = $state('');
   let copied = $state('');
@@ -87,8 +87,55 @@
     return r.ok;
   }
   const date = (at: number) => new Date(at).toLocaleDateString('fr-FR');
+  const aiOn = $derived((data?.users ?? []).filter((u) => u.ai_enabled).length);
+  let aiOnly = $state(false);
+  const aiUsers = $derived((data?.users ?? []).filter((u) => (!aiOnly || u.ai_enabled) && u.email.toLowerCase().includes(search.trim().toLowerCase())));
+  const planName = (id?: string) => data?.plans?.find((p) => p.id === id)?.name ?? id ?? '—';
+  async function toggleAccess(u: { id: number; email: string }, allowed: boolean, input: HTMLInputElement) {
+    if (!allowed && !confirm(`Bloquer l'accès de ${u.email} ? Cette personne ne pourra plus se connecter.`)) {
+      input.checked = true;
+      return;
+    }
+    await adminApi.disable(u.id, !allowed);
+    await load();
+  }
+
+  // Envoi d'une invitation : aperçu, puis envoi (Resend) ou ouverture de la messagerie.
+  let mailFor = $state('');
+  let mailTo = $state('');
+  let mailLang = $state('fr');
+  let mailPreview = $state<{ subject: string; text: string; canSend?: boolean }>();
+  let mailBusy = $state(false);
+  let mailMsg = $state('');
+  function openMail(code: string) {
+    mailFor = code;
+    mailTo = '';
+    mailLang = 'fr';
+    mailPreview = undefined;
+    mailMsg = '';
+  }
+  async function previewMail() {
+    mailMsg = '';
+    const r = await adminApi.sendInvite(mailFor, mailTo, mailLang, { preview: true });
+    if (r.ok) mailPreview = r.body;
+    else mailMsg = r.body.error ?? String(r.status);
+  }
+  async function sendMail(force = false) {
+    mailBusy = true;
+    mailMsg = '';
+    const r = await adminApi.sendInvite(mailFor, mailTo, mailLang, { force });
+    mailBusy = false;
+    if (r.status === 409 && confirm(`${r.body.error}. Envoyer quand même à ${mailTo} ?`)) return sendMail(true);
+    if (r.ok) {
+      mailMsg = r.body.marked === false ? `✅ Envoyé à ${mailTo}. ⚠️ Appliquez la migration 0008 pour que l'envoi soit mémorisé.` : `✅ Envoyé à ${mailTo}.`;
+      mailPreview = undefined;
+      await load();
+    } else if (r.status !== 409) mailMsg = r.body.error ?? String(r.status);
+  }
+  const mailto = $derived(mailPreview ? `mailto:${encodeURIComponent(mailTo)}?subject=${encodeURIComponent(mailPreview.subject)}&body=${encodeURIComponent(mailPreview.text)}` : '');
   const users = $derived((data?.users ?? []).filter((u) => u.email.toLowerCase().includes(search.trim().toLowerCase())));
   const free = $derived((data?.invites ?? []).filter((i) => i.uses < i.max_uses));
+  const sentCount = $derived(free.filter((i) => i.sent_at).length);
   const used = $derived((data?.invites ?? []).filter((i) => i.uses >= i.max_uses));
   const tokens = $derived((data?.users ?? []).reduce((n, u) => n + (u.tokens_in ?? 0) + (u.tokens_out ?? 0), 0));
 </script>
@@ -112,60 +159,49 @@
   {#if error}<p class="notice" role="alert">{error}</p>{/if}
 
   <div class="stats">
-    <div><strong>{data?.users.length ?? '…'}</strong><span>comptes</span></div>
-    <div><strong>{free.length}</strong><span>codes disponibles</span></div>
-    <div><strong>{feedback.length}</strong><span>avis</span></div>
+    <div><strong>{data?.users.length ?? '…'}</strong><span>comptes</span><small>dont {aiOn} avec l'IA</small></div>
+    <div><strong>{free.length}</strong><span>codes disponibles</span><small>{sentCount} déjà envoyé{sentCount > 1 ? 's' : ''}</small></div>
+    <div><strong>{feedback.length}</strong><span>avis reçus</span></div>
     <div><strong>{tokens.toLocaleString('fr-FR')}</strong><span>jetons IA ce mois</span></div>
   </div>
 
   <nav class="tabs" aria-label="Sections">
     <button class:on={tab === 'users'} onclick={() => (tab = 'users')}>👥 Comptes</button>
     <button class:on={tab === 'invites'} onclick={() => (tab = 'invites')}>🎟️ Invitations</button>
+    <button class:on={tab === 'ai'} onclick={() => (tab = 'ai')}>🤖 IA</button>
     <button class:on={tab === 'feedback'} onclick={() => (tab = 'feedback')}>💬 Avis ({feedback.length})</button>
     <button class:on={tab === 'plans'} onclick={() => (tab = 'plans')}>⚙️ Forfaits</button>
   </nav>
 
   {#if tab === 'users'}
     <section class="card">
+      <h2>Comptes</h2>
       <input class="search" type="search" placeholder="Chercher un e-mail…" bind:value={search} aria-label="Chercher un compte" />
       {#if data}
-        {#each users as u (u.id)}
-          {@const spent = (u.tokens_in ?? 0) + (u.tokens_out ?? 0)}
-          {@const limit = (data.plans?.find((p) => p.id === u.plan)?.monthly_tokens ?? 0) + (u.extra_tokens ?? 0)}
-          {@const pct = limit ? Math.round((spent / limit) * 100) : spent ? 100 : 0}
-          <article class="user" class:off={!!u.disabled}>
-            <div class="top">
-              <strong>{u.email}</strong>
-              <span class="small">depuis le {date(u.created_at)}</span>
-              {#if u.disabled}<span class="badge bad">bloqué</span>{/if}
-            </div>
-            <div class="controls">
-              <label class="sw"><input type="checkbox" checked={!u.disabled} onchange={async (e) => { await adminApi.disable(u.id, !e.currentTarget.checked); await load(); }} /> Accès</label>
-              <label class="sw"><input type="checkbox" checked={!!u.ai_enabled} onchange={async (e) => { await adminApi.ai(u.id, e.currentTarget.checked); await load(); }} /> IA</label>
-              {#if data.plans?.length}
-                <label>Forfait
-                  <select aria-label="Forfait" value={u.plan} onchange={async (e) => { await adminApi.plan(u.id, e.currentTarget.value, u.extra_tokens ?? 0); await load(); }}>
-                    {#each data.plans.filter((p) => p.active !== 0 || p.id === u.plan) as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
-                  </select>
-                </label>
-              {/if}
-            </div>
-            {#if u.ai_enabled}
-              <div class="usage">
-                <progress max="100" value={Math.min(100, pct)} class:warn={pct >= 80}></progress>
-                <span class="small">{spent.toLocaleString('fr-FR')}{limit ? ` / ${limit.toLocaleString('fr-FR')}` : ''} jetons{#if pct >= 100} · <strong class="bad">⛔ limite atteinte</strong>{:else if pct >= 80} · <strong class="warn">⚠️ {pct} %</strong>{/if}</span>
-                {#if data.plans?.length}
-                  <details class="small">
-                    <summary>Jetons bonus ({(u.extra_tokens ?? 0).toLocaleString('fr-FR')})</summary>
-                    <input type="number" min="0" step="10000" value={u.extra_tokens ?? 0} aria-label="Jetons bonus" onchange={async (e) => { await adminApi.plan(u.id, u.plan ?? 'beta', Number(e.currentTarget.value) || 0); await load(); }} />
-                  </details>
-                {/if}
-              </div>
-            {/if}
-          </article>
-        {:else}
-          <p class="small">Aucun compte{search ? ' ne correspond' : ''}.</p>
-        {/each}
+        <div class="scroll">
+          <table>
+            <thead><tr><th>E-mail</th><th>Inscrit le</th><th>Forfait</th><th>Accès</th><th>IA</th></tr></thead>
+            <tbody>
+              {#each users as u (u.id)}
+                <tr class:off={!!u.disabled}>
+                  <td><strong>{u.email}</strong>{#if u.disabled} <span class="badge bad">bloqué</span>{/if}</td>
+                  <td>{date(u.created_at)}</td>
+                  <td>
+                    {#if data.plans?.length}
+                      <select aria-label="Forfait de {u.email}" value={u.plan} onchange={async (e) => { await adminApi.plan(u.id, e.currentTarget.value, u.extra_tokens ?? 0); await load(); }}>
+                        {#each data.plans.filter((p) => p.active !== 0 || p.id === u.plan) as p (p.id)}<option value={p.id}>{p.name}</option>{/each}
+                      </select>
+                    {:else}—{/if}
+                  </td>
+                  <td><label class="sw"><input type="checkbox" checked={!u.disabled} onchange={(e) => toggleAccess(u, e.currentTarget.checked, e.currentTarget)} /> {u.disabled ? 'non' : 'oui'}</label></td>
+                  <td><label class="sw"><input type="checkbox" checked={!!u.ai_enabled} onchange={async (e) => { await adminApi.ai(u.id, e.currentTarget.checked); await load(); }} /> {u.ai_enabled ? 'oui' : 'non'}</label></td>
+                </tr>
+              {:else}
+                <tr><td colspan="5" class="small">Aucun compte{search ? ' ne correspond' : ''}.</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
       {/if}
     </section>
   {:else if tab === 'invites'}
@@ -184,24 +220,113 @@
         </div>
       {/if}
     </section>
+
+    {#if mailFor}
+      <section class="card mail" aria-label="Envoyer l'invitation">
+        <h2>✉️ Envoyer le code <span class="code">{mailFor}</span></h2>
+        <div class="row">
+          <label>E-mail du destinataire <input type="email" bind:value={mailTo} placeholder="parent@exemple.fr" autocomplete="off" /></label>
+          <label>Langue
+            <select bind:value={mailLang} onchange={() => (mailPreview = undefined)}>
+              <option value="fr">Français</option><option value="en">English</option><option value="zh">中文</option>
+            </select>
+          </label>
+          <button class="primary" disabled={!mailTo.includes('@')} onclick={previewMail}>Voir l'aperçu</button>
+          <button onclick={() => (mailFor = '')}>Fermer</button>
+        </div>
+        {#if mailPreview}
+          <p class="small">À : <strong>{mailTo}</strong> · Objet : <strong>{mailPreview.subject}</strong></p>
+          <pre class="preview">{mailPreview.text}</pre>
+          <p>
+            {#if mailPreview.canSend}
+              <button class="primary" disabled={mailBusy} onclick={() => sendMail()}>{mailBusy ? 'Envoi…' : 'Envoyer maintenant'}</button>
+            {:else}
+              <button class="primary" onclick={() => (location.href = mailto)}>Ouvrir dans ma messagerie</button>
+              <span class="small">L'envoi automatique n'est pas configuré (Resend) : le message s'ouvre déjà rédigé.</span>
+            {/if}
+          </p>
+        {/if}
+        {#if mailMsg}<p class="notice" role="status">{mailMsg}</p>{/if}
+      </section>
+    {/if}
+
     <section class="card">
-      <h2>Disponibles ({free.length})</h2>
-      {#each free as i (i.code)}
-        <div class="line"><button class="code" onclick={() => copy(i.code)}>{i.code} {copied === i.code ? '✓' : '📋'}</button><span>{i.note || '—'}</span><span class="small">{i.uses}/{i.max_uses} utilisé</span></div>
-      {:else}<p class="small">Aucun code disponible.</p>{/each}
+      <h2>Codes disponibles ({free.length})</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Code</th><th>Pour</th><th>Utilisé</th><th>Envoyé</th><th></th></tr></thead>
+          <tbody>
+            {#each free as i (i.code)}
+              <tr>
+                <td><button class="code" onclick={() => copy(i.code)}>{i.code} {copied === i.code ? '✓' : '📋'}</button></td>
+                <td>{i.note || '—'}</td>
+                <td>{i.uses}/{i.max_uses}</td>
+                <td>{#if i.sent_at}<span class="badge ok">✓ {i.sent_to} · {date(i.sent_at)}</span>{:else}<span class="small">non</span>{/if}</td>
+                <td><button onclick={() => openMail(i.code)}>✉️ {i.sent_at ? 'Renvoyer' : 'Envoyer'}</button></td>
+              </tr>
+            {:else}
+              <tr><td colspan="5" class="small">Aucun code disponible : créez-en ci-dessus.</td></tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
       {#if used.length}
         <details>
           <summary>Déjà utilisés ({used.length})</summary>
-          {#each used as i (i.code)}<div class="line gone"><span class="code">{i.code}</span><span>{i.note || '—'}</span><span class="small">{i.uses}/{i.max_uses}</span></div>{/each}
+          <div class="scroll">
+            <table class="gone">
+              <tbody>{#each used as i (i.code)}<tr><td class="code">{i.code}</td><td>{i.note || '—'}</td><td>{i.uses}/{i.max_uses}</td></tr>{/each}</tbody>
+            </table>
+          </div>
         </details>
+      {/if}
+    </section>
+  {:else if tab === 'ai'}
+    <section class="card">
+      <h2>IA (analyse des devoirs)</h2>
+      <p class="small">Activez l'IA compte par compte. Le quota mensuel dépend du forfait ; les jetons bonus s'ajoutent.</p>
+      <div class="row">
+        <input class="search" type="search" placeholder="Chercher un e-mail…" bind:value={search} aria-label="Chercher un compte" />
+        <label class="sw"><input type="checkbox" bind:checked={aiOnly} /> Seulement ceux qui ont l'IA</label>
+      </div>
+      {#if data}
+        <div class="scroll">
+          <table>
+            <thead><tr><th>E-mail</th><th>IA</th><th>Forfait</th><th>Utilisation ce mois</th><th>Jetons bonus</th></tr></thead>
+            <tbody>
+              {#each aiUsers as u (u.id)}
+                {@const spent = (u.tokens_in ?? 0) + (u.tokens_out ?? 0)}
+                {@const limit = (data.plans?.find((p) => p.id === u.plan)?.monthly_tokens ?? 0) + (u.extra_tokens ?? 0)}
+                {@const pct = limit ? Math.round((spent / limit) * 100) : spent ? 100 : 0}
+                <tr class:off={!!u.disabled}>
+                  <td><strong>{u.email}</strong></td>
+                  <td><label class="sw"><input type="checkbox" checked={!!u.ai_enabled} onchange={async (e) => { await adminApi.ai(u.id, e.currentTarget.checked); await load(); }} /> {u.ai_enabled ? 'oui' : 'non'}</label></td>
+                  <td>{planName(u.plan)}</td>
+                  <td>
+                    {#if u.ai_enabled}
+                      <progress max="100" value={Math.min(100, pct)} class:warn={pct >= 80}></progress>
+                      <span class="small">{spent.toLocaleString('fr-FR')}{limit ? ` / ${limit.toLocaleString('fr-FR')}` : ''}{#if pct >= 100} · <strong class="bad">limite atteinte</strong>{:else if pct >= 80} · <strong class="warn">≥ 80 %</strong>{/if}</span>
+                    {:else}<span class="small">—</span>{/if}
+                  </td>
+                  <td>
+                    {#if data.plans?.length}<input class="num" type="number" min="0" step="10000" value={u.extra_tokens ?? 0} aria-label="Jetons bonus de {u.email}" onchange={async (e) => { await adminApi.plan(u.id, u.plan ?? 'beta', Number(e.currentTarget.value) || 0); await load(); }} />{:else}—{/if}
+                  </td>
+                </tr>
+              {:else}
+                <tr><td colspan="5" class="small">Aucun compte.</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
       {/if}
     </section>
   {:else if tab === 'feedback'}
     <section class="card">
+      <h2>Avis des testeurs</h2>
       {#each feedback as f (f.id)}
         <article class="fb">
           <p><strong class="stars">{'★'.repeat(f.rating)}{'☆'.repeat(5 - f.rating)}</strong> · {f.email || 'anonyme'} · <span class="small">{new Date(f.created_at).toLocaleString('fr-FR')}</span>
-            <button onclick={async () => { await adminApi.deleteFeedback(f.id); await loadFeedback(); }}>Supprimer</button></p>
+            <button onclick={async () => { if (confirm('Supprimer cet avis ?')) { await adminApi.deleteFeedback(f.id); await loadFeedback(); } }}>Supprimer</button></p>
           {#if f.message}<p class="msg">{f.message}</p>{/if}
           {#if f.image}<img src={f.image} alt="Capture jointe" width="240" />{/if}
         </article>
@@ -254,27 +379,33 @@
   {/if}
 {/if}
 <style>
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0 1rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0 1rem; }
   .stats div { background: #fff; border: 2px solid var(--line); border-radius: 0.8rem; padding: 0.6rem 0.8rem; display: grid; }
-  .stats strong { font-size: 1.6rem; }
-  .stats span { font-size: 0.85rem; opacity: 0.7; }
+  .stats strong { font-size: 1.7rem; line-height: 1.1; }
+  .stats span { font-size: 0.9rem; }
+  .stats small { opacity: 0.65; }
   .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
   .tabs button { border-radius: 2rem; padding: 0.5rem 1rem; }
   .tabs button.on { background: #1e7a5a; color: #fff; }
+  h2 { margin: 0 0 0.6rem; font-size: 1.1rem; }
   .search { width: 100%; max-width: 26rem; margin-bottom: 0.8rem; }
-  .user { border-top: 2px solid var(--line); padding: 0.7rem 0; display: grid; gap: 0.4rem; }
-  .user.off { opacity: 0.6; }
-  .top { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; }
-  .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-  .usage { display: grid; gap: 0.2rem; }
-  .usage progress { width: 100%; max-width: 22rem; height: 0.7rem; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.65; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.off td { opacity: 0.55; }
+  table.gone { opacity: 0.6; }
+  .sw { display: inline-flex; gap: 0.35rem; align-items: center; white-space: nowrap; }
+  .num { width: 7rem; }
+  progress { width: 9rem; height: 0.7rem; vertical-align: middle; }
   .bad { color: #b00020; }
   .warn { color: #a15c00; }
   .badge { font-size: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 1rem; background: #fde8e8; }
+  .badge.ok { background: #e3f6ec; color: #14573f; }
   .fresh { background: #eefaf3; border-radius: 0.8rem; padding: 0.6rem 0.9rem; margin-top: 0.8rem; }
+  .mail { border: 2px solid #1e7a5a; }
+  .preview { white-space: pre-wrap; background: #f7f7f2; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.7rem; max-height: 18rem; overflow: auto; font-family: inherit; }
   .code { font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: 0.04em; }
-  .line { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; padding: 0.35rem 0; border-top: 1px solid var(--line); }
-  .line.gone { opacity: 0.55; }
   .plan { border-top: 2px solid var(--line); padding: 0.6rem 0; }
   .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; margin-top: 0.6rem; align-items: end; }
   .form label { display: grid; gap: 0.2rem; }

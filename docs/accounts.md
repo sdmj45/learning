@@ -27,6 +27,7 @@ npx wrangler d1 create couyaya            # note le database_id affiché
 npx wrangler d1 execute couyaya --remote --file migrations/0001_init.sql
 npx wrangler d1 execute couyaya --remote --file migrations/0002_beta.sql   # avis, sauvegarde chiffrée, rapport hebdomadaire
 npx wrangler d1 execute couyaya --remote --file migrations/0003_security.sql   # limitation de débit partagée (table rate_limits)
+npx wrangler d1 execute couyaya --remote --file migrations/0008_invite_sent.sql   # marque « envoyé » des invitations (ALTER TABLE : à exécuter une seule fois)
 
 # 3. Secrets du projet Pages (chaque commande demande la valeur)
 npx wrangler pages secret put ADMIN_EMAILS   --project-name learnnest   # votre e-mail (plusieurs : séparés par des virgules)

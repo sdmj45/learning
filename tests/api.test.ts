@@ -13,6 +13,7 @@ function fakeD1(): D1 {
   sqlite.exec(readFileSync('migrations/0005_plans.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0006_quota_alerts.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0007_code_waitlist.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0008_invite_sent.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -394,4 +395,29 @@ it("liste d'attente code : e-mail valide + consentement, doublons ignorés, piè
   expect((await call('/api/waitlist', { email: 'a@b.fr', consent: true })).body.ok).toBe(true);
   const rows = await (env.DB as D1).prepare('SELECT COUNT(*) AS n FROM code_waitlist').first<{ n: number }>();
   expect(rows?.n).toBe(1);
+});
+
+it('invitation par e-mail : aperçu, envoi une seule fois, langue, réservé à l\'admin', async () => {
+  env = { ...env, RESEND_API_KEY: 'rk', MAIL_FROM: 'Couyaya <no@x.test>' };
+  const sent: { to: string[]; subject: string; text: string }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (_u: unknown, init: { body: string }) => (sent.push(JSON.parse(init.body)), new Response('{}', { status: 200 }))) as typeof fetch;
+  try {
+    const code = await adminInvite();
+    expect((await call('/api/admin/invites/send', { code, to: 'a@example.com' })).status).toBe(401);
+    await login('boss@example.com');
+    const preview = await call('/api/admin/invites/send', { code, to: 'a@example.com', lang: 'zh', preview: true });
+    expect(preview.body).toMatchObject({ canSend: true, to: 'a@example.com' });
+    expect(preview.body.text).toContain(code);
+    expect(sent).toHaveLength(0);
+    expect((await call('/api/admin/invites/send', { code, to: 'pas-un-mail' })).status).toBe(400);
+    expect((await call('/api/admin/invites/send', { code, to: 'a@example.com', lang: 'en' })).body).toMatchObject({ ok: true, marked: true });
+    expect(sent[0].subject).toBe('Your Couyaya invitation code');
+    expect((await call('/api/admin/invites/send', { code, to: 'b@example.com' })).status).toBe(409);
+    expect((await call('/api/admin/invites/send', { code, to: 'b@example.com', force: true })).body.ok).toBe(true);
+    const row = (await call('/api/admin/overview')).body.invites.find((i: { code: string }) => i.code === code);
+    expect(row).toMatchObject({ sent_to: 'b@example.com' });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
