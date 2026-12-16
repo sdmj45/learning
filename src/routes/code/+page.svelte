@@ -4,8 +4,8 @@
   import { onMount } from 'svelte';
 
   const URL_ = 'https://learn.couyaya.com/code';
-  const TITLE = 'Code de la route : s\'entraîner en ligne (en préparation) — Couyaya';
-  const DESC = "Couyaya prépare un entraînement au code de la route pour tous les candidats en France : séries thématiques, examens blancs, explications claires, interface en français, anglais ou chinois. En préparation — inscrivez-vous pour être prévenu.";
+  const TITLE = 'Code de la route : s\'entraîner en ligne (test privé) — Couyaya';
+  const DESC = "Couyaya prépare un entraînement au code de la route pour tous les candidats en France : séries thématiques, examens blancs, explications claires, interface en français, anglais ou chinois. Test privé : accès sur invitation, code à demander via la page contact.";
 
   let email = $state('');
   let consent = $state(false);
@@ -65,7 +65,8 @@
 <p><a href="/decouvrir">← Couyaya Learn</a></p>
 <article class="card">
   <h1>Code de la route : s'entraîner pas à pas</h1>
-  <p><strong>Statut : en préparation.</strong> Cette page présente le projet ; aucune question d'examen n'est encore publiée.</p>
+  <p><strong>Statut : test privé.</strong> L'entraînement est en cours de test et réservé aux personnes invitées. Les questions sont originales et encore en cours de relecture.</p>
+  <p class="row"><a class="button primary" href="/code/app">J'ai un code d'invitation</a> <a class="button" href="/contact?sujet=invite-code">Demander un code</a></p>
 
   <h2>Pour qui ?</h2>
   <p>Pour toutes les personnes qui préparent l'épreuve théorique du permis de conduire en France, jeunes conducteurs comme adultes en reprise de formation. Couyaya veut offrir un entraînement clair, où l'on comprend pourquoi une réponse est bonne, à son rythme.</p>

@@ -41,7 +41,7 @@
     <ol>
       <li><strong>En cours — bêta privée :</strong> maternelle → CM2, avec le programme de l'Éducation nationale comme repère.</li>
       <li><strong>Bientôt — collège :</strong> prolongement de 6<sup>e</sup> à 3<sup>e</sup>.</li>
-      <li><strong>Prévu — adultes :</strong> code de la route (<a href="/code">en préparation</a>), puis d'autres examens nationaux et civiques.</li>
+      <li><strong>Prévu — adultes :</strong> code de la route (<a href="/code">test privé sur invitation</a>), puis d'autres examens nationaux et civiques.</li>
     </ol>
     <p>Les dates ne sont pas fixées : nous n'annonçons une nouveauté que lorsqu'elle est réellement disponible.</p>
   </section>

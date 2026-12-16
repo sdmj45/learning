@@ -139,3 +139,5 @@
 - 已做：新题型「数字输入」（`units: []`，只填数字）与「分步计算」（`steps`，多格依次填写）；`src/modules/college.ts` 9 个 6e 数学模块（运算顺序、小数加减、比例、分数、倍数、带余除法、分步计算、三角形内角、三角形面积），6e 年级对家长页/建档开放（5e–3e 仍关闭，归为 CM2）。
 - pipeline：`content-gen/gaps/college.yaml`（8 个 6e 数学 + 6 个 6e 法语缺口），`lines.yaml` 的 `college` 线（autoMerge 关闭）；workflow 默认 `line=auto`，小学缺口全部补完后才轮到 collège。
 - 未做：6e 数学需要更多手写样板（几何作图类）；5e–3e；histoire-géo、SVT、physique-chimie；初中界面风格；初中英语。
+
+- Code de la route (/code, app /code/app, accès par code d'invitation) : 39 questions originales (cible : ≥400 via pipeline, ligne `code`, jamais auto-merge, relecture humaine). Pas de copie de banques officielles/commerciales.

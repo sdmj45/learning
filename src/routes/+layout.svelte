@@ -13,6 +13,9 @@
 
   /** Pages ouvertes à tous : présentation, pages légales, connexion (et « / », qui présente l'application aux visiteurs non connectés). */
   const PUBLIC = ['/', '/decouvrir', '/code', '/connexion', '/contact', '/mentions-legales', '/confidentialite', '/conditions'];
+  /** Pages qui gèrent elles-mêmes leur accès (portail d'invitation propre). */
+  const SELF_GATED = ['/code/app'];
+  const adult = $derived(page.url.pathname.startsWith('/code/'));
   const blocked = $derived(account.ready && ((account.gate && !account.me) || (account.soft && !account.passed)));
   onMount(async () => {
     // Mesure d'audience sans cookie (Cloudflare Web Analytics) : seulement sur les pages publiques, jamais dans l'espace enfant ni parents.
@@ -29,20 +32,27 @@
     if (account.me) void import('$lib/weeklyPush').then((m) => m.pushWeeklyIfDue());
   });
   $effect(() => {
-    if (blocked && !PUBLIC.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
+    if (blocked && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)) void goto(account.gate ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });
   });
 </script>
 
-<Scenery />
-<MusicButton />
-<FullscreenButton />
+{#if !adult}
+  <Scenery />
+  <MusicButton />
+  <FullscreenButton />
+{/if}
 <img class="couyaya noprint" src="/couyaya-logo.png" alt="Couyaya" width="484" height="322" />
 
-<main>
+<main class:adult>
   <UpdateBanner />
-  {#if (blocked || !account.ready) && !PUBLIC.includes(page.url.pathname)}
+  {#if (blocked || !account.ready) && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)}
     <p class="notice">…</p>
   {:else}
     {@render children()}
   {/if}
 </main>
+
+<style>
+  :global(body:has(main.adult)) { background: #f0f4f8; }
+  :global(body:has(main.adult))::before { display: none; }
+</style>
