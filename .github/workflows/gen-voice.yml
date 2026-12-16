@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pyyaml
+      - name: Reprendre les enregistrements déjà faits
+        run: git fetch origin voice/${{ inputs.mode }} && git checkout FETCH_HEAD -- static/voice || true
       - run: python3 content-gen/voice.py ${{ inputs.mode }}
         env:
           GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
