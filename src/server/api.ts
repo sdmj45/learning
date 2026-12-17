@@ -35,6 +35,8 @@ export interface Env {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   AI_DAILY_LIMIT?: string;
+  /** Lignes D1 écrites par jour que la synchronisation a le droit d'utiliser (défaut 60 000 sur les 100 000 du quota gratuit du compte). */
+  SYNC_DAILY_ROWS?: string;
   AI_GLOBAL_DAILY_LIMIT?: string;
   /** Test uniquement : renvoie le code dans la réponse au lieu de l'envoyer. Jamais en production. */
   ECHO_CODES?: string;
@@ -49,7 +51,7 @@ const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers } });
-const fail = (status: number, error: string) => json({ error }, status);
+const fail = (status: number, error: string, extra: Record<string, unknown> = {}) => json({ ...extra, error }, status);
 
 export async function sha256(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -401,7 +403,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     } catch {
       /* migration 0009 absente */
     }
-    return json({ users: users.results, invites: invites.results, plans, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM) });
+    return json({ users: users.results, invites: invites.results, plans, sync: await syncStats(db, env, now), mail: !!(env.RESEND_API_KEY && env.MAIL_FROM) });
   }
   if (path === '/api/admin/feedback' && request.method === 'GET') {
     const rows = await db.prepare('SELECT id, created_at, email, rating, message, image FROM feedback ORDER BY id DESC LIMIT 100').all();
@@ -677,6 +679,7 @@ async function deleteAccount(db: D1, env: Env, user: User, request: Request): Pr
   }
   await db.prepare('DELETE FROM login_codes WHERE email = ?').bind(user.email).run();
   for (const table of ['backups', 'report_prefs']) await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(user.id).run();
+  await db.prepare('DELETE FROM sync_state WHERE user_id = ?').bind(user.id).run().catch(() => {}); // migration 0010 peut manquer
   await db.prepare('UPDATE feedback SET user_id = NULL, email = \'\' WHERE user_id = ?').bind(user.id).run();
   await db.prepare('DELETE FROM users WHERE id = ?').bind(user.id).run();
   return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
@@ -782,6 +785,80 @@ async function backup(db: D1, env: Env, user: User, request: Request, now: numbe
   if (blob.length > MAX_BACKUP) return fail(413, 'Sauvegarde trop volumineuse');
   await db.prepare('INSERT INTO backups (user_id, updated_at, data) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET updated_at = excluded.updated_at, data = excluded.data').bind(user.id, now, blob).run();
   return json({ ok: true, updatedAt: now });
+}
+
+/* ---- Synchronisation multi-appareils : un instantané compressé par compte, écritures plafonnées par jour ---- */
+const MAX_SYNC = 1_500_000;
+/** Lignes écrites par synchronisation : l'instantané + le compteur du jour. */
+const SYNC_ROWS = 2;
+const dayNum = (at: number) => Math.floor(at / DAY);
+const syncBudget = (env: Env) => Math.max(1000, Math.floor(Number(env.SYNC_DAILY_ROWS) || 60_000));
+
+/** ok < 70 % du budget du jour ; slow de 70 à 90 % (intervalle minimal 30 min) ; paused au-delà (données gardées sur l'appareil, reprise le lendemain UTC). */
+export function syncMode(rows: number, budget: number): 'ok' | 'slow' | 'paused' {
+  return rows >= budget * 0.9 ? 'paused' : rows >= budget * 0.7 ? 'slow' : 'ok';
+}
+const SYNC_MIN_GAP = { ok: 2 * 60_000, slow: 30 * 60_000 };
+const SYNC_CLIENT_MIN = { ok: 10, slow: 60, paused: 0 };
+
+async function syncRows(db: D1, now: number): Promise<number> {
+  const row = await db.prepare('SELECT rows FROM sync_usage WHERE day = ?').bind(dayNum(now)).first<{ rows: number }>();
+  return row?.rows ?? 0;
+}
+
+async function sync(db: D1, env: Env, user: User, request: Request, now: number): Promise<Response> {
+  try {
+    const mode = syncMode(await syncRows(db, now), syncBudget(env));
+    const info = { mode, minMin: SYNC_CLIENT_MIN[mode], resumeAt: (dayNum(now) + 1) * DAY };
+    const row = await db.prepare('SELECT rev, updated_at, data FROM sync_state WHERE user_id = ?').bind(user.id).first<{ rev: number; updated_at: number; data: string }>();
+    if (request.method === 'GET') {
+      if (!row) return fail(404, 'Aucune donnée synchronisée', info);
+      const known = Number(new URL(request.url).searchParams.get('rev'));
+      if (known && known === row.rev) return json({ ...info, rev: row.rev, updatedAt: row.updated_at, same: true });
+      return json({ ...info, rev: row.rev, updatedAt: row.updated_at, data: row.data });
+    }
+    if (request.method === 'DELETE') {
+      await db.prepare('DELETE FROM sync_state WHERE user_id = ?').bind(user.id).run();
+      return json({ ok: true });
+    }
+    if (request.method !== 'PUT') return fail(405, 'Méthode non permise');
+    const data = await body(request);
+    const blob = typeof data?.data === 'string' ? data.data : '';
+    if (!blob.startsWith('cys1.')) return fail(400, 'Requête invalide');
+    if (blob.length > MAX_SYNC) return fail(413, 'Données trop volumineuses pour la synchronisation');
+    if (mode === 'paused') return fail(503, 'Synchronisation en pause pour aujourd’hui : vos données restent sur l’appareil', { ...info, paused: true });
+    if (row && now - row.updated_at < SYNC_MIN_GAP[mode]) return fail(429, 'Synchronisation trop fréquente', { ...info, retryAfter: row.updated_at + SYNC_MIN_GAP[mode] - now });
+    const baseRev = Math.floor(Number(data?.baseRev) || 0);
+    let rev: number;
+    if (!row) {
+      const r = await db.prepare('INSERT INTO sync_state (user_id, rev, updated_at, data) VALUES (?, 1, ?, ?) ON CONFLICT(user_id) DO NOTHING').bind(user.id, now, blob).run();
+      if (!r.meta.changes) return fail(409, 'Conflit', { ...info, conflict: true });
+      rev = 1;
+    } else {
+      if (baseRev !== row.rev) return fail(409, 'Conflit : une autre tablette a synchronisé entre-temps', { ...info, conflict: true, rev: row.rev });
+      const r = await db.prepare('UPDATE sync_state SET rev = rev + 1, updated_at = ?, data = ? WHERE user_id = ? AND rev = ?').bind(now, blob, user.id, row.rev).run();
+      if (!r.meta.changes) return fail(409, 'Conflit', { ...info, conflict: true });
+      rev = row.rev + 1;
+    }
+    await db.prepare('INSERT INTO sync_usage (day, rows) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET rows = rows + excluded.rows').bind(dayNum(now), SYNC_ROWS).run();
+    if (Math.random() < 0.02) await db.prepare('DELETE FROM sync_usage WHERE day < ?').bind(dayNum(now) - 60).run();
+    return json({ ...info, ok: true, rev, updatedAt: now });
+  } catch {
+    return fail(503, 'Synchronisation indisponible (migration 0010 manquante ?)');
+  }
+}
+
+/** Pour /admin : usage du jour et des 14 derniers jours, par rapport au budget. */
+async function syncStats(db: D1, env: Env, now: number) {
+  try {
+    const days = (await db.prepare('SELECT day, rows FROM sync_usage WHERE day > ? ORDER BY day DESC').bind(dayNum(now) - 14).all<{ day: number; rows: number }>()).results;
+    const families = await db.prepare('SELECT COUNT(*) AS n FROM sync_state').first<{ n: number }>();
+    const budget = syncBudget(env);
+    const today = days.find((d) => d.day === dayNum(now))?.rows ?? 0;
+    return { budget, today, mode: syncMode(today, budget), families: families?.n ?? 0, days: days.map((d) => ({ date: new Date(d.day * DAY).toISOString().slice(0, 10), rows: d.rows })) };
+  } catch {
+    return null;
+  }
 }
 
 interface Summary {
@@ -938,6 +1015,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
   if (path === '/api/feedback') return feedback(db, request, user, now);
   if (!user) return fail(401, 'Non connecté');
   if (path === '/api/backup') return backup(db, env, user, request, now);
+  if (path === '/api/sync') return sync(db, env, user, request, now);
   if (path === '/api/report') return report(db, env, user, request, now);
   if (path === '/api/me') {
     const q = await tokenQuota(db, env, user, now);

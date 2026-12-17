@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Grade } from '../engine/curriculum';
 import type { Plan } from '../engine/plan';
 import { dayKey } from '../engine/time';
+import { recordDeletion } from './syncTomb';
 import type { Attempt, MasteryState } from '../engine/types';
 
 export interface Family {
@@ -169,6 +170,7 @@ export async function addChild(child: Omit<Child, 'id'>) {
 /** Supprime le profil et tout son historique. */
 export async function removeChild(id: string) {
   await deleteHistory(id);
+  recordDeletion(id, false);
   await db.children.delete(id);
 }
 
@@ -181,6 +183,7 @@ export async function todayMs(childId: string, now = Date.now()): Promise<number
 
 /** Les copies locales contiennent l'ancien historique : une suppression les efface aussi. */
 export async function deleteHistory(childId: string) {
+  recordDeletion(childId, true);
   await db.transaction('rw', db.attempts, db.sessions, db.overrides, db.baselines, db.snapshots, async () => {
     await db.snapshots.clear();
     await db.attempts.where({ childId }).delete();
@@ -315,6 +318,7 @@ export async function importData(json: string) {
 }
 
 export async function deleteAll() {
+  for (const c of await db.children.toArray()) recordDeletion(c.id, false);
   await db.transaction('rw', [...tables(), db.snapshots], async () => {
     await db.snapshots.clear();
     for (const table of tables()) await table.clear();
