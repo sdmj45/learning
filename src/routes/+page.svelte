@@ -6,6 +6,8 @@
   import Duck3D from '$lib/components/Duck3D.svelte';
   import InstallButton from '$lib/components/InstallButton.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
+  import PicPad from '$lib/components/PicPad.svelte';
+  import { checkSecret, isHashed, kindOf, needLen } from '$lib/childSecret';
   import { createFamily, createRecoveryCode, db, hashPin, type Child } from '$lib/db';
   import { t } from '$lib/i18n';
   import { AVATARS, avatarOf } from '$lib/avatar';
@@ -45,6 +47,12 @@
     loaded = true;
   });
 
+  /** Mot de passe oublié : un parent (code parent saisi) retire le mot de passe de l'enfant, qui peut en choisir un nouveau avec lui. */
+  async function resetCode(id: string) {
+    await db.children.update(id, { code: undefined });
+    children = await db.children.toArray();
+  }
+
   function go(next: typeof mode, child?: Child) {
     mode = next;
     code = message = '';
@@ -61,11 +69,12 @@
   }
 
   /** Le code est vérifié dès le quatrième chiffre : aucun bouton à chercher. */
+  const need = $derived(mode === 'login' && chosen ? needLen(kindOf(chosen.code) ?? 'digits') : 4);
   async function typed(value: string) {
-    if (value.length < 4) return;
+    if (value.length < need) return;
     code = '';
     if (mode === 'login' && chosen) {
-      if (chosen.code === value) return enter(chosen.id);
+      if (await checkSecret(chosen.code, value)) return enter(chosen.id);
       message = t('login.wrong');
     } else if (mode === 'forgot') {
       const family = await db.family.get('family');
@@ -75,7 +84,7 @@
   }
 
   $effect(() => {
-    if (code.length === 4) void typed(code);
+    if (code.length === need) void typed(code);
   });
 
   async function setup(event: SubmitEvent) {
@@ -165,12 +174,22 @@
         {/each}
       </div>
     {:else if mode === 'login' && chosen}
-      <PinPad bind:value={code} label={t('login.name', { name: chosen.displayName })} />
+      {#if kindOf(chosen.code) === 'pics'}
+        <PicPad bind:value={code} label={t('login.pics', { name: chosen.displayName })} />
+      {:else}
+        <PinPad bind:value={code} label={t('login.name', { name: chosen.displayName })} />
+      {/if}
     {:else if !parentOk}
       <PinPad bind:value={code} label={t('login.parentpin')} />
     {:else}
       <div class="card">
-        {#each children as child (child.id)}<p>{child.displayName} : <strong>{child.code ?? t('login.nocode')}</strong></p>{/each}
+        {#each children as child (child.id)}
+          <p class="row">
+            {child.displayName} : <strong>{child.code ? (isHashed(child.code) ? '••••' : child.code) : t('login.nocode')}</strong>
+            <button onclick={() => enter(child.id)}>{t('login.enter')}</button>
+            {#if child.code}<button onclick={() => resetCode(child.id)}>{t('p.code.remove')}</button>{/if}
+          </p>
+        {/each}
       </div>
     {/if}
 

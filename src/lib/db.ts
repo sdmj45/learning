@@ -38,7 +38,7 @@ export interface Child {
   interest?: Interest;
   /** Image choisie pour entrer dans son profil (voir avatar.ts). */
   avatar?: string;
-  /** Code à 4 chiffres facultatif, posé par un parent : sans code, toucher son image suffit. */
+  /** Mot de passe facultatif, posé par un parent (3 images ou 4 chiffres, voir childSecret.ts : empreinte « s1:… » ; un ancien code en clair reste valable) : sans lui, toucher son image suffit. */
   code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
   playMin?: number;
