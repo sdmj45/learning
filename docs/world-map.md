@@ -52,3 +52,9 @@
 - emoji 图标：`static/fluent/*.png` 转为 128px WebP（1.3 MB → 0.26 MB）。
 - 营销图（invite-card、social-square、social-story）不进网站，已放到 `/mnt/project-files/marketing/`。
 - 练习页答案按钮用四种品牌色描边。其余页面（家长页、门禁页、结果页）通过全局变量、按钮和卡片样式统一，没有逐页重做版式。
+
+## Accueil enfant : un seul « Jouer » (2026-12-17)
+- Le bouton central suit la carte ; la carte terminée, il devient « Étoiles sans fin » (niveaux sans fin). Plus de carte « Jouer le niveau N » à côté.
+- Le chinois (matière facultative, activée par le parent) est une petite île sous Couyaya (image `island-art`). Carte carrée ; Couyaya grandit avec son niveau mais reste proportionnée à la carte (unités `cqw`).
+- La pastille de niveau de Couyaya n'est plus affichée sur la carte ni dans la carte de Couyaya : le niveau est écrit en toutes lettres (« stade N »).
+- « Mon petit monde » regroupe la maison de Couyaya (jeu, évolutions, renommer ; gratuit) et le château (construit avec les étoiles).

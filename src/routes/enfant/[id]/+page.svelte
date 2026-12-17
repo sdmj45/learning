@@ -114,28 +114,23 @@
     <div class="twocol">
     <div>
     <WorldMap activities={path} prefs={child.subjects} {attempts} childId={child.id} {petLevel} {girl} worn={wornNow(child.owned, child.worn)} still={child.reduceMotion} />
-    {#if child && !subject && isOn(child.subjects, 'chinese') && path.some((a) => a.subject === 'chinese')}
-      <a class="button" href="/enfant/{child.id}?matiere=chinese" style="margin-top:0.6rem"><E t="🀄" /> {tr('subject.chinese')} · <span lang="zh">中文</span></a>
-    {/if}
     </div>
     <div class="side">
-    {#if child}
-      <a class="card" href="/enfant/{child.id}/inf-{endlessLevel(attempts)}" style="display:block;text-decoration:none;color:inherit">
-        <strong><E t="🚀" /> {tr('endless.title')}</strong> · {tr('endless.level', { n: endlessLevel(attempts) })}
-        <span class="small" style="display:block">{tr('endless.hint')}</span>
-        <span class="button primary">{tr('endless.go', { n: endlessLevel(attempts) })}</span>
-      </a>
-    {/if}
     <div class="row card pet">
-      <a class="pet-link" href="/enfant/{child.id}/pip">
-        <Mascot level={petLevel} size={130} {girl} levelUp={grew} worn={wornNow(child.owned, child.worn)} />
-        <span class="button"><E t="🏠" /> {tr('pet.visit', { pet })}</span>
+      <a class="pet-link" href="/enfant/{child.id}/pip" aria-label={tr('pet.visit', { pet })}>
+        <Mascot level={petLevel} size={130} {girl} levelUp={grew} worn={wornNow(child.owned, child.worn)} badge={false} />
       </a>
       <div>
-        <p style="margin:0"><a class="button" href="/enfant/{child.id}/chateau">🏰 {tr('castle.go')}</a></p>
         <h2 style="margin:0">{tr('pet.level', { n: petLevel, pet })} · {title}</h2>
         <progress max={nextGoal - floor} value={Math.max(0, reward.points - floor)} style="width:min(14rem, 100%); height:1.2rem" aria-label={tr('pet.hello', { pet })}></progress>
         <p>{grew ? tr('pet.grew', { pet }) : reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>
+        <div class="myworld">
+          <strong>{tr('world.mine')}</strong>
+          <a class="button" href="/enfant/{child.id}/pip"><E t="🏠" /> {tr('pet.visit', { pet })}</a>
+          <span class="small">{tr('pet.visit.hint', { pet })}</span>
+          <a class="button" href="/enfant/{child.id}/chateau"><E t="🏰" /> {tr('castle.go')}</a>
+          <span class="small">{tr('castle.go.hint')}</span>
+        </div>
       </div>
     </div>
     <details class="card more">
@@ -213,6 +208,7 @@
 {/if}
 
 <style>
+  .myworld { display: grid; gap: 0.25rem; justify-items: start; margin-top: 0.5rem; }
   /* Changer de joueur : couleur vive, pour que l'enfant le trouve tout de suite. */
   .switch { font-size: 1.3rem; min-height: 3.4rem; color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / 0.25); background: linear-gradient(180deg, #ff9f43, #ff4f7b); border: 4px solid #fff; box-shadow: 0 6px 0 #c92a5b, 0 9px 14px rgb(43 42 76 / 0.25); }
 </style>

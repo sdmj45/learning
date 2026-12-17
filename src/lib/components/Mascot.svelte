@@ -5,7 +5,7 @@
    * Couyaya, le canard du nid (béret rouge, lunettes de soleil, cœur turquoise). Niveaux 0 à 4 : œuf → éclosion →
    * caneton → béret → lunettes de soleil ; ensuite écharpe, cape, couronne et ballon, puis le béret change de couleur sans limite.
    */
-  let { level, size = 120, happy = false, girl = false, worn = [], levelUp = false, action = '' }: { level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[]; levelUp?: boolean; action?: string } = $props();
+  let { level, size = 120, happy = false, girl = false, worn = [], levelUp = false, action = '', badge = true }: { badge?: boolean; level: number; size?: number; happy?: boolean; girl?: boolean; worn?: string[]; levelUp?: boolean; action?: string } = $props();
 
   const stage = $derived(Math.min(level, 4));
   const BERET = ['#e63946', '#b77cf0', '#2ea8e0', '#46c28e', '#ffb22e'];
@@ -38,7 +38,7 @@
     {#if move}<i class="actspr" style:background-image="url(/clay/action-{move}.webp)"></i>{/if}
     {#if tier >= 2 && !aura}<b class="spark s1" aria-hidden="true">✨</b><b class="spark s2" aria-hidden="true">✨</b>{/if}
     {#if buddy}<img class="buddy" src="/clay/{buddy.emoji}.webp" alt="" draggable="false" />{/if}
-    {#if level >= 8}<b class="lv">{level}</b>{/if}
+    {#if badge && level >= 8}<b class="lv">{level}</b>{/if}
   </span>
 {:else}
 
