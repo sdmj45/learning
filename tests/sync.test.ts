@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { createFamily, db, deleteAll, exportData } from '../src/lib/db';
 import { packSync, unpackSync } from '../src/lib/cloudBackup';
 import { buildPayload, mergeRemote } from '../src/lib/sync.svelte';
@@ -34,4 +34,21 @@ it('suppression d’historique : les essais plus récents sont gardés', async (
   await mergeRemote(JSON.stringify({ ...base, tomb: [{ c: a.id, at: 5000, h: 1 }] }));
   expect(await db.children.count()).toBe(1);
   expect((await db.attempts.toArray()).map((x) => x.at)).toEqual([9000]);
+});
+
+it('sans profil enfant (usage Code de la route seul) : la progression part dans l’instantané et se fusionne à la réception', async () => {
+  const store = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) });
+  await deleteAll();
+  const { record, emptyProgress } = await import('../src/lib/code/engine');
+  localStorage.setItem('couyaya.code.v1', JSON.stringify({ lang: 'fr', progress: record(emptyProgress(), 'q1', false, 1000) }));
+  const payload = JSON.parse(await buildPayload());
+  expect(payload.codeProgress.stats.q1.w).toBe(1);
+  // autre appareil : réponse plus récente
+  const remote = { ...payload, codeProgress: record(emptyProgress(), 'q1', true, 2000) };
+  await mergeRemote(JSON.stringify(remote));
+  const saved = JSON.parse(localStorage.getItem('couyaya.code.v1')!);
+  expect(saved.progress.stats.q1.at).toBe(2000);
+  expect(saved.progress.seen.q1).toBe(true);
+  vi.unstubAllGlobals();
 });
