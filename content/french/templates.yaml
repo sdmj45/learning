@@ -584,3 +584,116 @@ templates:
         bins: ["en -s", "en -x"]
         pick: 6
         cards: [["un chat", 0], ["un cadeau", 1], ["un bijou", 1], ["un livre", 0], ["un genou", 1], ["un clou", 0], ["un pneu", 0], ["un chou", 1]]
+  - id: f-gs-phonologie-1
+    conceptId: fr.phonologie
+    hints: 2
+    items:
+      - { id: q1, q: f-gs-phonologie-1.q1, pic: "🐱", options: ["1", "2", "3"] }
+      - { id: q2, q: f-gs-phonologie-1.q2, pic: "🐰", options: ["2", "1", "3"] }
+      - { id: q3, q: f-gs-phonologie-1.q3, pic: "🐘", options: ["3", "2", "4"] }
+      - { id: q4, q: f-gs-phonologie-1.q4, pic: "🎩", options: ["2", "1", "3"] }
+      - { id: q5, q: f-gs-phonologie-1.q5, pic: "🦋", options: ["3", "2", "4"] }
+      - { id: q6, q: f-gs-phonologie-1.q6, pic: "☂️", options: ["3", "2", "4"] }
+      - { id: q7, q: f-gs-phonologie-1.q7, options: ["rat", "lune", "pot"] }
+      - { id: q8, q: f-gs-phonologie-1.q8, options: ["gâteau", "souris", "chien"] }
+      - { id: q9, q: f-gs-phonologie-1.q9, options: ["riz", "chat", "lune"] }
+      - { id: q10, q: f-gs-phonologie-1.q10, options: ["prune", "pomme", "chien"] }
+      - { id: q11, q: f-gs-phonologie-1.q11, options: ["maison", "lapin", "chat"] }
+      - { id: q12, q: f-gs-phonologie-1.q12, options: ["lapin", "mouton", "chat"] }
+      - { id: q13, q: f-gs-phonologie-1.q13, options: ["chapeau", "lune", "souris"] }
+      - { id: q14, q: f-gs-phonologie-1.q14, say: "bateau", listen: true, options: ["bateau", "gâteau", "chapeau"] }
+      - { id: q15, q: f-gs-phonologie-1.q15, say: "chat", listen: true, options: ["chat", "rat", "plat"] }
+  - id: f-gs-phonologie-2
+    conceptId: fr.phonologie
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["chat", "rat"], ["lune", "prune"], ["bateau", "gâteau"], ["souris", "riz"], ["maison", "ballon"]]
+  - id: f-gs-phonologie-3
+    conceptId: fr.phonologie
+    hints: 2
+    sort:
+      - { id: s1, cards: ["chat", "lapin", "éléphant"] }
+      - { id: s2, cards: ["pain", "chapeau", "parapluie"] }
+  - id: f-gs-phonologie-4
+    conceptId: fr.phonologie
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["1 syllabe", "2 syllabes"]
+        pick: 6
+        cards: [["chat", 0], ["lapin", 1], ["pain", 0], ["chapeau", 1], ["riz", 0], ["souris", 1], ["pied", 0], ["gâteau", 1]]
+  - id: f-gs-lettres-1
+    conceptId: fr.lettres
+    hints: 2
+    items:
+      - { id: q1, q: f-gs-lettres-1.q1, options: ["B", "D", "P"] }
+      - { id: q2, q: f-gs-lettres-1.q2, options: ["D", "B", "P"] }
+      - { id: q3, q: f-gs-lettres-1.q3, options: ["R", "P", "B"] }
+      - { id: q4, q: f-gs-lettres-1.q4, options: ["S", "Z", "C"] }
+      - { id: q5, q: f-gs-lettres-1.q5, options: ["M", "N", "H"] }
+      - { id: q6, q: f-gs-lettres-1.q6, options: ["m", "n", "w"] }
+      - { id: q7, q: f-gs-lettres-1.q7, options: ["l", "t", "i"] }
+      - { id: q8, q: f-gs-lettres-1.q8, options: ["c", "s", "h"] }
+      - { id: q9, q: f-gs-lettres-1.q9, options: ["p", "b", "d"] }
+      - { id: q10, q: f-gs-lettres-1.q10, options: ["B", "C", "D"] }
+      - { id: q11, q: f-gs-lettres-1.q11, options: ["C", "D", "A"] }
+      - { id: q12, q: f-gs-lettres-1.q12, options: ["A", "B", "Z"] }
+      - { id: q13, q: f-gs-lettres-1.q13, options: ["a", "b", "t"] }
+  - id: f-gs-lettres-2
+    conceptId: fr.lettres
+    hints: 2
+    sort:
+      - { id: s1, cards: ["A", "B", "C"] }
+      - { id: s2, cards: ["B", "D", "F"] }
+      - { id: s3, cards: ["A", "E", "I", "O"] }
+      - { id: s4, cards: ["C", "G", "M", "T"] }
+  - id: f-gs-lettres-3
+    conceptId: fr.lettres
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["A", "a"], ["B", "b"], ["D", "d"], ["E", "e"], ["M", "m"], ["R", "r"]]
+  - id: f-gs-lettres-4
+    conceptId: fr.lettres
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Voyelle", "Consonne"]
+        pick: 6
+        cards: [["a", 0], ["b", 1], ["e", 0], ["m", 1], ["i", 0], ["t", 1], ["o", 0], ["r", 1]]
+  - id: f-gs-vocab-1
+    conceptId: fr.vocab-gs
+    hints: 2
+    items:
+      - { id: q1, q: f-gs-vocab-1.q1, pic: "🐄", options: ["la vache", "le cheval", "le mouton"] }
+      - { id: q2, q: f-gs-vocab-1.q2, pic: "🐷", options: ["le cochon", "la vache", "le chien"] }
+      - { id: q3, q: f-gs-vocab-1.q3, pic: "🐔", options: ["la poule", "le canard", "le lapin"] }
+      - { id: q4, q: f-gs-vocab-1.q4, pic: "🐰", options: ["le lapin", "le chat", "la souris"] }
+      - { id: q5, q: f-gs-vocab-1.q5, pic: "🍓", options: ["la fraise", "la cerise", "la pomme"] }
+      - { id: q6, q: f-gs-vocab-1.q6, pic: "🌧️", options: ["un parapluie", "des lunettes de soleil", "un maillot de bain"] }
+      - { id: q7, q: f-gs-vocab-1.q7, options: ["des chaussures", "un chapeau", "des gants"] }
+      - { id: q8, q: f-gs-vocab-1.q8, options: ["le médecin", "le boulanger", "le pompier"] }
+      - { id: q9, q: f-gs-vocab-1.q9, options: ["le boulanger", "le facteur", "le médecin"] }
+      - { id: q10, q: f-gs-vocab-1.q10, options: ["le pompier", "le boulanger", "le maître"] }
+      - { id: q11, q: f-gs-vocab-1.q11, options: ["la cuisine", "la chambre", "le salon"] }
+      - { id: q12, q: f-gs-vocab-1.q12, options: ["la chambre", "la cuisine", "la salle de bain"] }
+      - { id: q13, q: f-gs-vocab-1.q13, options: ["froid", "grand", "doux"] }
+      - { id: q14, q: f-gs-vocab-1.q14, options: ["nuit", "matin", "hiver"] }
+  - id: f-gs-vocab-2
+    conceptId: fr.vocab-gs
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["le pompier", "🚒"], ["le boulanger", "🥖"], ["le facteur", "✉️"], ["le dentiste", "🦷"], ["le cuisinier", "🍳"]]
+  - id: f-gs-vocab-3
+    conceptId: fr.vocab-gs
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Fruit", "Légume"]
+        pick: 6
+        cards: [["🍎", 0], ["🥕", 1], ["🍌", 0], ["🥦", 1], ["🍓", 0], ["🌽", 1]]

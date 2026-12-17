@@ -23,7 +23,16 @@
   "h-cm2-xviii",
   "h-cm2-xx",
   "g-cm2-france-europe",
-  "e-cm2-lois"
+  "e-cm2-lois",
+  "m-gs-quantites",
+  "m-gs-espace",
+  "m-gs-grandeurs",
+  "m-gs-formes",
+  "f-gs-phonologie",
+  "f-gs-lettres",
+  "f-gs-vocab",
+  "s-gs-vivant",
+  "e-gs-vivre"
  ],
  "failed": {}
 }

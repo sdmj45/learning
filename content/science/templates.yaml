@@ -478,3 +478,51 @@ templates:
         bins: ["Renouvelable", "Non renouvelable"]
         pick: 6
         cards: [["solaire", 0], ["charbon", 1], ["vent", 0], ["pétrole", 1], ["eau des rivières", 0], ["gaz naturel", 1], ["uranium", 1]]
+  - id: s-gs-vivant-1
+    conceptId: sc.vivant-gs
+    hints: 2
+    items:
+      - { id: q1, q: s-gs-vivant-1.q1, pic: "🐰", options: ["des carottes", "du poisson", "de la viande"] }
+      - { id: q2, q: s-gs-vivant-1.q2, pic: "🐱", options: ["du poisson", "de l'herbe", "des carottes"] }
+      - { id: q3, q: s-gs-vivant-1.q3, pic: "🌊", options: ["le poisson", "la vache", "le lapin"] }
+      - { id: q4, q: s-gs-vivant-1.q4, pic: "🌤️", options: ["l'oiseau", "le chien", "le poisson"] }
+      - { id: q5, q: s-gs-vivant-1.q5, pic: "🌱", options: ["d'eau et de lumière", "de bonbons", "de télévision"] }
+      - { id: q6, q: s-gs-vivant-1.q6, options: ["5", "3", "10"] }
+      - { id: q7, q: s-gs-vivant-1.q7, pic: "👁️", options: ["les yeux", "les oreilles", "le nez"] }
+      - { id: q8, q: s-gs-vivant-1.q8, pic: "👂", options: ["les oreilles", "les yeux", "la bouche"] }
+      - { id: q9, q: s-gs-vivant-1.q9, pic: "👃", options: ["le nez", "les yeux", "les mains"] }
+      - { id: q10, q: s-gs-vivant-1.q10, pic: "🍂", options: ["l'automne", "l'été", "le printemps"] }
+      - { id: q11, q: s-gs-vivant-1.q11, pic: "☀️", options: ["l'été", "l'hiver", "l'automne"] }
+      - { id: q12, q: s-gs-vivant-1.q12, pic: "❄️", options: ["l'hiver", "l'été", "le printemps"] }
+      - { id: q13, q: s-gs-vivant-1.q13, pic: "🐣", options: ["l'œuf", "la graine", "la fleur"] }
+      - { id: q14, q: s-gs-vivant-1.q14, pic: "🌱", options: ["une plante", "un animal", "un caillou"] }
+  - id: s-gs-vivant-2
+    conceptId: sc.vivant-gs
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["🐟", "l'eau"], ["🐦", "le ciel"], ["🐄", "la ferme"], ["🐻", "la forêt"], ["🐸", "la mare"]]
+  - id: s-gs-vivant-3
+    conceptId: sc.vivant-gs
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["👁️", "voir"], ["👂", "entendre"], ["👃", "sentir"], ["👅", "goûter"], ["✋", "toucher"]]
+  - id: s-gs-vivant-4
+    conceptId: sc.vivant-gs
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Animal", "Plante"]
+        pick: 6
+        cards: [["🐶", 0], ["🌳", 1], ["🐟", 0], ["🌸", 1], ["🐦", 0], ["🌻", 1]]
+  - id: s-gs-vivant-5
+    conceptId: sc.vivant-gs
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Vole", "Nage", "Marche"]
+        pick: 6
+        cards: [["🐦", 0], ["🐟", 1], ["🐶", 2], ["🦋", 0], ["🐬", 1], ["🐄", 2]]

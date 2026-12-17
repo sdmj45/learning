@@ -30,6 +30,9 @@ objectives:
   - { id: o.f-cm2-familles, conceptId: fr.familles, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.f-cm2-ponctuation, conceptId: fr.ponctuation, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.f-cm2-accords, conceptId: fr.accords-cm2, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-gs-phonologie, conceptId: fr.phonologie, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.f-gs-lettres, conceptId: fr.lettres, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.f-gs-vocab, conceptId: fr.vocab-gs, band: core, ageRange: [4, 6], minutes: 5 }
 activities:
   - { id: fr-phrase, step: 1, objectiveId: o.fr-phrase, mode: mission, stage: practise, difficulty: 1, templates: [fr-phrase, fr-ordre-phrase], count: 6 }
   - { id: fr-nature-mots, step: 2, objectiveId: o.fr-nature-mots, mode: mission, stage: practise, difficulty: 1, templates: [fr-nature-mots, fr-tri-nature], count: 6 }
@@ -62,3 +65,6 @@ activities:
   - { id: f-cm2-familles, step: 29, objectiveId: o.f-cm2-familles, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-familles-1, f-cm2-familles-2], count: 6 }
   - { id: f-cm2-ponctuation, step: 30, objectiveId: o.f-cm2-ponctuation, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-ponctuation-1], count: 6 }
   - { id: f-cm2-accords, step: 31, objectiveId: o.f-cm2-accords, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-accords-1, f-cm2-accords-2], count: 6 }
+  - { id: f-gs-phonologie, step: 32, objectiveId: o.f-gs-phonologie, mode: mission, stage: practise, difficulty: 2, templates: [f-gs-phonologie-1, f-gs-phonologie-2, f-gs-phonologie-3, f-gs-phonologie-4], count: 5 }
+  - { id: f-gs-lettres, step: 33, objectiveId: o.f-gs-lettres, mode: mission, stage: practise, difficulty: 2, templates: [f-gs-lettres-1, f-gs-lettres-2, f-gs-lettres-3, f-gs-lettres-4], count: 5 }
+  - { id: f-gs-vocab, step: 34, objectiveId: o.f-gs-vocab, mode: mission, stage: practise, difficulty: 1, templates: [f-gs-vocab-1, f-gs-vocab-2, f-gs-vocab-3], count: 5 }

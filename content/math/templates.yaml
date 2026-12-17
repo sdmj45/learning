@@ -754,3 +754,147 @@ templates:
         bins: ["Impossible", "Possible mais pas certain", "Certain"]
         pick: 6
         cards: [["Obtenir 7 avec un dé à 6 faces", 0], ["Tirer une boule rouge dans un sac de boules rouges", 2], ["Il pleuvra demain", 1], ["Obtenir un nombre pair avec un dé", 1], ["Après la nuit, le jour se lève", 2], ["Obtenir 0 avec un dé normal", 0], ["Tirer la boule bleue parmi 9 rouges et 1 bleue", 1]]
+  - id: m-gs-quantites-1
+    conceptId: eveil.quantites-10
+    hints: 2
+    items:
+      - { id: q1, q: m-gs-quantites-1.q1, pic: "🍎🍎🍎🍎🍎🍎", options: ["6", "5", "7"] }
+      - { id: q2, q: m-gs-quantites-1.q2, pic: "🐟🐟🐟🐟🐟🐟🐟", options: ["7", "6", "8"] }
+      - { id: q3, q: m-gs-quantites-1.q3, pic: "⭐⭐⭐⭐⭐⭐⭐⭐", options: ["8", "7", "9"] }
+      - { id: q4, q: m-gs-quantites-1.q4, pic: "🌸🌸🌸🌸🌸🌸🌸🌸🌸", options: ["9", "8", "10"] }
+      - { id: q5, q: m-gs-quantites-1.q5, pic: "⚽⚽⚽⚽", options: ["4", "3", "5"] }
+      - { id: q6, q: m-gs-quantites-1.q6, pic: "🐥🐥🐥🐥🐥🐥🐥🐥🐥🐥", options: ["10", "9", "8"] }
+      - { id: q7, q: m-gs-quantites-1.q7, options: ["🍎🍎🍎🍎🍎", "🍎🍎🍎", "🍎🍎"] }
+      - { id: q8, q: m-gs-quantites-1.q8, options: ["🐟🐟", "🐟🐟🐟🐟", "🐟🐟🐟🐟🐟🐟"] }
+      - { id: q9, q: m-gs-quantites-1.q9, pic: "🍎🍎🍎", options: ["2", "3", "1"] }
+      - { id: q10, q: m-gs-quantites-1.q10, pic: "⭐⭐⭐⭐ + ⭐⭐", options: ["6", "5", "7"] }
+      - { id: q11, q: m-gs-quantites-1.q11, pic: "🐥🐥🐥🐥🐥", options: ["3", "2", "4"] }
+      - { id: q12, q: m-gs-quantites-1.q12, options: ["7", "5", "8"] }
+      - { id: q13, q: m-gs-quantites-1.q13, options: ["4", "6", "3"] }
+  - id: m-gs-quantites-2
+    conceptId: eveil.quantites-10
+    hints: 2
+    sort:
+      - { id: s1, cards: ["2", "5", "8"] }
+      - { id: s2, cards: ["1", "4", "7", "9"] }
+      - { id: s3, cards: ["3", "6", "10"] }
+  - id: m-gs-quantites-3
+    conceptId: eveil.quantites-10
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Moins de 5", "5 ou plus"]
+        pick: 5
+        cards: [["2", 0], ["7", 1], ["4", 0], ["9", 1], ["5", 1], ["1", 0], ["8", 1], ["3", 0]]
+  - id: m-gs-quantites-4
+    conceptId: eveil.quantites-10
+    hints: 2
+    match:
+      - id: m1
+        pick: 3
+        pairs: [["3", "🍎🍎🍎"], ["5", "⭐⭐⭐⭐⭐"], ["2", "🐟🐟"], ["4", "🌸🌸🌸🌸"], ["1", "🐱"], ["6", "🐥🐥🐥🐥🐥🐥"]]
+  - id: m-gs-espace-1
+    conceptId: eveil.espace
+    hints: 2
+    items:
+      - { id: q1, q: m-gs-espace-1.q1, options: ["⬆️", "⬇️", "⬅️"] }
+      - { id: q2, q: m-gs-espace-1.q2, options: ["⬇️", "⬆️", "➡️"] }
+      - { id: q3, q: m-gs-espace-1.q3, options: ["⬅️", "➡️", "⬆️"] }
+      - { id: q4, q: m-gs-espace-1.q4, options: ["➡️", "⬅️", "⬇️"] }
+      - { id: q5, q: m-gs-espace-1.q5, options: ["en haut", "en bas", "à gauche"] }
+      - { id: q6, q: m-gs-espace-1.q6, options: ["en dessous de la table", "au-dessus de la table", "dans la table"] }
+      - { id: q7, q: m-gs-espace-1.q7, options: ["dessus", "dessous", "dedans"] }
+      - { id: q8, q: m-gs-espace-1.q8, options: ["dedans", "dehors", "dessus"] }
+      - { id: q9, q: m-gs-espace-1.q9, options: ["le mur d'en face de la porte", "la porte", "rien"] }
+      - { id: q10, q: m-gs-espace-1.q10, pic: "🐱🐰🐶", options: ["🐰", "🐱", "🐶"] }
+      - { id: q11, q: m-gs-espace-1.q11, pic: "🐸🐢🐟", options: ["🐸", "🐟", "🐢"] }
+      - { id: q12, q: m-gs-espace-1.q12, pic: "🐶🐱🐰", options: ["🐰", "🐶", "🐱"] }
+      - { id: q13, q: m-gs-espace-1.q13, options: ["le haut", "le bas", "la gauche"] }
+      - { id: q14, q: m-gs-espace-1.q14, options: ["près", "loin", "dedans"] }
+  - id: m-gs-espace-2
+    conceptId: eveil.espace
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["⬆️", "en haut"], ["⬇️", "en bas"], ["⬅️", "à gauche"], ["➡️", "à droite"]]
+  - id: m-gs-espace-3
+    conceptId: eveil.espace
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Dessus", "Dessous"]
+        pick: 6
+        cards: [["le chapeau sur la tête", 0], ["les chaussures sous le lit", 1], ["le tapis sous la table", 1], ["le livre sur la table", 0], ["le toit de la maison", 0], ["les racines sous la terre", 1]]
+  - id: m-gs-grandeurs-1
+    conceptId: eveil.grandeurs
+    hints: 2
+    items:
+      - { id: q1, q: m-gs-grandeurs-1.q1, options: ["🐘", "🐱", "🐜"] }
+      - { id: q2, q: m-gs-grandeurs-1.q2, options: ["🐜", "🐶", "🐘"] }
+      - { id: q3, q: m-gs-grandeurs-1.q3, options: ["🐘", "🐱", "🐦"] }
+      - { id: q4, q: m-gs-grandeurs-1.q4, options: ["🐦", "🐘", "🐄"] }
+      - { id: q5, q: m-gs-grandeurs-1.q5, options: ["🟦🟦🟦🟦", "🟦🟦", "🟦🟦🟦"] }
+      - { id: q6, q: m-gs-grandeurs-1.q6, options: ["🦒", "🐘", "🐶"] }
+      - { id: q7, q: m-gs-grandeurs-1.q7, options: ["la souris", "l'éléphant", "pareil"] }
+      - { id: q8, q: m-gs-grandeurs-1.q8, options: ["plein", "vide", "léger"] }
+      - { id: q9, q: m-gs-grandeurs-1.q9, options: ["vide", "pleine", "lourde"] }
+      - { id: q10, q: m-gs-grandeurs-1.q10, options: ["petit", "gros", "long"] }
+      - { id: q11, q: m-gs-grandeurs-1.q11, options: ["court", "grand", "haut"] }
+      - { id: q12, q: m-gs-grandeurs-1.q12, options: ["léger", "gros", "fort"] }
+  - id: m-gs-grandeurs-2
+    conceptId: eveil.grandeurs
+    hints: 2
+    sort:
+      - { id: s1, cards: ["🐜", "🐱", "🐘"] }
+      - { id: s2, cards: ["🐦", "🐶", "🐄"] }
+      - { id: s3, cards: ["🐜", "🐰", "🐻"] }
+  - id: m-gs-grandeurs-3
+    conceptId: eveil.grandeurs
+    hints: 2
+    sort:
+      - { id: s1, cards: ["🟦", "🟦🟦", "🟦🟦🟦", "🟦🟦🟦🟦"] }
+      - { id: s2, cards: ["🟧🟧", "🟧🟧🟧🟧", "🟧🟧🟧🟧🟧🟧"] }
+  - id: m-gs-grandeurs-4
+    conceptId: eveil.grandeurs
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["grand", "petit"], ["plein", "vide"], ["haut", "bas"], ["lourd", "léger"], ["long", "court"], ["chaud", "froid"]]
+  - id: m-gs-formes-1
+    conceptId: eveil.formes-solides
+    hints: 2
+    items:
+      - { id: q1, q: m-gs-formes-1.q1, options: ["🔴", "🟦", "🔺"] }
+      - { id: q2, q: m-gs-formes-1.q2, options: ["🟦", "🔴", "🔺"] }
+      - { id: q3, q: m-gs-formes-1.q3, options: ["🔺", "🔴", "🟦"] }
+      - { id: q4, q: m-gs-formes-1.q4, options: ["⚽", "🎲", "🔺"] }
+      - { id: q5, q: m-gs-formes-1.q5, options: ["🎲", "⚽", "🍦"] }
+      - { id: q6, q: m-gs-formes-1.q6, options: ["un rond", "un carré", "un triangle"] }
+      - { id: q7, q: m-gs-formes-1.q7, options: ["3", "4", "2"] }
+      - { id: q8, q: m-gs-formes-1.q8, options: ["4", "3", "5"] }
+      - { id: q9, q: m-gs-formes-1.q9, options: ["une boule", "un cube", "un triangle"] }
+      - { id: q10, q: m-gs-formes-1.q10, options: ["un rectangle", "un rond", "un triangle"] }
+  - id: m-gs-formes-2
+    conceptId: eveil.formes-solides
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["🔴", "un rond"], ["🟦", "un carré"], ["🔺", "un triangle"], ["⭐", "une étoile"]]
+  - id: m-gs-formes-3
+    conceptId: eveil.formes-solides
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["une boule", "⚽"], ["un cube", "🎲"], ["un cône", "🍦"], ["un rectangle", "🚪"]]
+  - id: m-gs-formes-4
+    conceptId: eveil.formes-solides
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Rond", "Avec des coins"]
+        pick: 6
+        cards: [["⚽", 0], ["🎲", 1], ["🔴", 0], ["🟦", 1], ["🔺", 1], ["🍊", 0], ["🕐", 0]]

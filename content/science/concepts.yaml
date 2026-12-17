@@ -29,5 +29,6 @@ concepts:
   - { id: sc.digestion, topicId: sc-cm, kind: skill, grade: CM2 }
   - { id: sc.changements-etat, topicId: sc-cm, kind: skill, grade: CM2 }
   - { id: sc.technologie, topicId: sc-cm, kind: skill, grade: CM2 }
+  - { id: sc.vivant-gs, topicId: sc-eveil, kind: skill, grade: GS }
 edges: []
 curriculumRefs: []

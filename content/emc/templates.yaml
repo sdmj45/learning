@@ -178,3 +178,36 @@ templates:
         bins: ["Droit", "Devoir"]
         pick: 6
         cards: [["Être soigné", 0], ["Respecter la loi", 1], ["Aller à l'école", 0], ["Payer ses impôts", 1], ["Exprimer son opinion", 0], ["Respecter les autres", 1], ["Être protégé", 0], ["Ne pas jeter de déchets par terre", 1]]
+  - id: e-gs-vivre-1
+    conceptId: emc.vivre-gs
+    hints: 2
+    items:
+      - { id: q1, q: e-gs-vivre-1.q1, options: ["merci", "au revoir", "pardon"] }
+      - { id: q2, q: e-gs-vivre-1.q2, options: ["s'il te plaît", "tais-toi", "donne"] }
+      - { id: q3, q: e-gs-vivre-1.q3, options: ["pardon", "merci", "bonjour"] }
+      - { id: q4, q: e-gs-vivre-1.q4, options: ["bonjour", "bonne nuit", "au revoir"] }
+      - { id: q5, q: e-gs-vivre-1.q5, options: ["je le console", "je me moque", "je m'en vais"] }
+      - { id: q6, q: e-gs-vivre-1.q6, options: ["partager", "voler", "cacher"] }
+      - { id: q7, q: e-gs-vivre-1.q7, options: ["l'écoute", "crie", "cours"] }
+      - { id: q8, q: e-gs-vivre-1.q8, options: ["range mes jouets", "les laisse par terre", "les casse"] }
+      - { id: q9, q: e-gs-vivre-1.q9, options: ["respirer et dire pourquoi", "frapper", "casser"] }
+      - { id: q10, q: e-gs-vivre-1.q10, options: ["l'aide", "ris", "pars"] }
+      - { id: q11, q: e-gs-vivre-1.q11, options: ["manger", "dormir", "sortir"] }
+      - { id: q12, q: e-gs-vivre-1.q12, pic: "😀", options: ["la joie", "la tristesse", "la peur"] }
+      - { id: q13, q: e-gs-vivre-1.q13, pic: "😢", options: ["la tristesse", "la joie", "la colère"] }
+      - { id: q14, q: e-gs-vivre-1.q14, pic: "😠", options: ["la colère", "la joie", "la tristesse"] }
+  - id: e-gs-vivre-2
+    conceptId: emc.vivre-gs
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["😀", "joyeux"], ["😢", "triste"], ["😠", "en colère"], ["😨", "peur"], ["😴", "fatigué"]]
+  - id: e-gs-vivre-3
+    conceptId: emc.vivre-gs
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Gentil", "Pas gentil"]
+        pick: 6
+        cards: [["Dire merci", 0], ["Pousser un ami", 1], ["Partager", 0], ["Se moquer", 1], ["Aider", 0], ["Crier fort", 1]]

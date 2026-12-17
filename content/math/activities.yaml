@@ -68,6 +68,10 @@ objectives:
   - { id: o.m-cm2-durees, conceptId: grand.durees-problemes, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.m-cm2-problemes, conceptId: nombres.problemes, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.m-cm2-donnees, conceptId: nombres.donnees, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-gs-quantites, conceptId: eveil.quantites-10, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.m-gs-espace, conceptId: eveil.espace, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.m-gs-grandeurs, conceptId: eveil.grandeurs, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.m-gs-formes, conceptId: eveil.formes-solides, band: core, ageRange: [4, 6], minutes: 5 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -150,3 +154,7 @@ activities:
   - { id: m-cm2-durees, step: 26, wave: 4, objectiveId: o.m-cm2-durees, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-durees-1, m-cm2-durees-2], count: 6 }
   - { id: m-cm2-problemes, step: 27, wave: 4, objectiveId: o.m-cm2-problemes, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-problemes-1, m-cm2-problemes-2], count: 6 }
   - { id: m-cm2-donnees, step: 28, wave: 4, objectiveId: o.m-cm2-donnees, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-donnees-1, m-cm2-donnees-2], count: 6 }
+  - { id: m-gs-quantites, step: 29, wave: 4, objectiveId: o.m-gs-quantites, mode: mission, stage: practise, difficulty: 1, templates: [m-gs-quantites-1, m-gs-quantites-2, m-gs-quantites-3, m-gs-quantites-4], count: 5 }
+  - { id: m-gs-espace, step: 30, wave: 4, objectiveId: o.m-gs-espace, mode: mission, stage: practise, difficulty: 1, templates: [m-gs-espace-1, m-gs-espace-2, m-gs-espace-3], count: 5 }
+  - { id: m-gs-grandeurs, step: 31, wave: 4, objectiveId: o.m-gs-grandeurs, mode: mission, stage: practise, difficulty: 2, templates: [m-gs-grandeurs-1, m-gs-grandeurs-2, m-gs-grandeurs-3, m-gs-grandeurs-4], count: 5 }
+  - { id: m-gs-formes, step: 32, wave: 4, objectiveId: o.m-gs-formes, mode: mission, stage: practise, difficulty: 1, templates: [m-gs-formes-1, m-gs-formes-2, m-gs-formes-3, m-gs-formes-4], count: 5 }
