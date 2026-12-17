@@ -72,6 +72,37 @@ def codepreview():
         f = f'code-{v}.mp3'
         print(f, 'ok' if tts(style + text, v, os.path.join(out, f)) else 'ÉCHEC', flush=True)
 
+CODE_STYLE = "Lis cette question d'examen du code de la route d'une voix adulte, posée, claire et neutre, à un rythme calme, avec une courte pause avant chaque option : "
+CODE_VOICE = 'Charon'
+
+def code_text(q):
+    return q['q']['fr'] + ' ' + ' '.join(f"{'ABCD'[i]}. {c['fr']}." for i, c in enumerate(q['choices']))
+
+def codebuild():
+    """Une piste par question du code (énoncé + options A-D) : static/voice/code/<id>.mp3 + manifest.json {id: texte lu}. Reprend où il s'est arrêté ; les questions « pending » sont ignorées."""
+    import yaml
+    qs = yaml.safe_load(open(os.path.join(ROOT, 'content', 'code', 'questions.yaml')))['questions']
+    out = os.path.join(ROOT, 'static', 'voice', 'code'); os.makedirs(out, exist_ok=True)
+    mf = os.path.join(out, 'manifest.json')
+    manifest = json.load(open(mf)) if os.path.exists(mf) else {}
+    live = {q['id'] for q in qs if q.get('review') != 'pending'}
+    for k in [k for k in manifest if k not in live]:
+        manifest.pop(k); f = os.path.join(out, k + '.mp3')
+        if os.path.exists(f): os.remove(f)
+    fails = 0
+    for q in qs:
+        if q['id'] not in live: continue
+        text = code_text(q); f = os.path.join(out, q['id'] + '.mp3')
+        if manifest.get(q['id']) == text and os.path.exists(f): continue
+        if tts(CODE_STYLE + text, CODE_VOICE, f):
+            manifest[q['id']] = text
+        else:
+            print('échec', q['id']); fails += 1
+            if fails >= 3: print('quota atteint, relancer plus tard'); break
+        json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+    print('pistes :', len(manifest), '/', len(live))
+
 def build():
     import yaml
     cfg = json.load(open(os.path.join(HERE, 'voice.json')))
@@ -93,4 +124,4 @@ def build():
             json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0)
 
 if __name__ == '__main__':
-    {'preview': preview, 'build': build, 'codepreview': codepreview}[sys.argv[1]]()
+    {'preview': preview, 'build': build, 'codepreview': codepreview, 'codebuild': codebuild}[sys.argv[1]]()
