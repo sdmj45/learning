@@ -213,12 +213,38 @@ export const roomsOf = (owned: string[]) => owned.filter(isRoom);
 export const nextRoom = (owned: string[]) => `room:${roomsOf(owned).length + 2}`;
 export const roomPrice = (id: string) => 300 + Number(id.slice(5)) * 150;
 export const ROOM_ICONS = ['🛋️', '🍳', '🛁', '🎮', '📖', '🎨', '🧪', '🌳'];
-/** Château : cinq étapes (cabane → palais). L'étape 1 est offerte ; chaque étape suivante s'achète avec les étoiles, dans l'ordre. */
-export const CASTLE_PRICES = [0, 400, 1500, 4000, 9000];
-export const CASTLE_STAGES = CASTLE_PRICES.length;
-export const isCastle = (id: string) => id.startsWith('castle:');
-export const castleStage = (owned: string[]) => 1 + owned.filter(isCastle).length;
-export const nextCastle = (owned: string[]) => (castleStage(owned) < CASTLE_STAGES ? `castle:${castleStage(owned) + 1}` : undefined);
+/**
+ * Château : on part d'un terrain nu, puis onze étapes, chacune avec une image différente (fondations, charpente qui monte, cabane, maison de pierre, tour, château, palais).
+ * Les premières sont très bon marché (une séance suffit pour voir avancer), les dernières demandent des semaines. Les ids `castle:2` à `castle:5` sont ceux de l'ancienne version (maison de pierre → palais) : les achats déjà faits sont conservés.
+ */
+export interface BuildStep { id: string; price: number; img: string }
+export const BUILD_STEPS: BuildStep[] = [
+  { id: 'build:1', price: 5, img: 'build-01' },
+  { id: 'build:2', price: 8, img: 'build-02' },
+  { id: 'build:3', price: 12, img: 'build-03' },
+  { id: 'build:4', price: 18, img: 'build-04' },
+  { id: 'build:5', price: 25, img: 'build-05' },
+  { id: 'build:6', price: 35, img: 'build-06' },
+  { id: 'build:7', price: 60, img: 'castle-1-cabin' },
+  { id: 'castle:2', price: 500, img: 'castle-2-stonehouse' },
+  { id: 'castle:3', price: 2000, img: 'castle-3-tower' },
+  { id: 'castle:4', price: 5000, img: 'castle-4-castle' },
+  { id: 'castle:5', price: 10000, img: 'castle-5-palace' }
+];
+export const BUILD_COUNT = BUILD_STEPS.length;
+/** Rang de la cabane terminée : les pièces et le jardin ne s'ouvrent qu'à partir de là. */
+export const CABIN_STEP = 7;
+export const isCastle = (id: string) => id.startsWith('castle:') || id.startsWith('build:');
+export const buildStep = (id: string) => BUILD_STEPS.find((s) => s.id === id);
+/** Étapes franchies (0 = terrain nu). Qui avait déjà une pièce, un décor ou une étape du château garde au moins la cabane. */
+export const castleStep = (owned: string[]) => {
+  let n = 0;
+  BUILD_STEPS.forEach((s, i) => owned.includes(s.id) && (n = Math.max(n, i + 1)));
+  return n < CABIN_STEP && owned.some((id) => isRoom(id) || decoOf(id)) ? CABIN_STEP : n;
+};
+/** Ancienne numérotation (1 cabane … 5 palais), utilisée pour ouvrir les décors. */
+export const castleStage = (owned: string[]) => Math.max(1, castleStep(owned) - CABIN_STEP + 1);
+export const nextCastle = (owned: string[]) => BUILD_STEPS[castleStep(owned)]?.id;
 /** Décors du jardin : chacun s'ouvre à une étape du château (img = fichier dans static/castle). */
 export interface Deco { id: string; price: number; stage: number; img: string }
 export const DECOS: Deco[] = [
@@ -247,7 +273,7 @@ export const accessory = (id: string): Accessory | undefined =>
       : isGiftSent(id)
         ? { id, kind: 'giftsent', slot: 'none', price: GIFT_PRICE, aspect: 1, emoji: '🎁' }
         : isCastle(id)
-          ? { id, kind: 'castle', slot: 'none', price: CASTLE_PRICES[Number(id.slice(7)) - 1] ?? 0, aspect: 1, emoji: '🏰' }
+          ? buildStep(id) && { id, kind: 'castle', slot: 'none', price: buildStep(id)!.price, aspect: 1, emoji: '🏰' }
           : decoOf(id)
             ? { id, kind: 'deco', slot: 'none', price: decoOf(id)!.price, aspect: 1, emoji: '🌳' }
             : CATALOG.find((a) => a.id === id);
@@ -270,6 +296,7 @@ export function canBuy(id: string, earned: number, owned: string[], paid: Paid =
   const again = repeatable(id, owned);
   if (!item || (again === undefined && owned.includes(id)) || again === false) return false;
   if (decoOf(id) && decoOf(id)!.stage > castleStage(owned)) return false;
+  if (decoOf(id) && castleStep(owned) < CABIN_STEP) return false;
   return balance(earned, owned, paid) >= item.price;
 }
 

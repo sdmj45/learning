@@ -58,3 +58,6 @@
 - Le chinois (matière facultative, activée par le parent) est une petite île sous Couyaya (image `island-art`). Carte carrée ; Couyaya grandit avec son niveau mais reste proportionnée à la carte (unités `cqw`).
 - La pastille de niveau de Couyaya n'est plus affichée sur la carte ni dans la carte de Couyaya : le niveau est écrit en toutes lettres (« stade N »).
 - « Mon petit monde » regroupe la maison de Couyaya (jeu, évolutions, renommer ; gratuit) et le château (construit avec les étoiles).
+
+## Château : construction en 11 étapes
+Piste `BUILD_STEPS` (`src/engine/shop.ts`) : terrain vide → 6 échafaudages (`build-01..06`, prix 5/8/12/18/25/35) → cabane (60) → maison en pierre (500) → tour (2000) → château (5000) → palais (10000). Les anciens achats `castle:2..5` gardent leurs ids et prix payés ; quiconque possède un décor/pièce/étape a au moins la cabane. Les décors du jardin exigent la cabane. Manque d'art : images intermédiaires murs/toit et intérieurs de pièces.

@@ -7,7 +7,7 @@
   import { BRAND, petName } from '$lib/pet';
   import { speak } from '$lib/speech';
   import { childRewards } from '$lib/stars';
-  import { CASTLE_PRICES, CASTLE_STAGES, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, decoOf, nextCastle, nextRoom, roomPrice, roomsOf } from '../../../../engine/shop';
+  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, decoOf, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
 
   type Pos = { id: string; x: number; y: number };
   const childId = page.params.id!;
@@ -18,14 +18,21 @@
   let paid = $state<Record<string, number>>({});
   let layout = $state<Record<string, Pos[]>>({});
   let tab = $state<string>('castle');
-  let building = $state(0);
+  /** Dernier achat (pour l'animation) : « step », « deco » ou « room ». */
+  let burst = $state<{ kind: string; id: string } | undefined>();
   let message = $state('');
+  let panorama = $state<HTMLElement>();
   let box = $state<HTMLElement>();
   let drag = $state<{ id: string; key: string } | undefined>();
   const young = $derived(!!child && new Date().getFullYear() - child.birthYear < 7);
   const pet = $derived(petName(child));
   const left = $derived(balance(earned, owned, paid));
   const stage = $derived(castleStage(owned));
+  const step = $derived(castleStep(owned));
+  const nextId = $derived(nextCastle(owned));
+  const nextStep = $derived(nextId ? buildStep(nextId) : undefined);
+  const missing = $derived(nextStep ? Math.max(0, nextStep.price - left) : 0);
+  const houseUp = $derived(step >= CABIN_STEP);
   const roomCount = $derived(1 + roomsOf(owned).length);
   const roomKeys = $derived(Array.from({ length: roomCount }, (_, r) => `room:${r + 1}`));
   const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)));
@@ -86,20 +93,26 @@
     await save();
   }
 
+  /** Montre le résultat de l'achat : défile vers l'image, animation et phrase de Couyaya. */
+  function celebrate(kind: string, id: string, text: string, voice: string) {
+    message = text;
+    burst = { kind, id };
+    panorama?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => (burst = burst?.id === id ? undefined : burst), 3200);
+    setTimeout(() => void speak(t(voice, { pet: BRAND }), undefined, young), 400);
+  }
   async function upgrade() {
-    const id = nextCastle(owned);
+    const id = nextId;
     if (!id || !canBuy(id, earned, owned, paid)) return;
     const before = { owned, paid };
     const r = buy(id, earned, owned, paid);
     owned = r.owned;
     paid = r.paid;
+    tab = 'castle';
     await save(before);
-    // Animation de chantier, puis la phrase de Couyaya.
-    for (building = 1; building <= 6; building++) await new Promise((ok) => setTimeout(ok, 260));
-    building = 0;
+    const n = castleStep(owned);
     const fresh = DECOS.filter((d) => d.stage === castleStage(owned)).length;
-    message = fresh ? t('castle.unlocked', { n: fresh }) : '';
-    setTimeout(() => void speak(t('pet.castle.up', { pet: BRAND }), undefined, young), 400);
+    celebrate('step', id, n === CABIN_STEP ? t('castle.cabinReady') : n > CABIN_STEP && fresh ? `${t('castle.built', { name: t(`castle.step.${n}`) })} ${t('castle.unlocked', { n: fresh })}` : t('castle.built', { name: t(`castle.step.${n}`) }), 'pet.castle.up');
   }
   async function getDeco(id: string) {
     if (!canBuy(id, earned, owned, paid)) return;
@@ -107,9 +120,9 @@
     const r = buy(id, earned, owned, paid);
     owned = r.owned;
     paid = r.paid;
+    tab = 'castle';
     await save(before);
-    tab = 'garden';
-    void speak(t('pet.castle.deco', { pet: BRAND }), undefined, young);
+    celebrate('deco', id, t('castle.bought', { name: t(`castle.deco.${id}`) }), 'pet.castle.deco');
   }
   async function addRoom() {
     const id = nextRoom(owned);
@@ -120,6 +133,7 @@
     paid = r.paid;
     await save(before);
     tab = `room:${roomCount + 1}`;
+    message = t('castle.roomAdded');
   }
 </script>
 
@@ -137,31 +151,57 @@
 
   {#if tab === 'castle'}
     <div class="card tile castle">
-      <div class="view">
-        {#if building}<img class="site" src="/castle/build-0{building}.webp" alt="" draggable="false" />
-        {:else}<img src="/castle/castle-{stage}-{['cabin', 'stonehouse', 'tower', 'castle', 'palace'][stage - 1]}.webp" alt={t(`castle.stage.${stage}`)} draggable="false" />{/if}
+      <div class="panorama" class:wide={houseUp} bind:this={panorama}>
+        <img class="bg" src={houseUp ? `/castle/${BUILD_STEPS[step - 1].img}.webp` : '/castle/garden-base.webp'} alt="" draggable="false" />
+        {#if !houseUp && step > 0}
+          {#key step}<img class="frame pop" src="/castle/{BUILD_STEPS[step - 1].img}.webp" alt="" draggable="false" />{/key}
+        {:else if houseUp}
+          {#key step}<span class="flash" aria-hidden="true"></span>{/key}
+        {/if}
+        {#if step === 0}<span class="sign" aria-hidden="true">🪧</span>{/if}
+        {#if houseUp}
+          {#each things('garden') as th (th.id)}
+            <img class="deco" class:pop={burst?.id === th.id} src={th.img} alt="" draggable="false" style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" />
+          {/each}
+        {/if}
+        {#if burst}<span class="boom" aria-hidden="true">✨🎉✨</span>{/if}
       </div>
-      <p><strong>{t(`castle.stage.${stage}`)}</strong> · {t('castle.step', { n: stage, max: CASTLE_STAGES })}</p>
-      {#if nextCastle(owned)}
-        <button class="primary" disabled={!canBuy(nextCastle(owned)!, earned, owned, paid) || !!building} onclick={upgrade}>🔨 {t('castle.upgrade')} · <E t="⭐" /> {CASTLE_PRICES[stage]}</button>
-        <p class="small">{t('castle.next', { name: t(`castle.stage.${stage + 1}`) })}</p>
+      <h2>{step === 0 ? t('castle.step.0') : t(`castle.step.${step}`)}</h2>
+      <p class="small">{t('castle.step', { n: step, max: BUILD_COUNT })} · {t('castle.summary', { rooms: roomCount, decos: decos.length })}</p>
+      {#if nextStep}
+        <div class="next">
+          <img class="peek" src="/castle/{nextStep.img}.webp" alt="" draggable="false" />
+          <div>
+            <p><strong>{t('castle.nextIs', { name: t(`castle.step.${step + 1}`) })}</strong></p>
+            <progress max={nextStep.price} value={Math.min(left, nextStep.price)} aria-label={t('castle.progress')}></progress>
+            <p class="small"><E t="⭐" /> {Math.min(left, nextStep.price)} / {nextStep.price}{missing ? ` · ${t('castle.missing', { n: missing })}` : ` · ${t('castle.ready')}`}</p>
+            <button class="primary" disabled={missing > 0} onclick={upgrade}>🔨 {t(`castle.do.${step + 1}`)} · <E t="⭐" /> {nextStep.price}</button>
+          </div>
+        </div>
       {:else}<p>🎉 {t('castle.max')}</p>{/if}
     </div>
     <h2>{t('castle.decos')}</h2>
+    {#if !houseUp}<p class="small">🔒 {t('castle.houseFirst')}</p>{/if}
     <div class="grid">
       {#each DECOS as d (d.id)}
         {@const have = owned.includes(d.id)}
-        <div class="card tile" class:locked={!have && d.stage > stage}>
+        <div class="card tile" class:locked={!have && (d.stage > stage || !houseUp)}>
           <img src="/castle/{d.img}.webp" alt="" width="72" height="72" loading="lazy" draggable="false" />
           <p><strong>{t(`castle.deco.${d.id}`)}</strong></p>
           {#if have}<span class="owned">✓ {t('shop.owned')}</span>
+          {:else if !houseUp}<small>🔒 {t('castle.houseFirst')}</small>
           {:else if d.stage > stage}<small>🔒 {t('castle.locked', { n: d.stage })}</small>
-          {:else}<button disabled={!canBuy(d.id, earned, owned, paid)} onclick={() => getDeco(d.id)}><E t="⭐" /> {d.price}</button>{/if}
+          {:else}<button disabled={!canBuy(d.id, earned, owned, paid)} onclick={() => getDeco(d.id)}><E t="⭐" /> {d.price}</button>
+            {#if left < d.price}<small>{t('castle.missing', { n: d.price - left })}</small>{/if}{/if}
         </div>
       {/each}
     </div>
+    {#if houseUp}<p class="small">{t('castle.moveHint')}</p>{/if}
   {:else}
     {@const key = tab}
+    {#if !houseUp}
+      <p class="card tile">🔒 {t('castle.houseFirst')}</p>
+    {:else}
     {@const bg = key === 'garden' ? 'garden-base' : ROOM_IMGS[(Number(key.slice(5)) - 1) % ROOM_IMGS.length]}
     <p class="small">{t('castle.hint')}</p>
     <div class="scene" bind:this={box} style:background-image="url(/castle/{bg}.webp)" onpointermove={move} onpointerup={up} onpointercancel={up} role="application">
@@ -173,16 +213,31 @@
     </div>
     {#if key === 'garden' && !decos.length}<p class="small">{t('castle.nodeco')}</p>{/if}
     {#if key.startsWith('room:') && Number(key.slice(5)) === roomCount}
-      <p><button disabled={!canBuy(nextRoom(owned), earned, owned, paid)} onclick={addRoom}>🏠 {t('shop.addRoom')} · <E t="⭐" /> {roomPrice(nextRoom(owned))}</button></p>
+      <p><button disabled={!canBuy(nextRoom(owned), earned, owned, paid)} onclick={addRoom}>🏠 {t('shop.addRoom')} · <E t="⭐" /> {roomPrice(nextRoom(owned))}</button>
+        {#if left < roomPrice(nextRoom(owned))}<small> {t('castle.missing', { n: roomPrice(nextRoom(owned)) - left })}</small>{/if}</p>
+    {/if}
     {/if}
   {/if}
 {/if}
 
 <style>
   .tabs { flex-wrap: wrap; gap: 0.4rem; }
-  .castle .view { display: flex; justify-content: center; }
-  .castle img { width: auto; max-width: 100%; max-height: 24rem; height: auto; }
-  .castle img.site { width: min(60%, 20rem); }
+  .panorama { position: relative; width: min(100%, 44rem); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 1rem; overflow: hidden; background: #e8f3d8; }
+  .panorama .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .panorama .frame { position: absolute; left: 50%; bottom: 14%; width: 40%; height: auto; transform: translateX(-50%); filter: drop-shadow(0 8px 6px #0004); }
+  .panorama .deco { position: absolute; transform: translate(-50%, -100%); height: auto; filter: drop-shadow(0 4px 4px #0004); }
+  .panorama .sign { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font-size: clamp(2.5rem, 12vw, 5rem); filter: drop-shadow(0 4px 4px #0004); }
+  .panorama .boom { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-size: clamp(2rem, 9vw, 4rem); animation: boom 3s ease-out forwards; pointer-events: none; }
+  .panorama .flash { position: absolute; inset: 0; background: radial-gradient(circle, #fff9 0%, #fff0 65%); animation: flash 1.2s ease-out forwards; pointer-events: none; }
+  .pop { animation: pop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes pop { 0% { transform: translateX(-50%) scale(0.4); opacity: 0; } 60% { transform: translateX(-50%) scale(1.12); opacity: 1; } 100% { transform: translateX(-50%) scale(1); } }
+  .panorama .deco.pop { animation: popdeco 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes popdeco { 0% { transform: translate(-50%, -100%) scale(0.3); opacity: 0; } 60% { transform: translate(-50%, -100%) scale(1.25); opacity: 1; } 100% { transform: translate(-50%, -100%) scale(1); } }
+  @keyframes boom { 0% { opacity: 0; transform: translateX(-50%) scale(0.5); } 20% { opacity: 1; transform: translateX(-50%) scale(1.2); } 100% { opacity: 0; transform: translateX(-50%) translateY(-1.5rem) scale(1); } }
+  @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+  .next { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; text-align: left; }
+  .next .peek { width: 9rem; height: auto; max-height: 7rem; object-fit: contain; opacity: 0.9; border-radius: 0.5rem; }
+  .next progress { width: min(18rem, 100%); height: 1.1rem; accent-color: #ff8a2e; }
   .scene { position: relative; width: min(100%, 52rem); aspect-ratio: 3 / 2; background-size: cover; border-radius: 1rem; touch-action: none; overflow: hidden; margin: 0 auto; }
   .thing { position: absolute; transform: translate(-50%, -100%); background: none; border: 0; box-shadow: none; padding: 0; cursor: grab; touch-action: none; }
   .thing img { width: 100%; height: auto; display: block; pointer-events: none; filter: drop-shadow(0 4px 4px #0004); }
