@@ -1041,7 +1041,7 @@ async function handleInner(request: Request, env: Env, now: number): Promise<Res
   if (path === '/api/feedback') return feedback(db, request, user, now);
   if (!user) return fail(401, 'Non connecté');
   if (path === '/api/backup') return backup(db, env, user, request, now);
-  if (path === '/api/sync') return sync(db, env, user, request, now);
+  if (path === '/api/sync') return (await userProducts(db, env, user, now)).length ? sync(db, env, user, request, now) : fail(403, 'Aucun accès actif : la synchronisation est réservée aux comptes ayant accès à un produit');
   if (path === '/api/report') return report(db, env, user, request, now);
   if (path === '/api/me') {
     const q = await tokenQuota(db, env, user, now);
