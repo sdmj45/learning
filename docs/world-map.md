@@ -64,3 +64,6 @@ Piste `BUILD_STEPS` (`src/engine/shop.ts`) : terrain vide → fondations → mur
 
 ### Salles meublées et décors de chantier
 Les cinq premières salles (hall, chambre, cuisine, bibliothèque, trône) partent de `room-<nom>-empty` ; chaque salle a 3 meubles `furn-<nom>-N` (`FURNS` dans shop.ts, prix 20…140 ⭐, position par défaut x/y/size) posés en calques déplaçables ; les 3 achetés → `room-<nom>-furnished` (calques masqués, animation ✨). Salles 6+ : anciennes images. Jardin : +7 décors (`deco-wheelbarrow`, `brick-pile`, `flag-red/blue`, `banner-couyaya`, `torch-pair`, `crane`). Non utilisés : porte, fenêtres, cheminée, toit doré.
+
+### Royaume sans fin et souvenirs de Mimi
+Après le palais (`castle:5`), un nouveau terrain s'ouvre : château n°c, ids `k{c}:1..12`, mêmes images avec teinte (`CASTLE_THEMES`), prix +30 % par château ; la page Château montre « Mon royaume » (collection). Souvenirs de Mimi (`engine/souvenirs.ts`) : un cadeau tous les 25 ⭐ gagnés, déduit des étoiles, édition suivante (teinte) après 12 ; affichés sur la page Maison. Accueil : deux grandes cartes illustrées (« Mon petit monde »). Images à produire : /mnt/project-files/castle/muse-royaume-sans-fin.md.

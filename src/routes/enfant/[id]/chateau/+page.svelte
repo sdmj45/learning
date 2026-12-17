@@ -7,7 +7,7 @@
   import { BRAND, petName } from '$lib/pet';
   import { speak } from '$lib/speech';
   import { childRewards } from '$lib/stars';
-  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
+  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, activeCastle, activeStep, castlesBuilt, castleTheme, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
 
   type Pos = { id: string; x: number; y: number };
   const childId = page.params.id!;
@@ -28,12 +28,15 @@
   const pet = $derived(petName(child));
   const left = $derived(balance(earned, owned, paid));
   const stage = $derived(castleStage(owned));
-  const step = $derived(castleStep(owned));
+  const step = $derived(activeStep(owned));
+  const castleNo = $derived(activeCastle(owned));
+  const built = $derived(castlesBuilt(owned));
+  const theme = $derived(castleTheme(castleNo));
   const nextId = $derived(nextCastle(owned));
   const nextStep = $derived(nextId ? buildStep(nextId) : undefined);
   const missing = $derived(nextStep ? Math.max(0, nextStep.price - left) : 0);
   const houseUp = $derived(step >= 1);
-  const cabinUp = $derived(step >= CABIN_STEP);
+  const cabinUp = $derived(castleStep(owned) >= CABIN_STEP);
   const roomCount = $derived(1 + roomsOf(owned).length);
   const roomKeys = $derived(Array.from({ length: roomCount }, (_, r) => `room:${r + 1}`));
   const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)));
@@ -117,7 +120,11 @@
     paid = r.paid;
     tab = 'castle';
     await save(before);
-    const n = castleStep(owned);
+    const n = activeStep(owned);
+    if (castlesBuilt(owned) > built) {
+      celebrate('step', id, t('castle.finished', { n: built + 1, next: built + 2 }), 'pet.castle.up');
+      return;
+    }
     const fresh = DECOS.filter((d) => d.stage === castleStage(owned)).length;
     celebrate('step', id, n === CABIN_STEP ? t('castle.cabinReady') : n > CABIN_STEP && fresh ? `${t('castle.built', { name: t(`castle.step.${n}`) })} ${t('castle.unlocked', { n: fresh })}` : t('castle.built', { name: t(`castle.step.${n}`) }), 'pet.castle.up');
   }
@@ -173,16 +180,17 @@
   {#if tab === 'castle'}
     <div class="card tile castle">
       <div class="panorama" class:wide={houseUp} bind:this={panorama}>
-        <img class="bg" src={houseUp ? `/castle/${BUILD_STEPS[step - 1].img}.webp` : '/castle/garden-base.webp'} alt="" draggable="false" />
+        <img class="bg" style:filter={theme.filter} src={houseUp ? `/castle/${BUILD_STEPS[step - 1].img}.webp` : '/castle/garden-base.webp'} alt="" draggable="false" />
         {#if houseUp}{#key step}<span class="flash" aria-hidden="true"></span>{/key}{/if}
         {#if step === 0}<span class="sign" aria-hidden="true">🪧</span>{/if}
-        {#if cabinUp}
+        {#if cabinUp && castleNo === 1}
           {#each things('garden') as th (th.id)}
             <img class="deco" class:pop={burst?.id === th.id} src={th.img} alt="" draggable="false" style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" />
           {/each}
         {/if}
         {#if burst}<span class="boom" aria-hidden="true">✨🎉✨</span>{/if}
       </div>
+      {#if castleNo > 1}<p class="small"><strong>{t('castle.no', { n: castleNo })} · {t(theme.key)}</strong></p>{/if}
       <h2>{step === 0 ? t('castle.step.0') : t(`castle.step.${step}`)}</h2>
       <p class="small">{t('castle.step', { n: step, max: BUILD_COUNT })} · {t('castle.summary', { rooms: roomCount, decos: decos.length })}</p>
       {#if nextStep}
@@ -197,6 +205,17 @@
         </div>
       {:else}<p>🎉 {t('castle.max')}</p>{/if}
     </div>
+    {#if built > 0}
+      <div class="card tile kingdom">
+        <h2>👑 {t('castle.kingdom', { n: built })}</h2>
+        <div class="row">
+          {#each Array.from({ length: built }, (_, i) => i + 1) as c (c)}
+            <figure><img src="/castle/castle-5-palace.webp" style:filter={castleTheme(c).filter} alt="" draggable="false" /><figcaption class="small">{t('castle.no', { n: c })} · {t(castleTheme(c).key)}</figcaption></figure>
+          {/each}
+        </div>
+        <p class="small">{t('castle.endless')}</p>
+      </div>
+    {/if}
     <h2>{t('castle.decos')}</h2>
     {#if !cabinUp}<p class="small">🔒 {t('castle.houseFirst')}</p>{/if}
     <div class="grid">
@@ -282,4 +301,6 @@
   .thing.dragging { cursor: grabbing; z-index: 2; transform: translate(-50%, -105%) scale(1.08); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; }
   .locked { opacity: 0.55; }
+  .kingdom figure { margin: 0; text-align: center; }
+  .kingdom img { width: 8rem; height: auto; border-radius: 0.6rem; background: #f9e8e0; }
 </style>
