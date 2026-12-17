@@ -32,7 +32,8 @@
   const nextId = $derived(nextCastle(owned));
   const nextStep = $derived(nextId ? buildStep(nextId) : undefined);
   const missing = $derived(nextStep ? Math.max(0, nextStep.price - left) : 0);
-  const houseUp = $derived(step >= CABIN_STEP);
+  const houseUp = $derived(step >= 1);
+  const cabinUp = $derived(step >= CABIN_STEP);
   const roomCount = $derived(1 + roomsOf(owned).length);
   const roomKeys = $derived(Array.from({ length: roomCount }, (_, r) => `room:${r + 1}`));
   const furniture = $derived(CATALOG.filter((i) => i.kind === 'home' && owned.includes(i.id)));
@@ -153,13 +154,9 @@
     <div class="card tile castle">
       <div class="panorama" class:wide={houseUp} bind:this={panorama}>
         <img class="bg" src={houseUp ? `/castle/${BUILD_STEPS[step - 1].img}.webp` : '/castle/garden-base.webp'} alt="" draggable="false" />
-        {#if !houseUp && step > 0}
-          {#key step}<img class="frame pop" src="/castle/{BUILD_STEPS[step - 1].img}.webp" alt="" draggable="false" />{/key}
-        {:else if houseUp}
-          {#key step}<span class="flash" aria-hidden="true"></span>{/key}
-        {/if}
+        {#if houseUp}{#key step}<span class="flash" aria-hidden="true"></span>{/key}{/if}
         {#if step === 0}<span class="sign" aria-hidden="true">🪧</span>{/if}
-        {#if houseUp}
+        {#if cabinUp}
           {#each things('garden') as th (th.id)}
             <img class="deco" class:pop={burst?.id === th.id} src={th.img} alt="" draggable="false" style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" />
           {/each}
@@ -181,25 +178,25 @@
       {:else}<p>🎉 {t('castle.max')}</p>{/if}
     </div>
     <h2>{t('castle.decos')}</h2>
-    {#if !houseUp}<p class="small">🔒 {t('castle.houseFirst')}</p>{/if}
+    {#if !cabinUp}<p class="small">🔒 {t('castle.houseFirst')}</p>{/if}
     <div class="grid">
       {#each DECOS as d (d.id)}
         {@const have = owned.includes(d.id)}
-        <div class="card tile" class:locked={!have && (d.stage > stage || !houseUp)}>
+        <div class="card tile" class:locked={!have && (d.stage > stage || !cabinUp)}>
           <img src="/castle/{d.img}.webp" alt="" width="72" height="72" loading="lazy" draggable="false" />
           <p><strong>{t(`castle.deco.${d.id}`)}</strong></p>
           {#if have}<span class="owned">✓ {t('shop.owned')}</span>
-          {:else if !houseUp}<small>🔒 {t('castle.houseFirst')}</small>
+          {:else if !cabinUp}<small>🔒 {t('castle.houseFirst')}</small>
           {:else if d.stage > stage}<small>🔒 {t('castle.locked', { n: d.stage })}</small>
           {:else}<button disabled={!canBuy(d.id, earned, owned, paid)} onclick={() => getDeco(d.id)}><E t="⭐" /> {d.price}</button>
             {#if left < d.price}<small>{t('castle.missing', { n: d.price - left })}</small>{/if}{/if}
         </div>
       {/each}
     </div>
-    {#if houseUp}<p class="small">{t('castle.moveHint')}</p>{/if}
+    {#if cabinUp}<p class="small">{t('castle.moveHint')}</p>{/if}
   {:else}
     {@const key = tab}
-    {#if !houseUp}
+    {#if !cabinUp}
       <p class="card tile">🔒 {t('castle.houseFirst')}</p>
     {:else}
     {@const bg = key === 'garden' ? 'garden-base' : ROOM_IMGS[(Number(key.slice(5)) - 1) % ROOM_IMGS.length]}
@@ -222,9 +219,8 @@
 
 <style>
   .tabs { flex-wrap: wrap; gap: 0.4rem; }
-  .panorama { position: relative; width: min(100%, 44rem); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 1rem; overflow: hidden; background: #e8f3d8; }
+  .panorama { position: relative; width: min(100%, 44rem); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 1rem; overflow: hidden; background: #f9e8e0; }
   .panorama .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .panorama .frame { position: absolute; left: 50%; bottom: 14%; width: 40%; height: auto; transform: translateX(-50%); filter: drop-shadow(0 8px 6px #0004); }
   .panorama .deco { position: absolute; transform: translate(-50%, -100%); height: auto; filter: drop-shadow(0 4px 4px #0004); }
   .panorama .sign { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font-size: clamp(2.5rem, 12vw, 5rem); filter: drop-shadow(0 4px 4px #0004); }
   .panorama .boom { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-size: clamp(2rem, 9vw, 4rem); animation: boom 3s ease-out forwards; pointer-events: none; }

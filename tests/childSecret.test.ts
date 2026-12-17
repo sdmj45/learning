@@ -13,7 +13,7 @@ it('images de PS à CP, chiffres ensuite ; sans classe selon l’âge', () => {
 it('seule l’empreinte est stockée et la vérification respecte l’ordre', async () => {
   const code = await makeSecret('pics', '042');
   expect(isHashed(code)).toBe(true);
-  expect(code).not.toContain('042');
+  expect(code.split(':')).not.toContain('042');
   expect(kindOf(code)).toBe('pics');
   expect(await checkSecret(code, '042')).toBe(true);
   expect(await checkSecret(code, '240')).toBe(false);

@@ -23,8 +23,8 @@ describe('château : du terrain nu au palais', () => {
     const prices = BUILD_STEPS.map((s) => s.price);
     expect(prices.slice(0, 3).reduce((x, y) => x + y, 0)).toBeLessThanOrEqual(30);
     expect([...prices].sort((x, y) => x - y)).toEqual(prices);
-    expect(BUILD_COUNT).toBe(11);
-    expect(prices.reduce((x, y) => x + y, 0)).toBeGreaterThan(15000);
+    expect(BUILD_COUNT).toBe(12);
+    expect(prices.reduce((x, y) => x + y, 0)).toBeGreaterThan(25000);
   });
   it('exige assez d\'étoiles et s\'arrête au palais', () => {
     expect(canBuy('build:1', price('build:1') - 1, [])).toBe(false);
@@ -44,10 +44,11 @@ describe('château : du terrain nu au palais', () => {
     expect(canBuy(fountain.id, 1e9, buildTo(BUILD_COUNT - 1).owned)).toBe(true);
     expect(canBuy(DECOS[0].id, 1e9, [...cabin.owned, DECOS[0].id])).toBe(false);
   });
-  it('anciens achats conservés : maison de pierre = étape 8, décor ou pièce déjà achetés = au moins la cabane', () => {
-    expect(castleStep(['castle:2'])).toBe(CABIN_STEP + 1);
+  it('anciens achats conservés : maison de pierre = étape 7, décor ou pièce déjà achetés = au moins la cabane', () => {
+    expect(castleStep(['castle:2'])).toBe(7);
     expect(castleStage(['castle:2', 'castle:3'])).toBe(3);
-    expect(nextCastle(['castle:2', 'castle:3', 'castle:4'])).toBe('castle:5');
+    expect(castleStage(['castle:2'])).toBe(2);
+    expect(nextCastle(['castle:2', 'castle:3', 'castle:4'])).toBe('build:8');
     expect(castleStep([DECOS[0].id])).toBe(CABIN_STEP);
     expect(castleStep(['room:2'])).toBe(CABIN_STEP);
     expect(nextCastle([DECOS[0].id])).toBe('castle:2');
