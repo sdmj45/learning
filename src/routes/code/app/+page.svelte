@@ -5,6 +5,7 @@
   import { formatInvite } from '$lib/softGate';
   import { EXAM_SECONDS, dailyQuestions, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
+  import SyncBox from '$lib/code/SyncBox.svelte';
   import Dashboard from '$lib/code/Dashboard.svelte';
   import { touchCode } from '$lib/sync.svelte';
 
@@ -23,7 +24,7 @@
   type Run = { mode: 'practice' | 'exam'; title: string; questions: CodeQuestion[]; pass: number; index: number; picked: number[]; checked: boolean; log: { q: CodeQuestion; picked: number[]; ok: boolean }[]; done: boolean };
   let run = $state<Run>();
 
-  onMount(async () => {
+  function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
       if (['fr', 'en', 'zh'].includes(saved.lang)) lang = saved.lang;
@@ -33,7 +34,17 @@
     } catch {
       /* stockage indisponible */
     }
-  });
+  }
+  onMount(load);
+  /** Après une synchronisation : relit la progression fusionnée (déjà écrite sur l'appareil). */
+  function reloadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      if (saved.progress) progress = migrateProgress(saved.progress);
+    } catch {
+      /* ignoré */
+    }
+  }
   $effect(() => {
     if (account.ready && account.gate && !account.me) void goto('/connexion?next=/code/app', { replaceState: true });
   });
@@ -200,6 +211,7 @@
         {/each}
       </ul>
     </section>
+    <SyncBox {t} onsynced={reloadProgress} />
     <p class="small">{t('disclaimer')}</p>
   {:else if run.done}
     <section class="panel">
