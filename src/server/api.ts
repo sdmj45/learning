@@ -386,7 +386,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     let users: { results: unknown[] };
     let plans: unknown[] = [];
     try {
-      users = await db.prepare('SELECT u.id, u.email, u.created_at, u.ai_enabled, u.disabled, u.plan, u.extra_tokens, COALESCE(t.input, 0) AS tokens_in, COALESCE(t.output, 0) AS tokens_out FROM users u LEFT JOIN ai_tokens t ON t.user_id = u.id AND t.month = ? ORDER BY u.id').bind(monthKey(now)).all();
+      users = await db.prepare('SELECT u.id, u.email, u.created_at, u.ai_enabled, u.disabled, u.plan, u.extra_tokens, u.invite_code, COALESCE(t.input, 0) AS tokens_in, COALESCE(t.output, 0) AS tokens_out FROM users u LEFT JOIN ai_tokens t ON t.user_id = u.id AND t.month = ? ORDER BY u.id').bind(monthKey(now)).all();
       try {
         plans = (await db.prepare('SELECT id, name, monthly_tokens, price_note, public, active, stripe_price_id, features FROM plans ORDER BY monthly_tokens').all()).results;
       } catch {

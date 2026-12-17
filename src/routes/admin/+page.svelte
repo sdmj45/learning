@@ -171,6 +171,13 @@
   const users = $derived((data?.users ?? []).filter((u) => u.email.toLowerCase().includes(search.trim().toLowerCase())));
   const free = $derived((data?.invites ?? []).filter((i) => i.uses < i.max_uses));
   const sentCount = $derived(free.filter((i) => i.sent_at).length);
+  const byCode = $derived.by(() => {
+    const m = new Map<string, { email: string; created_at: number }[]>();
+    for (const u of data?.users ?? []) if (u.invite_code) m.set(u.invite_code, [...(m.get(u.invite_code) ?? []), u]);
+    return m;
+  });
+  const usedBy = (code: string) => (byCode.get(code) ?? []).map((u) => `${u.email} (${date(u.created_at)})`).join(', ') || '—';
+  const usesOf = (code?: string | null) => data?.invites.find((i) => i.code === code)?.uses ?? 0;
   const used = $derived((data?.invites ?? []).filter((i) => i.uses >= i.max_uses));
   const tokens = $derived((data?.users ?? []).reduce((n, u) => n + (u.tokens_in ?? 0) + (u.tokens_out ?? 0), 0));
 </script>
@@ -285,7 +292,7 @@
                   </td>
                 {:else}
                   <td colspan="3">
-                    {#if q.status === 'sent'}<span class="badge ok">envoyé</span> <span class="code">{q.invite_code}</span>{:else}<span class="badge bad">refusé</span>{/if}
+                    {#if q.status === 'sent'}{#if usesOf(q.invite_code) > 0}<span class="badge ok">inscrit ✓</span>{:else}<span class="badge">envoyé, pas encore utilisé</span>{/if} <span class="code">{q.invite_code}</span>{:else}<span class="badge bad">refusé</span>{/if}
                     {#if q.handled_at}<small>{date(q.handled_at)}</small>{/if}
                   </td>
                 {/if}
@@ -352,7 +359,7 @@
       <h2>Codes disponibles ({free.length})</h2>
       <div class="scroll">
         <table>
-          <thead><tr><th>Code</th><th>Ouvre</th><th>Pour</th><th>Utilisé</th><th>Envoyé</th><th></th></tr></thead>
+          <thead><tr><th>Code</th><th>Ouvre</th><th>Pour</th><th>Utilisé</th><th>Par</th><th>Envoyé</th><th></th></tr></thead>
           <tbody>
             {#each free as i (i.code)}
               <tr>
@@ -360,11 +367,12 @@
                 <td><span class="badge ok">{productsLabel(i.products)}</span></td>
                 <td>{i.note || '—'}</td>
                 <td>{i.uses}/{i.max_uses}</td>
+                <td class="small">{usedBy(i.code)}</td>
                 <td>{#if i.sent_at}<span class="badge ok">✓ {i.sent_to} · {date(i.sent_at)}</span>{:else}<span class="small">non</span>{/if}</td>
                 <td><button onclick={() => openMail(i.code)}>✉️ {i.sent_at ? 'Renvoyer' : 'Envoyer'}</button></td>
               </tr>
             {:else}
-              <tr><td colspan="6" class="small">Aucun code disponible : créez-en ci-dessus.</td></tr>
+              <tr><td colspan="7" class="small">Aucun code disponible : créez-en ci-dessus.</td></tr>
             {/each}
           </tbody>
         </table>
@@ -374,7 +382,7 @@
           <summary>Déjà utilisés ({used.length})</summary>
           <div class="scroll">
             <table class="gone">
-              <tbody>{#each used as i (i.code)}<tr><td class="code">{i.code}</td><td>{productsLabel(i.products)}</td><td>{i.note || '—'}</td><td>{i.uses}/{i.max_uses}</td></tr>{/each}</tbody>
+              <tbody>{#each used as i (i.code)}<tr><td class="code">{i.code}</td><td>{productsLabel(i.products)}</td><td>{i.note || '—'}</td><td>{i.uses}/{i.max_uses}</td><td class="small">{usedBy(i.code)}</td></tr>{/each}</tbody>
             </table>
           </div>
         </details>

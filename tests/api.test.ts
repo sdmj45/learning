@@ -542,6 +542,7 @@ it('demandes de code : stockées depuis /contact, approuvées ou refusées depui
     expect(sent[0].to).toEqual(['c@d.fr']);
     const after = (await call('/api/admin/requests')).body.requests as { status: string }[];
     expect(after.map((r) => r.status).sort()).toEqual(['rejected', 'sent']);
+    expect((await call('/api/admin/overview')).body.users.every((u: Record<string, unknown>) => 'invite_code' in u)).toBe(true);
   } finally {
     globalThis.fetch = realFetch;
   }
