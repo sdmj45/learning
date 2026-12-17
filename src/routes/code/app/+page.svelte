@@ -27,6 +27,9 @@
   // Lecture à voix haute : auto en examen par défaut, désactivée par défaut à l'entraînement.
   let autoExam = $state(true);
   let autoPractice = $state(false);
+  let autoNext = $state(true);
+  /** Relecture d'une question déjà répondue (séries d'entraînement seulement) : index dans le journal. */
+  let peek = $state<number | null>(null);
   let voiceReady = $state(false);
   let speaking = $state(false);
 
@@ -38,6 +41,7 @@
       else if (navigator.language.startsWith('en')) lang = 'en';
       if (typeof saved.autoExam === 'boolean') autoExam = saved.autoExam;
       if (typeof saved.autoPractice === 'boolean') autoPractice = saved.autoPractice;
+      if (typeof saved.autoNext === 'boolean') autoNext = saved.autoNext;
       if (saved.progress) progress = migrateProgress(saved.progress);
     } catch {
       /* stockage indisponible */
@@ -64,6 +68,18 @@
     if (id && voiceReady && !checked && hasVoice(id) && (run?.mode === 'exam' ? autoExam : autoPractice)) read(id);
     return stopVoice;
   });
+  $effect(() => {
+    void run;
+    peek = null;
+  });
+  // Entraînement : bonne réponse → question suivante après 2 s (pas sur une erreur, pas pendant une relecture, pas sur la dernière question).
+  $effect(() => {
+    if (!run || run.mode !== 'practice' || run.done || !run.checked || peek !== null || !autoNext || speaking) return;
+    if (!run.log[run.log.length - 1]?.ok || run.index + 1 >= run.questions.length) return;
+    const id = setTimeout(next, 2000);
+    return () => clearTimeout(id);
+  });
+  const peekItem = $derived(run && run.mode === 'practice' && peek !== null && peek < run.index ? run.log[peek] : undefined);
   function read(id: string) {
     void playVoice(id, (p) => (speaking = p)).then(() => (speaking = false));
   }
@@ -78,7 +94,7 @@
       // Une synchronisation a pu écrire des réponses d'un autre appareil depuis la lecture : on fusionne avant d'écrire.
       const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}');
       if (stored.progress) progress = mergeProgress(migrateProgress(stored.progress), migrateProgress($state.snapshot(progress)));
-      localStorage.setItem(KEY, JSON.stringify({ lang, autoExam, autoPractice, progress: $state.snapshot(progress) }));
+      localStorage.setItem(KEY, JSON.stringify({ lang, autoExam, autoPractice, autoNext, progress: $state.snapshot(progress) }));
       touchCode();
     } catch {
       /* ignoré */
@@ -217,7 +233,8 @@
       <button class="primary" onclick={startExam}>{t('startExam')}</button>
       <p class="small">🔊 {t('voiceSettings')}</p>
       <label class="small"><input type="checkbox" bind:checked={autoExam} onchange={save} /> {t('autoExam')}</label><br />
-      <label class="small"><input type="checkbox" bind:checked={autoPractice} onchange={save} /> {t('autoPractice')}</label>
+      <label class="small"><input type="checkbox" bind:checked={autoPractice} onchange={save} /> {t('autoPractice')}</label><br />
+      <label class="small"><input type="checkbox" bind:checked={autoNext} onchange={save} /> {t('autoNext')}</label>
       {#if progress.exams.length}
         <h3>{t('history')}</h3>
         <ul class="plain">{#each [...progress.exams].reverse().slice(0, 5) as e (e.at)}<li>{date(e.at)} · {e.score}/{e.total} · {e.score >= e.pass ? '✅' : '❌'}</li>{/each}</ul>
@@ -259,6 +276,31 @@
       {/if}
       <p class="row"><button class="primary" onclick={() => (run = undefined)}>{t('home')}</button></p>
     </section>
+  {:else if peekItem && peek !== null}
+    <section class="panel">
+      <p class="small">{run.title} · {t('question', { i: peek + 1, n: run.questions.length })} · {t('reviewing')}</p>
+      {#if peekItem.q.img}<img class="pic" src={peekItem.q.img} alt="" />{/if}
+      <h2 class="q">{peekItem.q.q[lang]}</h2>
+      <ul class="choices">
+        {#each peekItem.q.choices as c, i (i)}
+          <li>
+            <div class="choice" class:on={peekItem.picked.includes(i)} class:good={peekItem.q.answers.includes(i)} class:bad={peekItem.picked.includes(i) && !peekItem.q.answers.includes(i)}>
+              <span class="letter">{letters[i]}</span><span>{c[lang]}</span>
+            </div>
+          </li>
+        {/each}
+      </ul>
+      <div class="feedback" class:okbox={peekItem.ok} class:errbox={!peekItem.ok}>
+        <strong>{peekItem.ok ? t('right') : t('wrong')}</strong>
+        <p><strong>{t('why')} :</strong> {peekItem.q.explain[lang]}</p>
+        {#if peekItem.q.ref}<p class="small">{peekItem.q.ref}</p>{/if}
+      </div>
+      <p class="row">
+        {#if peek > 0}<button onclick={() => (peek = peek! - 1)}>{t('prevQ')}</button>{/if}
+        {#if peek + 1 < run.index}<button onclick={() => (peek = peek! + 1)}>{t('nextReview')}</button>{/if}
+        <button class="primary" onclick={() => (peek = null)}>{t('backCurrent')}</button>
+      </p>
+    </section>
   {:else if current}
     <section class="panel">
       <p class="small">{run.title} · {t('question', { i: run.index + 1, n: run.questions.length })}{#if run.mode === 'exam'} · <strong class:late={left <= 5} role="timer">⏱ {t('timeLeft', { n: left })}</strong>{/if}</p>
@@ -291,6 +333,7 @@
       {:else}
         <p class="row"><button class="primary" onclick={validate} disabled={!run.picked.length}>{run.mode === 'exam' && run.index + 1 >= run.questions.length ? t('finish') : run.mode === 'exam' ? t('next') : t('validate')}</button></p>
       {/if}
+      {#if run.mode === 'practice' && run.index > 0}<p class="row"><button onclick={() => (peek = run!.index - 1)}>{t('prevQ')}</button></p>{/if}
       <p class="small"><button class="link" onclick={() => (run = undefined)}>{t('quit')}</button></p>
     </section>
   {/if}
