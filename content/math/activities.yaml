@@ -63,6 +63,11 @@ objectives:
   - { id: o.m-cm2-grands-nombres, conceptId: nombres.grands, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.m-cm2-calcul-mental, conceptId: calc.mental, band: core, ageRange: [9, 12], minutes: 8 }
   - { id: o.m-cm2-conversions, conceptId: grand.conversions, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-fractions-dec, conceptId: nombres.fractions-dec, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-proportionnalite, conceptId: calc.proportionnalite, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-durees, conceptId: grand.durees-problemes, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-problemes, conceptId: nombres.problemes, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-donnees, conceptId: nombres.donnees, band: core, ageRange: [9, 12], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -140,3 +145,8 @@ activities:
   - { id: m-cm2-grands-nombres, step: 21, wave: 4, objectiveId: o.m-cm2-grands-nombres, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-grands-nombres-1, m-cm2-grands-nombres-2], count: 6 }
   - { id: m-cm2-calcul-mental, step: 22, wave: 4, objectiveId: o.m-cm2-calcul-mental, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-calcul-mental-1, m-cm2-calcul-mental-2, m-cm2-calcul-mental-3], count: 6 }
   - { id: m-cm2-conversions, step: 23, wave: 4, objectiveId: o.m-cm2-conversions, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-conversions-1, m-cm2-conversions-2, m-cm2-conversions-3], count: 6 }
+  - { id: m-cm2-fractions-dec, step: 24, wave: 4, objectiveId: o.m-cm2-fractions-dec, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-fractions-dec-1, m-cm2-fractions-dec-2, m-cm2-fractions-dec-3], count: 6 }
+  - { id: m-cm2-proportionnalite, step: 25, wave: 4, objectiveId: o.m-cm2-proportionnalite, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-proportionnalite-1, m-cm2-proportionnalite-2], count: 6 }
+  - { id: m-cm2-durees, step: 26, wave: 4, objectiveId: o.m-cm2-durees, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-durees-1, m-cm2-durees-2], count: 6 }
+  - { id: m-cm2-problemes, step: 27, wave: 4, objectiveId: o.m-cm2-problemes, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-problemes-1, m-cm2-problemes-2], count: 6 }
+  - { id: m-cm2-donnees, step: 28, wave: 4, objectiveId: o.m-cm2-donnees, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-donnees-1, m-cm2-donnees-2], count: 6 }

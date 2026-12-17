@@ -154,3 +154,27 @@ templates:
       - id: droits
         pick: 3
         pairs: [["📚", "Aller à l'école"], ["🏥", "Être soigné"], ["🏠", "Avoir un toit"], ["🍎", "Manger à sa faim"], ["🛝", "Jouer"]]
+  - id: e-cm2-lois-1
+    conceptId: emc.lois
+    hints: 2
+    items:
+      - { id: q1, q: e-cm2-lois-1.q1, options: ["Liberté, Égalité, Fraternité", "Travail, Famille, Patrie", "Unité, Force, Paix"] }
+      - { id: q2, q: e-cm2-lois-1.q2, options: ["l'État est neutre et respecte toutes les croyances", "interdire toutes les religions", "imposer une religion"] }
+      - { id: q3, q: e-cm2-lois-1.q3, options: ["18 ans", "16 ans", "21 ans"] }
+      - { id: q4, q: e-cm2-lois-1.q4, options: ["le Parlement (députés et sénateurs)", "le maire seul", "les professeurs"] }
+      - { id: q5, q: e-cm2-lois-1.q5, options: ["respecter les autres et les règles", "arriver quand on veut", "choisir ses cours"] }
+      - { id: q6, q: e-cm2-lois-1.q6, options: ["aller à l'école", "travailler", "voter"] }
+      - { id: q7, q: e-cm2-lois-1.q7, options: ["la justice (les tribunaux)", "le maire", "les professeurs"] }
+      - { id: q8, q: e-cm2-lois-1.q8, options: ["le maire", "le président de la République", "le préfet"] }
+      - { id: q9, q: e-cm2-lois-1.q9, options: ["protéger ses données personnelles", "donner son mot de passe", "publier son adresse"] }
+      - { id: q10, q: e-cm2-lois-1.q10, options: ["secret", "public", "payant"] }
+      - { id: q11, q: e-cm2-lois-1.q11, options: ["les mêmes droits pour tous", "les mêmes goûts pour tous", "le même métier pour tous"] }
+      - { id: q12, q: e-cm2-lois-1.q12, options: ["Marianne", "un lion", "un ours"] }
+  - id: e-cm2-lois-2
+    conceptId: emc.lois
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Droit", "Devoir"]
+        pick: 6
+        cards: [["Être soigné", 0], ["Respecter la loi", 1], ["Aller à l'école", 0], ["Payer ses impôts", 1], ["Exprimer son opinion", 0], ["Respecter les autres", 1], ["Être protégé", 0], ["Ne pas jeter de déchets par terre", 1]]

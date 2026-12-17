@@ -632,3 +632,125 @@ templates:
       - { id: s1, cards: ["45 s", "2 min", "1 h"] }
       - { id: s2, cards: ["120 s", "5 min", "1 h"] }
       - { id: s3, cards: ["30 s", "10 min", "2 h"] }
+  - id: m-cm2-fractions-dec-1
+    conceptId: nombres.fractions-dec
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-fractions-dec-1.q1, options: ["0,3", "0,03", "3,0"] }
+      - { id: q2, q: m-cm2-fractions-dec-1.q2, options: ["25/100", "25/10", "2,5/100"] }
+      - { id: q3, q: m-cm2-fractions-dec-1.q3, options: ["7/10", "7/20", "12/10"] }
+      - { id: q4, q: m-cm2-fractions-dec-1.q4, options: ["3,4", "3,04", "3,004"] }
+      - { id: q5, q: m-cm2-fractions-dec-1.q5, options: ["15", "12", "5"] }
+      - { id: q6, q: m-cm2-fractions-dec-1.q6, options: ["0,07", "0,7", "7,00"] }
+      - { id: q7, q: m-cm2-fractions-dec-1.q7, options: ["5/10", "1/4", "2/3"] }
+      - { id: q8, q: m-cm2-fractions-dec-1.q8, options: ["9", "4", "12"] }
+      - { id: q9, q: m-cm2-fractions-dec-1.q9, options: ["plus grand que 1", "plus petit que 1", "égal à 1"] }
+      - { id: q10, q: m-cm2-fractions-dec-1.q10, options: ["4 + 5/10 + 6/100", "4 + 5/100 + 6/10", "45 + 6/10"] }
+      - { id: q11, q: m-cm2-fractions-dec-1.q11, options: ["4", "3", "7"] }
+      - { id: q12, q: m-cm2-fractions-dec-1.q12, options: ["2,3", "2,03", "5/10"] }
+  - id: m-cm2-fractions-dec-2
+    conceptId: nombres.fractions-dec
+    hints: 2
+    sort:
+      - { id: s1, cards: ["0,5", "0,52", "0,6", "1,05"] }
+      - { id: s2, cards: ["0,09", "0,1", "0,19", "0,9"] }
+      - { id: s3, cards: ["2,3", "2,35", "2,4", "3,02"] }
+  - id: m-cm2-fractions-dec-3
+    conceptId: nombres.fractions-dec
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["1/2", "0,5"], ["1/4", "0,25"], ["3/4", "0,75"], ["1/10", "0,1"], ["1/5", "0,2"], ["3/10", "0,3"], ["9/100", "0,09"]]
+  - id: m-cm2-proportionnalite-1
+    conceptId: calc.proportionnalite
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-proportionnalite-1.q1, options: ["18 €", "12 €", "15 €"] }
+      - { id: q2, q: m-cm2-proportionnalite-1.q2, options: ["400 g", "800 g", "204 g"] }
+      - { id: q3, q: m-cm2-proportionnalite-1.q3, options: ["40", "50", "30"] }
+      - { id: q4, q: m-cm2-proportionnalite-1.q4, options: ["50", "25", "100"] }
+      - { id: q5, q: m-cm2-proportionnalite-1.q5, options: ["45", "4,5", "90"] }
+      - { id: q6, q: m-cm2-proportionnalite-1.q6, options: ["180 km", "63 km", "120 km"] }
+      - { id: q7, q: m-cm2-proportionnalite-1.q7, options: ["2 km", "200 m", "20 km"] }
+      - { id: q8, q: m-cm2-proportionnalite-1.q8, options: ["5 €", "4 €", "2,50 €"] }
+      - { id: q9, q: m-cm2-proportionnalite-1.q9, options: ["30", "35", "10"] }
+      - { id: q10, q: m-cm2-proportionnalite-1.q10, options: ["8 €", "9 €", "5 €"] }
+      - { id: q11, q: m-cm2-proportionnalite-1.q11, options: ["5", "15", "25"] }
+      - { id: q12, q: m-cm2-proportionnalite-1.q12, options: ["30 L", "24 L", "17 L"] }
+  - id: m-cm2-proportionnalite-2
+    conceptId: calc.proportionnalite
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["50 %", "la moitié"], ["25 %", "le quart"], ["75 %", "les trois quarts"], ["10 %", "le dixième"], ["100 %", "le tout"], ["20 %", "le cinquième"]]
+  - id: m-cm2-durees-1
+    conceptId: grand.durees-problemes
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-durees-1.q1, options: ["16 h 15", "15 h 75", "16 h 45"] }
+      - { id: q2, q: m-cm2-durees-1.q2, options: ["45 min", "85 min", "35 min"] }
+      - { id: q3, q: m-cm2-durees-1.q3, options: ["150 min", "230 min", "120 min"] }
+      - { id: q4, q: m-cm2-durees-1.q4, options: ["2 h 15 min", "1 h 35 min", "2 h 35 min"] }
+      - { id: q5, q: m-cm2-durees-1.q5, options: ["2 h 20 min", "3 h 20 min", "2 h 40 min"] }
+      - { id: q6, q: m-cm2-durees-1.q6, options: ["240 s", "400 s", "120 s"] }
+      - { id: q7, q: m-cm2-durees-1.q7, options: ["18 h 35", "17 h 95", "18 h 25"] }
+      - { id: q8, q: m-cm2-durees-1.q8, options: ["11 h 05", "10 h 65", "11 h 15"] }
+      - { id: q9, q: m-cm2-durees-1.q9, options: ["195 min", "315 min", "215 min"] }
+      - { id: q10, q: m-cm2-durees-1.q10, options: ["72 h", "36 h", "60 h"] }
+      - { id: q11, q: m-cm2-durees-1.q11, options: ["2 h 15 min", "1 h 75 min", "2 h 05 min"] }
+  - id: m-cm2-durees-2
+    conceptId: grand.durees-problemes
+    hints: 2
+    sort:
+      - { id: s1, cards: ["45 s", "100 s", "2 min"] }
+      - { id: s2, cards: ["1 h", "75 min", "2 h"] }
+      - { id: s3, cards: ["50 min", "1 h 5 min", "70 min", "2 h"] }
+      - { id: s4, cards: ["30 min", "1 h", "90 min", "2 h"] }
+  - id: m-cm2-problemes-1
+    conceptId: nombres.problemes
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-problemes-1.q1, options: ["7,50 €", "6,50 €", "4,50 €"] }
+      - { id: q2, q: m-cm2-problemes-1.q2, options: ["8", "7", "9"] }
+      - { id: q3, q: m-cm2-problemes-1.q3, options: ["84", "74", "19"] }
+      - { id: q4, q: m-cm2-problemes-1.q4, options: ["6,50 €", "7,50 €", "33,50 €"] }
+      - { id: q5, q: m-cm2-problemes-1.q5, options: ["4", "3", "5"] }
+      - { id: q6, q: m-cm2-problemes-1.q6, options: ["4 €", "0,40 €", "5,80 €"] }
+      - { id: q7, q: m-cm2-problemes-1.q7, options: ["41", "49", "25"] }
+      - { id: q8, q: m-cm2-problemes-1.q8, options: ["3 €", "75 €", "10 €"] }
+      - { id: q9, q: m-cm2-problemes-1.q9, options: ["12", "40", "14"] }
+      - { id: q10, q: m-cm2-problemes-1.q10, options: ["6 L", "5,5 L", "4,5 L"] }
+      - { id: q11, q: m-cm2-problemes-1.q11, options: ["10 €", "40 €", "20 €"] }
+      - { id: q12, q: m-cm2-problemes-1.q12, options: ["12", "13", "11"] }
+  - id: m-cm2-problemes-2
+    conceptId: nombres.problemes
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Partager 24 bonbons entre 4 enfants", "24 ÷ 4"], ["Acheter 3 objets à 5 € chacun", "3 × 5"], ["Avoir 30 € et en dépenser 12", "30 − 12"], ["Réunir 15 billes et 20 billes", "15 + 20"], ["Combien de paquets de 6 dans 30 œufs ?", "30 ÷ 6"], ["Doubler 17", "17 × 2"]]
+  - id: m-cm2-donnees-1
+    conceptId: nombres.donnees
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-donnees-1.q1, options: ["13", "12", "14"] }
+      - { id: q2, q: m-cm2-donnees-1.q2, options: ["impossible", "certain", "probable"] }
+      - { id: q3, q: m-cm2-donnees-1.q3, options: ["certain", "impossible", "peu probable"] }
+      - { id: q4, q: m-cm2-donnees-1.q4, options: ["impossible", "certain", "probable"] }
+      - { id: q5, q: m-cm2-donnees-1.q5, options: ["très probable", "impossible", "peu probable"] }
+      - { id: q6, q: m-cm2-donnees-1.q6, options: ["12", "11", "15"] }
+      - { id: q7, q: m-cm2-donnees-1.q7, options: ["7", "6", "8"] }
+      - { id: q8, q: m-cm2-donnees-1.q8, options: ["la plus grande valeur", "la plus petite valeur", "la moyenne"] }
+      - { id: q9, q: m-cm2-donnees-1.q9, options: ["à 12 h", "à 8 h", "à 16 h"] }
+      - { id: q10, q: m-cm2-donnees-1.q10, options: ["2", "1", "6"] }
+      - { id: q11, q: m-cm2-donnees-1.q11, options: ["12", "10", "8"] }
+  - id: m-cm2-donnees-2
+    conceptId: nombres.donnees
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Impossible", "Possible mais pas certain", "Certain"]
+        pick: 6
+        cards: [["Obtenir 7 avec un dé à 6 faces", 0], ["Tirer une boule rouge dans un sac de boules rouges", 2], ["Il pleuvra demain", 1], ["Obtenir un nombre pair avec un dé", 1], ["Après la nuit, le jour se lève", 2], ["Obtenir 0 avec un dé normal", 0], ["Tirer la boule bleue parmi 9 rouges et 1 bleue", 1]]

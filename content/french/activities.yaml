@@ -21,6 +21,15 @@ objectives:
   - { id: o.fr-proposition, conceptId: fr.proposition, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.fr-imperatif-cond, conceptId: fr.imperatif-cond, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.fr-dictee, conceptId: fr.dictee, band: core, ageRange: [6, 13], minutes: 6 }
+  - { id: o.f-cm2-homophones, conceptId: fr.homophones, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-attribut, conceptId: fr.attribut, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-classes, conceptId: fr.classes-mots, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-phrases, conceptId: fr.formes-phrase, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-temps, conceptId: fr.temps-cm2, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-expressions, conceptId: fr.expressions, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-familles, conceptId: fr.familles, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-ponctuation, conceptId: fr.ponctuation, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.f-cm2-accords, conceptId: fr.accords-cm2, band: core, ageRange: [9, 12], minutes: 8 }
 activities:
   - { id: fr-phrase, step: 1, objectiveId: o.fr-phrase, mode: mission, stage: practise, difficulty: 1, templates: [fr-phrase, fr-ordre-phrase], count: 6 }
   - { id: fr-nature-mots, step: 2, objectiveId: o.fr-nature-mots, mode: mission, stage: practise, difficulty: 1, templates: [fr-nature-mots, fr-tri-nature], count: 6 }
@@ -44,3 +53,12 @@ activities:
   - { id: fr-proposition, step: 20, objectiveId: o.fr-proposition, mode: mission, stage: practise, difficulty: 4, templates: [fr-proposition], count: 6 }
   - { id: fr-imperatif-cond, step: 21, objectiveId: o.fr-imperatif-cond, mode: mission, stage: practise, difficulty: 4, templates: [fr-imperatif-cond], count: 6 }
   - { id: fr-dictee, step: 22, objectiveId: o.fr-dictee, mode: mission, stage: practise, difficulty: 2, templates: [fr-dictee], count: 6 }
+  - { id: f-cm2-homophones, step: 23, objectiveId: o.f-cm2-homophones, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-homophones-1, f-cm2-homophones-2, f-cm2-homophones-3], count: 6 }
+  - { id: f-cm2-attribut, step: 24, objectiveId: o.f-cm2-attribut, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-attribut-1], count: 6 }
+  - { id: f-cm2-classes, step: 25, objectiveId: o.f-cm2-classes, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-classes-1, f-cm2-classes-2], count: 6 }
+  - { id: f-cm2-phrases, step: 26, objectiveId: o.f-cm2-phrases, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-phrases-1, f-cm2-phrases-2], count: 6 }
+  - { id: f-cm2-temps, step: 27, objectiveId: o.f-cm2-temps, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-temps-1, f-cm2-temps-2], count: 6 }
+  - { id: f-cm2-expressions, step: 28, objectiveId: o.f-cm2-expressions, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-expressions-1, f-cm2-expressions-2], count: 6 }
+  - { id: f-cm2-familles, step: 29, objectiveId: o.f-cm2-familles, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-familles-1, f-cm2-familles-2], count: 6 }
+  - { id: f-cm2-ponctuation, step: 30, objectiveId: o.f-cm2-ponctuation, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-ponctuation-1], count: 6 }
+  - { id: f-cm2-accords, step: 31, objectiveId: o.f-cm2-accords, mode: mission, stage: practise, difficulty: 3, templates: [f-cm2-accords-1, f-cm2-accords-2], count: 6 }

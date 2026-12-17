@@ -26,5 +26,8 @@ concepts:
   - { id: sc.materiaux, topicId: sc-cm, kind: skill, grade: CM2 }
   - { id: sc.lune, topicId: sc-cm, kind: skill, grade: CM2 }
   - { id: sc.ecosysteme, topicId: sc-cm, kind: skill, grade: 6e }
+  - { id: sc.digestion, topicId: sc-cm, kind: skill, grade: CM2 }
+  - { id: sc.changements-etat, topicId: sc-cm, kind: skill, grade: CM2 }
+  - { id: sc.technologie, topicId: sc-cm, kind: skill, grade: CM2 }
 edges: []
 curriculumRefs: []

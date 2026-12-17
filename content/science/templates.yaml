@@ -409,3 +409,72 @@ templates:
         bins: ["💧", "🧊"]
         pick: 4
         cards: [["eau", 0], ["lait", 0], ["jus", 0], ["huile", 0], ["glace", 1], ["bois", 1], ["pierre", 1], ["fer", 1]]
+  - id: s-cm2-corps-1
+    conceptId: sc.digestion
+    hints: 2
+    items:
+      - { id: q1, q: s-cm2-corps-1.q1, options: ["dans la bouche", "dans l'intestin grêle", "dans le gros intestin"] }
+      - { id: q2, q: s-cm2-corps-1.q2, options: ["les poumons", "le cœur", "l'estomac"] }
+      - { id: q3, q: s-cm2-corps-1.q3, options: ["le cœur", "le foie", "le rein"] }
+      - { id: q4, q: s-cm2-corps-1.q4, options: ["dans l'intestin grêle", "dans l'œsophage", "dans la trachée"] }
+      - { id: q5, q: s-cm2-corps-1.q5, options: ["le dioxygène", "le dioxyde de carbone", "l'azote"] }
+      - { id: q6, q: s-cm2-corps-1.q6, options: ["le dioxyde de carbone", "le dioxygène", "l'hélium"] }
+      - { id: q7, q: s-cm2-corps-1.q7, options: ["les reins", "le foie", "la rate"] }
+      - { id: q8, q: s-cm2-corps-1.q8, options: ["l'œsophage", "la trachée", "l'artère"] }
+      - { id: q9, q: s-cm2-corps-1.q9, options: ["les artères", "les veines", "les bronches"] }
+      - { id: q10, q: s-cm2-corps-1.q10, options: ["plus vite", "moins vite", "pareil"] }
+      - { id: q11, q: s-cm2-corps-1.q11, options: ["nez, trachée, bronches, poumons", "bouche, œsophage, estomac, intestin", "nez, cœur, poumons, reins"] }
+  - id: s-cm2-corps-2
+    conceptId: sc.digestion
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["poumons", "échanges de gaz avec l'air"], ["cœur", "fait circuler le sang"], ["estomac", "brasse les aliments"], ["intestin grêle", "absorbe les nutriments"], ["reins", "filtrent le sang"], ["bouche", "mastique les aliments"]]
+  - id: s-cm2-etats-1
+    conceptId: sc.changements-etat
+    hints: 2
+    items:
+      - { id: q1, q: s-cm2-etats-1.q1, options: ["la fusion", "la solidification", "la condensation"] }
+      - { id: q2, q: s-cm2-etats-1.q2, options: ["la solidification", "la fusion", "la vaporisation"] }
+      - { id: q3, q: s-cm2-etats-1.q3, options: ["la vaporisation", "la condensation", "la fusion"] }
+      - { id: q4, q: s-cm2-etats-1.q4, options: ["la condensation", "la vaporisation", "la solidification"] }
+      - { id: q5, q: s-cm2-etats-1.q5, options: ["0 °C", "100 °C", "10 °C"] }
+      - { id: q6, q: s-cm2-etats-1.q6, options: ["100 °C", "0 °C", "50 °C"] }
+      - { id: q7, q: s-cm2-etats-1.q7, options: ["une solution (mélange homogène)", "un mélange hétérogène", "un liquide pur"] }
+      - { id: q8, q: s-cm2-etats-1.q8, options: ["précipitations", "évaporation", "fusion"] }
+      - { id: q9, q: s-cm2-etats-1.q9, options: ["l'eau liquide qui devient vapeur", "l'eau qui gèle", "l'eau qui se dissout"] }
+      - { id: q10, q: s-cm2-etats-1.q10, options: ["l'eau et l'huile", "l'eau et le sel dissous", "l'eau et le sucre dissous"] }
+      - { id: q11, q: s-cm2-etats-1.q11, options: ["passe de l'état solide à liquide", "passe de l'état gazeux à liquide", "gèle"] }
+      - { id: q12, q: s-cm2-etats-1.q12, options: ["gazeux", "liquide", "solide"] }
+  - id: s-cm2-etats-2
+    conceptId: sc.changements-etat
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Solide", "Liquide", "Gaz"]
+        pick: 6
+        cards: [["glace", 0], ["vapeur d'eau", 2], ["lait", 1], ["pierre", 0], ["air", 2], ["huile", 1], ["bois", 0], ["jus d'orange", 1]]
+  - id: s-cm2-technologie-1
+    conceptId: sc.technologie
+    hints: 2
+    items:
+      - { id: q1, q: s-cm2-technologie-1.q1, options: ["le vent", "le charbon", "le pétrole"] }
+      - { id: q2, q: s-cm2-technologie-1.q2, options: ["le pétrole", "le Soleil", "l'eau des barrages"] }
+      - { id: q3, q: s-cm2-technologie-1.q3, options: ["il ouvre ou ferme le circuit", "il produit de l'électricité", "il éclaire"] }
+      - { id: q4, q: s-cm2-technologie-1.q4, options: ["fermé", "ouvert", "coupé"] }
+      - { id: q5, q: s-cm2-technologie-1.q5, options: ["le cuivre", "le plastique", "le bois"] }
+      - { id: q6, q: s-cm2-technologie-1.q6, options: ["le caoutchouc", "le fer", "l'aluminium"] }
+      - { id: q7, q: s-cm2-technologie-1.q7, options: ["la lumière du Soleil en électricité", "le vent en électricité", "l'eau en gaz"] }
+      - { id: q8, q: s-cm2-technologie-1.q8, options: ["du vent", "du Soleil", "du charbon"] }
+      - { id: q9, q: s-cm2-technologie-1.q9, options: ["griller du pain", "éclairer", "mesurer"] }
+      - { id: q10, q: s-cm2-technologie-1.q10, options: ["pour préserver les ressources et la planète", "parce qu'elle est gratuite", "elle ne sert à rien"] }
+      - { id: q11, q: s-cm2-technologie-1.q11, options: ["une source d'énergie électrique", "un interrupteur", "un conducteur"] }
+  - id: s-cm2-technologie-2
+    conceptId: sc.technologie
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Renouvelable", "Non renouvelable"]
+        pick: 6
+        cards: [["solaire", 0], ["charbon", 1], ["vent", 0], ["pétrole", 1], ["eau des rivières", 0], ["gaz naturel", 1], ["uranium", 1]]

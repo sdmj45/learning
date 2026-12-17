@@ -10,6 +10,7 @@ objectives:
   - { id: o.ge-metropole, conceptId: ge.metropole, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.ge-littoraux, conceptId: ge.littoraux, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.ge-monde, conceptId: ge.monde, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.g-cm2-france-europe, conceptId: ge.europe, band: core, ageRange: [9, 12], minutes: 8 }
 activities:
   - { id: ge-plan, step: 1, objectiveId: o.ge-plan, mode: mission, stage: practise, difficulty: 2, templates: [ge-plan, ge-plan-tri], count: 6 }
   - { id: ge-continents, step: 2, objectiveId: o.ge-continents, mode: mission, stage: practise, difficulty: 2, templates: [ge-continents, ge-continents-tri], count: 6 }
@@ -22,3 +23,4 @@ activities:
   - { id: ge-metropole, step: 9, objectiveId: o.ge-metropole, mode: mission, stage: practise, difficulty: 4, templates: [ge-metropole], count: 6 }
   - { id: ge-littoraux, step: 10, objectiveId: o.ge-littoraux, mode: mission, stage: practise, difficulty: 4, templates: [ge-littoraux], count: 6 }
   - { id: ge-monde, step: 11, objectiveId: o.ge-monde, mode: mission, stage: practise, difficulty: 4, templates: [ge-monde], count: 6 }
+  - { id: g-cm2-france-europe, step: 12, objectiveId: o.g-cm2-france-europe, mode: mission, stage: practise, difficulty: 3, templates: [g-cm2-france-europe-1, g-cm2-france-europe-2], count: 6 }

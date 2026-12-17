@@ -380,3 +380,207 @@ templates:
         bins: ["Où ?", "Quand ?"]
         pick: 4
         cards: [["à l'école", 0], ["dans le jardin", 0], ["sur la table", 0], ["en ville", 0], ["hier soir", 1], ["ce matin", 1], ["demain", 1], ["en hiver", 1]]
+  - id: f-cm2-homophones-1
+    conceptId: fr.homophones
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-homophones-1.q1, options: ["a", "à", "as"] }
+      - { id: q2, q: f-cm2-homophones-1.q2, options: ["à", "a", "as"] }
+      - { id: q3, q: f-cm2-homophones-1.q3, options: ["et", "est", "es"] }
+      - { id: q4, q: f-cm2-homophones-1.q4, options: ["est", "et", "ai"] }
+      - { id: q5, q: f-cm2-homophones-1.q5, options: ["ont", "on", "son"] }
+      - { id: q6, q: f-cm2-homophones-1.q6, options: ["On", "Ont", "Son"] }
+      - { id: q7, q: f-cm2-homophones-1.q7, options: ["sont", "son", "s'ont"] }
+      - { id: q8, q: f-cm2-homophones-1.q8, options: ["son", "sont", "s'ont"] }
+      - { id: q9, q: f-cm2-homophones-1.q9, options: ["ou", "où", "u"] }
+      - { id: q10, q: f-cm2-homophones-1.q10, options: ["Où", "Ou", "Oui"] }
+      - { id: q11, q: f-cm2-homophones-1.q11, options: ["se", "ce", "ses"] }
+      - { id: q12, q: f-cm2-homophones-1.q12, options: ["Ce", "Se", "Ses"] }
+      - { id: q13, q: f-cm2-homophones-1.q13, options: ["ses", "ces", "s'es"] }
+      - { id: q14, q: f-cm2-homophones-1.q14, options: ["leurs", "leur", "leurre"] }
+  - id: f-cm2-homophones-2
+    conceptId: fr.homophones
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["on", "se remplace par « il »"], ["ont", "se remplace par « avaient »"], ["sont", "se remplace par « étaient »"], ["son", "se remplace par « mon »"], ["est", "se remplace par « était »"], ["a", "se remplace par « avait »"]]
+  - id: f-cm2-homophones-3
+    conceptId: fr.homophones
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["a", "à"]
+        pick: 6
+        cards: [["Il ___ faim", 0], ["Je vais ___ Paris", 1], ["Elle ___ un vélo", 0], ["Nous parlons ___ Luc", 1], ["Tom ___ gagné", 0], ["Un verre ___ eau", 1], ["Il ___ dit la vérité", 0], ["Prête-le ___ ton frère", 1]]
+  - id: f-cm2-attribut-1
+    conceptId: fr.attribut
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-attribut-1.q1, options: ["bleu", "ciel", "est"] }
+      - { id: q2, q: f-cm2-attribut-1.q2, options: ["sembler", "manger", "courir"] }
+      - { id: q3, q: f-cm2-attribut-1.q3, options: ["fatigués", "enfants", "semblent"] }
+      - { id: q4, q: f-cm2-attribut-1.q4, options: ["contentes", "content", "contente"] }
+      - { id: q5, q: f-cm2-attribut-1.q5, options: ["un COD", "un attribut", "un sujet"] }
+      - { id: q6, q: f-cm2-attribut-1.q6, options: ["l'attribut du sujet", "un COD", "un complément de lieu"] }
+      - { id: q7, q: f-cm2-attribut-1.q7, options: ["chaude", "chaud", "chauds"] }
+      - { id: q8, q: f-cm2-attribut-1.q8, options: ["ranger", "paraître", "rester"] }
+      - { id: q9, q: f-cm2-attribut-1.q9, options: ["le sujet", "le verbe", "le COD"] }
+      - { id: q10, q: f-cm2-attribut-1.q10, options: ["heureux", "nous", "sommes"] }
+      - { id: q11, q: f-cm2-attribut-1.q11, options: ["fanées", "fané", "fanés"] }
+      - { id: q12, q: f-cm2-attribut-1.q12, options: ["est devenu", "mon frère", "pilote"] }
+  - id: f-cm2-classes-1
+    conceptId: fr.classes-mots
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-classes-1.q1, options: ["adjectif", "déterminant", "adverbe"] }
+      - { id: q2, q: f-cm2-classes-1.q2, options: ["un déterminant", "un pronom", "un adjectif"] }
+      - { id: q3, q: f-cm2-classes-1.q3, options: ["adverbe", "adjectif", "nom"] }
+      - { id: q4, q: f-cm2-classes-1.q4, options: ["un pronom", "un déterminant", "un nom"] }
+      - { id: q5, q: f-cm2-classes-1.q5, options: ["une préposition", "une conjonction", "un adverbe"] }
+      - { id: q6, q: f-cm2-classes-1.q6, options: ["une conjonction", "une préposition", "un pronom"] }
+      - { id: q7, q: f-cm2-classes-1.q7, options: ["toujours", "petit", "maison"] }
+      - { id: q8, q: f-cm2-classes-1.q8, options: ["mes", "rapide", "courir"] }
+      - { id: q9, q: f-cm2-classes-1.q9, options: ["un adverbe", "un adjectif", "un verbe"] }
+      - { id: q10, q: f-cm2-classes-1.q10, options: ["un déterminant", "un pronom", "un adjectif"] }
+      - { id: q11, q: f-cm2-classes-1.q11, options: ["bonheur", "joyeux", "doucement"] }
+  - id: f-cm2-classes-2
+    conceptId: fr.classes-mots
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Variable", "Invariable"]
+        pick: 6
+        cards: [["chat", 0], ["grand", 0], ["souvent", 1], ["avec", 1], ["chanter", 0], ["mais", 1], ["la", 0], ["jamais", 1], ["petite", 0]]
+  - id: f-cm2-phrases-1
+    conceptId: fr.formes-phrase
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-phrases-1.q1, options: ["injonctive", "déclarative", "interrogative"] }
+      - { id: q2, q: f-cm2-phrases-1.q2, options: ["interrogative", "déclarative", "exclamative"] }
+      - { id: q3, q: f-cm2-phrases-1.q3, options: ["exclamative", "injonctive", "interrogative"] }
+      - { id: q4, q: f-cm2-phrases-1.q4, options: ["déclarative", "interrogative", "injonctive"] }
+      - { id: q5, q: f-cm2-phrases-1.q5, options: ["Il ne mange jamais de poisson.", "Il mange du poisson.", "Il mange toujours du poisson."] }
+      - { id: q6, q: f-cm2-phrases-1.q6, options: ["Elle ne chante pas.", "Elle ne chante.", "Elle chante pas."] }
+      - { id: q7, q: f-cm2-phrases-1.q7, options: ["plus", "aussi", "beaucoup"] }
+      - { id: q8, q: f-cm2-phrases-1.q8, options: ["Viens-tu demain ?", "Tu viens demain.", "Viens demain !"] }
+      - { id: q9, q: f-cm2-phrases-1.q9, options: ["Comme tu as grandi !", "Tu as grandi.", "As-tu grandi ?"] }
+      - { id: q10, q: f-cm2-phrases-1.q10, options: ["Il n'y a pas de problème.", "Il y a pas un problème.", "Il n'y a un problème."] }
+  - id: f-cm2-phrases-2
+    conceptId: fr.formes-phrase
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Phrase affirmative", "Phrase négative"]
+        pick: 6
+        cards: [["Il mange un fruit", 0], ["Je ne sais pas", 1], ["Nous ne jouons jamais ici", 1], ["Elle aime le chocolat", 0], ["Personne ne répond", 1], ["Tu viens avec nous", 0], ["Il n'a rien dit", 1], ["Le chat dort", 0]]
+  - id: f-cm2-temps-1
+    conceptId: fr.temps-cm2
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-temps-1.q1, options: ["imparfait", "présent", "futur"] }
+      - { id: q2, q: f-cm2-temps-1.q2, options: ["futur simple", "présent", "passé composé"] }
+      - { id: q3, q: f-cm2-temps-1.q3, options: ["passé composé", "imparfait", "plus-que-parfait"] }
+      - { id: q4, q: f-cm2-temps-1.q4, options: ["plus-que-parfait", "passé composé", "imparfait"] }
+      - { id: q5, q: f-cm2-temps-1.q5, options: ["conditionnel présent", "futur simple", "imparfait"] }
+      - { id: q6, q: f-cm2-temps-1.q6, options: ["finirons", "finissons", "finirions"] }
+      - { id: q7, q: f-cm2-temps-1.q7, options: ["avais", "aurai", "ai eu"] }
+      - { id: q8, q: f-cm2-temps-1.q8, options: ["vont", "vons", "allent"] }
+      - { id: q9, q: f-cm2-temps-1.q9, options: ["subjonctif présent", "indicatif présent", "conditionnel présent"] }
+      - { id: q10, q: f-cm2-temps-1.q10, options: ["seras", "étais", "es"] }
+      - { id: q11, q: f-cm2-temps-1.q11, options: ["a pris", "à pris", "est pris"] }
+      - { id: q12, q: f-cm2-temps-1.q12, options: ["faites", "faisez", "fait"] }
+      - { id: q13, q: f-cm2-temps-1.q13, options: ["pourrais", "pouvais", "pourrai"] }
+  - id: f-cm2-temps-2
+    conceptId: fr.temps-cm2
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Passé", "Présent", "Futur"]
+        pick: 6
+        cards: [["il chantait", 0], ["nous finirons", 2], ["tu manges", 1], ["elle a couru", 0], ["ils partiront", 2], ["je vais", 1], ["vous aviez dit", 0], ["on joue", 1]]
+  - id: f-cm2-expressions-1
+    conceptId: fr.expressions
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-expressions-1.q1, options: ["être triste", "aimer le café", "avoir peur des insectes"] }
+      - { id: q2, q: f-cm2-expressions-1.q2, options: ["ne pas venir à un rendez-vous", "offrir un animal", "faire un gâteau"] }
+      - { id: q3, q: f-cm2-expressions-1.q3, options: ["il pleut très fort", "il pleut un peu", "on a des cordes"] }
+      - { id: q4, q: f-cm2-expressions-1.q4, options: ["avoir la voix enrouée", "avoir un animal", "avoir mal au ventre"] }
+      - { id: q5, q: f-cm2-expressions-1.q5, options: ["l'ennuyer", "le blesser", "le chatouiller"] }
+      - { id: q6, q: f-cm2-expressions-1.q6, options: ["coûter très cher", "ne pas coûter cher", "faire mal aux yeux"] }
+      - { id: q7, q: f-cm2-expressions-1.q7, options: ["au sens figuré", "au sens propre", "au sens contraire"] }
+      - { id: q8, q: f-cm2-expressions-1.q8, options: ["Il tombe amoureux.", "Il tombe de vélo.", "La neige tombe."] }
+      - { id: q9, q: f-cm2-expressions-1.q9, options: ["être distrait", "voyager", "être content"] }
+      - { id: q10, q: f-cm2-expressions-1.q10, options: ["donner son avis sans qu'on le demande", "cuisiner", "saler un plat"] }
+      - { id: q11, q: f-cm2-expressions-1.q11, options: ["être courageux", "avoir chaud", "être aveugle"] }
+  - id: f-cm2-expressions-2
+    conceptId: fr.expressions
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["avoir le cafard", "être triste"], ["poser un lapin", "ne pas venir"], ["être dans la lune", "être distrait"], ["coûter les yeux de la tête", "coûter très cher"], ["avoir un chat dans la gorge", "avoir la voix enrouée"], ["mettre son grain de sel", "donner son avis sans qu'on le demande"]]
+  - id: f-cm2-familles-1
+    conceptId: fr.familles
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-familles-1.q1, options: ["terrain", "tarte", "tourte"] }
+      - { id: q2, q: f-cm2-familles-1.q2, options: ["dent", "tiste", "dentis"] }
+      - { id: q3, q: f-cm2-familles-1.q3, options: ["-eur", "-ant", "-ir"] }
+      - { id: q4, q: f-cm2-familles-1.q4, options: ["dé-", "re-", "sur-"] }
+      - { id: q5, q: f-cm2-familles-1.q5, options: ["re-", "dé-", "mal-"] }
+      - { id: q6, q: f-cm2-familles-1.q6, options: ["-ment", "-eur", "-able"] }
+      - { id: q7, q: f-cm2-familles-1.q7, options: ["mère", "marin", "maritime"] }
+      - { id: q8, q: f-cm2-familles-1.q8, options: ["qui peut être lavé", "qui lave", "qui a lavé"] }
+      - { id: q9, q: f-cm2-familles-1.q9, options: ["ventilateur", "venir", "ventre"] }
+      - { id: q10, q: f-cm2-familles-1.q10, options: ["malheureux", "heureux", "journal"] }
+      - { id: q11, q: f-cm2-familles-1.q11, options: ["fleuriste", "flaque", "fleuve"] }
+      - { id: q12, q: f-cm2-familles-1.q12, options: ["im-", "re-", "sur-"] }
+  - id: f-cm2-familles-2
+    conceptId: fr.familles
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["heureux", "malheureux"], ["possible", "impossible"], ["faire", "défaire"], ["lire", "relire"], ["chanter", "chanteur"], ["laver", "lavable"]]
+  - id: f-cm2-ponctuation-1
+    conceptId: fr.ponctuation
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-ponctuation-1.q1, options: ["le point d'interrogation", "le point", "les points de suspension"] }
+      - { id: q2, q: f-cm2-ponctuation-1.q2, options: ["un tiret", "un point", "un deux-points"] }
+      - { id: q3, q: f-cm2-ponctuation-1.q3, options: ["les deux-points", "le point", "la virgule"] }
+      - { id: q4, q: f-cm2-ponctuation-1.q4, options: ["Paris", "table", "lundi"] }
+      - { id: q5, q: f-cm2-ponctuation-1.q5, options: ["la virgule", "le point", "les points de suspension"] }
+      - { id: q6, q: f-cm2-ponctuation-1.q6, options: ["une suite qu'on ne dit pas", "une question", "un ordre"] }
+      - { id: q7, q: f-cm2-ponctuation-1.q7, options: ["Hier, Paul est allé à Lyon.", "hier, paul est allé à lyon.", "Hier Paul, est allé à Lyon"] }
+      - { id: q8, q: f-cm2-ponctuation-1.q8, options: ["à encadrer les paroles de quelqu'un", "à séparer deux mots", "à finir une phrase"] }
+      - { id: q9, q: f-cm2-ponctuation-1.q9, options: ["un point d'exclamation", "un point d'interrogation", "un point-virgule"] }
+      - { id: q10, q: f-cm2-ponctuation-1.q10, options: ["la Loire", "la rivière", "le fleuve"] }
+      - { id: q11, q: f-cm2-ponctuation-1.q11, options: ["Léa mange des pommes, des poires et des prunes.", "Léa mange, des pommes des poires et des prunes.", "Léa mange des pommes. des poires et des prunes"] }
+      - { id: q12, q: f-cm2-ponctuation-1.q12, options: ["une majuscule", "un tiret", "une virgule"] }
+  - id: f-cm2-accords-1
+    conceptId: fr.accords-cm2
+    hints: 2
+    items:
+      - { id: q1, q: f-cm2-accords-1.q1, options: ["des chevaux", "des chevals", "des chevaus"] }
+      - { id: q2, q: f-cm2-accords-1.q2, options: ["des bateaux", "des bateaus", "des bateau"] }
+      - { id: q3, q: f-cm2-accords-1.q3, options: ["des travaux", "des travails", "des travaus"] }
+      - { id: q4, q: f-cm2-accords-1.q4, options: ["des bijoux", "des bijous", "des bijoues"] }
+      - { id: q5, q: f-cm2-accords-1.q5, options: ["des pneus", "des pneux", "des pneues"] }
+      - { id: q6, q: f-cm2-accords-1.q6, options: ["une voisine", "une voisin", "une voisinne"] }
+      - { id: q7, q: f-cm2-accords-1.q7, options: ["une actrice", "une acteure", "une acteur"] }
+      - { id: q8, q: f-cm2-accords-1.q8, options: ["rouges", "rouge", "rougent"] }
+      - { id: q9, q: f-cm2-accords-1.q9, options: ["grande", "grand", "grands"] }
+      - { id: q10, q: f-cm2-accords-1.q10, options: ["des journaux", "des journals", "des journaus"] }
+      - { id: q11, q: f-cm2-accords-1.q11, options: ["des animaux", "des animals", "des animaus"] }
+      - { id: q12, q: f-cm2-accords-1.q12, options: ["une boulangère", "une boulanger", "une boulangeuse"] }
+  - id: f-cm2-accords-2
+    conceptId: fr.accords-cm2
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["en -s", "en -x"]
+        pick: 6
+        cards: [["un chat", 0], ["un cadeau", 1], ["un bijou", 1], ["un livre", 0], ["un genou", 1], ["un clou", 0], ["un pneu", 0], ["un chou", 1]]
