@@ -61,3 +61,6 @@
 
 ## Château : construction en 12 étapes
 Piste `BUILD_STEPS` (`src/engine/shop.ts`) : terrain vide → fondations → murs bas → murs hauts → charpente → tuiles → cabane (60, ouvre pièces et jardin) → maison de pierre (500) → pied de la tour (1000) → tour (2000) → château (5000) → chantier du palais (7500) → palais (10000) ; prix 5/8/12/18/25 au début, total 26 128 ⭐. Chaque étape = une image plein décor `static/castle/stage-NN-*.webp` (même parcelle que `garden-base`), le palais final = `castle-5-palace`. Les ids `castle:2..5` (anciens achats, prix payés conservés) sont gardés ; qui possède un décor/pièce/étape a au moins la cabane. Reste non branché (livré par Muse) : `deco-*` de chantier, `room-*-empty/furnished`, `furn-*` (voir /mnt/project-files/castle/).
+
+### Salles meublées et décors de chantier
+Les cinq premières salles (hall, chambre, cuisine, bibliothèque, trône) partent de `room-<nom>-empty` ; chaque salle a 3 meubles `furn-<nom>-N` (`FURNS` dans shop.ts, prix 20…140 ⭐, position par défaut x/y/size) posés en calques déplaçables ; les 3 achetés → `room-<nom>-furnished` (calques masqués, animation ✨). Salles 6+ : anciennes images. Jardin : +7 décors (`deco-wheelbarrow`, `brick-pile`, `flag-red/blue`, `banner-couyaya`, `torch-pair`, `crane`). Non utilisés : porte, fenêtres, cheminée, toit doré.

@@ -7,7 +7,7 @@
   import { BRAND, petName } from '$lib/pet';
   import { speak } from '$lib/speech';
   import { childRewards } from '$lib/stars';
-  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, decoOf, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
+  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
 
   type Pos = { id: string; x: number; y: number };
   const childId = page.params.id!;
@@ -56,7 +56,8 @@
     }
   }
 
-  const keyOf = (id: string) => (decoOf(id) ? 'garden' : undefined);
+  /** Nom de la salle (cinq premières : image vide puis meublée) ; au-delà, anciennes images. */
+  const roomName = (key: string) => (key.startsWith('room:') ? ROOM_NAMES[Number(key.slice(5)) - 1] : undefined);
   /** Objets d'une pièce : ceux qu'on a déplacés, puis ceux qui n'ont pas encore de place (rangés par défaut). */
   function things(key: string): { id: string; img: string; x: number; y: number; size: number }[] {
     const placedElsewhere = new Set(Object.values(layout).flat().map((p) => p.id));
@@ -65,10 +66,15 @@
       key === 'garden'
         ? decos.filter((d) => !placedElsewhere.has(d.id)).map((d) => d.id)
         : furniture.filter((f, i) => `room:${(i % roomCount) + 1}` === key && !placedElsewhere.has(f.id)).map((f) => f.id);
-    const all = [...mine, ...fresh.map((id, i) => ({ id, x: 14 + (i % 4) * 22, y: 58 + Math.floor(i / 4) * 20 }))];
+    const room = roomName(key);
+    const layers = room && !roomDone(room, owned) ? FURNS.filter((f) => f.room === room && owned.includes(f.id)).map((f) => ({ id: f.id, x: f.x, y: f.y })) : [];
+    const mineKept = mine.filter((p) => !furnOf(p.id) || (room && !roomDone(room, owned)));
+    const all = [...mineKept, ...layers.filter((l) => !mine.some((m) => m.id === l.id)), ...fresh.map((id, i) => ({ id, x: 14 + (i % 4) * 22, y: 58 + Math.floor(i / 4) * 20 }))];
     return all.flatMap((p) => {
       const d = decoOf(p.id);
       const f = CATALOG.find((c) => c.id === p.id);
+      const fu = furnOf(p.id);
+      if (fu) return [{ ...p, img: `/castle/${fu.img}.webp`, size: fu.size }];
       if (d) return [{ ...p, img: `/castle/${d.img}.webp`, size: 18 }];
       if (f?.img) return [{ ...p, img: `/clay/${f.img}.webp`, size: 11 }];
       return [];
@@ -124,6 +130,20 @@
     tab = 'castle';
     await save(before);
     celebrate('deco', id, t('castle.bought', { name: t(`castle.deco.${id}`) }), 'pet.castle.deco');
+  }
+  async function getFurn(id: string) {
+    const f = furnOf(id);
+    if (!f || !canBuy(id, earned, owned, paid)) return;
+    const before = { owned, paid };
+    const r = buy(id, earned, owned, paid);
+    owned = r.owned;
+    paid = r.paid;
+    await save(before);
+    const done = roomDone(f.room, owned);
+    burst = { kind: done ? 'roomdone' : 'furn', id };
+    message = done ? t('castle.roomDone') : t('castle.furnBought', { name: t(`castle.deco.${id}`) });
+    setTimeout(() => (burst = burst?.id === id ? undefined : burst), 3200);
+    setTimeout(() => void speak(t('pet.castle.deco', { pet: BRAND }), undefined, young), 400);
   }
   async function addRoom() {
     const id = nextRoom(owned);
@@ -199,15 +219,33 @@
     {#if !cabinUp}
       <p class="card tile">🔒 {t('castle.houseFirst')}</p>
     {:else}
-    {@const bg = key === 'garden' ? 'garden-base' : ROOM_IMGS[(Number(key.slice(5)) - 1) % ROOM_IMGS.length]}
+    {@const rn = roomName(key)}
+    {@const bg = key === 'garden' ? 'garden-base' : rn ? `room-${rn}-${roomDone(rn, owned) ? 'furnished' : 'empty'}` : ROOM_IMGS[(Number(key.slice(5)) - 1) % ROOM_IMGS.length]}
     <p class="small">{t('castle.hint')}</p>
-    <div class="scene" bind:this={box} style:background-image="url(/castle/{bg}.webp)" onpointermove={move} onpointerup={up} onpointercancel={up} role="application">
+    <div class="scene" bind:this={box} style:background-image="url(/castle/{bg}.webp)" style:aspect-ratio={rn ? '4 / 3' : undefined} onpointermove={move} onpointerup={up} onpointercancel={up} role="application">
       {#each things(key) as th (th.id)}
-        <button class="thing" class:dragging={drag?.id === th.id} style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" onpointerdown={(e) => down(e, th.id, key)} aria-label={t(decoOf(th.id) ? `castle.deco.${th.id}` : `shop.acc.${th.id}`)}>
+        <button class="thing" class:pop={burst?.id === th.id} class:dragging={drag?.id === th.id} style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" onpointerdown={(e) => down(e, th.id, key)} aria-label={t(decoOf(th.id) || furnOf(th.id) ? `castle.deco.${th.id}` : `shop.acc.${th.id}`)}>
           <img src={th.img} alt="" draggable="false" />
         </button>
       {/each}
+      {#if burst && (burst.kind === 'furn' || burst.kind === 'roomdone') && rn}<span class="flash" aria-hidden="true"></span>{/if}
+      {#if burst?.kind === 'roomdone'}<span class="boom" aria-hidden="true">✨🎉✨</span>{/if}
     </div>
+    {#if rn}
+      <div class="grid furn">
+        {#each FURNS.filter((f) => f.room === rn) as f (f.id)}
+          {@const have = owned.includes(f.id)}
+          <div class="card tile">
+            <img src="/castle/{f.img}.webp" alt="" width="72" height="72" loading="lazy" draggable="false" />
+            <p><strong>{t(`castle.deco.${f.id}`)}</strong></p>
+            {#if have}<span class="owned">✓ {t('shop.owned')}</span>
+            {:else}<button disabled={!canBuy(f.id, earned, owned, paid)} onclick={() => getFurn(f.id)}><E t="⭐" /> {f.price}</button>
+              {#if left < f.price}<small>{t('castle.missing', { n: f.price - left })}</small>{/if}{/if}
+          </div>
+        {/each}
+      </div>
+      {#if roomDone(rn, owned)}<p class="small">🎉 {t('castle.roomDoneHint')}</p>{/if}
+    {/if}
     {#if key === 'garden' && !decos.length}<p class="small">{t('castle.nodeco')}</p>{/if}
     {#if key.startsWith('room:') && Number(key.slice(5)) === roomCount}
       <p><button disabled={!canBuy(nextRoom(owned), earned, owned, paid)} onclick={addRoom}>🏠 {t('shop.addRoom')} · <E t="⭐" /> {roomPrice(nextRoom(owned))}</button>
@@ -237,6 +275,10 @@
   .scene { position: relative; width: min(100%, 52rem); aspect-ratio: 3 / 2; background-size: cover; border-radius: 1rem; touch-action: none; overflow: hidden; margin: 0 auto; }
   .thing { position: absolute; transform: translate(-50%, -100%); background: none; border: 0; box-shadow: none; padding: 0; cursor: grab; touch-action: none; }
   .thing img { width: 100%; height: auto; display: block; pointer-events: none; filter: drop-shadow(0 4px 4px #0004); }
+  .thing.pop { animation: popthing 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes popthing { 0% { transform: translate(-50%, -100%) scale(0.3); opacity: 0; } 60% { transform: translate(-50%, -100%) scale(1.25); opacity: 1; } 100% { transform: translate(-50%, -100%) scale(1); } }
+  .scene .flash { position: absolute; inset: 0; background: radial-gradient(circle, #fff9 0%, #fff0 65%); animation: flash 1.2s ease-out forwards; pointer-events: none; }
+  .scene .boom { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-size: clamp(2rem, 9vw, 4rem); animation: boom 3s ease-out forwards; pointer-events: none; }
   .thing.dragging { cursor: grabbing; z-index: 2; transform: translate(-50%, -105%) scale(1.08); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; }
   .locked { opacity: 0.55; }

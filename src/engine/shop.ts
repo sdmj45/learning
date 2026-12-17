@@ -259,9 +259,31 @@ export const DECOS: Deco[] = [
   { id: 'deco-pond', price: 400, stage: 3, img: 'deco-pond' },
   { id: 'deco-swing', price: 600, stage: 3, img: 'deco-swing' },
   { id: 'deco-fountain', price: 1200, stage: 4, img: 'deco-fountain' },
-  { id: 'deco-statue-duck', price: 2500, stage: 5, img: 'deco-statue-duck' }
+  { id: 'deco-statue-duck', price: 2500, stage: 5, img: 'deco-statue-duck' },
+  { id: 'deco-wheelbarrow', price: 20, stage: 1, img: 'deco-wheelbarrow' },
+  { id: 'deco-brick-pile', price: 30, stage: 1, img: 'deco-brick-pile' },
+  { id: 'deco-flag-red', price: 120, stage: 2, img: 'deco-flag-red' },
+  { id: 'deco-flag-blue', price: 120, stage: 2, img: 'deco-flag-blue' },
+  { id: 'deco-banner-couyaya', price: 250, stage: 2, img: 'deco-banner-couyaya' },
+  { id: 'deco-torch-pair', price: 350, stage: 3, img: 'deco-torch-pair' },
+  { id: 'deco-crane', price: 800, stage: 3, img: 'deco-crane' }
 ];
 export const decoOf = (id: string) => DECOS.find((d) => d.id === id);
+/** Meubles des cinq premières salles : trois par salle, posés en calques sur la salle vide ; les trois achetés, la salle meublée apparaît. (x, y, size : position par défaut en % de la scène.) */
+export const ROOM_NAMES = ['hall', 'bedroom', 'kitchen', 'library', 'throne'];
+export interface Furn { id: string; room: string; n: number; price: number; img: string; x: number; y: number; size: number }
+const furns = (room: string, prices: number[], spots: [number, number, number][]): Furn[] =>
+  prices.map((price, i) => ({ id: `furn-${room}-${i + 1}`, room, n: i + 1, price, img: `furn-${room}-0${i + 1}`, x: spots[i][0], y: spots[i][1], size: spots[i][2] }));
+export const FURNS: Furn[] = [
+  ...furns('hall', [20, 30, 45], [[50, 88, 38], [28, 62, 28], [60, 32, 24]]),
+  ...furns('bedroom', [30, 45, 65], [[34, 78, 38], [74, 60, 28], [66, 90, 30]]),
+  ...furns('kitchen', [40, 60, 85], [[30, 66, 30], [58, 88, 30], [76, 52, 28]]),
+  ...furns('library', [50, 75, 100], [[28, 72, 30], [68, 86, 28], [76, 58, 30]]),
+  ...furns('throne', [70, 100, 140], [[52, 70, 26], [52, 92, 34], [84, 80, 26]])
+];
+export const furnOf = (id: string) => FURNS.find((f) => f.id === id);
+export const roomIndexOf = (room: string) => ROOM_NAMES.indexOf(room) + 1;
+export const roomDone = (room: string, owned: string[]) => FURNS.filter((f) => f.room === room).every((f) => owned.includes(f.id));
 export const decosOf = (owned: string[]) => DECOS.filter((d) => owned.includes(d.id));
 /** Cadeau pour le Couyaya d'un frère ou d'une sœur. */
 export const GIFT_PRICE = 100;
@@ -280,7 +302,9 @@ export const accessory = (id: string): Accessory | undefined =>
           ? buildStep(id) && { id, kind: 'castle', slot: 'none', price: buildStep(id)!.price, aspect: 1, emoji: '🏰' }
           : decoOf(id)
             ? { id, kind: 'deco', slot: 'none', price: decoOf(id)!.price, aspect: 1, emoji: '🌳' }
-            : CATALOG.find((a) => a.id === id);
+            : furnOf(id)
+              ? { id, kind: 'deco', slot: 'none', price: furnOf(id)!.price, aspect: 1, emoji: '🛋️' }
+              : CATALOG.find((a) => a.id === id);
 
 /** L'objet porté ou choisi d'un genre donné (musique, cadre…), s'il y en a un. */
 export const chosen = (worn: string[] = [], kind: Kind): Accessory | undefined => worn.map(accessory).find((a) => a?.kind === kind);
@@ -301,6 +325,8 @@ export function canBuy(id: string, earned: number, owned: string[], paid: Paid =
   if (!item || (again === undefined && owned.includes(id)) || again === false) return false;
   if (decoOf(id) && decoOf(id)!.stage > castleStage(owned)) return false;
   if (decoOf(id) && castleStep(owned) < CABIN_STEP) return false;
+  const f = furnOf(id);
+  if (f && (castleStep(owned) < CABIN_STEP || roomIndexOf(f.room) > 1 + roomsOf(owned).length)) return false;
   return balance(earned, owned, paid) >= item.price;
 }
 
