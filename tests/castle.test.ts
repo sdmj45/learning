@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
+import { FURNS, roomDone, BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
 
 const price = (id: string) => BUILD_STEPS.find((s) => s.id === id)!.price;
 const buildTo = (n: number) => {
@@ -52,5 +52,17 @@ describe('château : du terrain nu au palais', () => {
     expect(castleStep([DECOS[0].id])).toBe(CABIN_STEP);
     expect(castleStep(['room:2'])).toBe(CABIN_STEP);
     expect(nextCastle([DECOS[0].id])).toBe('castle:2');
+  });
+  it('meubles de salle : cabane et salle nécessaires, salle terminée quand les trois sont là', () => {
+    const cabin = buildTo(CABIN_STEP);
+    expect(canBuy('furn-hall-1', 1e9, [])).toBe(false);
+    expect(canBuy('furn-hall-1', 1e9, cabin.owned)).toBe(true);
+    expect(canBuy('furn-bedroom-1', 1e9, cabin.owned)).toBe(false);
+    const two = [...cabin.owned, 'room:2'];
+    expect(canBuy('furn-bedroom-1', 1e9, two)).toBe(true);
+    const all = [...cabin.owned, ...FURNS.filter((f) => f.room === 'hall').map((f) => f.id)];
+    expect(roomDone('hall', all)).toBe(true);
+    expect(roomDone('hall', cabin.owned)).toBe(false);
+    expect(canBuy('furn-hall-1', 1e9, all)).toBe(false);
   });
 });
