@@ -62,6 +62,16 @@ def preview():
         ok = tts(STYLE[lang] + text, v, os.path.join(out, f))
         print(f, 'ok' if ok else 'ÉCHEC', flush=True)
 
+def codepreview():
+    import yaml
+    out = os.path.join(HERE, 'voice-preview'); os.makedirs(out, exist_ok=True)
+    q = yaml.safe_load(open(os.path.join(ROOT, 'content', 'code', 'questions.yaml')))['questions'][0]
+    text = q['q']['fr'] + ' ' + ' '.join(f"{'ABCD'[i]}. {c['fr']}." for i, c in enumerate(q['choices']))
+    style = "Lis cette question d'examen du code de la route d'une voix adulte, posée, claire et neutre, à un rythme calme, avec une courte pause avant chaque option : "
+    for v in ['Charon', 'Orus', 'Gacrux']:
+        f = f'code-{v}.mp3'
+        print(f, 'ok' if tts(style + text, v, os.path.join(out, f)) else 'ÉCHEC', flush=True)
+
 def build():
     import yaml
     cfg = json.load(open(os.path.join(HERE, 'voice.json')))
@@ -83,4 +93,4 @@ def build():
             json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0)
 
 if __name__ == '__main__':
-    {'preview': preview, 'build': build}[sys.argv[1]]()
+    {'preview': preview, 'build': build, 'codepreview': codepreview}[sys.argv[1]]()
