@@ -7,6 +7,9 @@ strings:
   play.check: 确认
   play.hint: 提示
   play.next: 下一题
+  play.prev: 上一题
+  play.replay: 回看：这次作答不加分、不加星星
+  play.current: 回到当前题
   play.listen: 朗读
   pet.cheer.done: "太棒了！{pet}为你骄傲！"
   pet.cheer.streak: "{pet}！你太厉害了！"
