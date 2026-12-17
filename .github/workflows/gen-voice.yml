@@ -25,6 +25,7 @@ jobs:
           GEMINI_VOICE_KEY: ${{ secrets.GEMINI_VOICE_KEY }}
           GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
           CODE_MAX: ${{ inputs.max }}
+          CODE_REDO: ${{ inputs.max }}
       - name: Publier
         if: always()
         run: |
