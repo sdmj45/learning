@@ -331,6 +331,15 @@ export const FURNS: Furn[] = [
 ];
 export const furnOf = (id: string) => FURNS.find((f) => f.id === id);
 export const roomIndexOf = (room: string) => ROOM_NAMES.indexOf(room) + 1;
+/** Cadeau (une seule fois, marqueur `gift:furn1`) : qui avait déjà acheté une salle reçoit les 3 meubles des salles achetées (et du hall), à 0 ⭐. */
+export const FURN_GIFT = 'gift:furn1';
+export function giftFurniture(owned: string[], paid: Paid = {}): { owned: string[]; paid: Paid; gifted: number } | undefined {
+  if (owned.includes(FURN_GIFT)) return undefined;
+  const bought = roomsOf(owned).map((id) => ROOM_NAMES[Number(id.slice(5)) - 1]).filter(Boolean);
+  const rooms = bought.length ? new Set(['hall', ...bought]) : new Set<string>();
+  const add = FURNS.filter((f) => rooms.has(f.room) && !owned.includes(f.id)).map((f) => f.id);
+  return { owned: [...owned, ...add, FURN_GIFT], paid: { ...paid, ...Object.fromEntries(add.map((id) => [id, 0])) }, gifted: add.length };
+}
 export const roomDone = (room: string, owned: string[]) => FURNS.filter((f) => f.room === room).every((f) => owned.includes(f.id));
 export const decosOf = (owned: string[]) => DECOS.filter((d) => owned.includes(d.id));
 /** Cadeau pour le Couyaya d'un frère ou d'une sœur. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FURNS, activeCastle, activeStep, castlesBuilt, buildStep, roomDone, BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
+import { FURN_GIFT, giftFurniture, spent, FURNS, activeCastle, activeStep, castlesBuilt, buildStep, roomDone, BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
 
 const price = (id: string) => BUILD_STEPS.find((s) => s.id === id)!.price;
 const buildTo = (n: number) => {
@@ -77,5 +77,17 @@ describe('château : du terrain nu au palais', () => {
     expect(castlesBuilt(st.owned)).toBe(2);
     expect(nextCastle(st.owned)).toBe('k3:1');
     expect(activeStep(st.owned)).toBe(0);
+  });
+  it('cadeau meubles : salles déjà achetées meublées une seule fois, sans coût', () => {
+    const base = ['build:1', 'room:2', 'room:4'];
+    const g = giftFurniture(base, {})!;
+    expect(roomDone('hall', g.owned) && roomDone('bedroom', g.owned) && roomDone('library', g.owned)).toBe(true);
+    expect(roomDone('kitchen', g.owned)).toBe(false);
+    expect(g.gifted).toBe(9);
+    expect(spent(g.owned, g.paid)).toBe(spent(base, {}));
+    expect(giftFurniture(g.owned, g.paid)).toBeUndefined();
+    const none = giftFurniture(['build:1'], {})!;
+    expect(none.gifted).toBe(0);
+    expect(none.owned).toContain(FURN_GIFT);
   });
 });
