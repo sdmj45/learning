@@ -1525,6 +1525,7 @@ strings:
   castle.deco.furn-throne-1: "Trône"
   castle.deco.furn-throne-2: "Tapis rouge"
   castle.deco.furn-throne-3: "Chandeliers"
+  castle.giftFurn: "Cadeau : tes salles sont maintenant toutes meublées, sans rien payer !"
   castle.furnBought: "{name} est dans la salle !"
   castle.roomDone: "La salle est terminée et toute meublée ! Bravo !"
   castle.roomDoneHint: "Salle terminée : tous les meubles sont installés."

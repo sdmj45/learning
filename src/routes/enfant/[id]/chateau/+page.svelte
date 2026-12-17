@@ -7,7 +7,7 @@
   import { BRAND, petName } from '$lib/pet';
   import { speak } from '$lib/speech';
   import { childRewards } from '$lib/stars';
-  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, activeCastle, activeStep, castlesBuilt, castleTheme, castleImg, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
+  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, activeCastle, activeStep, castlesBuilt, castleTheme, castleImg, giftFurniture, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
 
   type Pos = { id: string; x: number; y: number };
   const childId = page.params.id!;
@@ -48,6 +48,12 @@
     owned = child?.owned ?? [];
     paid = child?.paid ?? {};
     layout = child?.layout ?? {};
+    const gift = giftFurniture(owned, paid);
+    if (gift) {
+      ({ owned, paid } = gift);
+      await save();
+      if (gift.gifted) message = t('castle.giftFurn');
+    }
   });
 
   async function save(before?: { owned: string[]; paid: Record<string, number> }) {
