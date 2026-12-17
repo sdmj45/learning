@@ -5,6 +5,7 @@
 import { account } from './account.svelte';
 import { db, exportData, mergeData } from './db';
 import { packSync, unpackSync } from './cloudBackup';
+import { mergeProgress, migrateProgress } from './code/engine';
 import { loadTombs, saveTombs, unionTombs, type Tomb } from './syncTomb';
 
 const KEY = 'couyaya.sync';
@@ -55,11 +56,35 @@ async function digest(text: string): Promise<string> {
   return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+const CODE_KEY = 'couyaya.code.v1';
+const readCode = (): { lang?: string; progress?: unknown } | undefined => {
+  try {
+    return JSON.parse(localStorage.getItem(CODE_KEY) ?? 'null') ?? undefined;
+  } catch {
+    return undefined;
+  }
+};
+/** Fusionne la progression du Code de la route (stockée sur l'appareil) avec celle reçue. */
+function mergeCode(remote: unknown) {
+  if (!remote || typeof remote !== 'object') return;
+  try {
+    const mine = readCode() ?? {};
+    const progress = mergeProgress(migrateProgress(mine.progress as never), migrateProgress(remote as never));
+    localStorage.setItem(CODE_KEY, JSON.stringify({ ...mine, progress }));
+  } catch {
+    /* ignoré */
+  }
+}
+/** À appeler après chaque réponse du Code de la route : programme un envoi (même règles de fréquence). */
+export const touchCode = () => schedule();
+
 /** Instantané à envoyer : données des enfants, sans le code parent (il ne quitte jamais l'appareil). */
 export async function buildPayload(): Promise<string> {
   const data = JSON.parse(await exportData()) as Record<string, unknown>;
   data.family = [{ id: 'family', pinSalt: '', pinHash: '', dailyLimitMin: 30 }];
   data.tomb = loadTombs();
+  const code = readCode();
+  if (code?.progress) data.codeProgress = code.progress;
   return JSON.stringify(data);
 }
 
@@ -78,7 +103,8 @@ export async function applyTombs(tombs: Tomb[]) {
 
 /** Fusionne un instantané reçu : union des essais, le plus récent l'emporte pour corrections et tests d'entrée. */
 export async function mergeRemote(json: string) {
-  const raw = JSON.parse(json) as { tomb?: Tomb[] };
+  const raw = JSON.parse(json) as { tomb?: Tomb[]; codeProgress?: unknown };
+  mergeCode(raw.codeProgress);
   const remoteTombs = Array.isArray(raw.tomb) ? raw.tomb.filter((t) => t && typeof t.c === 'string') : [];
   const all = unionTombs(loadTombs(), remoteTombs);
   await mergeData(json);

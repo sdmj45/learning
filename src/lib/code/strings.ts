@@ -42,7 +42,26 @@ export const STR = {
   noImage: s('Image à venir', 'Image to come', '图片待补'),
   disclaimer: s("Couyaya n'est pas un organisme officiel. Questions originales : elles ne reprennent ni l'examen officiel ni une banque commerciale.", 'Couyaya is not an official body. Questions are original: they are not taken from the official exam or any commercial bank.', 'Couyaya 不是官方机构。题目均为原创，不取自官方考试或商业题库。'),
   quit: s('Quitter', 'Quit', '退出'),
-  retry: s('Recommencer', 'Try again', '再来一次')
+  retry: s('Recommencer', 'Try again', '再来一次'),
+  timeLeft: s('{n} s', '{n} s', '{n} 秒'),
+  examRules: s('Conditions réelles : {s} s par question, aucune correction avant la fin, une question sans réponse compte comme fausse.', 'Real exam conditions: {s} s per question, no feedback until the end, an unanswered question counts as wrong.', '真实考试条件：每题 {s} 秒，考完前不显示对错，未作答按错题计。'),
+  timeUp: s('Temps écoulé', "Time's up", '时间到'),
+  dashboard: s('Tableau de bord', 'Dashboard', '成绩看板'),
+  noExam: s("Passez un examen blanc pour voir votre courbe.", 'Take a mock exam to see your progress curve.', '完成一次模拟考试后就能看到分数曲线。'),
+  curve: s('Score par jour (meilleur examen)', 'Score per day (best exam)', '每日分数（当天最高分）'),
+  passLine: s('seuil {p}', 'pass {p}', '及格线 {p}'),
+  byTheme: s('Maîtrise par thème', 'Mastery by topic', '各主题掌握度'),
+  readyYes: s("Vous êtes prêt : vos {n} derniers examens blancs sont réussis. Vous pouvez vous inscrire à l'examen.", 'You look ready: your last {n} mock exams are all passed. You can book the real exam.', '准备就绪：最近 {n} 次模拟考试都及格了，可以去报名正式考试。'),
+  readyNo: s('Pas encore prêt : réussissez {n} examens blancs de suite ({k}/{n} pour le moment).', 'Not ready yet: pass {n} mock exams in a row ({k}/{n} so far).', '尚未就绪：需要连续 {n} 次模拟考试及格（目前连续 {k}/{n}）。'),
+  mistakes: s("Carnet d'erreurs", 'Mistake book', '错题本'),
+  mistakesText: s('{n} question(s) à retravailler ({d} à réviser aujourd\'hui). Trois bonnes réponses de suite la retirent du carnet.', '{n} question(s) to work on ({d} due today). Three correct answers in a row remove a question.', '共 {n} 道错题（今天该复习 {d} 道）。连续答对 3 次即移出错题本。'),
+  mistakesEmpty: s("Aucune erreur à revoir pour l'instant.", 'No mistakes to review right now.', '目前没有需要复习的错题。'),
+  reviewMistakes: s('Réviser mes erreurs', 'Review my mistakes', '复习错题'),
+  weak: s('Entraîner mon point faible', 'Train my weakest topic', '练习我的弱项'),
+  weakText: s('Thème le plus faible : {t}', 'Weakest topic: {t}', '最弱主题：{t}'),
+  often: s('Souvent ratées', 'Most missed', '最常错的题'),
+  missedTimes: s('{n} erreur(s)', '{n} miss(es)', '错 {n} 次'),
+  byThemeMistakes: s('Erreurs par thème', 'Mistakes by topic', '错题按主题')
 } satisfies Record<string, S>;
 
 export type Key = keyof typeof STR;
