@@ -26,7 +26,7 @@
   let run = $state<Run>();
   // Lecture à voix haute : auto en examen par défaut, désactivée par défaut à l'entraînement.
   let autoExam = $state(true);
-  let autoPractice = $state(false);
+  let autoPractice = $state(true);
   let autoNext = $state(true);
   /** Relecture d'une question déjà répondue (séries d'entraînement seulement) : index dans le journal. */
   let peek = $state<number | null>(null);
@@ -40,7 +40,7 @@
       else if (navigator.language.startsWith('zh')) lang = 'zh';
       else if (navigator.language.startsWith('en')) lang = 'en';
       if (typeof saved.autoExam === 'boolean') autoExam = saved.autoExam;
-      if (typeof saved.autoPractice === 'boolean') autoPractice = saved.autoPractice;
+      if (saved.voiceV === 2 && typeof saved.autoPractice === 'boolean') autoPractice = saved.autoPractice;
       if (typeof saved.autoNext === 'boolean') autoNext = saved.autoNext;
       if (saved.progress) progress = migrateProgress(saved.progress);
     } catch {
@@ -94,7 +94,7 @@
       // Une synchronisation a pu écrire des réponses d'un autre appareil depuis la lecture : on fusionne avant d'écrire.
       const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}');
       if (stored.progress) progress = mergeProgress(migrateProgress(stored.progress), migrateProgress($state.snapshot(progress)));
-      localStorage.setItem(KEY, JSON.stringify({ lang, autoExam, autoPractice, autoNext, progress: $state.snapshot(progress) }));
+      localStorage.setItem(KEY, JSON.stringify({ lang, voiceV: 2, autoExam, autoPractice, autoNext, progress: $state.snapshot(progress) }));
       touchCode();
     } catch {
       /* ignoré */
