@@ -4,7 +4,9 @@
   voice.py build              -> static/voice/<fr|zh>/<id>.mp3 + static/voice/manifest.json (phrases : content-gen/voice/phrases.yaml, voix : voice.json)
 """
 import base64, json, os, re, subprocess, sys, time, urllib.request, urllib.error
-KEY = os.environ.get('GEMINI_VOICE_KEY') or os.environ['GEMINI_CONTENT_KEY']
+KEYS = [k for k in (os.environ.get('GEMINI_VOICE_KEY'), os.environ.get('GEMINI_CONTENT_KEY')) if k]
+KEYS = list(dict.fromkeys(KEYS))  # sans doublon : deux secrets identiques ne donnent pas un second quota
+KEY = KEYS[0]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 PAUSE = 22
@@ -26,7 +28,7 @@ MODELS = []
 MODEL = None
 print('clé utilisée :', 'GEMINI_VOICE_KEY' if os.environ.get('GEMINI_VOICE_KEY') else 'GEMINI_CONTENT_KEY', flush=True)
 def tts(text, voice, out, tail=False):
-    global MODEL, MODELS
+    global MODEL, MODELS, KEY
     if not MODEL:
         MODELS = [os.environ['TTS_MODEL']] if os.environ.get('TTS_MODEL') else pick_model()
         MODEL = MODELS.pop(0); print('modèle :', MODEL, 'autres :', MODELS, flush=True)
@@ -40,6 +42,9 @@ def tts(text, voice, out, tail=False):
         except urllib.error.HTTPError as e:
             print('HTTP', e.code, MODEL, e.read()[:1500].decode('utf8', 'replace').replace(chr(10), ' '), flush=True)
             if e.code == 429 and MODELS: MODEL = MODELS.pop(0); print('modèle suivant :', MODEL, flush=True); continue
+            if e.code == 429 and len(KEYS) > 1:
+                KEYS.pop(0); KEY = KEYS[0]; MODEL = None; print('quota atteint : clé suivante', flush=True)
+                MODELS = [os.environ['TTS_MODEL']] if os.environ.get('TTS_MODEL') else pick_model(); MODEL = MODELS.pop(0); print('modèle :', MODEL, flush=True); continue
             time.sleep(75)
         except (KeyError, IndexError):
             print('réponse sans audio', text); time.sleep(PAUSE)
