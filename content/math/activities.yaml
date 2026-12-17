@@ -60,6 +60,9 @@ objectives:
   - { id: o.col-etapes, conceptId: col.etapes, band: core, ageRange: [11, 13], minutes: 8 }
   - { id: o.col-angle, conceptId: col.angle-triangle, band: core, ageRange: [11, 13], minutes: 8 }
   - { id: o.col-aire-triangle, conceptId: col.aire-triangle, band: core, ageRange: [11, 13], minutes: 8 }
+  - { id: o.m-cm2-grands-nombres, conceptId: nombres.grands, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-calcul-mental, conceptId: calc.mental, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.m-cm2-conversions, conceptId: grand.conversions, band: core, ageRange: [9, 12], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -134,3 +137,6 @@ activities:
   - { id: col-etapes, step: 18, wave: 4, objectiveId: o.col-etapes, mode: mission, stage: practise, difficulty: 2, templates: [col-etapes], count: 6 }
   - { id: col-angle, step: 19, wave: 4, objectiveId: o.col-angle, mode: mission, stage: practise, difficulty: 2, templates: [col-angle], count: 6 }
   - { id: col-aire-triangle, step: 20, wave: 4, objectiveId: o.col-aire-triangle, mode: mission, stage: practise, difficulty: 2, templates: [col-aire-triangle], count: 6 }
+  - { id: m-cm2-grands-nombres, step: 21, wave: 4, objectiveId: o.m-cm2-grands-nombres, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-grands-nombres-1, m-cm2-grands-nombres-2], count: 6 }
+  - { id: m-cm2-calcul-mental, step: 22, wave: 4, objectiveId: o.m-cm2-calcul-mental, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-calcul-mental-1, m-cm2-calcul-mental-2, m-cm2-calcul-mental-3], count: 6 }
+  - { id: m-cm2-conversions, step: 23, wave: 4, objectiveId: o.m-cm2-conversions, mode: mission, stage: practise, difficulty: 3, templates: [m-cm2-conversions-1, m-cm2-conversions-2, m-cm2-conversions-3], count: 6 }

@@ -79,6 +79,9 @@ concepts:
   - { id: col.etapes, topicId: calcul-col, kind: skill, grade: 6e }
   - { id: col.angle-triangle, topicId: geometrie-col, kind: skill, grade: 6e }
   - { id: col.aire-triangle, topicId: geometrie-col, kind: skill, grade: 6e }
+  - { id: nombres.grands, topicId: nombres, kind: skill, grade: CM2 }
+  - { id: calc.mental, topicId: calcul, kind: skill, grade: CM2 }
+  - { id: grand.conversions, topicId: mesures, kind: skill, grade: CM2 }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

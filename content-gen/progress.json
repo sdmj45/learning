@@ -1,1 +1,21 @@
-{"done":[],"failed":{}}
+{
+ "done": [
+  "m-cm2-grands-nombres",
+  "m-cm2-calcul-mental",
+  "m-cm2-conversions"
+ ],
+ "failed": {
+  "m-cm2-fractions-dec": {
+   "tries": 1,
+   "reason": "sort rejeté"
+  },
+  "m-cm2-proportionnalite": {
+   "tries": 1,
+   "reason": "items < 6"
+  },
+  "m-cm2-durees": {
+   "tries": 1,
+   "reason": "items < 6"
+  }
+ }
+}
