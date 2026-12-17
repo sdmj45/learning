@@ -53,7 +53,14 @@ def tts(text, voice, out, tail=False):
     # tail=True (code de la route) : on coupe aussi le silence final, puis les derniers 150 ms (bruit de fin de flux du modèle), avec un fondu de sortie
     af = 'silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-18:TP=-2'
     if tail:
-        af = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,atrim=start=0.15,areverse,afade=t=out:d=0.12,loudnorm=I=-18:TP=-2'
+        # 1re passe : début/fin nettoyés vers un wav ; 2e passe : normalisation + fondu de sortie placé à la fin réelle
+        tmp = out + '.tmp.wav'
+        p = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,atrim=start=0.15,areverse', tmp], input=pcm)
+        if p.returncode != 0: return False
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', tmp], capture_output=True, text=True).stdout.strip() or 0)
+        p = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af', f'loudnorm=I=-18:TP=-2,afade=t=out:st={max(d - 0.12, 0):.3f}:d=0.12', '-c:a', 'libmp3lame', '-b:a', '48k', out])
+        os.remove(tmp)
+        return p.returncode == 0
     p = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', af, '-c:a', 'libmp3lame', '-b:a', '48k', out], input=pcm)
     return p.returncode == 0
 
@@ -92,28 +99,38 @@ def audio_stats(f):
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-ss', str(max(d - 0.06, 0)), '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = re.search(r'max_volume: (-?[\d.]+) dB', r)
-    return d, float(m.group(1)) if m else -99.0
+    w = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    mm = re.search(r'mean_volume: (-?[\d.]+) dB', w)
+    return d, float(m.group(1)) if m else -99.0, float(mm.group(1)) if mm else -99.0
 
 def norm_words(t):
     import unicodedata
     t = unicodedata.normalize('NFKD', t.lower()); t = ''.join(c for c in t if not unicodedata.combining(c))
     return re.findall(r'[a-z0-9]+', t)
 
+_TM = []
+def text_model():
+    if not _TM:
+        ms = [m['name'].split('/')[-1] for m in api('models?pageSize=200')['models'] if 'generateContent' in m.get('supportedGenerationMethods', []) and 'flash' in m['name'] and not any(x in m['name'] for x in ('tts', 'image', 'live', 'native', 'thinking', 'lite', 'preview'))]
+        ms.sort(); _TM.append(ms[-1] if ms else 'gemini-2.5-flash'); print('modèle de transcription :', _TM[0], flush=True)
+    return _TM[0]
+
 def transcribe_start(f):
     """Premiers mots transcrits par Gemini (modèle texte, quota distinct). None si indisponible."""
     try:
         body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/mp3', 'data': base64.b64encode(open(f, 'rb').read()).decode()}}, {'text': 'Transcris mot pour mot les 12 premiers mots de cet enregistrement, sans rien ajouter.'}]}]}
-        d = api('models/gemini-2.5-flash:generateContent', body)
+        d = api(f'models/{text_model()}:generateContent', body)
         return d['candidates'][0]['content']['parts'][0]['text']
     except Exception as e:
         print('transcription indisponible :', str(e)[:80], flush=True); return None
 
 def code_qc(text, f):
     """Contrôle automatique d'une piste ; renvoie None si OK, sinon la raison du rejet."""
-    dur, tail = audio_stats(f)
+    dur, tail, mean = audio_stats(f)
     cps = len(text) / dur if dur else 0
     if dur < 1.5: return f'trop courte ({dur:.1f}s)'
     if not 7 <= cps <= 22: return f'durée incohérente avec le texte ({dur:.1f}s pour {len(text)} caractères, {cps:.1f} car/s)'
+    if mean < -40: return f'piste quasi muette (volume moyen {mean} dB)'
     if tail > -12: return f'fin abrupte ou bruitée (volume max des 60 dernières ms : {tail} dB)'
     heard = transcribe_start(f)
     if heard is not None:
@@ -138,7 +155,7 @@ def codebuild():
         if q['id'] not in live: continue
         if todo <= 0: break
         text = code_text(q); f = os.path.join(out, q['id'] + '.mp3')
-        if manifest.get(q['id']) == text and os.path.exists(f): continue
+        if manifest.get(q['id']) == text and os.path.exists(f) and not os.environ.get('CODE_REDO'): continue
         if tts(CODE_STYLE + text, CODE_VOICE, f, tail=True):
             why = code_qc(text, f)
             if why:
