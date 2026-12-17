@@ -568,7 +568,7 @@ templates:
       - { id: q4, q: m-cm2-grands-nombres-1.q4, options: ["4 521 000", "4 512 000", "Ils sont égaux"] }
       - { id: q5, q: m-cm2-grands-nombres-1.q5, options: ["7 500", "7 400", "7 000"] }
       - { id: q6, q: m-cm2-grands-nombres-1.q6, options: ["999 999", "999 000", "99 999"] }
-      - { id: q7, q: m-cm2-grands-nombres-1.q7, options: ["Les millions", "Les dizaines de mille", "Les centaine de mille"] }
+      - { id: q7, q: m-cm2-grands-nombres-1.q7, options: ["Les millions", "Les dizaines de mille", "Les centaines de mille"] }
       - { id: q8, q: m-cm2-grands-nombres-1.q8, options: ["46 000", "45 000", "45 700"] }
   - id: m-cm2-grands-nombres-2
     conceptId: nombres.grands
@@ -637,7 +637,7 @@ templates:
     hints: 2
     items:
       - { id: q1, q: m-cm2-fractions-dec-1.q1, options: ["0,3", "0,03", "3,0"] }
-      - { id: q2, q: m-cm2-fractions-dec-1.q2, options: ["25/100", "25/10", "2,5/100"] }
+      - { id: q2, q: m-cm2-fractions-dec-1.q2, options: ["25/100", "25/10", "25/1 000"] }
       - { id: q3, q: m-cm2-fractions-dec-1.q3, options: ["7/10", "7/20", "12/10"] }
       - { id: q4, q: m-cm2-fractions-dec-1.q4, options: ["3,4", "3,04", "3,004"] }
       - { id: q5, q: m-cm2-fractions-dec-1.q5, options: ["15", "12", "5"] }
@@ -684,7 +684,7 @@ templates:
     match:
       - id: m1
         pick: 4
-        pairs: [["50 %", "la moitié"], ["25 %", "le quart"], ["75 %", "les trois quarts"], ["10 %", "le dixième"], ["100 %", "le tout"], ["20 %", "le cinquième"]]
+        pairs: [["50 %", "la moitié"], ["25 %", "le quart"], ["75 %", "les trois quarts"], ["10 %", "le dixième"], ["100 %", "le tout"]]
   - id: m-cm2-durees-1
     conceptId: grand.durees-problemes
     hints: 2
@@ -801,16 +801,16 @@ templates:
       - { id: q2, q: m-gs-espace-1.q2, options: ["⬇️", "⬆️", "➡️"] }
       - { id: q3, q: m-gs-espace-1.q3, options: ["⬅️", "➡️", "⬆️"] }
       - { id: q4, q: m-gs-espace-1.q4, options: ["➡️", "⬅️", "⬇️"] }
-      - { id: q5, q: m-gs-espace-1.q5, options: ["en haut", "en bas", "à gauche"] }
+      - { id: q5, q: m-gs-espace-1.q5, options: ["en haut", "en bas", "sous la terre"] }
       - { id: q6, q: m-gs-espace-1.q6, options: ["en dessous de la table", "au-dessus de la table", "dans la table"] }
       - { id: q7, q: m-gs-espace-1.q7, options: ["dessus", "dessous", "dedans"] }
       - { id: q8, q: m-gs-espace-1.q8, options: ["dedans", "dehors", "dessus"] }
-      - { id: q9, q: m-gs-espace-1.q9, options: ["le mur d'en face de la porte", "la porte", "rien"] }
+      - { id: q9, q: m-gs-espace-1.q9, pic: "🐱🐶", options: ["🐶", "🐱", "🐰"] }
       - { id: q10, q: m-gs-espace-1.q10, pic: "🐱🐰🐶", options: ["🐰", "🐱", "🐶"] }
       - { id: q11, q: m-gs-espace-1.q11, pic: "🐸🐢🐟", options: ["🐸", "🐟", "🐢"] }
       - { id: q12, q: m-gs-espace-1.q12, pic: "🐶🐱🐰", options: ["🐰", "🐶", "🐱"] }
-      - { id: q13, q: m-gs-espace-1.q13, options: ["le haut", "le bas", "la gauche"] }
-      - { id: q14, q: m-gs-espace-1.q14, options: ["près", "loin", "dedans"] }
+      - { id: q13, q: m-gs-espace-1.q13, options: ["le haut", "le bas", "rester sur place"] }
+      - { id: q14, q: m-gs-espace-1.q14, options: ["près", "grand", "haut"] }
   - id: m-gs-espace-2
     conceptId: eveil.espace
     hints: 2
@@ -837,8 +837,8 @@ templates:
       - { id: q5, q: m-gs-grandeurs-1.q5, options: ["🟦🟦🟦🟦", "🟦🟦", "🟦🟦🟦"] }
       - { id: q6, q: m-gs-grandeurs-1.q6, options: ["🦒", "🐘", "🐶"] }
       - { id: q7, q: m-gs-grandeurs-1.q7, options: ["la souris", "l'éléphant", "pareil"] }
-      - { id: q8, q: m-gs-grandeurs-1.q8, options: ["plein", "vide", "léger"] }
-      - { id: q9, q: m-gs-grandeurs-1.q9, options: ["vide", "pleine", "lourde"] }
+      - { id: q8, q: m-gs-grandeurs-1.q8, options: ["plein", "vide", "à moitié vide"] }
+      - { id: q9, q: m-gs-grandeurs-1.q9, options: ["vide", "pleine", "à moitié pleine"] }
       - { id: q10, q: m-gs-grandeurs-1.q10, options: ["petit", "gros", "long"] }
       - { id: q11, q: m-gs-grandeurs-1.q11, options: ["court", "grand", "haut"] }
       - { id: q12, q: m-gs-grandeurs-1.q12, options: ["léger", "gros", "fort"] }
