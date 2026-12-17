@@ -558,3 +558,77 @@ templates:
         shadow: true
         pick: 3
         pairs: [["/games/shadow-01.webp", "/games/shadow-01.webp"], ["/games/shadow-02.webp", "/games/shadow-02.webp"], ["/games/shadow-03.webp", "/games/shadow-03.webp"], ["/games/shadow-04.webp", "/games/shadow-04.webp"], ["/games/shadow-05.webp", "/games/shadow-05.webp"], ["/games/shadow-06.webp", "/games/shadow-06.webp"], ["/games/shadow-07.webp", "/games/shadow-07.webp"], ["/games/shadow-08.webp", "/games/shadow-08.webp"], ["/games/shadow-09.webp", "/games/shadow-09.webp"], ["/games/shadow-10.webp", "/games/shadow-10.webp"], ["/games/shadow-11.webp", "/games/shadow-11.webp"], ["/games/shadow-12.webp", "/games/shadow-12.webp"]]
+  - id: m-cm2-grands-nombres-1
+    conceptId: nombres.grands
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-grands-nombres-1.q1, options: ["500 020 000", "500 200 000", "50 020 000"] }
+      - { id: q2, q: m-cm2-grands-nombres-1.q2, options: ["1", "3", "8"] }
+      - { id: q3, q: m-cm2-grands-nombres-1.q3, options: ["3 000 000 + 400 000 + 5 000 + 2", "3 000 000 + 40 000 + 5 000 + 2", "300 000 + 40 000 + 5 000 + 2"] }
+      - { id: q4, q: m-cm2-grands-nombres-1.q4, options: ["4 521 000", "4 512 000", "Ils sont égaux"] }
+      - { id: q5, q: m-cm2-grands-nombres-1.q5, options: ["7 500", "7 400", "7 000"] }
+      - { id: q6, q: m-cm2-grands-nombres-1.q6, options: ["999 999", "999 000", "99 999"] }
+      - { id: q7, q: m-cm2-grands-nombres-1.q7, options: ["Les millions", "Les dizaines de mille", "Les centaine de mille"] }
+      - { id: q8, q: m-cm2-grands-nombres-1.q8, options: ["46 000", "45 000", "45 700"] }
+  - id: m-cm2-grands-nombres-2
+    conceptId: nombres.grands
+    hints: 2
+    sort:
+      - { id: s1, cards: ["452 300", "4 523 000", "45 230 000"] }
+      - { id: s2, cards: ["12 300 400", "12 340 000", "12 430 000"] }
+      - { id: s3, cards: ["899 999", "900 000", "1 000 000"] }
+  - id: m-cm2-calcul-mental-1
+    conceptId: calc.mental
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-calcul-mental-1.q1, options: ["4 500", "450", "45 000"] }
+      - { id: q2, q: m-cm2-calcul-mental-1.q2, options: ["340", "34", "3 400"] }
+      - { id: q3, q: m-cm2-calcul-mental-1.q3, options: ["1 250", "12 500", "125"] }
+      - { id: q4, q: m-cm2-calcul-mental-1.q4, options: ["89", "890", "8 900"] }
+      - { id: q5, q: m-cm2-calcul-mental-1.q5, options: ["780", "78", "7 800"] }
+      - { id: q6, q: m-cm2-calcul-mental-1.q6, options: ["5,42", "54,2", "0,542"] }
+      - { id: q7, q: m-cm2-calcul-mental-1.q7, options: ["7", "6", "8"] }
+      - { id: q8, q: m-cm2-calcul-mental-1.q8, options: ["2", "1", "6"] }
+      - { id: q9, q: m-cm2-calcul-mental-1.q9, options: ["2 500", "2 000", "3 000"] }
+      - { id: q10, q: m-cm2-calcul-mental-1.q10, options: ["54", "52", "58"] }
+  - id: m-cm2-calcul-mental-2
+    conceptId: calc.mental
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["12 × 10", "120"], ["450 ÷ 10", "45"], ["8 × 100", "800"], ["3 600 ÷ 100", "36"], ["75 × 10", "750"], ["9 000 ÷ 1 000", "9"]]
+  - id: m-cm2-calcul-mental-3
+    conceptId: calc.mental
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Multiple de 3", "Pas multiple de 3"]
+        pick: 6
+        cards: [["12", 0], ["25", 1], ["42", 0], ["31", 1], ["99", 0], ["14", 1], ["60", 0], ["82", 1]]
+  - id: m-cm2-conversions-1
+    conceptId: grand.conversions
+    hints: 2
+    items:
+      - { id: q1, q: m-cm2-conversions-1.q1, options: ["350 cm", "35 cm", "3 500 cm"] }
+      - { id: q2, q: m-cm2-conversions-1.q2, options: ["4,2 kg", "42 kg", "0,42 kg"] }
+      - { id: q3, q: m-cm2-conversions-1.q3, options: ["120 min", "100 min", "60 min"] }
+      - { id: q4, q: m-cm2-conversions-1.q4, options: ["150 cL", "15 cL", "1 500 cL"] }
+      - { id: q5, q: m-cm2-conversions-1.q5, options: ["0,75 km", "7,5 km", "75 km"] }
+      - { id: q6, q: m-cm2-conversions-1.q6, options: ["180 s", "150 s", "300 s"] }
+      - { id: q7, q: m-cm2-conversions-1.q7, options: ["800 g", "80 g", "8 000 g"] }
+      - { id: q8, q: m-cm2-conversions-1.q8, options: ["0,45 L", "4,5 L", "45 L"] }
+  - id: m-cm2-conversions-2
+    conceptId: grand.conversions
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["2,5 km", "2 500 m"], ["350 g", "0,35 kg"], ["1,2 L", "1 200 mL"], ["90 min", "1 h 30 min"], ["45 mm", "4,5 cm"]]
+  - id: m-cm2-conversions-3
+    conceptId: grand.conversions
+    hints: 2
+    sort:
+      - { id: s1, cards: ["45 s", "2 min", "1 h"] }
+      - { id: s2, cards: ["120 s", "5 min", "1 h"] }
+      - { id: s3, cards: ["30 s", "10 min", "2 h"] }
