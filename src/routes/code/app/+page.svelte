@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { account, hasProduct, useInvite } from '$lib/account.svelte';
   import { formatInvite } from '$lib/softGate';
-  import { EXAM_SECONDS, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
+  import { EXAM_SECONDS, dailyQuestions, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
   import Dashboard from '$lib/code/Dashboard.svelte';
   import { touchCode } from '$lib/sync.svelte';
@@ -76,6 +76,15 @@
     if (!pack) return;
     const qs = mistakeBook(pack.questions, progress).map((b) => b.q);
     if (qs.length) run = { mode: 'practice', title: t('mistakes'), questions: qs, pass: 0, index: 0, picked: [], checked: false, log: [], done: false };
+  }
+  function startDaily(n: number) {
+    if (!pack) return;
+    const qs = dailyQuestions(pack.questions, progress, pack.themes, n, seed());
+    if (qs.length) run = { mode: 'practice', title: t('daily'), questions: qs, pass: 0, index: 0, picked: [], checked: false, log: [], done: false };
+  }
+  function setDate(date: string | undefined) {
+    progress = { ...progress, examDate: date, examDateAt: Date.now() };
+    save();
   }
   const current = $derived(run && !run.done ? run.questions[run.index] : undefined);
   function toggle(i: number) {
@@ -175,7 +184,7 @@
         <ul class="plain">{#each [...progress.exams].reverse().slice(0, 5) as e (e.at)}<li>{date(e.at)} · {e.score}/{e.total} · {e.score >= e.pass ? '✅' : '❌'}</li>{/each}</ul>
       {/if}
     </section>
-    <Dashboard {progress} {pack} {lang} {t} onreview={startMistakes} onweak={startPractice} />
+    <Dashboard {progress} {pack} {lang} {t} onreview={startMistakes} onweak={startPractice} onDaily={startDaily} onDate={setDate} />
     <section class="panel">
       <h2>{t('themes')}</h2>
       <ul class="themes">

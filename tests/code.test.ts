@@ -112,3 +112,37 @@ describe('examen blanc, carnet d\'erreurs et tableau de bord', () => {
     expect(migrateProgress({ seen: { [q]: false } }).stats[q].w).toBe(1);
   });
 });
+
+import { dailyPlan, dailyQuestions, dailyStreak, daysUntil } from '../src/lib/code/engine';
+describe('compte à rebours et série quotidienne', () => {
+  const live = pack.questions.filter((q) => q.review !== 'pending');
+  const noon = (d: string) => new Date(`${d}T12:00:00`).getTime();
+  it("jours restants et plan réparti jusqu'à l'examen", () => {
+    expect(daysUntil('2026-12-20', noon('2026-12-17'))).toBe(3);
+    expect(daysUntil('2026-12-17', noon('2026-12-17'))).toBe(0);
+    expect(daysUntil('2026-12-10', noon('2026-12-17'))).toBeUndefined();
+    expect(daysUntil(undefined)).toBeUndefined();
+    const p = dailyPlan(live, emptyProgress(), '2026-12-20', noon('2026-12-17'));
+    expect(p.perDay).toBe(Math.ceil(live.length / 3));
+    expect(dailyPlan(live, emptyProgress(), undefined).perDay).toBe(10);
+  });
+  it('série : 10 réponses par jour, jours consécutifs', () => {
+    let p = emptyProgress();
+    for (const d of ['2026-12-15', '2026-12-16', '2026-12-17']) for (let i = 0; i < 10; i++) p = record(p, live[i].id, true, noon(d));
+    expect(dailyStreak(p, noon('2026-12-17')).streak).toBe(3);
+    expect(dailyStreak(p, noon('2026-12-18'))).toMatchObject({ streak: 3, doneToday: false });
+    expect(dailyStreak(p, noon('2026-12-19')).streak).toBe(0);
+  });
+  it('série du jour : erreurs dues d\'abord, sans doublon', () => {
+    const p = record(emptyProgress(), live[5].id, false, 1000);
+    const qs = dailyQuestions(live, p, pack.themes, 10, 3, 2000);
+    expect(qs).toHaveLength(10);
+    expect(qs[0].id).toBe(live[5].id);
+    expect(new Set(qs.map((q) => q.id)).size).toBe(10);
+  });
+  it('fusion : date d\'examen la plus récente, jours max', () => {
+    const m = mergeProgress({ examDate: '2026-12-20', examDateAt: 1, daily: { a: 3 } }, { examDate: '2027-01-05', examDateAt: 2, daily: { a: 5 } });
+    expect(m.examDate).toBe('2027-01-05');
+    expect(m.daily?.a).toBe(5);
+  });
+});
