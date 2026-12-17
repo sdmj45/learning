@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { account, hasProduct, useInvite } from '$lib/account.svelte';
   import { formatInvite } from '$lib/softGate';
-  import { EXAM_SECONDS, dailyQuestions, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
+  import { EXAM_SECONDS, dailyQuestions, emptyProgress, examThemes, isCorrect, mergeProgress, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
   import { hasVoice, loadVoice, playVoice, stopVoice } from '$lib/code/voice';
   import SyncBox from '$lib/code/SyncBox.svelte';
@@ -75,6 +75,9 @@
   });
   function save() {
     try {
+      // Une synchronisation a pu écrire des réponses d'un autre appareil depuis la lecture : on fusionne avant d'écrire.
+      const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      if (stored.progress) progress = mergeProgress(migrateProgress(stored.progress), migrateProgress($state.snapshot(progress)));
       localStorage.setItem(KEY, JSON.stringify({ lang, autoExam, autoPractice, progress: $state.snapshot(progress) }));
       touchCode();
     } catch {
