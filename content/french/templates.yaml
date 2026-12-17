@@ -482,15 +482,15 @@ templates:
       - { id: q2, q: f-cm2-temps-1.q2, options: ["futur simple", "présent", "passé composé"] }
       - { id: q3, q: f-cm2-temps-1.q3, options: ["passé composé", "imparfait", "plus-que-parfait"] }
       - { id: q4, q: f-cm2-temps-1.q4, options: ["plus-que-parfait", "passé composé", "imparfait"] }
-      - { id: q5, q: f-cm2-temps-1.q5, options: ["conditionnel présent", "futur simple", "imparfait"] }
+      - { id: q5, q: f-cm2-temps-1.q5, options: ["passé simple", "futur simple", "imparfait"] }
       - { id: q6, q: f-cm2-temps-1.q6, options: ["finirons", "finissons", "finirions"] }
       - { id: q7, q: f-cm2-temps-1.q7, options: ["avais", "aurai", "ai eu"] }
       - { id: q8, q: f-cm2-temps-1.q8, options: ["vont", "vons", "allent"] }
-      - { id: q9, q: f-cm2-temps-1.q9, options: ["subjonctif présent", "indicatif présent", "conditionnel présent"] }
+      - { id: q9, q: f-cm2-temps-1.q9, options: ["chanta", "chantera", "chantait"] }
       - { id: q10, q: f-cm2-temps-1.q10, options: ["seras", "étais", "es"] }
       - { id: q11, q: f-cm2-temps-1.q11, options: ["a pris", "à pris", "est pris"] }
       - { id: q12, q: f-cm2-temps-1.q12, options: ["faites", "faisez", "fait"] }
-      - { id: q13, q: f-cm2-temps-1.q13, options: ["pourrais", "pouvais", "pourrai"] }
+      - { id: q13, q: f-cm2-temps-1.q13, options: ["avais", "auras", "as"] }
   - id: f-cm2-temps-2
     conceptId: fr.temps-cm2
     hints: 2
@@ -559,7 +559,7 @@ templates:
       - { id: q9, q: f-cm2-ponctuation-1.q9, options: ["un point d'exclamation", "un point d'interrogation", "un point-virgule"] }
       - { id: q10, q: f-cm2-ponctuation-1.q10, options: ["la Loire", "la rivière", "le fleuve"] }
       - { id: q11, q: f-cm2-ponctuation-1.q11, options: ["Léa mange des pommes, des poires et des prunes.", "Léa mange, des pommes des poires et des prunes.", "Léa mange des pommes. des poires et des prunes"] }
-      - { id: q12, q: f-cm2-ponctuation-1.q12, options: ["une majuscule", "un tiret", "une virgule"] }
+      - { id: q12, q: f-cm2-ponctuation-1.q12, options: ["marseille", "allons", "demain"] }
   - id: f-cm2-accords-1
     conceptId: fr.accords-cm2
     hints: 2
@@ -635,20 +635,20 @@ templates:
       - { id: q5, q: f-gs-lettres-1.q5, options: ["M", "N", "H"] }
       - { id: q6, q: f-gs-lettres-1.q6, options: ["m", "n", "w"] }
       - { id: q7, q: f-gs-lettres-1.q7, options: ["l", "t", "i"] }
-      - { id: q8, q: f-gs-lettres-1.q8, options: ["c", "s", "h"] }
+      - { id: q8, q: f-gs-lettres-1.q8, options: ["c", "s", "o"] }
       - { id: q9, q: f-gs-lettres-1.q9, options: ["p", "b", "d"] }
       - { id: q10, q: f-gs-lettres-1.q10, options: ["B", "C", "D"] }
       - { id: q11, q: f-gs-lettres-1.q11, options: ["C", "D", "A"] }
       - { id: q12, q: f-gs-lettres-1.q12, options: ["A", "B", "Z"] }
-      - { id: q13, q: f-gs-lettres-1.q13, options: ["a", "b", "t"] }
+      - { id: q13, q: f-gs-lettres-1.q13, options: ["a", "n", "s"] }
   - id: f-gs-lettres-2
     conceptId: fr.lettres
     hints: 2
     sort:
       - { id: s1, cards: ["A", "B", "C"] }
-      - { id: s2, cards: ["B", "D", "F"] }
-      - { id: s3, cards: ["A", "E", "I", "O"] }
-      - { id: s4, cards: ["C", "G", "M", "T"] }
+      - { id: s2, cards: ["B", "C", "D"] }
+      - { id: s3, cards: ["C", "D", "E"] }
+      - { id: s4, cards: ["D", "E", "F", "G"] }
   - id: f-gs-lettres-3
     conceptId: fr.lettres
     hints: 2
@@ -661,9 +661,9 @@ templates:
     hints: 2
     classify:
       - id: c1
-        bins: ["Voyelle", "Consonne"]
+        bins: ["Majuscule", "Minuscule"]
         pick: 6
-        cards: [["a", 0], ["b", 1], ["e", 0], ["m", 1], ["i", 0], ["t", 1], ["o", 0], ["r", 1]]
+        cards: [["A", 0], ["b", 1], ["M", 0], ["e", 1], ["R", 0], ["t", 1], ["D", 0], ["s", 1]]
   - id: f-gs-vocab-1
     conceptId: fr.vocab-gs
     hints: 2

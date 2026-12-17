@@ -177,7 +177,7 @@ templates:
       - id: c1
         bins: ["Droit", "Devoir"]
         pick: 6
-        cards: [["Être soigné", 0], ["Respecter la loi", 1], ["Aller à l'école", 0], ["Payer ses impôts", 1], ["Exprimer son opinion", 0], ["Respecter les autres", 1], ["Être protégé", 0], ["Ne pas jeter de déchets par terre", 1]]
+        cards: [["Être soigné", 0], ["Respecter la loi", 1], ["Jouer et se reposer", 0], ["Payer ses impôts", 1], ["Exprimer son opinion", 0], ["Respecter les autres", 1], ["Être protégé", 0], ["Ne pas jeter de déchets par terre", 1]]
   - id: e-gs-vivre-1
     conceptId: emc.vivre-gs
     hints: 2
@@ -202,7 +202,7 @@ templates:
     match:
       - id: m1
         pick: 4
-        pairs: [["😀", "joyeux"], ["😢", "triste"], ["😠", "en colère"], ["😨", "peur"], ["😴", "fatigué"]]
+        pairs: [["😀", "joyeux"], ["😢", "triste"], ["😠", "en colère"], ["😨", "apeuré"], ["😲", "surpris"]]
   - id: e-gs-vivre-3
     conceptId: emc.vivre-gs
     hints: 2
@@ -210,4 +210,4 @@ templates:
       - id: c1
         bins: ["Gentil", "Pas gentil"]
         pick: 6
-        cards: [["Dire merci", 0], ["Pousser un ami", 1], ["Partager", 0], ["Se moquer", 1], ["Aider", 0], ["Crier fort", 1]]
+        cards: [["Dire merci", 0], ["Pousser un ami", 1], ["Partager", 0], ["Se moquer", 1], ["Aider", 0], ["Crier sur un ami", 1]]

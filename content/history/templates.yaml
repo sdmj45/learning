@@ -307,4 +307,4 @@ templates:
     match:
       - id: m1
         pick: 4
-        pairs: [["1914-1918", "Première Guerre mondiale"], ["1939-1945", "Seconde Guerre mondiale"], ["Charles de Gaulle", "Appel du 18 juin 1940"], ["Résistance", "combattre l'occupant en secret"], ["1957", "Traité de Rome, début de l'Europe"], ["1962", "indépendance de l'Algérie"]]
+        pairs: [["1914-1918", "Première Guerre mondiale"], ["1939-1945", "Seconde Guerre mondiale"], ["Charles de Gaulle", "Appel du 18 juin 1940"], ["Résistance", "combattre l'occupant en secret"], ["1957", "Traité de Rome, début de la construction européenne"], ["1962", "indépendance de l'Algérie"]]

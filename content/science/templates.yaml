@@ -467,7 +467,7 @@ templates:
       - { id: q6, q: s-cm2-technologie-1.q6, options: ["le caoutchouc", "le fer", "l'aluminium"] }
       - { id: q7, q: s-cm2-technologie-1.q7, options: ["la lumière du Soleil en électricité", "le vent en électricité", "l'eau en gaz"] }
       - { id: q8, q: s-cm2-technologie-1.q8, options: ["du vent", "du Soleil", "du charbon"] }
-      - { id: q9, q: s-cm2-technologie-1.q9, options: ["griller du pain", "éclairer", "mesurer"] }
+      - { id: q9, q: s-cm2-technologie-1.q9, options: ["réguler la température", "allumer la lumière", "mesurer le poids"] }
       - { id: q10, q: s-cm2-technologie-1.q10, options: ["pour préserver les ressources et la planète", "parce qu'elle est gratuite", "elle ne sert à rien"] }
       - { id: q11, q: s-cm2-technologie-1.q11, options: ["une source d'énergie électrique", "un interrupteur", "un conducteur"] }
   - id: s-cm2-technologie-2
@@ -502,7 +502,7 @@ templates:
     match:
       - id: m1
         pick: 4
-        pairs: [["🐟", "l'eau"], ["🐦", "le ciel"], ["🐄", "la ferme"], ["🐻", "la forêt"], ["🐸", "la mare"]]
+        pairs: [["🐟", "l'eau"], ["🐦", "l'arbre"], ["🐄", "la ferme"], ["🐻", "la forêt"], ["🐸", "la mare"]]
   - id: s-gs-vivant-3
     conceptId: sc.vivant-gs
     hints: 2
