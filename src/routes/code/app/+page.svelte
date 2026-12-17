@@ -3,8 +3,10 @@
   import { goto } from '$app/navigation';
   import { account, hasProduct, useInvite } from '$lib/account.svelte';
   import { formatInvite } from '$lib/softGate';
-  import { emptyProgress, isCorrect, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
+  import { EXAM_SECONDS, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
+  import Dashboard from '$lib/code/Dashboard.svelte';
+  import { touchCode } from '$lib/sync.svelte';
 
   const KEY = 'couyaya.code.v1';
   let lang = $state<Lang>('fr');
@@ -27,7 +29,7 @@
       if (['fr', 'en', 'zh'].includes(saved.lang)) lang = saved.lang;
       else if (navigator.language.startsWith('zh')) lang = 'zh';
       else if (navigator.language.startsWith('en')) lang = 'en';
-      if (saved.progress) progress = { ...emptyProgress(), ...saved.progress };
+      if (saved.progress) progress = migrateProgress(saved.progress);
     } catch {
       /* stockage indisponible */
     }
@@ -41,6 +43,7 @@
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({ lang, progress: $state.snapshot(progress) }));
+      touchCode();
     } catch {
       /* ignoré */
     }
@@ -69,6 +72,11 @@
     const e = pickExam(pack.questions, seed(), pack.exam);
     run = { mode: 'exam', title: t('exam'), questions: e.questions, pass: e.pass, index: 0, picked: [], checked: false, log: [], done: false };
   }
+  function startMistakes() {
+    if (!pack) return;
+    const qs = mistakeBook(pack.questions, progress).map((b) => b.q);
+    if (qs.length) run = { mode: 'practice', title: t('mistakes'), questions: qs, pass: 0, index: 0, picked: [], checked: false, log: [], done: false };
+  }
   const current = $derived(run && !run.done ? run.questions[run.index] : undefined);
   function toggle(i: number) {
     if (!run || run.checked) return;
@@ -89,7 +97,7 @@
     if (run.index + 1 >= run.questions.length) {
       run.done = true;
       if (run.mode === 'exam') {
-        progress = recordExam(progress, { at: Date.now(), score: run.log.filter((l) => l.ok).length, total: run.questions.length, pass: run.pass });
+        progress = recordExam(progress, { at: Date.now(), score: run.log.filter((l) => l.ok).length, total: run.questions.length, pass: run.pass, themes: examThemes(run.log) });
         save();
       }
       return;
@@ -98,6 +106,22 @@
     run.picked = [];
     run.checked = false;
   }
+  // Examen : 20 s par question, à zéro on valide ce qui est coché (sans réponse = faux).
+  let left = $state(EXAM_SECONDS);
+  $effect(() => {
+    if (!run || run.mode !== 'exam' || run.done) return;
+    void run.index;
+    left = EXAM_SECONDS;
+    const end = Date.now() + EXAM_SECONDS * 1000;
+    const id = setInterval(() => {
+      left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      if (left <= 0) {
+        clearInterval(id);
+        validate();
+      }
+    }, 250);
+    return () => clearInterval(id);
+  });
   const score = $derived(run ? run.log.filter((l) => l.ok).length : 0);
   const letters = ['A', 'B', 'C', 'D'];
   const date = (at: number) => new Date(at).toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang);
@@ -144,12 +168,14 @@
     <section class="panel">
       <h2>{t('exam')}</h2>
       <p>{t('examText', { n: pack.exam.total, p: pack.exam.pass })}</p>
+      <p class="small">{t('examRules', { s: EXAM_SECONDS })}</p>
       <button class="primary" onclick={startExam}>{t('startExam')}</button>
       {#if progress.exams.length}
         <h3>{t('history')}</h3>
         <ul class="plain">{#each [...progress.exams].reverse().slice(0, 5) as e (e.at)}<li>{date(e.at)} · {e.score}/{e.total} · {e.score >= e.pass ? '✅' : '❌'}</li>{/each}</ul>
       {/if}
     </section>
+    <Dashboard {progress} {pack} {lang} {t} onreview={startMistakes} onweak={startPractice} />
     <section class="panel">
       <h2>{t('themes')}</h2>
       <ul class="themes">
@@ -178,6 +204,7 @@
             <p><strong>{l.q.q[lang]}</strong></p>
             <p class="small">{t('yourAnswer')} {l.picked.length ? l.picked.map((i) => letters[i]).join(', ') : t('none')} · {t('correctWas')} {l.q.answers.map((i) => `${letters[i]}. ${l.q.choices[i][lang]}`).join(' ; ')}</p>
             <p class="small"><em>{l.q.explain[lang]}</em></p>
+            {#if l.q.ref}<p class="small">{l.q.ref}</p>{/if}
           </article>
         {/each}
       {/if}
@@ -185,7 +212,7 @@
     </section>
   {:else if current}
     <section class="panel">
-      <p class="small">{run.title} · {t('question', { i: run.index + 1, n: run.questions.length })}</p>
+      <p class="small">{run.title} · {t('question', { i: run.index + 1, n: run.questions.length })}{#if run.mode === 'exam'} · <strong class:late={left <= 5} role="timer">⏱ {t('timeLeft', { n: left })}</strong>{/if}</p>
       {#if current.img}<img class="pic" src={current.img} alt="" />{/if}
       <h2 class="q">{current.q[lang]}</h2>
       {#if current.answers.length > 1}<p class="small">{t('multi')}</p>{/if}
@@ -251,6 +278,7 @@
   .ok { color: #1a8a4a; } .err { color: #c0392b; }
   .rev { border-top: 1px solid #e4e7eb; padding-top: 0.5rem; }
   .pic { max-width: 100%; border-radius: 0.5rem; }
+  .late { color: #c0392b; }
   .small { font-size: 0.9rem; color: #52606d; }
   button.link { background: none; border: 0; box-shadow: none; color: #52606d; text-decoration: underline; min-height: 0; padding: 0; font-size: 0.9rem; }
 </style>
