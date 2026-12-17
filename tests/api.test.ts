@@ -16,6 +16,7 @@ function fakeD1(withProducts = true): D1 {
   sqlite.exec(readFileSync('migrations/0008_invite_sent.sql', 'utf8'));
   if (withProducts) sqlite.exec(readFileSync('migrations/0009_product_access.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0010_sync.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0011_invite_requests.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -506,4 +507,42 @@ it('synchronisation : une ligne par compte, conflit 409, limite de fréquence, r
   expect((await call('/api/sync')).status).toBe(200); // lecture toujours permise
   expect((await call('/api/sync', undefined, 'DELETE')).body.ok).toBe(true);
   expect((await call('/api/sync')).status).toBe(404);
+});
+
+it('demandes de code : stockées depuis /contact, approuvées ou refusées depuis /admin', async () => {
+  now += 10 * 3_600_000; // la limite par IP du test précédent est en mémoire
+  env.RESEND_API_KEY = 'r';
+  env.MAIL_FROM = 'Couyaya <no@couyaya.com>';
+  const sent: { from: string; to: string[]; text: string; subject: string }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (_u: unknown, init: { body: string }) => (sent.push(JSON.parse(init.body)), new Response('{}', { status: 200 }))) as typeof fetch;
+  try {
+    const ask = (email: string, topic = 'invite') => call('/api/contact', { email, name: 'Léa', message: "Bonjour, je voudrais un code d'invitation.", topic });
+    expect((await ask('a@b.fr')).body.ok).toBe(true);
+    await ask('a@b.fr'); // doublon : pas de seconde ligne
+    await ask('c@d.fr', 'invite-code');
+    await call('/api/contact', { email: 'e@f.fr', message: 'Une simple question pour vous.', topic: 'question' });
+    cookie = '';
+    expect((await call('/api/admin/requests')).status).toBe(401);
+    await login('boss@example.com');
+    const list = (await call('/api/admin/requests')).body.requests as { id: number; email: string; product: string; status: string }[];
+    expect(list.map((r) => `${r.email}:${r.product}`).sort()).toEqual(['a@b.fr:learn', 'c@d.fr:code']);
+    const learn = list.find((r) => r.email === 'a@b.fr')!;
+    const code = list.find((r) => r.email === 'c@d.fr')!;
+    sent.length = 0;
+    const ok = await call('/api/admin/requests/approve', { id: learn.id, products: ['learn', 'code'], lang: 'en' });
+    expect(ok.body.ok).toBe(true);
+    expect(sent[0]).toMatchObject({ from: 'Couyaya <contact@couyaya.com>', to: ['a@b.fr'] });
+    expect(sent[0].text).toContain(ok.body.code);
+    expect((await call('/api/admin/requests/approve', { id: learn.id })).status).toBe(409);
+    const inv = (await call('/api/admin/overview')).body.invites.find((i: { code: string }) => i.code === ok.body.code);
+    expect(inv).toMatchObject({ sent_to: 'a@b.fr', products: 'learn,code' });
+    sent.length = 0;
+    expect((await call('/api/admin/requests/reject', { id: code.id, mail: true, lang: 'fr' })).body.ok).toBe(true);
+    expect(sent[0].to).toEqual(['c@d.fr']);
+    const after = (await call('/api/admin/requests')).body.requests as { status: string }[];
+    expect(after.map((r) => r.status).sort()).toEqual(['rejected', 'sent']);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });

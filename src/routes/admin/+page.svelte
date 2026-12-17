@@ -14,7 +14,7 @@
   const PRODUCT_NAMES: Record<string, string> = { learn: 'Learn', code: 'Code' };
   const productsLabel = (raw?: string) => (raw ?? 'learn,code').split(',').map((p) => PRODUCT_NAMES[p] ?? p).join(' + ');
   let error = $state('');
-  type Tab = 'users' | 'invites' | 'ai' | 'feedback' | 'plans';
+  type Tab = 'users' | 'requests' | 'invites' | 'ai' | 'feedback' | 'plans';
   let tab = $state<Tab>('users');
   let search = $state('');
   let copied = $state('');
@@ -35,6 +35,36 @@
   }
   type Fb = Awaited<ReturnType<typeof adminApi.feedback>>['body']['feedback'];
   let feedback = $state<Fb>([]);
+  type Req = Awaited<ReturnType<typeof adminApi.requests>>['body'];
+  let reqs = $state<Req>({ requests: [], mail: false });
+  let reqChoice = $state<Record<number, { learn: boolean; code: boolean; lang: string }>>({});
+  let reqBusy = $state(0);
+  let reqMsg = $state('');
+  const pending = $derived(reqs.requests.filter((r) => r.status === 'pending'));
+  async function loadRequests() {
+    const r = await adminApi.requests();
+    if (!r.ok) return;
+    reqs = r.body;
+    for (const q of r.body.requests) reqChoice[q.id] ??= { learn: q.product !== 'code', code: q.product === 'code', lang: 'fr' };
+  }
+  async function approve(q: Req['requests'][number]) {
+    const c = reqChoice[q.id];
+    const products = [c.learn && 'learn', c.code && 'code'].filter(Boolean) as string[];
+    if (!products.length || !confirm(`Créer un code (${products.join(' + ')}) et l'envoyer à ${q.email} depuis contact@couyaya.com ?`)) return;
+    reqBusy = q.id;
+    const r = await adminApi.approveRequest(q.id, products, c.lang);
+    reqBusy = 0;
+    reqMsg = r.ok ? `✅ Code ${r.body.code} envoyé à ${q.email}.` : (r.body.error ?? String(r.status));
+    await Promise.all([loadRequests(), load()]);
+  }
+  async function reject(q: Req['requests'][number]) {
+    const withMail = confirm(`Refuser la demande de ${q.email}.\n\nOK = envoyer aussi un e-mail de refus poli ; Annuler = refuser sans e-mail.`);
+    reqBusy = q.id;
+    const r = await adminApi.rejectRequest(q.id, withMail, reqChoice[q.id].lang);
+    reqBusy = 0;
+    reqMsg = r.ok ? `Demande de ${q.email} refusée${withMail ? ' (e-mail envoyé)' : ''}.` : (r.body.error ?? String(r.status));
+    await loadRequests();
+  }
   async function loadFeedback() {
     const r = await adminApi.feedback();
     if (r.ok) feedback = r.body.feedback;
@@ -56,6 +86,7 @@
     if (account.me?.admin) {
       void load();
       void loadFeedback();
+      void loadRequests();
     }
   }
   async function passLogin(e: SubmitEvent) {
@@ -181,6 +212,7 @@
 
   <nav class="tabs" aria-label="Sections">
     <button class:on={tab === 'users'} onclick={() => (tab = 'users')}>👥 Comptes</button>
+    <button class:on={tab === 'requests'} onclick={() => (tab = 'requests')}>📨 Demandes{pending.length ? ` (${pending.length})` : ''}</button>
     <button class:on={tab === 'invites'} onclick={() => (tab = 'invites')}>🎟️ Invitations</button>
     <button class:on={tab === 'ai'} onclick={() => (tab = 'ai')}>🤖 IA</button>
     <button class:on={tab === 'feedback'} onclick={() => (tab = 'feedback')}>💬 Avis ({feedback.length})</button>
@@ -226,6 +258,46 @@
         </div>
       {/if}
     </section>
+  {:else if tab === 'requests'}
+    <section class="card">
+      <h2>Demandes de code d'invitation</h2>
+      {#if reqs.missing}<p class="notice">Migration 0011 manquante : les demandes ne sont pas encore enregistrées.</p>{/if}
+      {#if !reqs.mail}<p class="notice">Resend n'est pas configuré : l'envoi automatique est indisponible.</p>{/if}
+      {#if reqMsg}<p class="notice" role="status">{reqMsg}</p>{/if}
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Date</th><th>De</th><th>Message</th><th>Produits</th><th>Langue</th><th></th></tr></thead>
+          <tbody>
+            {#each reqs.requests as q (q.id)}
+              <tr>
+                <td>{date(q.created_at)}</td>
+                <td><strong>{q.email}</strong>{#if q.name}<br /><small>{q.name}</small>{/if}</td>
+                <td class="msg">{q.message}</td>
+                {#if q.status === 'pending' && reqChoice[q.id]}
+                  <td>
+                    <label class="sw"><input type="checkbox" bind:checked={reqChoice[q.id].learn} /> Learn</label>
+                    <label class="sw"><input type="checkbox" bind:checked={reqChoice[q.id].code} /> Code</label>
+                  </td>
+                  <td><select bind:value={reqChoice[q.id].lang} aria-label="Langue de l'e-mail"><option value="fr">Français</option><option value="en">English</option><option value="zh">中文</option></select></td>
+                  <td>
+                    <button class="primary" disabled={reqBusy === q.id || !reqs.mail || (!reqChoice[q.id].learn && !reqChoice[q.id].code)} onclick={() => approve(q)}>{reqBusy === q.id ? '…' : 'Approuver et envoyer'}</button>
+                    <button disabled={reqBusy === q.id} onclick={() => reject(q)}>Refuser</button>
+                  </td>
+                {:else}
+                  <td colspan="3">
+                    {#if q.status === 'sent'}<span class="badge ok">envoyé</span> <span class="code">{q.invite_code}</span>{:else}<span class="badge bad">refusé</span>{/if}
+                    {#if q.handled_at}<small>{date(q.handled_at)}</small>{/if}
+                  </td>
+                {/if}
+              </tr>
+            {:else}
+              <tr><td colspan="6" class="small">Aucune demande.</td></tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   {:else if tab === 'invites'}
     <section class="card">
       <h2>Créer des codes</h2>
@@ -406,6 +478,7 @@
   {/if}
 {/if}
 <style>
+  .msg { max-width: 22rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0 1rem; }
   .stats div { background: #fff; border: 2px solid var(--line); border-radius: 0.8rem; padding: 0.6rem 0.8rem; display: grid; }
   .stats strong { font-size: 1.7rem; line-height: 1.1; }
