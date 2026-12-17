@@ -31,6 +31,8 @@
   import { AVATARS, avatarOf } from '$lib/avatar';
   import { autoSnapshot, listSnapshots, restoreSnapshot, takeSnapshot } from '$lib/snapshots';
   import { setCode } from '$lib/session';
+  import PicPad from '$lib/components/PicPad.svelte';
+  import { defaultKind, isHashed, kindOf, needLen, type SecretKind } from '$lib/childSecret';
 
   const STATES: MasteryState[] = ['none', 'discovering', 'practising', 'mastered', 'consolidated'];
   let family = $state.raw<Family>();
@@ -231,21 +233,24 @@
   let editing = $state('');
   let newCode = $state('');
 
+  let newKind = $state<SecretKind>('digits');
   function editCode(id: string) {
     editing = id;
     newCode = message = '';
+    const c = children.find((x) => x.id === id);
+    newKind = c ? defaultKind(c) : 'digits';
   }
 
   async function saveCode(id: string, value: string) {
     newCode = '';
-    if (!(await setCode(id, value))) return void (message = t('login.taken'));
+    if (!(await setCode(id, value, newKind))) return void (message = t('login.taken'));
     children = await db.children.toArray();
     editing = '';
     message = t('p.code.saved', { name: children.find((c) => c.id === id)!.displayName });
   }
 
   $effect(() => {
-    if (newCode.length === 4 && editing) void saveCode(editing, newCode);
+    if (editing && newCode.length === needLen(newKind)) void saveCode(editing, newCode);
   });
 
   async function change(values: Partial<Child>) {
@@ -584,7 +589,7 @@
     </p>
     <div class="card">
       <p class="row">
-        🔑 {t('p.code')} : <strong>{current.code ?? t('login.nocode')}</strong>
+        🔑 {t('p.code')} : <strong>{current.code ? (isHashed(current.code) ? t(kindOf(current.code) === 'pics' ? 'p.code.setpics' : 'p.code.setdigits') : current.code) : t('login.nocode')}</strong>
         {#if editing === current.id}
           <button onclick={() => (editing = '')}>{t('p.code.cancel')}</button>
         {:else}
@@ -592,7 +597,18 @@
           {#if current.code}<button onclick={() => change({ code: undefined })}>{t('p.code.remove')}</button>{/if}
         {/if}
       </p>
-      {#if editing === current.id}<PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />{/if}
+      {#if editing === current.id}
+        <p class="row">
+          <label><input type="radio" name="kind" checked={newKind === 'pics'} onchange={() => ((newKind = 'pics'), (newCode = ''))} /> {t('p.code.kind.pics')}</label>
+          <label><input type="radio" name="kind" checked={newKind === 'digits'} onchange={() => ((newKind = 'digits'), (newCode = ''))} /> {t('p.code.kind.digits')}</label>
+        </p>
+        {#if newKind === 'pics'}
+          <PicPad bind:value={newCode} label={t('p.code.newpics', { name: current.displayName })} />
+        {:else}
+          <PinPad bind:value={newCode} label={t('p.code.new', { name: current.displayName })} />
+        {/if}
+      {/if}
+      <p class="small">{t('p.code.help')}</p>
     </div>
   {:else}
   <details class="card">
