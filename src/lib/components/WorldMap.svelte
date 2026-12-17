@@ -12,6 +12,7 @@
   import E from './E.svelte';
   import { chosen } from '../../engine/shop';
   import { endlessId, endlessLevel, endlessProgress } from '$lib/endless';
+  import { growth } from '$lib/fun';
   import type { Placed } from '$lib/scene3d';
 
   let { activities, attempts, childId, petLevel, girl, prefs, still = false, worn = [] }: { activities: Activity[]; attempts: Attempt[]; childId: string; petLevel: number; girl: boolean; prefs?: SubjectPrefs; still?: boolean; worn?: string[] } = $props();
@@ -20,18 +21,23 @@
   const TREES = ['🌳', '🌲', '🌴', '🌷', '🍄'];
   /** Position (%) des îles sur la carte, de la première matière à la dernière ; le chemin les relie dans l'ordre. */
   const SPOTS = [
-    { x: 50, y: 14 },
-    { x: 17, y: 28 },
-    { x: 83, y: 28 },
-    { x: 30, y: 52 },
-    { x: 70, y: 52 },
-    { x: 14, y: 76 },
-    { x: 86, y: 76 }
-  ];
+    { x: 50, y: 4 },
+    { x: 16, y: 17 },
+    { x: 84, y: 17 },
+    { x: 28, y: 38 },
+    { x: 72, y: 38 },
+    { x: 14, y: 60 },
+    { x: 86, y: 60 },
+    /** Matière facultative (chinois), plus petite, sous Couyaya. */
+    { x: 50, y: 72, small: true }
+  ] as { x: number; y: number; small?: boolean }[];
 
   const map = $derived(subjectJourney(activities, attempts, (a) => !!(a as { optional?: boolean }).optional));
-  /** Les matières facultatives (chinois) n'ont pas d'île : la carte peinte en compte sept. Elles ont leur bouton sous la carte. */
-  const shownSubjects = $derived(subjects.filter((s) => !isOptional(s)));
+  /** Les sept matières de base, puis les matières facultatives (chinois) seulement si le parent les a activées et qu'elles ont des niveaux : le chinois a sa petite île sous Couyaya. */
+  const shownSubjects = $derived([
+    ...subjects.filter((s) => !isOptional(s)),
+    ...subjects.filter((s) => isOptional(s) && isOn(prefs, s) && map.levels.some((l) => l.activity.subject === s))
+  ]);
   const islands = $derived(
     shownSubjects.map((s, i) => {
       const levels = map.levels.filter((l) => l.activity.subject === s);
@@ -58,7 +64,7 @@
   /** Images de remplacement facultatives : static/world/bg.webp et static/world/island-<matière>.webp (voir docs/world-map.md). */
   /** L'éducation civique n'a pas d'île dédiée : elle prend l'île « art ». */
   const season = seasonOf(new Date());
-  const artOf = (id: string) => (id === 'emc' ? 'civics' : id);
+  const artOf = (id: string) => (id === 'emc' ? 'civics' : id === 'chinese' ? 'art' : id);
   let have = $state<Record<string, boolean>>({});
   onMount(() => {
     for (const key of ['bg', ...subjects.map((s) => `island-${artOf(s)}`)]) {
@@ -163,6 +169,7 @@
       class="island"
       class:locked={isl.locked}
       class:complete={isl.complete}
+      class:small={isl.spot.small}
       style="{at(isl.id, isl.spot)}; --d:{(n % 4) * 0.7}s"
       draggable="false"
       data-id={isl.id}
@@ -198,16 +205,19 @@
 
   <div class="hero">
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <span class="mascot" onclick={perform}><Mascot level={petLevel} size={84} {girl} {worn} action={acting} happy /></span>
+    <span class="mascot" style:--g={growth(petLevel) / 1.6} onclick={perform}><Mascot level={petLevel} size={84} {girl} {worn} action={acting} happy badge={false} /></span>
+    <!-- Un seul bouton : la carte d'abord ; une fois la carte terminée, il continue avec les niveaux sans fin. -->
     {#if next}
       <a class="button primary go" href="/enfant/{childId}/{next.activity.id}">▶ {t('world.play')}</a>
+    {:else}
+      <a class="button primary go" href="/enfant/{childId}/{endlessId(endlessLevel(attempts))}">▶ {t('endless.title')}</a>
     {/if}
   </div>
 </section>
 
 <style>
   .season { position: absolute; left: 1.5%; top: 2%; width: clamp(56px, 9vw, 96px); height: auto; pointer-events: none; z-index: 2; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.2)); }
-  .world { position: relative; width: 100%; aspect-ratio: 4 / 3.4; max-height: 82vh; overflow: hidden; border-radius: 1.6rem; margin-block: 0.6rem;
+  .world { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 82vh; overflow: hidden; border-radius: 1.6rem; margin-block: 0.6rem;
     background: linear-gradient(180deg, #4aa8ff 0%, #8fd3ff 55%, #d9f3ff 100%); background-size: cover; background-position: center;
     box-shadow: inset 0 -30px 60px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(40, 90, 160, 0.25); }
   .world::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; }
@@ -228,6 +238,7 @@
 
   .island { position: absolute; width: 25%; transform: translate(-50%, -8%); display: grid; justify-items: center; text-decoration: none; color: #20324d; animation: bob 4.5s ease-in-out infinite; animation-delay: var(--d); }
   @keyframes bob { 0%, 100% { transform: translate(-50%, -8%); } 50% { transform: translate(-50%, -14%); } }
+  .island.small { width: 19%; }
   .land { position: relative; display: block; width: 100%; aspect-ratio: 5 / 3; filter: drop-shadow(0 14px 10px rgba(30, 60, 110, 0.35)); }
   .grass { position: absolute; left: 0; right: 0; top: 0; height: 52%; border-radius: 50%; background: radial-gradient(ellipse at 40% 30%, #b8f27a, #62c24f 60%, #3f9a3f); box-shadow: inset 0 -6px 0 rgba(30, 90, 30, 0.35), inset 0 4px 6px rgba(255, 255, 255, 0.5); }
   .rock { position: absolute; left: 4%; right: 4%; top: 26%; height: 74%; z-index: -1; background: linear-gradient(180deg, #a56f46, #6f4a30 70%, #4b3222); clip-path: polygon(0 0, 100% 0, 88% 45%, 70% 80%, 50% 100%, 30% 78%, 12% 44%); border-radius: 0 0 40% 40%; }
@@ -246,7 +257,10 @@
   @keyframes twinkle { 50% { opacity: 0.45; transform: scale(1.15); } }
   a.island:active { transform: translate(-50%, -4%) scale(0.97); }
 
-  .hero { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.3rem; z-index: 3; }
+  .hero { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.3rem; z-index: 3; }
+  /* Couyaya grandit avec son niveau mais reste proportionnée à la carte : elle ne cache jamais le nom des matières. */
+  .mascot :global(.clay) { width: calc(16cqw * var(--g, 1)) !important; height: calc(16cqw * var(--g, 1)) !important; }
+  .mascot :global(svg.mascot) { width: calc(14cqw * var(--g, 1)); height: auto; }
   .mascot { animation: float 3.6s ease-in-out infinite; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.25)); }
   .go { font-size: clamp(1rem, 2.6vw, 1.5rem); box-shadow: 0 6px 14px rgba(0, 90, 40, 0.35); }
 
