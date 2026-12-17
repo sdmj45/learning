@@ -115,3 +115,6 @@ Commande : `npx wrangler d1 execute couyaya --remote --file migrations/0009_prod
 - `/admin` → onglet « 📨 Demandes » : « Approuver et envoyer » (choix Learn / Code / les deux, langue fr/en/zh) crée un code à 1 utilisation, envoie l'e-mail via Resend **depuis `Couyaya <contact@couyaya.com>`** (reply-to identique), puis marque la demande « envoyée » et le code (`sent_to`/`sent_at`). Si l'envoi échoue, le code est supprimé. « Refuser » propose un e-mail de refus poli.
 - Prérequis : domaine couyaya.com vérifié dans Resend (+ `RESEND_API_KEY`). Écritures D1 : 1 par demande, 3 à l'approbation.
 - Commande (une fois, puis noter dans `d1_migrations`) : `npx wrangler d1 execute couyaya --remote --file migrations/0011_invite_requests.sql`.
+
+## Gabarit des courriels
+Tous les e-mails sortants passent par `sendMail()` (`src/server/api.ts`) : corps HTML au gabarit `src/server/emailLayout.ts` (tableaux + styles en ligne, logo `https://learn.couyaya.com/couyaya-logo.png` = `static/couyaya-logo.png`, ne pas le remplacer) + texte brut en alternative. Code d'invitation / de connexion mis en évidence, bouton d'action facultatif. Pour un nouvel e-mail, appeler `sendMail`, jamais `fetch` Resend directement.

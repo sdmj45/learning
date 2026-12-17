@@ -1,7 +1,14 @@
 /** API des comptes Couyaya (Cloudflare Pages Functions + D1). Les progrès des enfants ne passent jamais ici : seuls
  *  l'e-mail du parent, les invitations, les sessions et l'usage de l'IA sont stockés. */
 import { buildPrompt } from '../lib/ai/prompt';
+import { renderEmail, type EmailOptions } from './emailLayout';
 import { CONTACT, declineMail, inviteMail, normLang } from './inviteMail';
+
+const inviteCta = (products: string[], lang: 'fr' | 'en' | 'zh'): EmailOptions['cta'] => {
+  const codeOnly = products.length === 1 && products[0] === 'code';
+  const label = { fr: 'Ouvrir Couyaya', en: 'Open Couyaya', zh: '打开 Couyaya' }[lang];
+  return { label, url: codeOnly ? 'https://learn.couyaya.com/code' : 'https://learn.couyaya.com' };
+};
 
 /** Expéditeur des courriels d'invitation envoyés depuis /admin (domaine déjà vérifié dans Resend). */
 const INVITE_SENDER = `Couyaya <${CONTACT}>`;
@@ -65,6 +72,16 @@ export const newInviteCode = () => `${randomFrom(ALPHABET, 4)}-${randomFrom(ALPH
 const normInvite = (code: unknown) => String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.{4})(.{4})$/, '$1-$2').replace(/^(.{5})(.{5})$/, '$1-$2');
 const normEmail = (email: unknown) => String(email ?? '').trim().toLowerCase();
 const validEmail = (email: string) => email.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+/** Envoi Resend : corps HTML au gabarit Couyaya + texte brut en alternative. Renvoie true si Resend accepte le message. */
+async function sendMail(env: Env, m: { from?: string; to: string[]; subject: string; text: string; reply_to?: string; headers?: Record<string, string> } & EmailOptions): Promise<boolean> {
+  const { highlight, cta, from, ...rest } = m;
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ ...rest, from: from ?? env.MAIL_FROM, html: renderEmail(m.text, { highlight, cta }) })
+  });
+  return response.ok;
+}
 const mailReady = (env: Env) => !!env.RESEND_API_KEY && !!env.MAIL_FROM;
 const admins = (env: Env) => (env.ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 const dayKey = (at: number) => new Date(at).toISOString().slice(0, 10);
@@ -97,17 +114,7 @@ async function sessionUser(db: D1, request: Request, now: number): Promise<User 
 
 async function sendCode(env: Env, email: string, code: string): Promise<boolean> {
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) return false;
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      from: env.MAIL_FROM,
-      to: [email],
-      subject: `Votre code Couyaya : ${code}`,
-      text: `Votre code de connexion Couyaya est ${code}. Il est valable 10 minutes.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`
-    })
-  });
-  return response.ok;
+  return sendMail(env, { to: [email], subject: `Votre code Couyaya : ${code}`, text: `Votre code de connexion Couyaya est ${code}. Il est valable 10 minutes.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.`, highlight: code });
 }
 
 /** Limite de débit partagée (D1). Renvoie true si la limite est dépassée. Sans la table (migration 0003), ne bloque pas. */
@@ -464,12 +471,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
       /* migration 0008 absente : envoi possible, mais sans marque « envoyé » */
     }
     if (already?.sent_at && !data.force) return fail(409, `Déjà envoyé à ${already.sent_to ?? 'un destinataire'}`);
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], reply_to: 'contact@couyaya.com', subject: mail.subject, text: mail.text })
-    });
-    if (!response.ok) return fail(502, "L'envoi a échoué");
+    if (!(await sendMail(env, { to: [to], reply_to: CONTACT, subject: mail.subject, text: mail.text, highlight: code, cta: inviteCta(await inviteProducts(db, code), normLang(data.lang)) }))) return fail(502, "L'envoi a échoué");
     let marked = true;
     try {
       await db.prepare('UPDATE invites SET sent_to = ?, sent_at = ? WHERE code = ?').bind(to, now, code).run();
@@ -484,12 +486,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     if (!row) return fail(404, 'Demande introuvable');
     if (row.status !== 'pending') return fail(409, 'Demande déjà traitée');
     const lang = normLang(data.lang);
-    const send = async (mail: { subject: string; text: string }) =>
-      (await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ from: INVITE_SENDER, to: [row.email], reply_to: CONTACT, subject: mail.subject, text: mail.text })
-      })).ok;
+    const send = (mail: { subject: string; text: string }, extra: EmailOptions = {}) => sendMail(env, { from: INVITE_SENDER, to: [row.email], reply_to: CONTACT, subject: mail.subject, text: mail.text, ...extra });
     if (!approve) {
       if (data.mail) {
         if (!env.RESEND_API_KEY) return fail(503, "L'envoi d'e-mails n'est pas configuré");
@@ -503,7 +500,7 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     const products = wanted.length ? wanted : cleanProducts(row.product);
     const code = newInviteCode();
     await db.prepare('INSERT INTO invites (code, note, max_uses, uses, created_at, products, sent_to, sent_at) VALUES (?, ?, 1, 0, ?, ?, ?, ?)').bind(code, row.email, now, products.join(','), row.email, now).run();
-    if (!(await send(inviteMail(code, lang, products)))) {
+    if (!(await send(inviteMail(code, lang, products), { highlight: code, cta: inviteCta(products, lang) }))) {
       await db.prepare('DELETE FROM invites WHERE code = ?').bind(code).run();
       return fail(502, "L'envoi a échoué : le code n'a pas été créé");
     }
@@ -655,12 +652,7 @@ async function quotaAlert(db: D1, env: Env, user: User, limit: number, used: num
     const text = full
       ? `Bonjour,\n\nVotre quota d'analyses par IA est épuisé pour ce mois-ci. Il sera renouvelé le ${reset}.\n\nPour continuer plus tôt ou obtenir plus de capacité, écrivez-nous : https://learn.couyaya.com/contact\n\nVous pouvez désactiver ces alertes dans l'espace parents (section IA).`
       : `Bonjour,\n\nVous avez utilisé 80 % de votre quota d'analyses par IA ce mois-ci : il reste environ ${left.toLocaleString('fr-FR')} jetons. Il sera renouvelé le ${reset}.\n\nPour obtenir plus de capacité, écrivez-nous : https://learn.couyaya.com/contact\n\nVous pouvez désactiver ces alertes dans l'espace parents (section IA).`;
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [user.email], subject: full ? 'Couyaya : quota IA épuisé' : 'Couyaya : 80 % du quota IA utilisé', text })
-    });
-    if (response.ok) await db.prepare('UPDATE ai_tokens SET warned = warned | ? WHERE user_id = ? AND month = ?').bind(bit, user.id, monthKey(now)).run();
+    if (await sendMail(env, { to: [user.email], subject: full ? 'Couyaya : quota IA épuisé' : 'Couyaya : 80 % du quota IA utilisé', text, cta: { label: 'Nous contacter', url: 'https://learn.couyaya.com/contact' } })) await db.prepare('UPDATE ai_tokens SET warned = warned | ? WHERE user_id = ? AND month = ?').bind(bit, user.id, monthKey(now)).run();
   } catch {
     /* migration 0006 absente ou mail en échec : on ne bloque pas l'analyse */
   }
@@ -760,18 +752,8 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   const topicKey = String(data.topic ?? '');
   if (env.DB && (topicKey === 'invite' || topicKey === 'invite-code')) await saveInviteRequest(env.DB, email, name, message, topicKey === 'invite-code' ? 'code' : 'learn', now);
   if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      from: env.MAIL_FROM,
-      to: [env.CONTACT_TO || 'contact@couyaya.com'],
-      reply_to: email,
-      subject: `[Couyaya] ${topic}`,
-      text: `${name ? `De : ${name} <${email}>` : `De : ${email}`}\nSujet : ${topic}\n\n${message}`
-    })
-  });
-  return response.ok ? json({ ok: true }) : json({ error: "L'envoi a échoué", mailto: true }, 502);
+  const ok = await sendMail(env, { to: [env.CONTACT_TO || 'contact@couyaya.com'], reply_to: email, subject: `[Couyaya] ${topic}`, text: `${name ? `De : ${name} <${email}>` : `De : ${email}`}\nSujet : ${topic}\n\n${message}` });
+  return ok ? json({ ok: true }) : json({ error: "L'envoi a échoué", mailto: true }, 502);
 }
 
 /** Liste d'attente « Code de la route » : e-mail seul, consentement explicite côté formulaire, limite par IP. */
@@ -994,18 +976,7 @@ async function weeklyReports(db: D1, env: Env, request: Request, now: number): P
     }
     if (!summary) continue;
     const unsubscribe = `${origin}/api/report/unsubscribe?t=${row.token}`;
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        from: env.MAIL_FROM,
-        to: [row.email],
-        subject: 'Couyaya : la semaine de vos enfants',
-        text: reportText(summary, unsubscribe),
-        headers: { 'List-Unsubscribe': `<${unsubscribe}>` }
-      })
-    });
-    if (response.ok) {
+    if (await sendMail(env, { to: [row.email], subject: 'Couyaya : la semaine de vos enfants', text: reportText(summary, unsubscribe), headers: { 'List-Unsubscribe': `<${unsubscribe}>` }, cta: { label: 'Ouvrir Couyaya', url: 'https://learn.couyaya.com' } })) {
       sent++;
       await db.prepare('UPDATE report_prefs SET last_sent = ? WHERE user_id = ?').bind(now, row.user_id).run();
     }
