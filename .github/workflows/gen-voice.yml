@@ -5,7 +5,8 @@ name: Voix de Couyaya
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "preview ou build", default: preview }
+      mode: { description: "preview, build, codepreview ou codebuild", default: preview }
+      max: { description: "codebuild : nombre maximal de pistes (vide = toutes)", default: "" }
 
 permissions:
   contents: write
@@ -23,6 +24,7 @@ jobs:
         env:
           GEMINI_VOICE_KEY: ${{ secrets.GEMINI_VOICE_KEY }}
           GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
+          CODE_MAX: ${{ inputs.max }}
       - name: Publier
         if: always()
         run: |

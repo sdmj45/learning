@@ -25,7 +25,7 @@ def pick_model():
 MODELS = []
 MODEL = None
 print('clé utilisée :', 'GEMINI_VOICE_KEY' if os.environ.get('GEMINI_VOICE_KEY') else 'GEMINI_CONTENT_KEY', flush=True)
-def tts(text, voice, out):
+def tts(text, voice, out, tail=False):
     global MODEL, MODELS
     if not MODEL:
         MODELS = [os.environ['TTS_MODEL']] if os.environ.get('TTS_MODEL') else pick_model()
@@ -45,7 +45,11 @@ def tts(text, voice, out):
             print('réponse sans audio', text); time.sleep(PAUSE)
     else:
         return False
-    p = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-18:TP=-2', '-c:a', 'libmp3lame', '-b:a', '48k', out], input=pcm)
+    # tail=True (code de la route) : on coupe aussi le silence final, puis les derniers 150 ms (bruit de fin de flux du modèle), avec un fondu de sortie
+    af = 'silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-18:TP=-2'
+    if tail:
+        af = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,atrim=start=0.15,areverse,afade=t=out:d=0.12,loudnorm=I=-18:TP=-2'
+    p = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-af', af, '-c:a', 'libmp3lame', '-b:a', '48k', out], input=pcm)
     return p.returncode == 0
 
 STYLE = {
@@ -72,11 +76,11 @@ def codepreview():
         f = f'code-{v}.mp3'
         print(f, 'ok' if tts(style + text, v, os.path.join(out, f)) else 'ÉCHEC', flush=True)
 
-CODE_STYLE = "Lis cette question d'examen du code de la route d'une voix adulte, posée, claire et neutre, à un rythme calme, avec une courte pause avant chaque option : "
+CODE_STYLE = ""  # aucune consigne : le modèle la lirait à voix haute
 CODE_VOICE = 'Charon'
 
 def code_text(q):
-    return q['q']['fr'] + ' ' + ' '.join(f"{'ABCD'[i]}. {c['fr']}." for i, c in enumerate(q['choices']))
+    return q['q']['fr'] + '\n\n' + '\n\n'.join(f"{'ABCD'[i]}. {c['fr']}." for i, c in enumerate(q['choices']))
 
 def codebuild():
     """Une piste par question du code (énoncé + options A-D) : static/voice/code/<id>.mp3 + manifest.json {id: texte lu}. Reprend où il s'est arrêté ; les questions « pending » sont ignorées."""
@@ -89,13 +93,14 @@ def codebuild():
     for k in [k for k in manifest if k not in live]:
         manifest.pop(k); f = os.path.join(out, k + '.mp3')
         if os.path.exists(f): os.remove(f)
-    fails = 0
+    fails = 0; todo = int(os.environ.get('CODE_MAX', '0')) or 10**6
     for q in qs:
         if q['id'] not in live: continue
+        if todo <= 0: break
         text = code_text(q); f = os.path.join(out, q['id'] + '.mp3')
         if manifest.get(q['id']) == text and os.path.exists(f): continue
-        if tts(CODE_STYLE + text, CODE_VOICE, f):
-            manifest[q['id']] = text
+        if tts(CODE_STYLE + text, CODE_VOICE, f, tail=True):
+            manifest[q['id']] = text; todo -= 1
         else:
             print('échec', q['id']); fails += 1
             if fails >= 3: print('quota atteint, relancer plus tard'); break
