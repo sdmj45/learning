@@ -4,5 +4,5 @@ export const PUBLISHER = {
   name: 'Couyaya',
   status: 'Éditeur non professionnel (particulier)',
   email: 'contact@couyaya.com',
-  updated: '15 décembre 2026'
+  updated: '17 décembre 2026'
 };

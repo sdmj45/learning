@@ -15,6 +15,7 @@ function fakeD1(withProducts = true): D1 {
   sqlite.exec(readFileSync('migrations/0007_code_waitlist.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0008_invite_sent.sql', 'utf8'));
   if (withProducts) sqlite.exec(readFileSync('migrations/0009_product_access.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0010_sync.sql', 'utf8'));
   const statement = (sql: string, values: unknown[] = []): ReturnType<D1['prepare']> => ({
     bind: (...v: unknown[]) => statement(sql, v),
     first: async <T>() => ((sqlite.prepare(sql).get(...(values as never[])) as T | undefined) ?? null),
@@ -470,4 +471,39 @@ it('produits : sans la migration 0009 tout reste ouvert (comme avant)', async ()
   expect((await call('/api/admin/invites', { count: 1, maxUses: 1, note: '', products: ['code'] })).status).toBe(503);
   cookie = '';
   expect((await login('z@example.com', code)).body.products).toEqual(['learn', 'code']);
+});
+
+it('synchronisation : une ligne par compte, conflit 409, limite de fréquence, ralentissement et pause selon le quota', async () => {
+  expect((await call('/api/sync')).status).toBe(401);
+  await login('boss@example.com');
+  expect((await call('/api/sync')).status).toBe(404);
+  expect((await call('/api/sync', { data: 'clair', baseRev: 0 }, 'PUT')).status).toBe(400);
+  const put = await call('/api/sync', { data: 'cys1.abc', baseRev: 0 }, 'PUT');
+  expect(put.body).toMatchObject({ ok: true, rev: 1, mode: 'ok' });
+  expect((await call('/api/sync')).body).toMatchObject({ rev: 1, data: 'cys1.abc' });
+  expect((await call('/api/sync?rev=1')).body).toMatchObject({ rev: 1, same: true });
+  // trop rapproché
+  expect((await call('/api/sync', { data: 'cys1.def', baseRev: 1 }, 'PUT')).status).toBe(429);
+  now += 5 * 60_000;
+  // base périmée : l'autre appareil a écrit entre-temps
+  expect((await call('/api/sync', { data: 'cys1.def', baseRev: 0 }, 'PUT')).status).toBe(409);
+  expect((await call('/api/sync', { data: 'cys1.def', baseRev: 1 }, 'PUT')).body.rev).toBe(2);
+  // compteur : 2 lignes par envoi
+  const stats = (await call('/api/admin/overview')).body.sync;
+  expect(stats).toMatchObject({ today: 4, families: 1, mode: 'ok' });
+  // quota : 70 % → ralenti (intervalle 30 min), 90 % → pause
+  env.SYNC_DAILY_ROWS = '1000';
+  const day = Math.floor(now / 86_400_000);
+  await env.DB!.prepare('UPDATE sync_usage SET rows = 750 WHERE day = ?').bind(day).run();
+  now += 5 * 60_000;
+  expect((await call('/api/sync')).body).toMatchObject({ mode: 'slow', minMin: 60 });
+  expect((await call('/api/sync', { data: 'cys1.ghi', baseRev: 2 }, 'PUT')).status).toBe(429);
+  await env.DB!.prepare('UPDATE sync_usage SET rows = 950 WHERE day = ?').bind(day).run();
+  now += 40 * 60_000;
+  const paused = await call('/api/sync', { data: 'cys1.ghi', baseRev: 2 }, 'PUT');
+  expect(paused.status).toBe(503);
+  expect(paused.body).toMatchObject({ paused: true, mode: 'paused' });
+  expect((await call('/api/sync')).status).toBe(200); // lecture toujours permise
+  expect((await call('/api/sync', undefined, 'DELETE')).body.ok).toBe(true);
+  expect((await call('/api/sync')).status).toBe(404);
 });

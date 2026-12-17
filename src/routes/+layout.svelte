@@ -30,6 +30,8 @@
     await refresh();
     // Rapport hebdomadaire (si le parent l'a activé) : met le résumé à jour en arrière-plan.
     if (account.me) void import('$lib/weeklyPush').then((m) => m.pushWeeklyIfDue());
+    // Synchronisation multi-appareils (seulement si un parent l'a activée sur cet appareil).
+    if (account.me) void import('$lib/sync.svelte').then((m) => m.startSync());
   });
   $effect(() => {
     if (blocked && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)) void goto(account.gate && !account.me ? `/connexion?next=${encodeURIComponent(page.url.pathname)}` : '/', { replaceState: true });

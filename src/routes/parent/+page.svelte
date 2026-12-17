@@ -17,6 +17,7 @@
   let delEmail = $state('');
   let delError = $state('');
   import BetaTools from '$lib/components/BetaTools.svelte';
+  import SyncTools from '$lib/components/SyncTools.svelte';
   import Share from '$lib/components/Share.svelte';
   import LegalLinks from '$lib/components/LegalLinks.svelte';
   import PinPad from '$lib/components/PinPad.svelte';
@@ -657,6 +658,7 @@
 {/if}
 
 {#if unlocked && family && !view}
+  <SyncTools />
   <BetaTools />
   <Share />
 {/if}

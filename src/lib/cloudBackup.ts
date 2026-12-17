@@ -42,3 +42,12 @@ export async function decryptBackup(blob: string, pass: string): Promise<string>
   const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.subarray(16, 28) }, await keyFor(pass, all.subarray(0, 16)), all.subarray(28)));
   return new TextDecoder().decode(await pipe(plain, new DecompressionStream('gzip')));
 }
+
+/** Instantané de synchronisation (compressé, non chiffré par phrase : l'appareil est identifié par le compte). */
+export async function packSync(json: string): Promise<string> {
+  return 'cys1.' + toB64(await pipe(enc.encode(json), new CompressionStream('gzip')));
+}
+export async function unpackSync(blob: string): Promise<string> {
+  if (!blob.startsWith('cys1.')) throw new Error('format');
+  return new TextDecoder().decode(await pipe(fromB64(blob.slice(5)), new DecompressionStream('gzip')));
+}

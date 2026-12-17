@@ -167,7 +167,17 @@
     <div><strong>{free.length}</strong><span>codes disponibles</span><small>{sentCount} déjà envoyé{sentCount > 1 ? 's' : ''}</small></div>
     <div><strong>{feedback.length}</strong><span>avis reçus</span></div>
     <div><strong>{tokens.toLocaleString('fr-FR')}</strong><span>jetons IA ce mois</span></div>
+    {#if data?.sync}
+      <div><strong>{Math.round((data.sync.today / data.sync.budget) * 100)} %</strong><span>quota sync du jour</span><small>{data.sync.today.toLocaleString('fr-FR')} / {data.sync.budget.toLocaleString('fr-FR')} lignes · {data.sync.families} famille(s) · {data.sync.mode === 'ok' ? 'normal' : data.sync.mode === 'slow' ? 'ralenti' : 'en pause'}</small></div>
+    {/if}
   </div>
+
+  {#if data?.sync?.days.length}
+    <details class="small">
+      <summary>Synchronisation : lignes D1 écrites par jour (UTC) — budget {data.sync.budget.toLocaleString('fr-FR')}, ralenti à 70 %, pause à 90 %</summary>
+      <ul>{#each data.sync.days as d (d.date)}<li>{d.date} : {d.rows.toLocaleString('fr-FR')}</li>{/each}</ul>
+    </details>
+  {/if}
 
   <nav class="tabs" aria-label="Sections">
     <button class:on={tab === 'users'} onclick={() => (tab = 'users')}>👥 Comptes</button>
