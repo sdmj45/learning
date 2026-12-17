@@ -34,7 +34,7 @@
       <summary><h2 class="inline">🔄 {t('beta.sync.title')}</h2></summary>
       <p>{t('beta.sync.intro')}</p>
       <p class="small">{t('beta.sync.newdevice')}</p>
-      <label class="check"><input type="checkbox" checked={s.on} onchange={toggle} /> {t('beta.sync.toggle')}</label>
+      <label class="check"><input type="checkbox" checked={!!s.on} onchange={toggle} /> {t('beta.sync.toggle')}</label>
       {#if s.on}
         <div class="row">
           <button class="primary" disabled={status.busy} onclick={now}>{t('beta.sync.now')}</button>

@@ -13,7 +13,8 @@ const LEAVE_MIN_MS = 2 * 60_000;
 const IDLE_MS = 30_000;
 
 export interface SyncState {
-  on: boolean;
+  /** null : le parent n'a encore rien décidé (la synchronisation démarre après l'information affichée une fois). */
+  on: boolean | null;
   /** Dernière révision connue du serveur. */
   rev: number;
   /** Dernier envoi réussi, empreinte de ce qui a été envoyé. */
@@ -27,7 +28,7 @@ export interface SyncState {
   holdUntil: number;
   mode: 'ok' | 'slow' | 'paused';
 }
-const FRESH: SyncState = { on: false, rev: 0, lastPush: 0, hash: '', lastSync: 0, minMin: 10, holdUntil: 0, mode: 'ok' };
+const FRESH: SyncState = { on: null, rev: 0, lastPush: 0, hash: '', lastSync: 0, minMin: 10, holdUntil: 0, mode: 'ok' };
 
 export function loadSync(): SyncState {
   try {
@@ -47,7 +48,7 @@ function save(patch: Partial<SyncState>): SyncState {
   return next;
 }
 /** État affiché dans l'espace parents. */
-export const status = $state({ state: FRESH as SyncState, busy: false, error: '' });
+export const status = $state({ state: FRESH as SyncState, busy: false, error: '', notice: false });
 
 async function digest(text: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -162,6 +163,13 @@ export async function syncNow(opts: { force?: boolean; leaving?: boolean; now?: 
   }
 }
 
+/** Le parent a pris connaissance de l'information : la synchronisation est activée (désactivable à tout moment). */
+export async function ackNotice() {
+  save({ on: true, rev: 0, hash: '', lastPush: 0, holdUntil: 0 });
+  status.notice = false;
+  await syncNow({ force: true });
+}
+
 /** Active ou coupe la synchronisation. En coupant, `wipe` efface aussi la copie du serveur. */
 export async function setSync(on: boolean, wipe = false): Promise<boolean> {
   if (on) {
@@ -203,6 +211,8 @@ let started = false;
 /** Branche les déclencheurs : ouverture, activité (essais, séances, profils), retour au premier plan, fermeture de la page. */
 export function startSync() {
   status.state = loadSync();
+  // Compte connecté, famille déjà créée, rien décidé : afficher l'information une fois (la synchronisation démarre ensuite).
+  void db.family.count().then((n) => (status.notice = status.state.on === null && n > 0)).catch(() => {});
   if (started || typeof window === 'undefined') return;
   started = true;
   for (const table of [db.attempts, db.sessions, db.overrides, db.baselines, db.children]) {
