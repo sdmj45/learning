@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: [content/code/questions.yaml]
   schedule:
-    - cron: '17 3 * * *'  # chaque nuit : complète les pistes manquantes (quota gratuit)
+    - cron: '30 8 * * *'  # chaque nuit : complète les pistes manquantes (quota gratuit)
   workflow_dispatch:
 
 permissions:
