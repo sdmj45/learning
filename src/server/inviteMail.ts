@@ -93,3 +93,12 @@ ${CONTACT}`
 }
 
 export const mailtoLink = (to: string, subject: string, text: string) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+
+/** Réponse de refus (pas de place pour le moment), dans la langue choisie. */
+export function declineMail(lang: InviteLang): { subject: string; text: string } {
+  if (lang === 'en')
+    return { subject: 'Your Couyaya invitation request', text: `Hello,\n\nThank you for your interest in Couyaya. Private testing is full for now, so we cannot send you a code yet. We will write to you as soon as places open up.\n\nBest regards,\nThe Couyaya team\n${CONTACT}` };
+  if (lang === 'zh')
+    return { subject: '关于您的 Couyaya 邀请码申请', text: `您好，\n\n感谢您关注 Couyaya。内测名额目前已满，暂时无法发送邀请码。有名额时我们会第一时间联系您。\n\n此致\nCouyaya 团队\n${CONTACT}` };
+  return { subject: "Votre demande de code d'invitation Couyaya", text: `Bonjour,\n\nMerci de votre intérêt pour Couyaya. Le test privé est complet pour le moment, nous ne pouvons pas encore vous envoyer de code. Nous vous écrirons dès que des places se libèrent.\n\nBien cordialement,\nL'équipe Couyaya\n${CONTACT}` };
+}

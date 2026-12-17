@@ -1,7 +1,10 @@
 /** API des comptes Couyaya (Cloudflare Pages Functions + D1). Les progrès des enfants ne passent jamais ici : seuls
  *  l'e-mail du parent, les invitations, les sessions et l'usage de l'IA sont stockés. */
 import { buildPrompt } from '../lib/ai/prompt';
-import { inviteMail, normLang } from './inviteMail';
+import { CONTACT, declineMail, inviteMail, normLang } from './inviteMail';
+
+/** Expéditeur des courriels d'invitation envoyés depuis /admin (domaine déjà vérifié dans Resend). */
+const INVITE_SENDER = `Couyaya <${CONTACT}>`;
 
 export interface D1Statement {
   bind(...values: unknown[]): D1Statement;
@@ -409,6 +412,14 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
     const rows = await db.prepare('SELECT id, created_at, email, rating, message, image FROM feedback ORDER BY id DESC LIMIT 100').all();
     return json({ feedback: rows.results });
   }
+  if (path === '/api/admin/requests' && request.method === 'GET') {
+    try {
+      const rows = await db.prepare("SELECT id, email, name, message, product, status, created_at, handled_at, invite_code FROM invite_requests ORDER BY (status = 'pending') DESC, created_at DESC LIMIT 200").all();
+      return json({ requests: rows.results, mail: mailReady(env) });
+    } catch {
+      return json({ requests: [], mail: mailReady(env), missing: true });
+    }
+  }
   if (path === '/api/admin/feedback/delete' && request.method === 'POST') {
     const data = await body(request);
     await db.prepare('DELETE FROM feedback WHERE id = ?').bind(Math.floor(Number(data?.id))).run();
@@ -466,6 +477,38 @@ async function admin(db: D1, env: Env, user: User, path: string, request: Reques
       marked = false; // migration 0008 absente
     }
     return json({ ok: true, sentTo: to, marked });
+  }
+  if (path === '/api/admin/requests/approve' || path === '/api/admin/requests/reject') {
+    const approve = path.endsWith('approve');
+    const row = await db.prepare('SELECT id, email, product, status FROM invite_requests WHERE id = ?').bind(Math.floor(Number(data.id))).first<{ id: number; email: string; product: string; status: string }>().catch(() => null);
+    if (!row) return fail(404, 'Demande introuvable');
+    if (row.status !== 'pending') return fail(409, 'Demande déjà traitée');
+    const lang = normLang(data.lang);
+    const send = async (mail: { subject: string; text: string }) =>
+      (await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: INVITE_SENDER, to: [row.email], reply_to: CONTACT, subject: mail.subject, text: mail.text })
+      })).ok;
+    if (!approve) {
+      if (data.mail) {
+        if (!env.RESEND_API_KEY) return fail(503, "L'envoi d'e-mails n'est pas configuré");
+        if (!(await send(declineMail(lang)))) return fail(502, "L'envoi a échoué");
+      }
+      await db.prepare("UPDATE invite_requests SET status = 'rejected', handled_at = ? WHERE id = ?").bind(now, row.id).run();
+      return json({ ok: true });
+    }
+    if (!env.RESEND_API_KEY) return fail(503, "L'envoi d'e-mails n'est pas configuré");
+    const wanted = cleanProducts(data.products);
+    const products = wanted.length ? wanted : cleanProducts(row.product);
+    const code = newInviteCode();
+    await db.prepare('INSERT INTO invites (code, note, max_uses, uses, created_at, products, sent_to, sent_at) VALUES (?, ?, 1, 0, ?, ?, ?, ?)').bind(code, row.email, now, products.join(','), row.email, now).run();
+    if (!(await send(inviteMail(code, lang, products)))) {
+      await db.prepare('DELETE FROM invites WHERE code = ?').bind(code).run();
+      return fail(502, "L'envoi a échoué : le code n'a pas été créé");
+    }
+    await db.prepare("UPDATE invite_requests SET status = 'sent', handled_at = ?, invite_code = ? WHERE id = ?").bind(now, code, row.id).run();
+    return json({ ok: true, code, products });
   }
   if (path === '/api/admin/plans') {
     const planId = String(data.id ?? '').trim().toLowerCase();
@@ -689,6 +732,16 @@ const TOPICS: Record<string, string> = { question: 'Question', invite: "Demande 
 /** Anti-abus simple : 5 messages par heure et par adresse IP (mémoire de l'instance, suffisant contre un envoi répété). */
 const contactLog = new Map<string, number[]>();
 
+/** Mémorise une demande de code pour /admin (migration 0011). Une seule demande en attente par adresse : pas d'écriture en double. Sans la table, ignoré. */
+async function saveInviteRequest(db: D1, email: string, name: string, message: string, product: string, now: number) {
+  try {
+    if (await db.prepare("SELECT id FROM invite_requests WHERE email = ? AND status = 'pending'").bind(email).first()) return;
+    await db.prepare('INSERT INTO invite_requests (email, name, message, product, status, created_at) VALUES (?, ?, ?, ?, ?, ?)').bind(email, name, message, product, 'pending', now).run();
+  } catch {
+    /* migration 0011 absente */
+  }
+}
+
 /** Formulaire de contact : e-mail envoyé via Resend à l'éditeur ; sans Resend, la page retombe sur mailto. */
 async function contact(env: Env, request: Request, now: number): Promise<Response> {
   if (request.method !== 'POST') return fail(405, 'Méthode non permise');
@@ -702,9 +755,11 @@ async function contact(env: Env, request: Request, now: number): Promise<Respons
   const topic = TOPICS[String(data.topic ?? '')] ?? TOPICS.question;
   if (!validEmail(email)) return fail(400, 'E-mail invalide');
   if (message.length < 10 || message.length > 2000) return fail(400, 'Le message doit faire entre 10 et 2000 caractères');
-  if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
   if (!(await captchaOk(env, request, data.captcha))) return fail(400, 'Vérification anti-robot échouée : rechargez la page et réessayez');
   if (limited(request, 'contact', 5, now) || (env.DB && ((await hit(env.DB, `contact:${ipOf(request)}`, 5, 3_600_000, now)) || (await hit(env.DB, 'contact:all', 100, DAY, now))))) return fail(429, 'Trop de messages, réessayez plus tard');
+  const topicKey = String(data.topic ?? '');
+  if (env.DB && (topicKey === 'invite' || topicKey === 'invite-code')) await saveInviteRequest(env.DB, email, name, message, topicKey === 'invite-code' ? 'code' : 'learn', now);
+  if (!mailReady(env)) return json({ error: "L'envoi n'est pas encore activé", mailto: true }, 503);
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },

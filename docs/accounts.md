@@ -109,3 +109,9 @@ Commande : `npx wrangler d1 execute couyaya --remote --file migrations/0009_prod
 - Fréquence : envoi 30 s après l'activité, au plus toutes les 10 min, plus à la fermeture de la page ; rien si rien n'a changé (empreinte). Serveur : 409 si une autre tablette a écrit (l'appareil relit, fusionne, réessaie), 429 si < 2 min.
 - Quota D1 (gratuit : 100 000 lignes écrites/jour pour tout le compte) : budget `SYNC_DAILY_ROWS` (défaut 60 000, 2 lignes par envoi ≈ 30 000 envois/jour). À 70 % → intervalle minimal 30 min côté serveur (60 min côté appareil) ; à 90 % → pause (503), les données restent sur l'appareil et partent le lendemain. /admin affiche l'usage des 14 derniers jours.
 - Commande (une seule fois, puis noter dans `d1_migrations`) : `npx wrangler d1 execute couyaya --remote --file migrations/0010_sync.sql`.
+
+## Demandes de code d'invitation (migration 0011)
+- `/contact` (sujets « invite » / « invite-code ») enregistre aussi la demande dans `invite_requests` (une seule demande en attente par e-mail ; l'e-mail de notification à l'éditeur reste inchangé).
+- `/admin` → onglet « 📨 Demandes » : « Approuver et envoyer » (choix Learn / Code / les deux, langue fr/en/zh) crée un code à 1 utilisation, envoie l'e-mail via Resend **depuis `Couyaya <contact@couyaya.com>`** (reply-to identique), puis marque la demande « envoyée » et le code (`sent_to`/`sent_at`). Si l'envoi échoue, le code est supprimé. « Refuser » propose un e-mail de refus poli.
+- Prérequis : domaine couyaya.com vérifié dans Resend (+ `RESEND_API_KEY`). Écritures D1 : 1 par demande, 3 à l'approbation.
+- Commande (une fois, puis noter dans `d1_migrations`) : `npx wrangler d1 execute couyaya --remote --file migrations/0011_invite_requests.sql`.
