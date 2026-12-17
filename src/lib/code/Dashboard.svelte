@@ -1,16 +1,20 @@
 <script lang="ts">
-  import { dailyBest, mistakeBook, readiness, READY_COUNT, themeMastery, weakestTheme, type CodePack, type Lang, type Progress } from './engine';
+  import { DAILY_GOAL, dailyBest, dailyPlan, dailyStreak, mistakeBook, readiness, READY_COUNT, themeMastery, weakestTheme, type CodePack, type Lang, type Progress } from './engine';
   import type { Key } from './strings';
 
-  let { progress, pack, lang, t, onreview, onweak }: {
+  let { progress, pack, lang, t, onreview, onweak, onDaily, onDate }: {
     progress: Progress;
     pack: CodePack;
     lang: Lang;
     t: (k: Key, v?: Record<string, string | number>) => string;
     onreview: () => void;
     onweak: (theme: string, title: string) => void;
+    onDaily: (n: number) => void;
+    onDate: (date: string | undefined) => void;
   } = $props();
 
+  const plan = $derived(dailyPlan(pack.questions, progress, progress.examDate));
+  const streak = $derived(dailyStreak(progress));
   const days = $derived(dailyBest(progress).slice(-14));
   const total = $derived(pack.exam.total);
   const ready = $derived(readiness(progress));
@@ -24,6 +28,20 @@
   const x = (i: number) => (days.length < 2 ? (L + W) / 2 : L + (i * (W - L - 8)) / (days.length - 1));
   const y = (v: number) => T + (1 - v / total) * (H - T - B);
 </script>
+
+<section class="panel">
+  <h2>{t('daily')}</h2>
+  {#if plan.days !== undefined}
+    <p><strong>{plan.days === 0 ? t('countdownToday') : t('countdown', { d: plan.days })}</strong></p>
+    <p class="small">{t('plan', { n: plan.perDay, u: plan.unseen, m: plan.mistakes })}</p>
+  {:else}
+    <p class="small">{t('examDateHelp')}</p>
+  {/if}
+  <p class="small">{streak.doneToday ? t('dailyDone') : t('dailyProgress', { t: streak.today, g: DAILY_GOAL })}{#if streak.streak} · {t('streak', { n: streak.streak })}{/if}</p>
+  <p class="row"><button class="primary" onclick={() => onDaily(plan.perDay)}>{t('dailyGo', { n: plan.perDay })}</button></p>
+  <label class="date">{t('examDate')} <input type="date" value={progress.examDate ?? ''} onchange={(e) => onDate(e.currentTarget.value || undefined)} /></label>
+  {#if progress.examDate}<button class="link" onclick={() => onDate(undefined)}>{t('clearDate')}</button>{/if}
+</section>
 
 <section class="panel">
   <h2>{t('dashboard')}</h2>
@@ -95,6 +113,9 @@
   .pct { text-align: right; font-variant-numeric: tabular-nums; }
   .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   ul.plain li { padding: 0.25rem 0; border-bottom: 1px solid #e4e7eb; }
+  label.date { display: inline-flex; gap: 0.5rem; align-items: center; font-weight: 600; margin-right: 0.6rem; }
+  label.date input { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid #9aa5b1; border-radius: 0.5rem; }
+  button.link { background: none; border: 0; box-shadow: none; color: #52606d; text-decoration: underline; font-size: 0.9rem; }
   .ok { color: #1a8a4a; }
   .small { font-size: 0.9rem; color: #52606d; }
   .row { margin: 0.6rem 0; }

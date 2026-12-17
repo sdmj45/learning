@@ -93,17 +93,28 @@ export interface Progress {
   seen: Record<string, boolean>;
   stats: Record<string, QStat>;
   exams: ExamRecord[];
+  /** Questions répondues par jour (date locale), pour la série quotidienne. */
+  daily?: Record<string, number>;
+  /** Date de l'examen officiel (AAAA-MM-JJ) et moment de sa saisie (pour la fusion). */
+  examDate?: string;
+  examDateAt?: number;
 }
 const DAY = 86_400_000;
 /** Intervalles de révision selon les bonnes réponses d'affilée (1 j, 3 j) ; à 3 d'affilée la question sort du carnet d'erreurs. */
 export const CLEAR_STREAK = 3;
 const GAPS = [0, DAY, 3 * DAY];
+export const dayKey = (at: number) => {
+  const d = new Date(at);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 export const emptyProgress = (): Progress => ({ seen: {}, stats: {}, exams: [] });
 export const record = (p: Progress, id: string, ok: boolean, now = Date.now()): Progress => {
   const o = p.stats?.[id] ?? { n: 0, w: 0, streak: 0, at: 0, due: 0 };
   const streak = ok ? o.streak + 1 : 0;
   const stat: QStat = { n: o.n + 1, w: o.w + (ok ? 0 : 1), streak, at: now, due: now + (GAPS[streak] ?? 7 * DAY) };
-  return { ...p, seen: { ...p.seen, [id]: ok }, stats: { ...(p.stats ?? {}), [id]: stat } };
+  const day = dayKey(now);
+  const daily = Object.fromEntries(Object.entries({ ...(p.daily ?? {}), [day]: (p.daily?.[day] ?? 0) + 1 }).sort().slice(-120));
+  return { ...p, seen: { ...p.seen, [id]: ok }, stats: { ...(p.stats ?? {}), [id]: stat }, daily };
 };
 export const recordExam = (p: Progress, e: ExamRecord): Progress => ({ ...p, exams: [...p.exams, e].slice(-60) });
 export const themeStats = (p: Progress, questions: CodeQuestion[], theme: string) => {
@@ -187,7 +198,10 @@ export function mergeProgress(a: Partial<Progress> | undefined, b: Partial<Progr
   for (const [id, v] of Object.entries(y.seen ?? {})) if (!(id in seen)) seen[id] = v;
   const exams = new Map<number, ExamRecord>();
   for (const e of [...(x.exams ?? []), ...(y.exams ?? [])]) exams.set(e.at, e);
-  return { seen, stats, exams: [...exams.values()].sort((m, n) => m.at - n.at).slice(-60) };
+  const daily: Record<string, number> = { ...x.daily };
+  for (const [d, n] of Object.entries(y.daily ?? {})) daily[d] = Math.max(daily[d] ?? 0, n);
+  const newer = (y.examDateAt ?? 0) > (x.examDateAt ?? 0) ? y : x;
+  return { seen, stats, daily, examDate: newer.examDate, examDateAt: newer.examDateAt, exams: [...exams.values()].sort((m, n) => m.at - n.at).slice(-60) };
 }
 
 /** Anciennes données (avant le carnet d'erreurs) : les fausses sans détail entrent dans le carnet. */
@@ -195,5 +209,49 @@ export function migrateProgress(p: Partial<Progress> | undefined, now = Date.now
   const out = { ...emptyProgress(), ...p };
   out.stats = { ...(out.stats ?? {}) };
   for (const [id, ok] of Object.entries(out.seen)) if (!(id in out.stats)) out.stats[id] = { n: 1, w: ok ? 0 : 1, streak: ok ? 1 : 0, at: 0, due: ok ? now : 0 };
+  return out;
+}
+
+export const DAILY_GOAL = 10;
+/** Série : jours consécutifs (jusqu'à aujourd'hui ou hier) avec au moins `goal` réponses. */
+export function dailyStreak(p: Progress, now = Date.now(), goal = DAILY_GOAL) {
+  const ok = (t: number) => (p.daily?.[dayKey(t)] ?? 0) >= goal;
+  let t = ok(now) ? now : now - DAY;
+  let n = 0;
+  while (ok(t)) {
+    n++;
+    t -= DAY;
+  }
+  return { streak: n, today: p.daily?.[dayKey(now)] ?? 0, doneToday: ok(now) };
+}
+/** Jours restants avant l'examen (aujourd'hui = 0), undefined si pas de date ou date passée. */
+export function daysUntil(examDate: string | undefined, now = Date.now()) {
+  if (!examDate || !/^\d{4}-\d{2}-\d{2}$/.test(examDate)) return undefined;
+  const [y, m, d] = examDate.split('-').map(Number);
+  const a = Date.UTC(y, m - 1, d);
+  const b = (() => { const n = new Date(now); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); })();
+  const left = Math.round((a - b) / DAY);
+  return left >= 0 ? left : undefined;
+}
+/** Plan du jour : questions à voir d'ici l'examen (jamais vues + erreurs) réparties sur les jours restants, au moins DAILY_GOAL. */
+export function dailyPlan(questions: CodeQuestion[], p: Progress, examDate: string | undefined, now = Date.now()) {
+  const unseen = questions.filter((q) => !(q.id in p.seen)).length;
+  const mistakes = mistakeBook(questions, p, now).length;
+  const days = daysUntil(examDate, now);
+  const backlog = unseen + mistakes;
+  const perDay = days === undefined ? DAILY_GOAL : Math.max(DAILY_GOAL, Math.ceil(backlog / Math.max(1, days)));
+  return { days, unseen, mistakes, perDay };
+}
+/** Série du jour : erreurs à réviser d'abord, puis questions jamais vues, puis le thème le plus faible. */
+export function dailyQuestions(questions: CodeQuestion[], p: Progress, themes: CodeTheme[], n: number, seed: number, now = Date.now()) {
+  const out: CodeQuestion[] = [];
+  const add = (list: CodeQuestion[]) => {
+    for (const q of list) if (out.length < n && !out.includes(q)) out.push(q);
+  };
+  add(mistakeBook(questions, p, now).filter((b) => b.due).map((b) => b.q));
+  add(shuffle(questions.filter((q) => !(q.id in p.seen)), seed));
+  const w = weakestTheme(p, questions, themes);
+  if (w) add(shuffle(questions.filter((q) => q.theme === w.id), seed + 1));
+  add(shuffle(questions, seed + 2));
   return out;
 }
