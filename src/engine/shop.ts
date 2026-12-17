@@ -235,8 +235,22 @@ export const BUILD_STEPS: BuildStep[] = [
 export const BUILD_COUNT = BUILD_STEPS.length;
 /** Rang de la cabane terminée : les pièces et le jardin ne s'ouvrent qu'à partir de là. */
 export const CABIN_STEP = 6;
-export const isCastle = (id: string) => id.startsWith('castle:') || id.startsWith('build:');
-export const buildStep = (id: string) => BUILD_STEPS.find((s) => s.id === id);
+/** Royaume sans fin : une fois le palais bâti, un nouveau terrain s'ouvre (château n°2, 3…), mêmes douze étapes, ids `k2:1`…`k2:12`, prix +30 % par château. */
+export const kingdomId = (c: number, i: number) => `k${c}:${i}`;
+const kParse = (id: string) => {
+  const m = /^k(\d+):(\d+)$/.exec(id);
+  return m ? { c: Number(m[1]), i: Number(m[2]) } : undefined;
+};
+export const kingdomPrice = (c: number, base: number) => Math.round((base * (1 + 0.3 * (c - 1))) / 5) * 5;
+export const isCastle = (id: string) => id.startsWith('castle:') || id.startsWith('build:') || !!kParse(id);
+export const buildStep = (id: string): BuildStep | undefined => {
+  const k = kParse(id);
+  if (k) {
+    const b = k.c >= 2 && k.i >= 1 ? BUILD_STEPS[k.i - 1] : undefined;
+    return b && { id, price: kingdomPrice(k.c, b.price), img: b.img };
+  }
+  return BUILD_STEPS.find((s) => s.id === id);
+};
 /** Étapes franchies (0 = terrain nu). Qui avait déjà une pièce, un décor ou une étape du château garde au moins la cabane. */
 export const castleStep = (owned: string[]) => {
   let n = 0;
@@ -248,7 +262,34 @@ export const castleStage = (owned: string[]) => {
   const n = castleStep(owned);
   return 1 + ['castle:2', 'castle:3', 'castle:4', 'castle:5'].filter((id) => BUILD_STEPS.findIndex((s) => s.id === id) < n).length;
 };
-export const nextCastle = (owned: string[]) => BUILD_STEPS[castleStep(owned)]?.id;
+/** Apparence du château n°c (même image, teinte différente) ; en attendant des images propres à chaque thème. */
+export const CASTLE_THEMES = [
+  { key: 'castle.theme.1', filter: 'none' },
+  { key: 'castle.theme.2', filter: 'hue-rotate(-35deg) saturate(1.15)' },
+  { key: 'castle.theme.3', filter: 'hue-rotate(150deg) saturate(1.05)' },
+  { key: 'castle.theme.4', filter: 'hue-rotate(250deg) saturate(1.05)' }
+];
+export const castleTheme = (c: number) => CASTLE_THEMES[(c - 1) % CASTLE_THEMES.length];
+/** Châteaux terminés (le palais du premier, puis la douzième étape de chacun des suivants). */
+export const castlesBuilt = (owned: string[]) => {
+  let n = castleStep(owned) >= BUILD_COUNT ? 1 : 0;
+  while (n > 0 && owned.includes(kingdomId(n + 1, BUILD_COUNT))) n++;
+  return n;
+};
+/** Numéro du château en cours de construction. */
+export const activeCastle = (owned: string[]) => castlesBuilt(owned) + 1;
+/** Étapes franchies du château en cours (0 = terrain nu). */
+export const activeStep = (owned: string[]) => {
+  const c = activeCastle(owned);
+  if (c === 1) return castleStep(owned);
+  let n = 0;
+  for (let i = 1; i <= BUILD_COUNT; i++) if (owned.includes(kingdomId(c, i))) n = i;
+  return n;
+};
+export const nextCastle = (owned: string[]) => {
+  const c = activeCastle(owned);
+  return c === 1 ? BUILD_STEPS[castleStep(owned)]?.id : kingdomId(c, activeStep(owned) + 1);
+};
 /** Décors du jardin : chacun s'ouvre à une étape du château (img = fichier dans static/castle). */
 export interface Deco { id: string; price: number; stage: number; img: string }
 export const DECOS: Deco[] = [

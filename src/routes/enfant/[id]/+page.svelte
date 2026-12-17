@@ -13,7 +13,8 @@
   import LevelMap from '$lib/components/LevelMap.svelte';
   import WorldMap from '$lib/components/WorldMap.svelte';
   import Mascot from '$lib/components/Mascot.svelte';
-  import { wornNow } from '../../../engine/shop';
+  import { BUILD_STEPS, activeCastle, activeStep, balance, buildStep, castleTheme, nextCastle, wornNow } from '../../../engine/shop';
+  import { nextSouvenirIn, souvenirCount } from '../../../engine/souvenirs';
   import NameTag from '$lib/components/NameTag.svelte';
   import { isOn } from '../../../engine/subjectPlan';
   import { concepts, coreConcepts, subjects } from '$lib/content';
@@ -59,6 +60,11 @@
     recommend(shown, concepts.edges, (id) => computeMastery(id, attempts, Date.now(), known.get(id)), Date.now(), order)
   );
   const reward = $derived(childRewards(attempts));
+  const cOwned = $derived(child?.owned ?? []);
+  const cStep = $derived(activeStep(cOwned));
+  const cNo = $derived(activeCastle(cOwned));
+  const cNext = $derived(buildStep(nextCastle(cOwned) ?? '')?.price ?? 0);
+  const cLeft = $derived(balance(reward.stars, cOwned, child?.paid ?? {}));
   const pet = $derived(petName(child));
   const girl = $derived(child?.gender === 'girl');
   const petLevel = $derived(level(reward.best));
@@ -126,10 +132,20 @@
         <p>{grew ? tr('pet.grew', { pet }) : reward.best === 0 ? tr('pet.hello', { pet }) : tr('pet.grow', { pet })}</p>
         <div class="myworld">
           <strong>{tr('world.mine')}</strong>
-          <a class="button" href="/enfant/{child.id}/pip"><E t="🏠" /> {tr('pet.visit', { pet })}</a>
-          <span class="small">{tr('pet.visit.hint', { pet })}</span>
-          <a class="button" href="/enfant/{child.id}/chateau"><E t="🏰" /> {tr('castle.go')}</a>
-          <span class="small">{tr('castle.go.hint')}</span>
+          <div class="wcards">
+            <a class="wcard" href="/enfant/{child.id}/pip">
+              <span class="wimg mimi"><Mascot level={petLevel} size={96} {girl} worn={wornNow(child.owned, child.worn)} badge={false} /></span>
+              <strong>{tr('pet.visit', { pet })}</strong>
+              <span class="small">{tr('pet.souvenir.next', { n: nextSouvenirIn(reward.stars), got: souvenirCount(reward.stars) })}</span>
+            </a>
+            <a class="wcard" href="/enfant/{child.id}/chateau">
+              <span class="wimg"><img src={`/castle/${cStep > 0 ? BUILD_STEPS[cStep - 1].img : 'garden-base'}.webp`} style:filter={castleTheme(cNo).filter} alt="" draggable="false" /></span>
+              <strong>{tr('castle.go')} n°{cNo}</strong>
+              <span class="small">{tr('castle.step', { n: cStep, max: BUILD_STEPS.length })}</span>
+              <progress max={cNext || 1} value={Math.min(cLeft, cNext)} aria-label={tr('castle.progress')}></progress>
+              <span class="small"><E t="⭐" /> {Math.min(cLeft, cNext)} / {cNext}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -208,7 +224,13 @@
 {/if}
 
 <style>
-  .myworld { display: grid; gap: 0.25rem; justify-items: start; margin-top: 0.5rem; }
+  .myworld { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
+  .wcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.7rem; }
+  .wcard { display: grid; gap: 0.2rem; justify-items: center; text-align: center; padding: 0.5rem; border-radius: 1.1rem; background: #fff; border: 3px solid #fff; box-shadow: 0 5px 0 #b8d8f5, 0 8px 14px rgb(43 42 76 / 0.18); text-decoration: none; color: inherit; }
+  .wimg { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 0.8rem; overflow: hidden; background: #f9e8e0; }
+  .wimg img { width: 100%; height: 100%; object-fit: cover; }
+  .wimg.mimi { background: url(/clay/room-living.webp) center / cover; }
+  .wcard progress { width: 90%; height: 0.8rem; accent-color: #ff8a2e; }
   /* Changer de joueur : couleur vive, pour que l'enfant le trouve tout de suite. */
   .switch { font-size: 1.3rem; min-height: 3.4rem; color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / 0.25); background: linear-gradient(180deg, #ff9f43, #ff4f7b); border: 4px solid #fff; box-shadow: 0 6px 0 #c92a5b, 0 9px 14px rgb(43 42 76 / 0.25); }
 </style>

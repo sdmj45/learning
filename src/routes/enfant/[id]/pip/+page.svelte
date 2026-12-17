@@ -10,12 +10,14 @@
   import { speak } from '$lib/speech';
   import { petName, petTitle } from '$lib/pet';
   import { childRewards } from '$lib/stars';
+  import { nextSouvenirIn, souvenir, souvenirCount } from '../../../../engine/souvenirs';
 
   const childId = page.params.id!;
   const HEARTS = ['💖', '✨', '🌈', '🍓', '⭐'];
   let child = $state<Child>();
   let score = $state(0);
   let best = $state(0);
+  let stars = $state(0);
   let taps = $state(0);
   const petLevel = $derived(level(best));
   let duck3d = $state<Duck3D>();
@@ -24,7 +26,7 @@
 
   onMount(async () => {
     child = await db.children.get(childId);
-    ({ points: score, best } = childRewards(await childAttempts(childId)));
+    ({ points: score, best, stars } = childRewards(await childAttempts(childId)));
   });
 
   /** Toucher Pip le fait sauter, chanter et parler. */
@@ -57,6 +59,15 @@
   <p class="tile"><strong>{t('pet.touch', { pet })}</strong></p>
   <p class="tile"><a class="button" href="/enfant/{childId}/profil">✏️ {t('pet.rename', { pet })}</a></p>
   <p class="tile score"><E t="🏆" /> {t('points', { n: score })}</p>
+
+  <h2>🎁 {t('pet.souvenirs', { pet })}</h2>
+  <p class="small">{t('pet.souvenirs.intro', { pet })}</p>
+  <p class="tile"><progress max="25" value={25 - nextSouvenirIn(stars)} aria-label={t('pet.souvenir.next', { n: nextSouvenirIn(stars), got: souvenirCount(stars) })}></progress> {t('pet.souvenir.next', { n: nextSouvenirIn(stars), got: souvenirCount(stars) })}</p>
+  <div class="grid">
+    {#each Array.from({ length: Math.min(souvenirCount(stars), 24) }, (_, i) => souvenir(souvenirCount(stars) - i)) as s (s.n)}
+      <div class="card tile"><img src="/clay/{s.id}.webp" style:filter={s.filter} alt="" width="72" height="72" loading="lazy" draggable="false" /><p class="small">#{s.n}{s.edition > 1 ? ` · ×${s.edition}` : ''}</p></div>
+    {/each}
+  </div>
 
   <h2>{t('pet.evolutions', { pet })}</h2>
   <div class="grid bounce">

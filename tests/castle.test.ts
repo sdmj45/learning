@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FURNS, roomDone, BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
+import { FURNS, activeCastle, activeStep, castlesBuilt, buildStep, roomDone, BUILD_COUNT, BUILD_STEPS, CABIN_STEP, DECOS, buy, canBuy, castleStage, castleStep, nextCastle, nextRoom } from '../src/engine/shop';
 
 const price = (id: string) => BUILD_STEPS.find((s) => s.id === id)!.price;
 const buildTo = (n: number) => {
@@ -30,7 +30,7 @@ describe('château : du terrain nu au palais', () => {
     expect(canBuy('build:1', price('build:1') - 1, [])).toBe(false);
     const done = buildTo(BUILD_COUNT);
     expect(castleStep(done.owned)).toBe(BUILD_COUNT);
-    expect(nextCastle(done.owned)).toBeUndefined();
+    expect(nextCastle(done.owned)).toBe('k2:1');
     expect(canBuy('castle:6', 1e9, done.owned)).toBe(false);
   });
   it('décors et pièces ne s\'ouvrent qu\'une fois la cabane terminée, puis selon l\'étape', () => {
@@ -64,5 +64,18 @@ describe('château : du terrain nu au palais', () => {
     expect(roomDone('hall', all)).toBe(true);
     expect(roomDone('hall', cabin.owned)).toBe(false);
     expect(canBuy('furn-hall-1', 1e9, all)).toBe(false);
+  });
+  it('royaume sans fin : après le palais, un nouveau terrain, prix en hausse, jamais de fin', () => {
+    let st = buildTo(BUILD_COUNT);
+    expect(castlesBuilt(st.owned)).toBe(1);
+    expect(activeCastle(st.owned)).toBe(2);
+    expect(activeStep(st.owned)).toBe(0);
+    expect(buildStep('k2:1')!.price).toBeGreaterThan(buildStep('build:1')!.price - 1);
+    expect(buildStep('k2:12')!.price).toBeGreaterThan(buildStep('castle:5')!.price);
+    expect(canBuy('k3:1', 1e9, st.owned)).toBe(false);
+    for (let i = 0; i < BUILD_COUNT; i++) st = buy(nextCastle(st.owned)!, 1e9, st.owned, st.paid);
+    expect(castlesBuilt(st.owned)).toBe(2);
+    expect(nextCastle(st.owned)).toBe('k3:1');
+    expect(activeStep(st.owned)).toBe(0);
   });
 });
