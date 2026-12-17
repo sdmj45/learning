@@ -281,3 +281,30 @@ templates:
       - id: dates
         pick: 3
         pairs: [["1789", "Révolution française"], ["1492", "Colomb en Amérique"], ["1914", "Début de la Grande Guerre"], ["1945", "Fin de la Seconde Guerre mondiale"], ["800", "Charlemagne empereur"]]
+  - id: h-cm2-xviii-1
+    conceptId: hi.lumieres
+    hints: 2
+    sort:
+      - { id: s1, cards: ["Louis XIV devient roi (1643)", "Mort de Louis XIV (1715)", "Prise de la Bastille (1789)", "Sacre de Napoléon (1804)"] }
+      - { id: s2, cards: ["Prise de la Bastille (1789)", "Proclamation de la République (1792)", "Napoléon empereur (1804)"] }
+      - { id: s3, cards: ["Louis XIV roi (1643)", "Début de la Révolution (1789)", "Napoléon empereur (1804)"] }
+  - id: h-cm2-xviii-2
+    conceptId: hi.lumieres
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Louis XIV", "le Roi-Soleil"], ["Versailles", "château de Louis XIV"], ["14 juillet 1789", "prise de la Bastille"], ["Napoléon Bonaparte", "empereur des Français"], ["Voltaire", "philosophe des Lumières"], ["Déclaration de 1789", "droits et liberté des citoyens"]]
+  - id: h-cm2-xx-1
+    conceptId: hi.xxe-siecle
+    hints: 2
+    sort:
+      - { id: s1, cards: ["Début de la Première Guerre mondiale (1914)", "Fin de la Première Guerre mondiale (1918)", "Début de la Seconde Guerre mondiale (1939)", "Fin de la Seconde Guerre mondiale (1945)"] }
+      - { id: s2, cards: ["Appel du 18 juin 1940", "Débarquement en Normandie (1944)", "Traité de Rome (1957)", "Chute du mur de Berlin (1989)"] }
+  - id: h-cm2-xx-2
+    conceptId: hi.xxe-siecle
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["1914-1918", "Première Guerre mondiale"], ["1939-1945", "Seconde Guerre mondiale"], ["Charles de Gaulle", "Appel du 18 juin 1940"], ["Résistance", "combattre l'occupant en secret"], ["1957", "Traité de Rome, début de l'Europe"], ["1962", "indépendance de l'Algérie"]]

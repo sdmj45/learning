@@ -17,5 +17,6 @@ concepts:
   - { id: ge.metropole, topicId: ge-monde, kind: skill, grade: 6e }
   - { id: ge.littoraux, topicId: ge-monde, kind: skill, grade: 6e }
   - { id: ge.monde, topicId: ge-monde, kind: skill, grade: 6e }
+  - { id: ge.europe, topicId: ge-lieu, kind: skill, grade: CM2 }
 edges: []
 curriculumRefs: []

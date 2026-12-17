@@ -16,5 +16,7 @@ concepts:
   - { id: emc.republique, topicId: emc-engagement, kind: skill, grade: CM2 }
   - { id: emc.securite, topicId: emc-engagement, kind: skill, grade: CM2 }
   - { id: emc.medias, topicId: emc-jugement, kind: skill, grade: 6e }
+  - { id: emc.lois, topicId: emc-droit, kind: skill, grade: CM2 }
+  - { id: emc.vivre-gs, topicId: emc-sens, kind: skill, grade: GS }
 edges: []
 curriculumRefs: []

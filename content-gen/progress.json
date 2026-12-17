@@ -2,20 +2,37 @@
  "done": [
   "m-cm2-grands-nombres",
   "m-cm2-calcul-mental",
-  "m-cm2-conversions"
+  "m-cm2-conversions",
+  "m-cm2-fractions-dec",
+  "m-cm2-proportionnalite",
+  "m-cm2-durees",
+  "m-cm2-problemes",
+  "m-cm2-donnees",
+  "f-cm2-homophones",
+  "f-cm2-attribut",
+  "f-cm2-classes",
+  "f-cm2-phrases",
+  "f-cm2-temps",
+  "f-cm2-expressions",
+  "f-cm2-familles",
+  "f-cm2-ponctuation",
+  "f-cm2-accords",
+  "s-cm2-corps",
+  "s-cm2-etats",
+  "s-cm2-technologie",
+  "h-cm2-xviii",
+  "h-cm2-xx",
+  "g-cm2-france-europe",
+  "e-cm2-lois",
+  "m-gs-quantites",
+  "m-gs-espace",
+  "m-gs-grandeurs",
+  "m-gs-formes",
+  "f-gs-phonologie",
+  "f-gs-lettres",
+  "f-gs-vocab",
+  "s-gs-vivant",
+  "e-gs-vivre"
  ],
- "failed": {
-  "m-cm2-fractions-dec": {
-   "tries": 1,
-   "reason": "sort rejeté"
-  },
-  "m-cm2-proportionnalite": {
-   "tries": 1,
-   "reason": "items < 6"
-  },
-  "m-cm2-durees": {
-   "tries": 1,
-   "reason": "items < 6"
-  }
- }
+ "failed": {}
 }

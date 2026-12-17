@@ -16,6 +16,8 @@ objectives:
   - { id: o.hi-migrations, conceptId: hi.migrations, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.hi-mediterranee, conceptId: hi.mediterranee, band: core, ageRange: [11, 13], minutes: 6 }
   - { id: o.hi-rome, conceptId: hi.rome, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.h-cm2-xviii, conceptId: hi.lumieres, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.h-cm2-xx, conceptId: hi.xxe-siecle, band: core, ageRange: [9, 12], minutes: 8 }
 activities:
   - { id: hi-temps, step: 1, wave: 2, objectiveId: o.hi-temps, mode: mission, stage: practise, difficulty: 1, templates: [hi-temps, hi-temps-vie], count: 6 }
   - { id: hi-autrefois, step: 2, wave: 2, objectiveId: o.hi-autrefois, mode: mission, stage: practise, difficulty: 2, templates: [hi-autrefois, hi-autrefois-tri], count: 6 }
@@ -34,3 +36,5 @@ activities:
   - { id: hi-migrations, step: 26, wave: 3, objectiveId: o.hi-migrations, mode: mission, stage: practise, difficulty: 4, templates: [hi-migrations], count: 6 }
   - { id: hi-mediterranee, step: 27, wave: 3, objectiveId: o.hi-mediterranee, mode: mission, stage: practise, difficulty: 4, templates: [hi-mediterranee], count: 6 }
   - { id: hi-rome, step: 28, wave: 3, objectiveId: o.hi-rome, mode: mission, stage: practise, difficulty: 4, templates: [hi-rome], count: 6 }
+  - { id: h-cm2-xviii, step: 1, objectiveId: o.h-cm2-xviii, mode: mission, stage: practise, difficulty: 3, templates: [h-cm2-xviii-1, h-cm2-xviii-2], count: 6 }
+  - { id: h-cm2-xx, step: 2, objectiveId: o.h-cm2-xx, mode: mission, stage: practise, difficulty: 3, templates: [h-cm2-xx-1, h-cm2-xx-2], count: 6 }

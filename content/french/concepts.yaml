@@ -28,5 +28,17 @@ concepts:
   - { id: fr.proposition, topicId: fr-grammaire, kind: skill, grade: 6e }
   - { id: fr.imperatif-cond, topicId: fr-conjugaison, kind: skill, grade: 6e }
   - { id: fr.dictee, topicId: fr-orthographe, kind: skill, grade: CE1 }
+  - { id: fr.homophones, topicId: fr-orthographe, kind: skill, grade: CM2 }
+  - { id: fr.attribut, topicId: fr-grammaire, kind: skill, grade: CM2 }
+  - { id: fr.classes-mots, topicId: fr-grammaire, kind: skill, grade: CM2 }
+  - { id: fr.formes-phrase, topicId: fr-grammaire, kind: skill, grade: CM2 }
+  - { id: fr.temps-cm2, topicId: fr-conjugaison, kind: skill, grade: CM2 }
+  - { id: fr.expressions, topicId: fr-vocabulaire, kind: skill, grade: CM2 }
+  - { id: fr.familles, topicId: fr-vocabulaire, kind: skill, grade: CM2 }
+  - { id: fr.ponctuation, topicId: fr-grammaire, kind: skill, grade: CM2 }
+  - { id: fr.accords-cm2, topicId: fr-orthographe, kind: skill, grade: CM2 }
+  - { id: fr.phonologie, topicId: fr-vocabulaire, kind: skill, grade: GS }
+  - { id: fr.lettres, topicId: fr-orthographe, kind: skill, grade: GS }
+  - { id: fr.vocab-gs, topicId: fr-vocabulaire, kind: skill, grade: GS }
 edges: []
 curriculumRefs: []

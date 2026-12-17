@@ -9,6 +9,8 @@ objectives:
   - { id: o.emc-republique, conceptId: emc.republique, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.emc-securite, conceptId: emc.securite, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.emc-medias, conceptId: emc.medias, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.e-cm2-lois, conceptId: emc.lois, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.e-gs-vivre, conceptId: emc.vivre-gs, band: core, ageRange: [4, 6], minutes: 5 }
 activities:
   - { id: emc-emotions, step: 1, objectiveId: o.emc-emotions, mode: mission, stage: practise, difficulty: 1, templates: [emc-emotions], count: 6 }
   - { id: emc-regles, step: 2, objectiveId: o.emc-regles, mode: mission, stage: practise, difficulty: 2, templates: [emc-regles, emc-regles-tri], count: 6 }
@@ -20,3 +22,5 @@ activities:
   - { id: emc-republique, step: 8, objectiveId: o.emc-republique, mode: mission, stage: practise, difficulty: 3, templates: [emc-republique], count: 6 }
   - { id: emc-securite, step: 9, objectiveId: o.emc-securite, mode: mission, stage: practise, difficulty: 3, templates: [emc-securite], count: 6 }
   - { id: emc-medias, step: 10, objectiveId: o.emc-medias, mode: mission, stage: practise, difficulty: 4, templates: [emc-medias], count: 6 }
+  - { id: e-cm2-lois, step: 11, objectiveId: o.e-cm2-lois, mode: mission, stage: practise, difficulty: 3, templates: [e-cm2-lois-1, e-cm2-lois-2], count: 6 }
+  - { id: e-gs-vivre, step: 12, objectiveId: o.e-gs-vivre, mode: mission, stage: practise, difficulty: 1, templates: [e-gs-vivre-1, e-gs-vivre-2, e-gs-vivre-3], count: 5 }

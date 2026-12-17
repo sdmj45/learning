@@ -21,5 +21,7 @@ concepts:
   - { id: hi.migrations, topicId: hi-cm, kind: skill, grade: 6e }
   - { id: hi.mediterranee, topicId: hi-cm, kind: skill, grade: 6e }
   - { id: hi.rome, topicId: hi-cm, kind: skill, grade: 6e }
+  - { id: hi.lumieres, topicId: hi-cm, kind: skill, grade: CM2 }
+  - { id: hi.xxe-siecle, topicId: hi-cm, kind: skill, grade: CM2 }
 edges: []
 curriculumRefs: []

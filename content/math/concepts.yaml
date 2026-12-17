@@ -82,6 +82,15 @@ concepts:
   - { id: nombres.grands, topicId: nombres, kind: skill, grade: CM2 }
   - { id: calc.mental, topicId: calcul, kind: skill, grade: CM2 }
   - { id: grand.conversions, topicId: mesures, kind: skill, grade: CM2 }
+  - { id: nombres.fractions-dec, topicId: nombres, kind: skill, grade: CM2 }
+  - { id: calc.proportionnalite, topicId: calcul, kind: skill, grade: CM2 }
+  - { id: grand.durees-problemes, topicId: mesures, kind: skill, grade: CM2 }
+  - { id: nombres.problemes, topicId: nombres, kind: skill, grade: CM2 }
+  - { id: nombres.donnees, topicId: nombres, kind: skill, grade: CM2 }
+  - { id: eveil.quantites-10, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.espace, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.grandeurs, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: eveil.formes-solides, topicId: formes-nombres, kind: skill, grade: GS }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

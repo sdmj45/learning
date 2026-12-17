@@ -176,3 +176,27 @@ templates:
       - id: capitales
         pick: 3
         pairs: [["Paris", "France"], ["Rome", "Italie"], ["Madrid", "Espagne"], ["Berlin", "Allemagne"], ["Londres", "Royaume-Uni"], ["Lisbonne", "Portugal"]]
+  - id: g-cm2-france-europe-1
+    conceptId: ge.europe
+    hints: 2
+    items:
+      - { id: q1, q: g-cm2-france-europe-1.q1, options: ["Rome", "Milan", "Naples"] }
+      - { id: q2, q: g-cm2-france-europe-1.q2, options: ["Madrid", "Barcelone", "Lisbonne"] }
+      - { id: q3, q: g-cm2-france-europe-1.q3, options: ["Berlin", "Munich", "Vienne"] }
+      - { id: q4, q: g-cm2-france-europe-1.q4, options: ["la Méditerranée", "la mer du Nord", "la mer Baltique"] }
+      - { id: q5, q: g-cm2-france-europe-1.q5, options: ["l'océan Atlantique", "l'océan Pacifique", "l'océan Indien"] }
+      - { id: q6, q: g-cm2-france-europe-1.q6, options: ["les Pyrénées", "les Alpes", "le Jura"] }
+      - { id: q7, q: g-cm2-france-europe-1.q7, options: ["la Loire", "la Seine", "le Rhône"] }
+      - { id: q8, q: g-cm2-france-europe-1.q8, options: ["27", "28", "15"] }
+      - { id: q9, q: g-cm2-france-europe-1.q9, options: ["un département et région d'outre-mer français", "un pays indépendant", "une ville de métropole"] }
+      - { id: q10, q: g-cm2-france-europe-1.q10, options: ["Londres", "Édimbourg", "Dublin"] }
+      - { id: q11, q: g-cm2-france-europe-1.q11, options: ["Bruxelles", "Anvers", "Luxembourg"] }
+      - { id: q12, q: g-cm2-france-europe-1.q12, options: ["l'Europe", "l'Asie", "l'Afrique"] }
+  - id: g-cm2-france-europe-2
+    conceptId: ge.europe
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Dans l'Union européenne", "Hors de l'Union européenne"]
+        pick: 6
+        cards: [["Italie", 0], ["Espagne", 0], ["Suisse", 1], ["Norvège", 1], ["Allemagne", 0], ["Royaume-Uni", 1], ["Pologne", 0], ["Pays-Bas", 0]]

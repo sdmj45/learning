@@ -21,6 +21,10 @@ objectives:
   - { id: o.sc-materiaux, conceptId: sc.materiaux, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.sc-lune, conceptId: sc.lune, band: core, ageRange: [10, 13], minutes: 6 }
   - { id: o.sc-ecosysteme, conceptId: sc.ecosysteme, band: core, ageRange: [11, 13], minutes: 6 }
+  - { id: o.s-cm2-corps, conceptId: sc.digestion, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.s-cm2-etats, conceptId: sc.changements-etat, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.s-cm2-technologie, conceptId: sc.technologie, band: core, ageRange: [9, 12], minutes: 8 }
+  - { id: o.s-gs-vivant, conceptId: sc.vivant-gs, band: core, ageRange: [4, 6], minutes: 5 }
 activities:
   - { id: sc-animaux, step: 1, objectiveId: o.sc-animaux, mode: training, stage: discover, difficulty: 1, templates: [sc-animaux], count: 5 }
   - { id: sc-sens, step: 2, objectiveId: o.sc-sens, mode: training, stage: practise, difficulty: 1, templates: [sc-sens, sc-sens-assoc], count: 5 }
@@ -51,3 +55,7 @@ activities:
   - { id: sc-puzzle, step: 8, wave: 2, objectiveId: o.sc-animaux, mode: mission, stage: apply, difficulty: 2, templates: [sc-puzzle], count: 5 }
   - { id: sc-labyrinthe-cm, step: 9, wave: 2, objectiveId: o.sc-solaire, mode: challenge, stage: challenge, difficulty: 3, templates: [sc-maze-cm], count: 5 }
   - { id: sc-puzzle-cm, step: 10, wave: 2, objectiveId: o.sc-planete, mode: challenge, stage: challenge, difficulty: 3, templates: [sc-puzzle-cm], count: 5 }
+  - { id: s-cm2-corps, step: 6, objectiveId: o.s-cm2-corps, mode: mission, stage: practise, difficulty: 3, templates: [s-cm2-corps-1, s-cm2-corps-2], count: 6 }
+  - { id: s-cm2-etats, step: 7, objectiveId: o.s-cm2-etats, mode: mission, stage: practise, difficulty: 3, templates: [s-cm2-etats-1, s-cm2-etats-2], count: 6 }
+  - { id: s-cm2-technologie, step: 8, objectiveId: o.s-cm2-technologie, mode: mission, stage: practise, difficulty: 3, templates: [s-cm2-technologie-1, s-cm2-technologie-2], count: 6 }
+  - { id: s-gs-vivant, step: 9, objectiveId: o.s-gs-vivant, mode: mission, stage: practise, difficulty: 1, templates: [s-gs-vivant-1, s-gs-vivant-2, s-gs-vivant-3, s-gs-vivant-4, s-gs-vivant-5], count: 5 }
