@@ -5,6 +5,7 @@
   import MusicButton from '$lib/components/MusicButton.svelte';
   import '$lib/install.svelte';
   import UpdateBanner from '$lib/components/UpdateBanner.svelte';
+  import SyncNotice from '$lib/components/SyncNotice.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { account, hasProduct, refresh } from '$lib/account.svelte';
@@ -47,6 +48,7 @@
 
 <main class:adult>
   <UpdateBanner />
+  <SyncNotice />
   {#if (blocked || !account.ready) && !PUBLIC.includes(page.url.pathname) && !SELF_GATED.includes(page.url.pathname)}
     <p class="notice">…</p>
   {:else}
