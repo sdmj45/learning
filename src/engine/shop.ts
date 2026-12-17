@@ -247,7 +247,7 @@ export const buildStep = (id: string): BuildStep | undefined => {
   const k = kParse(id);
   if (k) {
     const b = k.c >= 2 && k.i >= 1 ? BUILD_STEPS[k.i - 1] : undefined;
-    return b && { id, price: kingdomPrice(k.c, b.price), img: b.img };
+    return b && { id, price: kingdomPrice(k.c, b.price), img: castleImg(k.c, k.i) };
   }
   return BUILD_STEPS.find((s) => s.id === id);
 };
@@ -262,14 +262,21 @@ export const castleStage = (owned: string[]) => {
   const n = castleStep(owned);
   return 1 + ['castle:2', 'castle:3', 'castle:4', 'castle:5'].filter((id) => BUILD_STEPS.findIndex((s) => s.id === id) < n).length;
 };
-/** Apparence du château n°c (même image, teinte différente) ; en attendant des images propres à chaque thème. */
+/** Apparence du château n°c : château 1 = images de base, puis automne, glace, bonbons (images `theme-<slug>-…`). */
 export const CASTLE_THEMES = [
-  { key: 'castle.theme.1', filter: 'none' },
-  { key: 'castle.theme.2', filter: 'hue-rotate(-35deg) saturate(1.15)' },
-  { key: 'castle.theme.3', filter: 'hue-rotate(150deg) saturate(1.05)' },
-  { key: 'castle.theme.4', filter: 'hue-rotate(250deg) saturate(1.05)' }
+  { key: 'castle.theme.1', slug: '' },
+  { key: 'castle.theme.2', slug: 'autumn' },
+  { key: 'castle.theme.3', slug: 'ice' },
+  { key: 'castle.theme.4', slug: 'candy' }
 ];
-export const castleTheme = (c: number) => CASTLE_THEMES[(c - 1) % CASTLE_THEMES.length];
+export const castleTheme = (c: number) => (c <= 1 ? CASTLE_THEMES[0] : CASTLE_THEMES[1 + ((c - 2) % 3)]);
+/** Image (sans extension, dans static/castle) du château n°c à l'étape i (0 = terrain vide, 12 = palais). */
+export const castleImg = (c: number, i: number) => {
+  if (i <= 0) return 'card-castle-empty';
+  if (c <= 1) return BUILD_STEPS[i - 1].img;
+  const slug = castleTheme(c).slug;
+  return i >= BUILD_COUNT ? `theme-${slug}-palace` : `theme-${slug}-stage-${String(i).padStart(2, '0')}`;
+};
 /** Châteaux terminés (le palais du premier, puis la douzième étape de chacun des suivants). */
 export const castlesBuilt = (owned: string[]) => {
   let n = castleStep(owned) >= BUILD_COUNT ? 1 : 0;
