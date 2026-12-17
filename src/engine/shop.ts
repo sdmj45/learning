@@ -214,26 +214,27 @@ export const nextRoom = (owned: string[]) => `room:${roomsOf(owned).length + 2}`
 export const roomPrice = (id: string) => 300 + Number(id.slice(5)) * 150;
 export const ROOM_ICONS = ['🛋️', '🍳', '🛁', '🎮', '📖', '🎨', '🧪', '🌳'];
 /**
- * Château : on part d'un terrain nu, puis onze étapes, chacune avec une image différente (fondations, charpente qui monte, cabane, maison de pierre, tour, château, palais).
+ * Château : on part d'un terrain nu, puis douze étapes, chacune avec son image plein décor (même parcelle : fondations, murs, charpente, tuiles, cabane, maison de pierre, tour, château, palais).
  * Les premières sont très bon marché (une séance suffit pour voir avancer), les dernières demandent des semaines. Les ids `castle:2` à `castle:5` sont ceux de l'ancienne version (maison de pierre → palais) : les achats déjà faits sont conservés.
  */
 export interface BuildStep { id: string; price: number; img: string }
 export const BUILD_STEPS: BuildStep[] = [
-  { id: 'build:1', price: 5, img: 'build-01' },
-  { id: 'build:2', price: 8, img: 'build-02' },
-  { id: 'build:3', price: 12, img: 'build-03' },
-  { id: 'build:4', price: 18, img: 'build-04' },
-  { id: 'build:5', price: 25, img: 'build-05' },
-  { id: 'build:6', price: 35, img: 'build-06' },
-  { id: 'build:7', price: 60, img: 'castle-1-cabin' },
-  { id: 'castle:2', price: 500, img: 'castle-2-stonehouse' },
-  { id: 'castle:3', price: 2000, img: 'castle-3-tower' },
-  { id: 'castle:4', price: 5000, img: 'castle-4-castle' },
+  { id: 'build:1', price: 5, img: 'stage-01-foundation' },
+  { id: 'build:2', price: 8, img: 'stage-02-walls-low' },
+  { id: 'build:3', price: 12, img: 'stage-03-walls-high' },
+  { id: 'build:4', price: 18, img: 'stage-04-roof-frame' },
+  { id: 'build:5', price: 25, img: 'stage-05-roof-tiles' },
+  { id: 'build:6', price: 60, img: 'stage-06-finished-details' },
+  { id: 'castle:2', price: 500, img: 'stage-07-stone-wing' },
+  { id: 'build:7', price: 1000, img: 'stage-08-tower-base' },
+  { id: 'castle:3', price: 2000, img: 'stage-09-tower-top' },
+  { id: 'castle:4', price: 5000, img: 'stage-10-castle-flags' },
+  { id: 'build:8', price: 7500, img: 'stage-11-palace-garden' },
   { id: 'castle:5', price: 10000, img: 'castle-5-palace' }
 ];
 export const BUILD_COUNT = BUILD_STEPS.length;
 /** Rang de la cabane terminée : les pièces et le jardin ne s'ouvrent qu'à partir de là. */
-export const CABIN_STEP = 7;
+export const CABIN_STEP = 6;
 export const isCastle = (id: string) => id.startsWith('castle:') || id.startsWith('build:');
 export const buildStep = (id: string) => BUILD_STEPS.find((s) => s.id === id);
 /** Étapes franchies (0 = terrain nu). Qui avait déjà une pièce, un décor ou une étape du château garde au moins la cabane. */
@@ -243,7 +244,10 @@ export const castleStep = (owned: string[]) => {
   return n < CABIN_STEP && owned.some((id) => isRoom(id) || decoOf(id)) ? CABIN_STEP : n;
 };
 /** Ancienne numérotation (1 cabane … 5 palais), utilisée pour ouvrir les décors. */
-export const castleStage = (owned: string[]) => Math.max(1, castleStep(owned) - CABIN_STEP + 1);
+export const castleStage = (owned: string[]) => {
+  const n = castleStep(owned);
+  return 1 + ['castle:2', 'castle:3', 'castle:4', 'castle:5'].filter((id) => BUILD_STEPS.findIndex((s) => s.id === id) < n).length;
+};
 export const nextCastle = (owned: string[]) => BUILD_STEPS[castleStep(owned)]?.id;
 /** Décors du jardin : chacun s'ouvre à une étape du château (img = fichier dans static/castle). */
 export interface Deco { id: string; price: number; stage: number; img: string }
