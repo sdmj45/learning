@@ -44,7 +44,7 @@ async function fill() {
 /** Une ancienne version a-t-elle gardé des pages à la place de ses fichiers ? */
 async function damaged() {
   for (const key of await caches.keys()) {
-    if (key === CACHE) continue;
+    if (key === CACHE || key.startsWith('code-voice')) continue;
     const cache = await caches.open(key);
     for (const request of await cache.keys()) {
       const res = await cache.match(request);
@@ -67,7 +67,7 @@ sw.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith('code-voice')).map((k) => caches.delete(k))))
       .then(() => sw.clients.claim())
   );
 });

@@ -1,0 +1,41 @@
+name: Voix du code de la route
+
+# Quand les questions du code changent sur main (nouvelle question relue, texte modifié), génère les pistes manquantes
+# (Gemini TTS, voix Charon, secret GEMINI_VOICE_KEY) et les ajoute à main, puis relance le déploiement.
+on:
+  push:
+    branches: [main]
+    paths: [content/code/questions.yaml]
+  schedule:
+    - cron: '17 3 * * *'  # chaque nuit : complète les pistes manquantes (quota gratuit)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: code-voice
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install pyyaml
+      - run: python3 content-gen/voice.py codebuild
+        env:
+          GEMINI_VOICE_KEY: ${{ secrets.GEMINI_VOICE_KEY }}
+          GEMINI_CONTENT_KEY: ${{ secrets.GEMINI_CONTENT_KEY }}
+      - name: Publier
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add static/voice/code
+          git diff --cached --quiet && exit 0
+          git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
+          git commit -qm "Voix du code : pistes mises à jour"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+          gh workflow run deploy.yml --ref main

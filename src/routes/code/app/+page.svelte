@@ -5,6 +5,7 @@
   import { formatInvite } from '$lib/softGate';
   import { EXAM_SECONDS, dailyQuestions, emptyProgress, examThemes, isCorrect, migrateProgress, mistakeBook, pickExam, practiceOrder, record, recordExam, themeStats, type CodePack, type CodeQuestion, type Lang, type Progress } from '$lib/code/engine';
   import { text } from '$lib/code/strings';
+  import { hasVoice, loadVoice, playVoice, stopVoice } from '$lib/code/voice';
   import SyncBox from '$lib/code/SyncBox.svelte';
   import Dashboard from '$lib/code/Dashboard.svelte';
   import { touchCode } from '$lib/sync.svelte';
@@ -23,6 +24,11 @@
 
   type Run = { mode: 'practice' | 'exam'; title: string; questions: CodeQuestion[]; pass: number; index: number; picked: number[]; checked: boolean; log: { q: CodeQuestion; picked: number[]; ok: boolean }[]; done: boolean };
   let run = $state<Run>();
+  // Lecture à voix haute : auto en examen par défaut, désactivée par défaut à l'entraînement.
+  let autoExam = $state(true);
+  let autoPractice = $state(false);
+  let voiceReady = $state(false);
+  let speaking = $state(false);
 
   function load() {
     try {
@@ -30,6 +36,8 @@
       if (['fr', 'en', 'zh'].includes(saved.lang)) lang = saved.lang;
       else if (navigator.language.startsWith('zh')) lang = 'zh';
       else if (navigator.language.startsWith('en')) lang = 'en';
+      if (typeof saved.autoExam === 'boolean') autoExam = saved.autoExam;
+      if (typeof saved.autoPractice === 'boolean') autoPractice = saved.autoPractice;
       if (saved.progress) progress = migrateProgress(saved.progress);
     } catch {
       /* stockage indisponible */
@@ -46,6 +54,20 @@
     }
   }
   $effect(() => {
+    if (allowed) void loadVoice().then(() => (voiceReady = true));
+  });
+  $effect(() => {
+    const id = current?.id;
+    const checked = run?.checked;
+    stopVoice();
+    speaking = false;
+    if (id && voiceReady && !checked && hasVoice(id) && (run?.mode === 'exam' ? autoExam : autoPractice)) read(id);
+    return stopVoice;
+  });
+  function read(id: string) {
+    void playVoice(id, (p) => (speaking = p)).then(() => (speaking = false));
+  }
+  $effect(() => {
     if (account.ready && account.gate && !account.me) void goto('/connexion?next=/code/app', { replaceState: true });
   });
   $effect(() => {
@@ -53,7 +75,7 @@
   });
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ lang, progress: $state.snapshot(progress) }));
+      localStorage.setItem(KEY, JSON.stringify({ lang, autoExam, autoPractice, progress: $state.snapshot(progress) }));
       touchCode();
     } catch {
       /* ignoré */
@@ -190,6 +212,9 @@
       <p>{t('examText', { n: pack.exam.total, p: pack.exam.pass })}</p>
       <p class="small">{t('examRules', { s: EXAM_SECONDS })}</p>
       <button class="primary" onclick={startExam}>{t('startExam')}</button>
+      <p class="small">🔊 {t('voiceSettings')}</p>
+      <label class="small"><input type="checkbox" bind:checked={autoExam} onchange={save} /> {t('autoExam')}</label><br />
+      <label class="small"><input type="checkbox" bind:checked={autoPractice} onchange={save} /> {t('autoPractice')}</label>
       {#if progress.exams.length}
         <h3>{t('history')}</h3>
         <ul class="plain">{#each [...progress.exams].reverse().slice(0, 5) as e (e.at)}<li>{date(e.at)} · {e.score}/{e.total} · {e.score >= e.pass ? '✅' : '❌'}</li>{/each}</ul>
@@ -236,6 +261,9 @@
       <p class="small">{run.title} · {t('question', { i: run.index + 1, n: run.questions.length })}{#if run.mode === 'exam'} · <strong class:late={left <= 5} role="timer">⏱ {t('timeLeft', { n: left })}</strong>{/if}</p>
       {#if current.img}<img class="pic" src={current.img} alt="" />{/if}
       <h2 class="q">{current.q[lang]}</h2>
+      {#if voiceReady && hasVoice(current.id)}
+        <p class="row"><button class="link" onclick={() => (speaking ? (stopVoice(), (speaking = false)) : read(current.id))} aria-label={t('listen')}>{speaking ? '⏹' : '🔊'} {t('listen')}</button></p>
+      {/if}
       {#if current.answers.length > 1}<p class="small">{t('multi')}</p>{/if}
       <ul class="choices">
         {#each current.choices as c, i (i)}
