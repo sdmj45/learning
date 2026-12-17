@@ -101,6 +101,11 @@
   let stopListen: (() => void) | undefined;
   let saving = $state(false);
   let advance: ReturnType<typeof setTimeout> | undefined;
+  /** Questions déjà vues (les 10 dernières) : on peut les revoir et y répondre à nouveau, sans points, étoiles ni statistiques. */
+  let past = $state.raw<{ exercise: ExerciseInstance; instanceId: string }[]>([]);
+  let viewing = $state<number | null>(null);
+  let parked: { exercise: ExerciseInstance; instanceId: string; done: boolean } | undefined;
+  let skipPush = false;
   /** Laisse le temps de voir (et d'entendre) la réussite avant la question suivante. */
   const ADVANCE_MS = 3500;
 
@@ -357,6 +362,20 @@
     if (!exercise || !activity || !config || saving || !canCheck) return;
     saving = true;
     const verdict = validate(exercise, answer, unit);
+    if (viewing !== null) {
+      // Revue d'une question passée : on corrige mais rien n'est enregistré (ni essai, ni points, ni étoile).
+      feedback = verdict.correct ? 'correct' : verdict.errorType;
+      if (verdict.correct) {
+        playSfx(chosen(worn, 'sfx')?.id);
+        if (!left) advance = setTimeout(stepOn, ADVANCE_MS);
+      } else {
+        wrongs++;
+        oops();
+        if (hints < config.hints) hint();
+      }
+      saving = false;
+      return;
+    }
     const row: Attempt = {
       id: crypto.randomUUID(),
       childId,
@@ -435,8 +454,63 @@
     if (verdict.correct && !left) advance = setTimeout(next, delay);
   }
 
+  function showPast(i: number) {
+    clearTimeout(advance);
+    exercise = past[i].exercise;
+    instanceId = past[i].instanceId;
+    viewing = i;
+    resetQuestion();
+    read();
+  }
+  function resetQuestion() {
+    answer = '';
+    stepValues = [];
+    unit = undefined;
+    hints = 0;
+    wrongs = 0;
+    feedback = null;
+    change = 0;
+    shownAt = Date.now();
+  }
+  /** Bouton « question précédente ». */
+  function goBack() {
+    if (!exercise) return;
+    clearTimeout(advance);
+    if (viewing === null) {
+      const done = feedback === 'correct';
+      parked = { exercise, instanceId, done };
+      if (done) {
+        // La question qu'on vient de réussir devient la plus récente de la liste ; next() ne la rajoutera pas une 2e fois.
+        past = [...past, { exercise, instanceId }].slice(-10);
+        skipPush = true;
+      }
+      if (!past.length) return void (parked = undefined);
+      showPast(past.length - 1);
+    } else if (viewing > 0) showPast(viewing - 1);
+  }
+  /** Question suivante d'une revue, ou retour à la question en cours. */
+  function stepOn() {
+    if (viewing !== null && viewing + 1 < past.length) return showPast(viewing + 1);
+    leaveReplay();
+  }
+  function leaveReplay() {
+    clearTimeout(advance);
+    const back = parked;
+    viewing = null;
+    parked = undefined;
+    if (!back) return;
+    if (back.done) return next();
+    exercise = back.exercise;
+    instanceId = back.instanceId;
+    resetQuestion();
+    read();
+  }
+  const step = () => (viewing !== null ? stepOn() : next());
+
   function next() {
     clearTimeout(advance);
+    if (exercise && !skipPush) past = [...past, { exercise, instanceId }].slice(-10);
+    skipPush = false;
     index++;
     // Niveau réussi : la grande fête.
     if (activity && index >= activity.count && good >= needed(activity.count)) {
@@ -632,16 +706,23 @@
 
     <p class="row foot" class:actions={!(v.choices || v.cards || v.maze || v.memory || v.diff) || feedback === 'correct'}>
       {#if feedback === 'correct'}
-        <button class="primary" onclick={next}>{tr('play.next')} →</button>
+        <button class="primary" onclick={step}>{tr('play.next')} →</button>
       {:else}
         <!-- Le bouton ne sert qu'aux réponses à saisir : un nombre et son unité. -->
         {#if !(v.choices || v.cards || v.maze || v.memory || v.diff)}
           <button class="primary" onclick={check} disabled={!canCheck || saving || feedback !== null}>{tr('play.check')}</button>
         {/if}
         <button onclick={hint} disabled={hints >= (config?.hints ?? 0)}><E t="💡" /> {tr('play.hint')}</button>
-        {#if wrongs >= 3}<button onclick={next}>{tr('play.skip')}</button>{/if}
+        {#if wrongs >= 3}<button onclick={step}>{tr('play.skip')}</button>{/if}
       {/if}
     </p>
+    {#if past.length || viewing !== null}
+      <p class="row">
+        {#if viewing !== null}<span class="small">🔁 {tr('play.replay')}</span>{/if}
+        <button onclick={goBack} disabled={viewing === 0 || (viewing === null && !past.length && feedback !== 'correct')}>← {tr('play.prev')}</button>
+        {#if viewing !== null}<button onclick={leaveReplay}>{tr('play.current')}</button>{/if}
+      </p>
+    {/if}
     {#if young}<label class="small"><input type="checkbox" bind:checked={byParent} style="min-height:auto" /> {tr('play.parent')}</label>{/if}
   {/if}
 {/if}

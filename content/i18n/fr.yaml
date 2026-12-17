@@ -187,6 +187,9 @@ strings:
   play.hint: Un indice
   play.next: Suivant
   play.skip: Passer cette question
+  play.prev: Question précédente
+  play.replay: "Revue : cette réponse ne rapporte ni points ni étoiles"
+  play.current: Revenir à la question en cours
   play.listen: Écouter
   play.parent: Un parent répond pour moi
   play.unit: Unité
