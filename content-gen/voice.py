@@ -82,6 +82,41 @@ CODE_VOICE = 'Charon'
 def code_text(q):
     return q['q']['fr'] + '\n\n' + '\n\n'.join(f"{'ABCD'[i]}. {c['fr']}." for i, c in enumerate(q['choices']))
 
+def audio_stats(f):
+    """Durée (s) et volume max des 60 dernières ms (dB), via ffprobe/ffmpeg."""
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-ss', str(max(d - 0.06, 0)), '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = re.search(r'max_volume: (-?[\d.]+) dB', r)
+    return d, float(m.group(1)) if m else -99.0
+
+def norm_words(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t.lower()); t = ''.join(c for c in t if not unicodedata.combining(c))
+    return re.findall(r'[a-z0-9]+', t)
+
+def transcribe_start(f):
+    """Premiers mots transcrits par Gemini (modèle texte, quota distinct). None si indisponible."""
+    try:
+        body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/mp3', 'data': base64.b64encode(open(f, 'rb').read()).decode()}}, {'text': 'Transcris mot pour mot les 12 premiers mots de cet enregistrement, sans rien ajouter.'}]}]}
+        d = api('models/gemini-2.5-flash:generateContent', body)
+        return d['candidates'][0]['content']['parts'][0]['text']
+    except Exception as e:
+        print('transcription indisponible :', str(e)[:80], flush=True); return None
+
+def code_qc(text, f):
+    """Contrôle automatique d'une piste ; renvoie None si OK, sinon la raison du rejet."""
+    dur, tail = audio_stats(f)
+    cps = len(text) / dur if dur else 0
+    if dur < 1.5: return f'trop courte ({dur:.1f}s)'
+    if not 7 <= cps <= 22: return f'durée incohérente avec le texte ({dur:.1f}s pour {len(text)} caractères, {cps:.1f} car/s)'
+    if tail > -12: return f'fin abrupte ou bruitée (volume max des 60 dernières ms : {tail} dB)'
+    heard = transcribe_start(f)
+    if heard is not None:
+        h = norm_words(heard)[:6]; w = norm_words(text)[:6]
+        if 'lis cette question' in ' '.join(norm_words(heard)) or sum(1 for x in h if x in w) < min(len(w), 6) * 0.5:
+            return f'début inattendu : « {heard.strip()[:80]} »'
+    return None
+
 def codebuild():
     """Une piste par question du code (énoncé + options A-D) : static/voice/code/<id>.mp3 + manifest.json {id: texte lu}. Reprend où il s'est arrêté ; les questions « pending » sont ignorées."""
     import yaml
@@ -93,20 +128,25 @@ def codebuild():
     for k in [k for k in manifest if k not in live]:
         manifest.pop(k); f = os.path.join(out, k + '.mp3')
         if os.path.exists(f): os.remove(f)
-    fails = 0; todo = int(os.environ.get('CODE_MAX', '0')) or 10**6
+    fails = 0; rejected = 0; todo = int(os.environ.get('CODE_MAX', '0')) or 10**6
     for q in qs:
         if q['id'] not in live: continue
         if todo <= 0: break
         text = code_text(q); f = os.path.join(out, q['id'] + '.mp3')
         if manifest.get(q['id']) == text and os.path.exists(f): continue
         if tts(CODE_STYLE + text, CODE_VOICE, f, tail=True):
+            why = code_qc(text, f)
+            if why:
+                print('REJETÉE', q['id'], why, flush=True); os.remove(f); rejected += 1
+                if rejected >= 6: print('trop de pistes rejetées, arrêt'); break
+                continue
             manifest[q['id']] = text; todo -= 1
         else:
             print('échec', q['id']); fails += 1
             if fails >= 3: print('quota atteint, relancer plus tard'); break
         json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     json.dump(manifest, open(mf, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
-    print('pistes :', len(manifest), '/', len(live))
+    print('pistes :', len(manifest), '/', len(live), '· rejetées :', rejected)
 
 def build():
     import yaml
