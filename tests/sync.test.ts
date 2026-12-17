@@ -52,3 +52,24 @@ it('sans profil enfant (usage Code de la route seul) : la progression part dans 
   expect(saved.progress.seen.q1).toBe(true);
   vi.unstubAllGlobals();
 });
+
+it('fiche enfant : la modification la plus récente l’emporte (mot de passe, mascotte), sans être re-datée à la fusion', async () => {
+  const [a] = await db.children.toArray();
+  expect(a.updatedAt).toBeGreaterThan(0); // posé à la création
+  await db.children.update(a.id, { petName: 'Local' });
+  const local = (await db.children.get(a.id))!;
+  const base = JSON.parse(await exportData());
+  const withChild = (patch: object) => JSON.stringify({ ...base, children: base.children.map((c: any) => (c.id === a.id ? { ...c, ...patch } : c)) });
+  // plus ancien ou sans date : le local reste
+  await mergeRemote(withChild({ petName: 'Vieux', updatedAt: local.updatedAt! - 1000 }));
+  expect((await db.children.get(a.id))!.petName).toBe('Local');
+  await mergeRemote(withChild({ petName: 'SansDate', updatedAt: undefined }));
+  expect((await db.children.get(a.id))!.petName).toBe('Local');
+  // plus récent : il remplace la fiche et garde sa date
+  const later = local.updatedAt! + 5000;
+  await mergeRemote(withChild({ petName: 'Distant', code: 's1:pics:abc:def', updatedAt: later }));
+  const merged = (await db.children.get(a.id))!;
+  expect(merged.petName).toBe('Distant');
+  expect(merged.code).toBe('s1:pics:abc:def');
+  expect(merged.updatedAt).toBe(later);
+});

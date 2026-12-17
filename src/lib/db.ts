@@ -38,6 +38,8 @@ export interface Child {
   interest?: Interest;
   /** Image choisie pour entrer dans son profil (voir avatar.ts). */
   avatar?: string;
+  /** Dernière modification de la fiche (ms) : à la synchronisation, la version la plus récente l'emporte. Posé automatiquement. */
+  updatedAt?: number;
   /** Mot de passe facultatif, posé par un parent (3 images ou 4 chiffres, voir childSecret.ts : empreinte « s1:… » ; un ancien code en clair reste valable) : sans lui, toucher son image suffit. */
   code?: string;
   /** Minutes de jeu avant la pause, puis durée de la pause. */
@@ -123,6 +125,13 @@ db.version(1).stores({
 });
 db.version(2).stores({ baselines: 'id, childId' });
 db.version(3).stores({ snapshots: 'id, at' });
+
+/** Pendant l'écriture de données venant d'un autre appareil, on garde leur date de modification au lieu d'en poser une nouvelle. */
+let keepStamp = false;
+db.children.hook('creating', (_key, row) => {
+  if (!keepStamp && row.updatedAt === undefined) row.updatedAt = Date.now();
+});
+db.children.hook('updating', (mods) => (keepStamp || 'updatedAt' in mods ? undefined : { updatedAt: Date.now() }));
 
 export async function hashPin(pin: string, salt: string): Promise<string> {
   const data = new TextEncoder().encode(`${salt}:${pin}`);
@@ -275,14 +284,27 @@ export async function importChild(json: string): Promise<string> {
  * Réglages locaux conservés ; temps de jeu : le plus long ; corrections et tests d'entrée : le plus récent.
  */
 export async function mergeData(json: string): Promise<{ attempts: number; children: number }> {
+  keepStamp = true;
+  try {
+    return await mergeDataNow(json);
+  } finally {
+    keepStamp = false;
+  }
+}
+async function mergeDataNow(json: string): Promise<{ attempts: number; children: number }> {
   const data = backupSchema.parse(migrateBackup(JSON.parse(json)));
   let added = { attempts: 0, children: 0 };
   await db.transaction('rw', tables(), async () => {
     const children = await db.children.toArray();
     const known = new Set(children.map((c) => c.id));
+    const mine = new Map(children.map((c) => [c.id, c]));
     const codes = new Set(children.map((c) => c.code).filter(Boolean));
     for (const c of data.children as unknown as Child[]) {
-      if (known.has(c.id)) continue;
+      if (known.has(c.id)) {
+        // Fiche déjà présente : la version la plus récemment modifiée l'emporte (mot de passe, mascotte, boutique, réglages…).
+        if ((c.updatedAt ?? 0) > (mine.get(c.id)?.updatedAt ?? 0)) await db.children.put(c);
+        continue;
+      }
       if (c.code && codes.has(c.code)) delete c.code;
       await db.children.add(c);
       added.children++;
