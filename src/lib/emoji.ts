@@ -7,12 +7,78 @@ export interface Piece {
 }
 
 /** Découpe un texte : les emoji qui ont une icône 3D sont isolés, le reste est rendu tel quel. */
+/** Icônes d'argile des exercices de grande section (static/gs) : code Unicode → nom du fichier. */
+export const GS: Record<string, string> = {
+  '1f431': 'cat',
+  '1f436': 'dog',
+  '1f430': 'rabbit',
+  '1f438': 'frog',
+  '1f422': 'turtle',
+  '1f418': 'elephant',
+  '1f41c': 'ant',
+  '1f426': 'bird',
+  '1f425': 'chick',
+  '1f404': 'cow',
+  '1f437': 'pig',
+  '1f414': 'hen',
+  '1f43b': 'bear',
+  '1f992': 'giraffe',
+  '1f98b': 'butterfly',
+  '1f42c': 'dolphin',
+  '1f423': 'hatching-chick',
+  '1f34c': 'banana',
+  '1f353': 'strawberry',
+  '1f34a': 'orange',
+  '1f955': 'carrot',
+  '1f966': 'broccoli',
+  '1f33d': 'corn',
+  '1f366': 'ice-cream-cone',
+  '1f956': 'baguette',
+  '1f373': 'frying-pan',
+  '1f534': 'circle-red',
+  '1f7e6': 'square-blue',
+  '1f7e7': 'square-orange',
+  '1f53a': 'triangle-red',
+  '1f3b2': 'dice',
+  '1f6aa': 'door',
+  '1f550': 'clock',
+  '1f3a9': 'top-hat',
+  '2602': 'umbrella',
+  '1f327': 'rain-cloud',
+  '2600': 'sun',
+  '2744': 'snowflake',
+  '1f30a': 'waves',
+  '1f324': 'sky',
+  '1f331': 'sprout',
+  '1f333': 'tree',
+  '1f33b': 'sunflower',
+  '1f342': 'autumn-leaf',
+  '1f441': 'eye',
+  '1f442': 'ear',
+  '1f443': 'nose',
+  '1f445': 'tongue',
+  '270b': 'hand',
+  '2b06': 'arrow-up',
+  '2b07': 'arrow-down',
+  '2b05': 'arrow-left',
+  '27a1': 'arrow-right',
+  '1f692': 'fire-truck',
+  '2709': 'letter',
+  '1f9b7': 'tooth',
+  '1f600': 'face-happy',
+  '1f622': 'face-sad',
+  '1f620': 'face-angry',
+  '1f628': 'face-scared',
+  '1f634': 'face-sleepy',
+  '1f632': 'face-surprised'
+};
+
 export function pieces(value: string): Piece[] {
   const out: Piece[] = [];
   let plain = '';
   for (const part of value.split(/(\p{Extended_Pictographic}️?)/u)) {
     const code = part.codePointAt(0)?.toString(16) ?? '';
-    if ((ICONS.has(code) || code in CLAY) && part.replace('️', '') === String.fromCodePoint(parseInt(code, 16))) {
+    if ((ICONS.has(code) || code in CLAY || code in GS) && part.replace('️', '') === String.fromCodePoint(parseInt(code, 16))) {
       if (plain) out.push({ text: plain });
       plain = '';
       out.push({ text: part, icon: code });
