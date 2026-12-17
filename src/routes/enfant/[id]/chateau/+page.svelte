@@ -7,7 +7,7 @@
   import { BRAND, petName } from '$lib/pet';
   import { speak } from '$lib/speech';
   import { childRewards } from '$lib/stars';
-  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, activeCastle, activeStep, castlesBuilt, castleTheme, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
+  import { BUILD_COUNT, BUILD_STEPS, CABIN_STEP, CATALOG, DECOS, ROOM_ICONS, buy, balance, canBuy, castleStage, castleStep, activeCastle, activeStep, castlesBuilt, castleTheme, castleImg, decoOf, FURNS, ROOM_NAMES, furnOf, roomDone, nextCastle, nextRoom, roomPrice, roomsOf, buildStep } from '../../../../engine/shop';
 
   type Pos = { id: string; x: number; y: number };
   const childId = page.params.id!;
@@ -180,9 +180,8 @@
   {#if tab === 'castle'}
     <div class="card tile castle">
       <div class="panorama" class:wide={houseUp} bind:this={panorama}>
-        <img class="bg" style:filter={theme.filter} src={houseUp ? `/castle/${BUILD_STEPS[step - 1].img}.webp` : '/castle/garden-base.webp'} alt="" draggable="false" />
+        <img class="bg" src="/castle/{castleImg(castleNo, step)}.webp" alt="" draggable="false" />
         {#if houseUp}{#key step}<span class="flash" aria-hidden="true"></span>{/key}{/if}
-        {#if step === 0}<span class="sign" aria-hidden="true">🪧</span>{/if}
         {#if cabinUp && castleNo === 1}
           {#each things('garden') as th (th.id)}
             <img class="deco" class:pop={burst?.id === th.id} src={th.img} alt="" draggable="false" style:left="{th.x}%" style:top="{th.y}%" style:width="{th.size}%" />
@@ -210,7 +209,7 @@
         <h2>👑 {t('castle.kingdom', { n: built })}</h2>
         <div class="row">
           {#each Array.from({ length: built }, (_, i) => i + 1) as c (c)}
-            <figure><img src="/castle/castle-5-palace.webp" style:filter={castleTheme(c).filter} alt="" draggable="false" /><figcaption class="small">{t('castle.no', { n: c })} · {t(castleTheme(c).key)}</figcaption></figure>
+            <figure><img src="/castle/{castleImg(c, BUILD_COUNT)}.webp" alt="" draggable="false" /><figcaption class="small">{t('castle.no', { n: c })} · {t(castleTheme(c).key)}</figcaption></figure>
           {/each}
         </div>
         <p class="small">{t('castle.endless')}</p>
@@ -279,7 +278,6 @@
   .panorama { position: relative; width: min(100%, 44rem); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 1rem; overflow: hidden; background: #f9e8e0; }
   .panorama .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .panorama .deco { position: absolute; transform: translate(-50%, -100%); height: auto; filter: drop-shadow(0 4px 4px #0004); }
-  .panorama .sign { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font-size: clamp(2.5rem, 12vw, 5rem); filter: drop-shadow(0 4px 4px #0004); }
   .panorama .boom { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-size: clamp(2rem, 9vw, 4rem); animation: boom 3s ease-out forwards; pointer-events: none; }
   .panorama .flash { position: absolute; inset: 0; background: radial-gradient(circle, #fff9 0%, #fff0 65%); animation: flash 1.2s ease-out forwards; pointer-events: none; }
   .pop { animation: pop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }

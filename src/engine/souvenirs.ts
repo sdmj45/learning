@@ -3,7 +3,9 @@
  * Quand la liste a fait le tour, elle recommence en « édition » suivante (teinte différente).
  */
 export const SOUVENIR_EVERY = 25;
-export const SOUVENIR_POOL = ['home-bed', 'home-plant', 'home-sofa', 'home-picture', 'home-books', 'home-piano', 'home-mirror', 'home-fountain', 'home-carousel', 'home-pool', 'home-wheel', 'home-castle'];
+export const SOUVENIR_POOL = ['home-bed', 'home-plant', 'home-sofa', 'home-picture', 'home-books', 'home-piano', 'home-mirror', 'home-fountain', 'home-carousel', 'home-pool', 'home-wheel', 'home-castle',
+  ...['spring', 'summer', 'autumn', 'winter'].flatMap((season) => [1, 2, 3, 4, 5, 6].map((n) => `souv-${season}-0${n}`))
+];
 export const souvenirCount = (stars: number) => Math.floor(Math.max(0, stars) / SOUVENIR_EVERY);
 export const nextSouvenirIn = (stars: number) => SOUVENIR_EVERY - (Math.max(0, stars) % SOUVENIR_EVERY);
 export interface Souvenir { n: number; id: string; edition: number; filter: string }
