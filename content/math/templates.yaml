@@ -898,3 +898,127 @@ templates:
         bins: ["Rond", "Avec des coins"]
         pick: 6
         cards: [["⚽", 0], ["🎲", 1], ["🔴", 0], ["🟦", 1], ["🔺", 1], ["🍊", 0], ["🕐", 0]]
+  - id: m-cp-nombres-1
+    conceptId: nombres.cp
+    hints: 2
+    items:
+      - { id: q1, q: m-cp-nombres-1.q1, options: ["54", "45", "50"] }
+      - { id: q2, q: m-cp-nombres-1.q2, options: ["72", "27", "62"] }
+      - { id: q3, q: m-cp-nombres-1.q3, options: ["70", "60", "79"] }
+      - { id: q4, q: m-cp-nombres-1.q4, options: ["53", "35", "503"] }
+      - { id: q5, q: m-cp-nombres-1.q5, options: ["38", "37", "41"] }
+      - { id: q6, q: m-cp-nombres-1.q6, options: ["68", "81", "86"] }
+      - { id: q7, q: m-cp-nombres-1.q7, options: ["90", "80", "99"] }
+      - { id: q8, q: m-cp-nombres-1.q8, options: ["39", "41", "30"] }
+  - id: m-cp-nombres-2
+    conceptId: nombres.cp
+    hints: 2
+    sort:
+      - { id: s1, cards: ["34", "43", "52"] }
+      - { id: s2, cards: ["65", "70", "74"] }
+      - { id: s3, cards: ["88", "91", "95"] }
+  - id: m-cp-calcul-1
+    conceptId: calc.cp
+    hints: 2
+    items:
+      - { id: q1, q: m-cp-calcul-1.q1, options: ["8", "7", "9"] }
+      - { id: q2, q: m-cp-calcul-1.q2, options: ["6", "5", "7"] }
+      - { id: q3, q: m-cp-calcul-1.q3, options: ["8", "6", "10"] }
+      - { id: q4, q: m-cp-calcul-1.q4, options: ["3", "2", "4"] }
+      - { id: q5, q: m-cp-calcul-1.q5, options: ["9", "8", "10"] }
+      - { id: q6, q: m-cp-calcul-1.q6, options: ["6", "5", "7"] }
+      - { id: q7, q: m-cp-calcul-1.q7, options: ["17", "16", "18"] }
+      - { id: q8, q: m-cp-calcul-1.q8, options: ["10", "8", "12"] }
+  - id: m-cp-calcul-2
+    conceptId: calc.cp
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Moins de 10", "10 ou plus"]
+        pick: 6
+        cards: [["5 + 3", 0], ["6 + 4", 1], ["9 - 2", 0], ["7 + 5", 1], ["10 - 4", 0], ["8 + 3", 1], ["4 + 4", 0], ["15 - 2", 1]]
+  - id: m-cp-geo-1
+    conceptId: geo.cp-formes
+    hints: 2
+    items:
+      - { id: q1, q: m-cp-geo-1.q1, options: ["3", "4", "5"] }
+      - { id: q2, q: m-cp-geo-1.q2, options: ["Le carré", "Le cercle", "Le triangle"] }
+      - { id: q3, q: m-cp-geo-1.q3, options: ["Un sommet", "Un côté", "Un rond"] }
+      - { id: q4, q: m-cp-geo-1.q4, options: ["Le cercle", "Le carré", "Le rectangle"] }
+      - { id: q5, q: m-cp-geo-1.q5, options: ["La boule", "Le cube", "Le pavé"] }
+      - { id: q6, q: m-cp-geo-1.q6, options: ["4", "3", "5"] }
+      - { id: q7, q: m-cp-geo-1.q7, options: ["Le cube", "La boule", "Le pavé"] }
+      - { id: q8, q: m-cp-geo-1.q8, options: ["Le rectangle", "Le carré", "Le triangle"] }
+  - id: m-cp-geo-2
+    conceptId: geo.cp-formes
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Le cercle", "Une figure ronde sans aucun côté"], ["Le triangle", "Une figure qui a trois côtés et trois sommets"], ["Le carré", "Une figure avec quatre côtés de même taille"], ["Le cube", "Un solide qui a six faces carrées"], ["La boule", "Un solide rond qui peut rouler"], ["Le sommet", "Le coin pointu où se rejoignent les côtés"]]
+  - id: m-cp-geo-3
+    conceptId: geo.cp-formes
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Figures plates", "Solides"]
+        pick: 6
+        cards: [["Le carré", 0], ["Le cube", 1], ["Le cercle", 0], ["La boule", 1], ["Le triangle", 0], ["Le pavé", 1], ["Le rectangle", 0]]
+  - id: m-ce1-nombres-1
+    conceptId: nombres.ce1
+    hints: 2
+    items:
+      - { id: q1, q: m-ce1-nombres-1.q1, options: ["534", "354", "543"] }
+      - { id: q2, q: m-ce1-nombres-1.q2, options: ["0", "2", "7"] }
+      - { id: q3, q: m-ce1-nombres-1.q3, options: ["500", "498", "501"] }
+      - { id: q4, q: m-ce1-nombres-1.q4, options: ["682", "628", "599"] }
+      - { id: q5, q: m-ce1-nombres-1.q5, options: ["100", "25", "150"] }
+      - { id: q6, q: m-ce1-nombres-1.q6, options: ["20", "80", "10"] }
+      - { id: q7, q: m-ce1-nombres-1.q7, options: ["4 x 5", "4 x 4", "5 x 5"] }
+      - { id: q8, q: m-ce1-nombres-1.q8, options: ["30", "13", "300"] }
+  - id: m-ce1-nombres-2
+    conceptId: nombres.ce1
+    hints: 2
+    sort:
+      - { id: s1, cards: ["125", "340", "512", "890"] }
+      - { id: s2, cards: ["205", "250", "502", "520"] }
+      - { id: s3, cards: ["410", "415", "450", "455"] }
+  - id: m-ce1-mesures-1
+    conceptId: grand.ce1
+    hints: 2
+    items:
+      - { id: q1, q: m-ce1-mesures-1.q1, options: ["200 cm", "20 cm", "2000 cm"] }
+      - { id: q2, q: m-ce1-mesures-1.q2, options: ["Le kilogramme", "Le gramme", "Le litre"] }
+      - { id: q3, q: m-ce1-mesures-1.q3, options: ["100 centimes", "10 centimes", "1000 centimes"] }
+      - { id: q4, q: m-ce1-mesures-1.q4, options: ["2 heures de l'après-midi", "2 heures du matin", "4 heures de l'après-midi"] }
+      - { id: q5, q: m-ce1-mesures-1.q5, options: ["1 litre", "1 centilitre", "100 litres"] }
+      - { id: q6, q: m-ce1-mesures-1.q6, options: ["500 grammes", "50 kilogrammes", "5 grammes"] }
+      - { id: q7, q: m-ce1-mesures-1.q7, options: ["1 heure", "1 minute", "1 seconde"] }
+      - { id: q8, q: m-ce1-mesures-1.q8, options: ["3 euros", "2 euros", "7 euros"] }
+  - id: m-ce1-mesures-2
+    conceptId: grand.ce1
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["La taille d'un sapin", "Mètres"], ["La masse d'une pomme", "Grammes"], ["Le contenu d'une casserole d'eau", "Litres"], ["Le prix d'un jouet", "Euros"], ["La durée d'une récréation", "Minutes"]]
+  - id: m-ce2-calcul-1
+    conceptId: calc.ce2
+    hints: 2
+    items:
+      - { id: q1, q: m-ce2-calcul-1.q1, options: ["42", "36", "48"] }
+      - { id: q2, q: m-ce2-calcul-1.q2, options: ["72", "64", "81"] }
+      - { id: q3, q: m-ce2-calcul-1.q3, options: ["40", "35", "45"] }
+      - { id: q4, q: m-ce2-calcul-1.q4, options: ["5", "3", "6"] }
+      - { id: q5, q: m-ce2-calcul-1.q5, options: ["6", "4", "8"] }
+      - { id: q6, q: m-ce2-calcul-1.q6, options: ["10", "8", "12"] }
+      - { id: q7, q: m-ce2-calcul-1.q7, options: ["24", "20", "28"] }
+      - { id: q8, q: m-ce2-calcul-1.q8, options: ["15 euros", "12 euros", "18 euros"] }
+  - id: m-ce2-calcul-2
+    conceptId: calc.ce2
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Résultat pair", "Résultat impair"]
+        pick: 6
+        cards: [["3 x 4", 0], ["5 x 3", 1], ["2 x 7", 0], ["3 x 3", 1], ["4 x 4", 0], ["5 x 5", 1], ["6 x 2", 0], ["7 x 3", 1]]

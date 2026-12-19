@@ -91,6 +91,12 @@ concepts:
   - { id: eveil.espace, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.grandeurs, topicId: formes-nombres, kind: skill, grade: GS }
   - { id: eveil.formes-solides, topicId: formes-nombres, kind: skill, grade: GS }
+  - { id: nombres.cp, topicId: nombres, kind: skill, grade: CP }
+  - { id: calc.cp, topicId: calcul, kind: skill, grade: CP }
+  - { id: geo.cp-formes, topicId: figures, kind: skill, grade: CP }
+  - { id: nombres.ce1, topicId: nombres, kind: skill, grade: CE1 }
+  - { id: grand.ce1, topicId: mesures, kind: skill, grade: CE1 }
+  - { id: calc.ce2, topicId: calcul, kind: skill, grade: CE2 }
 edges:
   - { from: geo.contour, to: geo.perimetre-quadrillage, type: prerequisite }
   - { from: geo.unite-longueur, to: geo.perimetre-quadrillage, type: prerequisite }

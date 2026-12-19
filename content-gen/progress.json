@@ -32,7 +32,13 @@
   "f-gs-lettres",
   "f-gs-vocab",
   "s-gs-vivant",
-  "e-gs-vivre"
+  "e-gs-vivre",
+  "m-cp-nombres",
+  "m-cp-calcul",
+  "m-cp-geo",
+  "m-ce1-nombres",
+  "m-ce1-mesures",
+  "m-ce2-calcul"
  ],
  "failed": {}
 }
