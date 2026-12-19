@@ -72,6 +72,12 @@ objectives:
   - { id: o.m-gs-espace, conceptId: eveil.espace, band: core, ageRange: [4, 6], minutes: 5 }
   - { id: o.m-gs-grandeurs, conceptId: eveil.grandeurs, band: core, ageRange: [4, 6], minutes: 5 }
   - { id: o.m-gs-formes, conceptId: eveil.formes-solides, band: core, ageRange: [4, 6], minutes: 5 }
+  - { id: o.m-cp-nombres, conceptId: nombres.cp, band: core, ageRange: [6, 7], minutes: 8 }
+  - { id: o.m-cp-calcul, conceptId: calc.cp, band: core, ageRange: [6, 7], minutes: 8 }
+  - { id: o.m-cp-geo, conceptId: geo.cp-formes, band: core, ageRange: [6, 7], minutes: 8 }
+  - { id: o.m-ce1-nombres, conceptId: nombres.ce1, band: core, ageRange: [7, 8], minutes: 8 }
+  - { id: o.m-ce1-mesures, conceptId: grand.ce1, band: core, ageRange: [7, 8], minutes: 8 }
+  - { id: o.m-ce2-calcul, conceptId: calc.ce2, band: core, ageRange: [8, 9], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -158,3 +164,9 @@ activities:
   - { id: m-gs-espace, step: 30, wave: 4, objectiveId: o.m-gs-espace, mode: mission, stage: practise, difficulty: 1, templates: [m-gs-espace-1, m-gs-espace-2, m-gs-espace-3], count: 5 }
   - { id: m-gs-grandeurs, step: 31, wave: 4, objectiveId: o.m-gs-grandeurs, mode: mission, stage: practise, difficulty: 2, templates: [m-gs-grandeurs-1, m-gs-grandeurs-2, m-gs-grandeurs-3, m-gs-grandeurs-4], count: 5 }
   - { id: m-gs-formes, step: 32, wave: 4, objectiveId: o.m-gs-formes, mode: mission, stage: practise, difficulty: 1, templates: [m-gs-formes-1, m-gs-formes-2, m-gs-formes-3, m-gs-formes-4], count: 5 }
+  - { id: m-cp-nombres, step: 33, wave: 4, objectiveId: o.m-cp-nombres, mode: mission, stage: practise, difficulty: 2, templates: [m-cp-nombres-1, m-cp-nombres-2], count: 6 }
+  - { id: m-cp-calcul, step: 34, wave: 4, objectiveId: o.m-cp-calcul, mode: mission, stage: practise, difficulty: 2, templates: [m-cp-calcul-1, m-cp-calcul-2], count: 6 }
+  - { id: m-cp-geo, step: 35, wave: 4, objectiveId: o.m-cp-geo, mode: mission, stage: practise, difficulty: 2, templates: [m-cp-geo-1, m-cp-geo-2, m-cp-geo-3], count: 6 }
+  - { id: m-ce1-nombres, step: 36, wave: 4, objectiveId: o.m-ce1-nombres, mode: mission, stage: practise, difficulty: 2, templates: [m-ce1-nombres-1, m-ce1-nombres-2], count: 6 }
+  - { id: m-ce1-mesures, step: 37, wave: 4, objectiveId: o.m-ce1-mesures, mode: mission, stage: practise, difficulty: 2, templates: [m-ce1-mesures-1, m-ce1-mesures-2], count: 6 }
+  - { id: m-ce2-calcul, step: 38, wave: 4, objectiveId: o.m-ce2-calcul, mode: mission, stage: practise, difficulty: 3, templates: [m-ce2-calcul-1, m-ce2-calcul-2], count: 6 }
