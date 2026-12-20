@@ -1022,3 +1022,29 @@ templates:
         bins: ["Résultat pair", "Résultat impair"]
         pick: 6
         cards: [["3 x 4", 0], ["5 x 3", 1], ["2 x 7", 0], ["3 x 3", 1], ["4 x 4", 0], ["5 x 5", 1], ["6 x 2", 0], ["7 x 3", 1]]
+  - id: m-ce2-geo-1
+    conceptId: geo.ce2-formes
+    hints: 2
+    items:
+      - { id: q1, q: m-ce2-geo-1.q1, options: ["4", "2", "3"] }
+      - { id: q2, q: m-ce2-geo-1.q2, options: ["L'équerre", "La règle graduée", "Le compas"] }
+      - { id: q3, q: m-ce2-geo-1.q3, options: ["Le compas", "L'équerre", "La règle"] }
+      - { id: q4, q: m-ce2-geo-1.q4, options: ["Un triangle rectangle", "Un triangle égal", "Un triangle droit"] }
+      - { id: q5, q: m-ce2-geo-1.q5, options: ["Ils ont la même longueur", "Ils ont tous des longueurs différentes", "Seuls deux côtés sont égaux"] }
+      - { id: q6, q: m-ce2-geo-1.q6, options: ["Alignés", "Croisés", "Perpendiculaires"] }
+      - { id: q7, q: m-ce2-geo-1.q7, options: ["4", "2", "1"] }
+  - id: m-ce2-geo-2
+    conceptId: geo.ce2-formes
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Équerre", "Pour vérifier un angle droit"], ["Compas", "Pour tracer des cercles"], ["Carré", "4 côtés égaux et 4 angles droits"], ["Rectangle", "4 angles droits et côtés opposés égaux"], ["Triangle rectangle", "3 côtés et 1 angle droit"], ["Axe de symétrie", "Ligne qui sépare une figure en deux parties superposables"]]
+  - id: m-ce2-geo-3
+    conceptId: geo.ce2-formes
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Carré", "Triangle rectangle"]
+        pick: 6
+        cards: [["A 4 côtés de même longueur", 0], ["A seulement 3 côtés", 1], ["Possède 4 angles droits", 0], ["Possède exactement 1 angle droit", 1], ["A 4 sommets", 0], ["A 3 sommets", 1], ["A des côtés opposés parallèles", 0], ["Est un triangle avec un angle droit", 1]]
