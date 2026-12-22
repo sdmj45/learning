@@ -1048,3 +1048,23 @@ templates:
         bins: ["Carré", "Triangle rectangle"]
         pick: 6
         cards: [["A 4 côtés de même longueur", 0], ["A seulement 3 côtés", 1], ["Possède 4 angles droits", 0], ["Possède exactement 1 angle droit", 1], ["A 4 sommets", 0], ["A 3 sommets", 1], ["A des côtés opposés parallèles", 0], ["Est un triangle avec un angle droit", 1]]
+  - id: m-cm1-nombres-1
+    conceptId: nombres.cm1
+    hints: 2
+    items:
+      - { id: q1, q: m-cm1-nombres-1.q1, options: ["7", "4", "5"] }
+      - { id: q2, q: m-cm1-nombres-1.q2, options: ["45 200", "45 020", "4 520"] }
+      - { id: q3, q: m-cm1-nombres-1.q3, options: ["0,3", "0,03", "3,0"] }
+      - { id: q4, q: m-cm1-nombres-1.q4, options: ["Le chiffre des centièmes", "Le chiffre des dixièmes", "Le chiffre des dizaines"] }
+      - { id: q5, q: m-cm1-nombres-1.q5, options: ["2 quarts", "1 tiers", "3 quarts"] }
+      - { id: q6, q: m-cm1-nombres-1.q6, options: ["1,25", "12,5", "0,125"] }
+      - { id: q7, q: m-cm1-nombres-1.q7, options: ["<", ">", "="] }
+      - { id: q8, q: m-cm1-nombres-1.q8, options: ["4,6", "4,4", "4,8"] }
+      - { id: q9, q: m-cm1-nombres-1.q9, options: ["4 quarts", "2 quarts", "3 quarts"] }
+  - id: m-cm1-nombres-2
+    conceptId: nombres.cm1
+    hints: 2
+    sort:
+      - { id: s1, cards: ["12 350", "12 400", "12 850", "13 100"] }
+      - { id: s2, cards: ["0,08", "0,4", "0,75", "1,2"] }
+      - { id: s3, cards: ["3,09", "3,2", "3,45", "4,1"] }

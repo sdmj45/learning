@@ -79,6 +79,7 @@ objectives:
   - { id: o.m-ce1-mesures, conceptId: grand.ce1, band: core, ageRange: [7, 8], minutes: 8 }
   - { id: o.m-ce2-calcul, conceptId: calc.ce2, band: core, ageRange: [8, 9], minutes: 8 }
   - { id: o.m-ce2-geo, conceptId: geo.ce2-formes, band: core, ageRange: [8, 9], minutes: 8 }
+  - { id: o.m-cm1-nombres, conceptId: nombres.cm1, band: core, ageRange: [9, 10], minutes: 8 }
 activities:
   # Parcours périmètre et aire en 8 étapes
   - { id: a1-tour, step: 1, objectiveId: o.tour, mode: training, stage: discover, difficulty: 1, templates: [grid-perimeter], count: 5 }
@@ -172,3 +173,4 @@ activities:
   - { id: m-ce1-mesures, step: 37, wave: 4, objectiveId: o.m-ce1-mesures, mode: mission, stage: practise, difficulty: 2, templates: [m-ce1-mesures-1, m-ce1-mesures-2], count: 6 }
   - { id: m-ce2-calcul, step: 38, wave: 4, objectiveId: o.m-ce2-calcul, mode: mission, stage: practise, difficulty: 3, templates: [m-ce2-calcul-1, m-ce2-calcul-2], count: 6 }
   - { id: m-ce2-geo, step: 39, wave: 4, objectiveId: o.m-ce2-geo, mode: mission, stage: practise, difficulty: 3, templates: [m-ce2-geo-1, m-ce2-geo-2, m-ce2-geo-3], count: 6 }
+  - { id: m-cm1-nombres, step: 40, wave: 4, objectiveId: o.m-cm1-nombres, mode: mission, stage: practise, difficulty: 3, templates: [m-cm1-nombres-1, m-cm1-nombres-2], count: 6 }
