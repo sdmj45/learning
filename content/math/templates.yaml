@@ -1068,3 +1068,31 @@ templates:
       - { id: s1, cards: ["12 350", "12 400", "12 850", "13 100"] }
       - { id: s2, cards: ["0,08", "0,4", "0,75", "1,2"] }
       - { id: s3, cards: ["3,09", "3,2", "3,45", "4,1"] }
+  - id: m-cm1-geo-1
+    conceptId: geo.cm1-formes
+    hints: 2
+    items:
+      - { id: q1, q: m-cm1-geo-1.q1, options: ["Des droites perpendiculaires", "Des droites parallèles", "Des droites sécantes quelconques"] }
+      - { id: q2, q: m-cm1-geo-1.q2, options: ["Le rayon", "Le diamètre", "La corde"] }
+      - { id: q3, q: m-cm1-geo-1.q3, options: ["Équilatéral", "Isocèle", "Rectangle"] }
+      - { id: q4, q: m-cm1-geo-1.q4, options: ["Un angle aigu", "Un angle obtus", "Un angle plat"] }
+      - { id: q5, q: m-cm1-geo-1.q5, options: ["10 cm", "2,5 cm", "15 cm"] }
+      - { id: q6, q: m-cm1-geo-1.q6, options: ["Rectangle", "Équilatéral", "Isocèle"] }
+      - { id: q7, q: m-cm1-geo-1.q7, options: ["Parallèles", "Perpendiculaires", "Alignées"] }
+      - { id: q8, q: m-cm1-geo-1.q8, options: ["Isocèle", "Équilatéral", "Scalène"] }
+      - { id: q9, q: m-cm1-geo-1.q9, options: ["Obtus", "Aigu", "Nul"] }
+  - id: m-cm1-geo-2
+    conceptId: geo.cm1-formes
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Diamètre", "Segment reliant deux points du cercle passant par le centre"], ["Angle droit", "Angle formé par deux droites perpendiculaires"], ["Rayon", "Segment reliant le centre à un point du cercle"], ["Triangle isocèle", "Triangle qui a 2 côtés de même longueur"], ["Droites parallèles", "Droites qui ne se coupent jamais"]]
+  - id: m-cm1-geo-3
+    conceptId: geo.cm1-formes
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Les angles", "Les triangles"]
+        pick: 6
+        cards: [["Angle aigu", 0], ["Triangle équilatéral", 1], ["Angle obtus", 0], ["Triangle rectangle", 1], ["Angle droit", 0], ["Triangle isocèle", 1], ["Angle plat", 0], ["Triangle quelconque", 1]]

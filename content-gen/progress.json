@@ -40,7 +40,8 @@
   "m-ce1-mesures",
   "m-ce2-calcul",
   "m-ce2-geo",
-  "m-cm1-nombres"
+  "m-cm1-nombres",
+  "m-cm1-geo"
  ],
  "failed": {}
 }
