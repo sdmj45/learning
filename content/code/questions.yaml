@@ -58,7 +58,7 @@ themes:
 questions:
 - id: circ-001
   theme: circulation
-  ref: "Code de la route, art. R413-1"
+  ref: Code de la route, art. R413-1
   q:
     fr: En agglomération, sauf indication contraire, quelle est la vitesse maximale autorisée ?
     en: In a built-up area, unless otherwise indicated, what is the maximum speed?
@@ -79,9 +79,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: "En agglomération, la vitesse est limitée à 50 km/h, sauf si un panneau impose une limite plus basse (30 km/h en zone 30, par exemple) ou, sur certaines sections signalées, la relève (jusqu'à 70 km/h)."
-    en: "In built-up areas the limit is 50 km/h unless a sign sets a lower limit (30 km/h in a 30 zone, for example) or, on some signed sections, raises it (up to 70 km/h)."
-    zh: "市区内限速 50 公里/小时，除非标志规定更低（例如 30 区为 30 公里/小时），或在某些有标志的路段提高（最高 70 公里/小时）。"
+    fr: En agglomération, la vitesse est limitée à 50 km/h, sauf si un panneau impose une limite plus basse (30 km/h en zone 30, par exemple) ou, sur certaines sections signalées, la relève (jusqu'à 70 km/h).
+    en: In built-up areas the limit is 50 km/h unless a sign sets a lower limit (30 km/h in a 30 zone, for example) or, on some signed sections, raises it (up to 70 km/h).
+    zh: 市区内限速 50 公里/小时，除非标志规定更低（例如 30 区为 30 公里/小时），或在某些有标志的路段提高（最高 70 公里/小时）。
 - id: circ-002
   theme: circulation
   q:
@@ -287,7 +287,7 @@ questions:
     zh: 驾驶时手持手机是禁止的，这是分心和事故的主要原因之一。
 - id: circ-010
   theme: circulation
-  ref: "Code de la route, art. R234-1"
+  ref: Code de la route, art. R234-1
   q:
     fr: Quel est le taux d'alcool maximal autorisé dans le sang pour un conducteur titulaire du permis depuis plus de 3 ans ?
     en: What is the maximum blood alcohol level for a driver who has held a licence for more than 3 years?
@@ -308,12 +308,12 @@ questions:
   answers:
   - 3
   explain:
-    fr: "Le taux légal est de 0,5 g d'alcool par litre de sang (0,25 mg par litre d'air expiré) : l'infraction est constituée dès 0,5 g/L, il faut donc rester en dessous."
-    en: "The legal limit is 0.5 g of alcohol per litre of blood (0.25 mg per litre of exhaled air): the offence starts at 0.5 g/l, so you must stay below it."
-    zh: "法定上限为每升血液 0.5 克酒精（呼出气体每升 0.25 毫克）：达到 0.5 克/升即构成违法，必须低于此值。"
+    fr: 'Le taux légal est de 0,5 g d''alcool par litre de sang (0,25 mg par litre d''air expiré) : l''infraction est constituée dès 0,5 g/L, il faut donc rester en dessous.'
+    en: 'The legal limit is 0.5 g of alcohol per litre of blood (0.25 mg per litre of exhaled air): the offence starts at 0.5 g/l, so you must stay below it.'
+    zh: 法定上限为每升血液 0.5 克酒精（呼出气体每升 0.25 毫克）：达到 0.5 克/升即构成违法，必须低于此值。
 - id: circ-011
   theme: circulation
-  ref: "Code de la route, art. R234-1"
+  ref: Code de la route, art. R234-1
   q:
     fr: Quel est le taux d'alcool maximal autorisé pour un conducteur en permis probatoire ?
     en: What is the maximum alcohol level for a driver on a probationary licence?
@@ -334,9 +334,9 @@ questions:
   answers:
   - 0
   explain:
-    fr: "En permis probatoire, l'infraction est constituée dès 0,2 g/L de sang : il faut rester en dessous. Le plus sûr reste de ne pas boire avant de conduire."
-    en: "For probationary drivers the offence starts at 0.2 g/l of blood: you must stay below it. The safest course is not to drink before driving."
-    zh: "实习期驾驶人达到每升血液 0.2 克即构成违法，必须低于此值。最安全的做法是饮酒后不驾车。"
+    fr: 'En permis probatoire, l''infraction est constituée dès 0,2 g/L de sang : il faut rester en dessous. Le plus sûr reste de ne pas boire avant de conduire.'
+    en: 'For probationary drivers the offence starts at 0.2 g/l of blood: you must stay below it. The safest course is not to drink before driving.'
+    zh: 实习期驾驶人达到每升血液 0.2 克即构成违法，必须低于此值。最安全的做法是饮酒后不驾车。
 - id: circ-012
   theme: circulation
   q:
@@ -415,7 +415,7 @@ questions:
     zh: 实线禁止越过或压线，法规规定的特殊情形除外。
 - id: circ-015
   theme: circulation
-  ref: "Code de la route, art. R415-11"
+  ref: Code de la route, art. R415-11
   q:
     fr: Un piéton manifeste clairement son intention de traverser sur un passage pour piétons devant moi. Que dois-je faire ?
     en: A pedestrian clearly shows the intention to cross at a pedestrian crossing in front of me. What must I do?
@@ -442,7 +442,7 @@ questions:
   img: /code-img/v5-circ-015.webp
 - id: circ-016
   theme: circulation
-  ref: "Code de la route, art. R415-10"
+  ref: Code de la route, art. R415-10
   q:
     fr: Dans un carrefour à sens giratoire signalé par un panneau « cédez le passage », qui est prioritaire ?
     en: At a roundabout marked with a “give way” sign, who has priority?
@@ -704,7 +704,7 @@ questions:
     zh: 下雨降低附着力：制动距离可能加倍。要减速并拉大车距。
 - id: sg-ab4
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1
   img: /code-img/sign-AB4.webp
   q:
     fr: Que signifie ce panneau ?
@@ -731,7 +731,7 @@ questions:
     zh: STOP 标志要求完全停车并让另一条路上的车辆先行。
 - id: sg-ab3a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1
   img: /code-img/sign-AB3a.webp
   q:
     fr: Que signifie ce panneau ?
@@ -758,7 +758,7 @@ questions:
     zh: 这个尖角朝下的三角形标志表示：我必须让所驶入道路上的车辆先行。
 - id: sg-ab6
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1
   img: /code-img/sign-AB6.webp
   q:
     fr: Que signifie ce panneau (losange jaune) ?
@@ -785,7 +785,7 @@ questions:
     zh: 黄色菱形表示我行驶在优先道路上：在路口无需让行，除非另有标志。
 - id: sg-b1
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/sign-B1.webp
   q:
     fr: Que signifie ce panneau ?
@@ -812,7 +812,7 @@ questions:
     zh: 红底白色横杠的圆形标志禁止所有车辆朝此方向驶入。
 - id: sg-b2a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/sign-B2a.webp
   q:
     fr: Que signifie ce panneau ?
@@ -839,7 +839,7 @@ questions:
     zh: 红色斜线划掉的箭头表示下一个路口禁止左转。
 - id: sg-b14
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/sign-B14-50.webp
   q:
     fr: Que signifie ce panneau ?
@@ -866,7 +866,7 @@ questions:
     zh: 红圈里的数字是允许的最高速度。
 - id: sg-b21-1
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/v5-sign-B21-1.webp
   q:
     fr: Que signifie ce panneau (disque bleu) ?
@@ -893,7 +893,7 @@ questions:
     zh: 蓝色圆形表示强制：这里必须右转。
 - id: sg-b6a1
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/v6-sign-B6a1.webp
   q:
     fr: Que signifie ce panneau ?
@@ -908,10 +908,10 @@ questions:
     zh: 禁止驶入
   - fr: Stationnement interdit
     en: No parking
-    zh: "禁止泊车（长时间停放）"
+    zh: 禁止泊车（长时间停放）
   - fr: Arrêt et stationnement interdits
     en: No stopping or parking
-    zh: "禁止泊车和临时停靠"
+    zh: 禁止泊车和临时停靠
   answers:
   - 2
   explain:
@@ -920,7 +920,7 @@ questions:
     zh: 一条斜杠：禁止停车（短暂停靠仍可）。若是交叉两条斜杠，则连停靠也禁止。
 - id: sg-b34
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/sign-B34.webp
   q:
     fr: Que signifie ce panneau ?
@@ -947,7 +947,7 @@ questions:
     zh: 两辆被灰色斜线划掉的汽车：禁止超车结束，条件安全时可以超车。
 - id: sg-c12
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5
   img: /code-img/sign-C12.webp
   q:
     fr: Que signifie ce panneau (rectangle bleu avec flèche) ?
@@ -974,7 +974,7 @@ questions:
     zh: 蓝色方形或矩形标志提供信息：此处为单行道。
 - id: sg-a13a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   img: /code-img/v5-sign-A13a.webp
   q:
     fr: Que signifie ce panneau triangulaire ?
@@ -1001,7 +1001,7 @@ questions:
     zh: 红边三角形用于警告危险：此处表示儿童经常出没的地方（学校、游乐场附近）。
 - id: sg-a1a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   img: /code-img/sign-A1a.webp
   q:
     fr: Que signifie ce panneau triangulaire ?
@@ -1028,7 +1028,7 @@ questions:
     zh: 三角形提示危险：前方有右弯，要小心驶入。
 - id: sg-ab7
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1
   img: /code-img/sign-AB7.webp
   q:
     fr: Que signifie ce panneau ?
@@ -1055,7 +1055,7 @@ questions:
     zh: 带斜线的黄色菱形表示优先道路结束：若无其他标示，恢复“右侧优先”。
 - id: sg-b31
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   img: /code-img/v5-sign-B31.webp
   q:
     fr: Que signifie ce panneau ?
@@ -1068,18 +1068,18 @@ questions:
   - fr: Sens interdit
     en: No entry
     zh: 禁止驶入
-  - fr: "Fin de toutes les interdictions précédemment signalées (véhicules en mouvement)"
-    en: "End of all previously signed prohibitions (moving vehicles)"
-    zh: "此前标示的所有禁令解除（针对行驶中的车辆）"
+  - fr: Fin de toutes les interdictions précédemment signalées (véhicules en mouvement)
+    en: End of all previously signed prohibitions (moving vehicles)
+    zh: 此前标示的所有禁令解除（针对行驶中的车辆）
   - fr: Route glissante
     en: Slippery road
     zh: 路面湿滑
   answers:
   - 2
   explain:
-    fr: "Le disque blanc barré de noir met fin à toutes les interdictions précédemment signalées et imposées aux véhicules en mouvement (pas l'arrêt ni le stationnement)."
-    en: "The white disc crossed with a black bar ends all previously signed prohibitions imposed on moving vehicles (not stopping or parking)."
-    zh: "白底黑色斜杠的圆形标志解除此前标示、针对行驶中车辆的所有禁令（不包括停车和临时停靠）。"
+    fr: Le disque blanc barré de noir met fin à toutes les interdictions précédemment signalées et imposées aux véhicules en mouvement (pas l'arrêt ni le stationnement).
+    en: The white disc crossed with a black bar ends all previously signed prohibitions imposed on moving vehicles (not stopping or parking).
+    zh: 白底黑色斜杠的圆形标志解除此前标示、针对行驶中车辆的所有禁令（不包括停车和临时停靠）。
 - id: cond-001
   theme: conducteur
   ref: Code de la route, art. R234-1
@@ -1255,9 +1255,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: "Niveau 3 : danger, ne pas conduire. Pour reprendre le volant, l'avis d'un médecin est nécessaire."
-    en: "Level 3: danger, do not drive. A doctor's advice is needed before driving again."
-    zh: "3 级：危险，不得驾驶。重新驾驶前必须征求医生意见。"
+    fr: 'Niveau 3 : danger, ne pas conduire. Pour reprendre le volant, l''avis d''un médecin est nécessaire.'
+    en: 'Level 3: danger, do not drive. A doctor''s advice is needed before driving again.'
+    zh: 3 级：危险，不得驾驶。重新驾驶前必须征求医生意见。
 - id: cond-008
   theme: conducteur
   ref: Code de la route, art. R412-6-1
@@ -1660,9 +1660,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: "Frein à main et vitesse engagée (ou P) évitent que le véhicule roule seul ; roues braquées vers le trottoir en descente, à l'opposé du trottoir en montée."
-    en: "Handbrake and a gear (or P) stop the car rolling away; turn the wheels towards the kerb facing downhill, away from the kerb facing uphill."
-    zh: "手刹加挡位（或 P 挡）防止车辆溜走；下坡时车轮转向路缘，上坡时车轮转离路缘。"
+    fr: Frein à main et vitesse engagée (ou P) évitent que le véhicule roule seul ; roues braquées vers le trottoir en descente, à l'opposé du trottoir en montée.
+    en: Handbrake and a gear (or P) stop the car rolling away; turn the wheels towards the kerb facing downhill, away from the kerb facing uphill.
+    zh: 手刹加挡位（或 P 挡）防止车辆溜走；下坡时车轮转向路缘，上坡时车轮转离路缘。
 - id: quit-004
   theme: quitter
   q:
@@ -1741,11 +1741,11 @@ questions:
     zh: 双闪不能使禁止或危险的停车合法（如人行横道、弯道等）。
 - id: quit-007
   theme: quitter
-  ref: "Code de la route, art. R416-19 II"
+  ref: Code de la route, art. R416-19 II
   q:
-    fr: "Après un arrêt d'urgence, vous descendez de voiture sur la chaussée ou ses abords. Quel équipement devez-vous porter ?"
-    en: "After an emergency stop, you get out of the car onto the carriageway or its verge. What must you wear?"
-    zh: "紧急停车后，你下车到行车道或其路边。必须穿戴什么？"
+    fr: Après un arrêt d'urgence, vous descendez de voiture sur la chaussée ou ses abords. Quel équipement devez-vous porter ?
+    en: After an emergency stop, you get out of the car onto the carriageway or its verge. What must you wear?
+    zh: 紧急停车后，你下车到行车道或其路边。必须穿戴什么？
   choices:
   - fr: Le gilet de sécurité rétroréfléchissant
     en: The reflective safety vest
@@ -1769,8 +1769,8 @@ questions:
   theme: quitter
   q:
     fr: Le conducteur sort en dernier d'un véhicule avec des passagers. Comment faire sortir les enfants ?
-    en: "The driver gets out last from a vehicle with passengers. How should children get out?"
-    zh: "驾驶人最后下车，车上有乘客。孩子应如何下车？"
+    en: The driver gets out last from a vehicle with passengers. How should children get out?
+    zh: 驾驶人最后下车，车上有乘客。孩子应如何下车？
   choices:
   - fr: Côté chaussée, vite
     en: On the road side, quickly
@@ -1792,7 +1792,7 @@ questions:
     zh: 让孩子从人行道一侧下车并看护好，远离车流。
 - id: usa-001
   theme: usagers
-  ref: "Code de la route, art. R414-4"
+  ref: Code de la route, art. R414-4
   q:
     fr: Pour dépasser un cycliste hors agglomération, quelle distance latérale minimale devez-vous laisser ?
     en: To overtake a cyclist outside built-up areas, what minimum lateral distance must you leave?
@@ -1819,7 +1819,7 @@ questions:
   img: /code-img/v5-usa-001.webp
 - id: usa-002
   theme: usagers
-  ref: "Code de la route, art. R414-4"
+  ref: Code de la route, art. R414-4
   q:
     fr: En agglomération, quelle est la distance latérale minimale pour dépasser un cycliste ?
     en: In a built-up area, what is the minimum lateral distance to overtake a cyclist?
@@ -1872,7 +1872,7 @@ questions:
     zh: 驾驶人必须礼让正在过街或明显打算过街的行人。
 - id: usa-004
   theme: usagers
-  ref: "Code de la route, art. R415-12"
+  ref: Code de la route, art. R415-12
   q:
     fr: Un véhicule prioritaire (ambulance, pompiers, police) approche avec sirène et gyrophare. Que devez-vous faire ?
     en: An emergency vehicle approaches with siren and beacon. What must you do?
@@ -1976,11 +1976,11 @@ questions:
   img: /code-img/v7-usa-007.webp
 - id: usa-008
   theme: usagers
-  ref: "Code de la route, art. R412-11-3"
+  ref: Code de la route, art. R412-11-3
   q:
-    fr: "Dans les conditions où elle est autorisée, des motards peuvent circuler entre les files. Comment éviter un accident ?"
-    en: "Where it is allowed, motorcyclists may filter between lanes. How do you avoid an accident?"
-    zh: "在允许的条件下，摩托车可以在车道之间穿行。如何避免事故？"
+    fr: Dans les conditions où elle est autorisée, des motards peuvent circuler entre les files. Comment éviter un accident ?
+    en: Where it is allowed, motorcyclists may filter between lanes. How do you avoid an accident?
+    zh: 在允许的条件下，摩托车可以在车道之间穿行。如何避免事故？
   choices:
   - fr: Ne regarder que devant
     en: Only look ahead
@@ -2252,7 +2252,7 @@ questions:
     zh: 磨损的雨刷会留下水痕并降低视线：应定期更换。
 - id: equ-001
   theme: equipements
-  ref: "Code de la route, art. R412-2"
+  ref: Code de la route, art. R412-2
   q:
     fr: Un enfant de moins de 10 ans voyage en voiture. Que faut-il utiliser ?
     en: A child under 10 travels by car. What must be used?
@@ -2273,9 +2273,9 @@ questions:
   answers:
   - 2
   explain:
-    fr: "Les enfants de moins de 10 ans doivent être retenus par un dispositif homologué adapté à leur morphologie (sauf si leur morphologie est déjà adaptée à la ceinture)."
-    en: "Children under 10 must be restrained by an approved device suited to their size (unless their build already suits the seat belt)."
-    zh: "10 岁以下儿童必须使用经认证、适合其体型的约束装置（体型已适合安全带者除外）。"
+    fr: Les enfants de moins de 10 ans doivent être retenus par un dispositif homologué adapté à leur morphologie (sauf si leur morphologie est déjà adaptée à la ceinture).
+    en: Children under 10 must be restrained by an approved device suited to their size (unless their build already suits the seat belt).
+    zh: 10 岁以下儿童必须使用经认证、适合其体型的约束装置（体型已适合安全带者除外）。
 - id: equ-002
   theme: equipements
   q:
@@ -3020,7 +3020,7 @@ questions:
     zh: 黄灯常亮表示应停车，除非已无法安全停下。
 - id: circ-105
   theme: circulation
-  ref: "Code de la route, art. R412-9 et R412-24"
+  ref: Code de la route, art. R412-9 et R412-24
   q:
     fr: Sur autoroute, quelle est la voie à utiliser normalement ?
     en: On a motorway, which lane do you normally use?
@@ -3046,7 +3046,7 @@ questions:
     zh: 靠右行驶，超车结束后回到右侧；应急停车带仅供紧急使用。
 - id: circ-106
   theme: circulation
-  ref: "Code de la route, art. R421-6"
+  ref: Code de la route, art. R421-6
   q:
     fr: Sur autoroute, peut-on faire demi-tour ou marche arrière ?
     en: On a motorway, may you U-turn or reverse?
@@ -3098,7 +3098,7 @@ questions:
   img: /code-img/v6-rte-001.webp
 - id: rte-002
   theme: route
-  ref: "Arrêté du 24 novembre 1967 (IISR), panneau C111 ; Code de la route, art. R412-12"
+  ref: Arrêté du 24 novembre 1967 (IISR), panneau C111 ; Code de la route, art. R412-12
   q:
     fr: Dans un tunnel, que devez-vous faire ?
     en: In a tunnel, what must you do?
@@ -3124,7 +3124,7 @@ questions:
     zh: 在隧道内：开近光灯、保持安全车距并严格遵守标志。
 - id: rte-003
   theme: route
-  ref: "Code de la route, art. R412-19"
+  ref: Code de la route, art. R412-19
   q:
     fr: Quel marquage au sol indique que le dépassement est interdit ?
     en: Which road marking means overtaking is forbidden?
@@ -3145,12 +3145,12 @@ questions:
   answers:
   - 0
   explain:
-    fr: "Une ligne continue interdit de la franchir ; la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM, dans les conditions prévues."
-    en: "A continuous line must not be crossed; straddling it is allowed only to overtake a cycle, light moped or e-scooter under the stated conditions."
-    zh: "实线不得跨越；仅在规定条件下为超越自行车、轻便摩托车或电动滑板车时才可压线行驶。"
+    fr: Une ligne continue interdit de la franchir ; la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM, dans les conditions prévues.
+    en: A continuous line must not be crossed; straddling it is allowed only to overtake a cycle, light moped or e-scooter under the stated conditions.
+    zh: 实线不得跨越；仅在规定条件下为超越自行车、轻便摩托车或电动滑板车时才可压线行驶。
 - id: sg-a13b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3177,7 +3177,7 @@ questions:
   img: /code-img/v4-sign-A13b.webp
 - id: sg-a4
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3204,7 +3204,7 @@ questions:
   img: /code-img/v4-sign-A4.webp
 - id: sg-a19
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3231,7 +3231,7 @@ questions:
   img: /code-img/v4-sign-A19.webp
 - id: sg-a21
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3258,7 +3258,7 @@ questions:
   img: /code-img/v4-sign-A21.webp
 - id: sg-a15a1
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3285,7 +3285,7 @@ questions:
   img: /code-img/v4-sign-A15a1.webp
 - id: sg-a15b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3312,7 +3312,7 @@ questions:
   img: /code-img/v4-sign-A15b.webp
 - id: sg-a1b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3339,7 +3339,7 @@ questions:
   img: /code-img/v4-sign-A1b.webp
 - id: sg-a7
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3366,7 +3366,7 @@ questions:
   img: /code-img/v4-sign-A7.webp
 - id: sg-a18
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3393,7 +3393,7 @@ questions:
   img: /code-img/v4-sign-A18.webp
 - id: sg-a17
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3420,7 +3420,7 @@ questions:
   img: /code-img/v4-sign-A17.webp
 - id: sg-ab25
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3-1
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3447,7 +3447,7 @@ questions:
   img: /code-img/v4-sign-AB25.webp
 - id: sg-b3
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3468,13 +3468,13 @@ questions:
   answers:
   - 0
   explain:
-    fr: "Ce panneau interdit de dépasser tous les véhicules à moteur autres que les deux-roues sans side-car."
-    en: "This sign bans overtaking all motor vehicles other than two-wheelers without a sidecar."
-    zh: "此标志禁止超越除无边车两轮车以外的所有机动车。"
+    fr: Ce panneau interdit de dépasser tous les véhicules à moteur autres que les deux-roues sans side-car.
+    en: This sign bans overtaking all motor vehicles other than two-wheelers without a sidecar.
+    zh: 此标志禁止超越除无边车两轮车以外的所有机动车。
   img: /code-img/v4-sign-B3.webp
 - id: sg-b6d
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3501,7 +3501,7 @@ questions:
   img: /code-img/v6-sign-B6d.webp
 - id: sg-b9a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3522,13 +3522,13 @@ questions:
   answers:
   - 1
   explain:
-    fr: "Le disque blanc à bordure rouge barré d'un piéton interdit l'accès aux piétons."
-    en: "A white disc with a red border and a crossed-out pedestrian bans pedestrians."
-    zh: "白底红圈内划斜线的行人图案表示禁止行人通行。"
+    fr: Le disque blanc à bordure rouge barré d'un piéton interdit l'accès aux piétons.
+    en: A white disc with a red border and a crossed-out pedestrian bans pedestrians.
+    zh: 白底红圈内划斜线的行人图案表示禁止行人通行。
   img: /code-img/v4-sign-B9a.webp
 - id: sg-b9b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3549,13 +3549,13 @@ questions:
   answers:
   - 2
   explain:
-    fr: "Le disque blanc à bordure rouge barré d'un vélo interdit l'accès aux cycles."
-    en: "A white disc with a red border and a crossed-out bicycle bans cycles."
-    zh: "白底红圈内划斜线的自行车图案表示禁止自行车通行。"
+    fr: Le disque blanc à bordure rouge barré d'un vélo interdit l'accès aux cycles.
+    en: A white disc with a red border and a crossed-out bicycle bans cycles.
+    zh: 白底红圈内划斜线的自行车图案表示禁止自行车通行。
   img: /code-img/v4-sign-B9b.webp
 - id: sg-b14-130
   theme: route
-  ref: "Arrêté du 24 novembre 1967 (IISR), art. 4 ; Code de la route, art. R413-2"
+  ref: Arrêté du 24 novembre 1967 (IISR), art. 4 ; Code de la route, art. R413-2
   q:
     fr: Ce panneau est placé sur autoroute et il pleut. Quelle est la vitesse maximale ?
     en: This sign is on a motorway and it is raining. What is the maximum speed?
@@ -3582,7 +3582,7 @@ questions:
   img: /code-img/v4-sign-B14-130.webp
 - id: sg-b25
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3609,7 +3609,7 @@ questions:
   img: /code-img/v5-sign-B25.webp
 - id: sg-b21b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3636,7 +3636,7 @@ questions:
   img: /code-img/v5-sign-B21b.webp
 - id: sg-b22a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3663,7 +3663,7 @@ questions:
   img: /code-img/v5-sign-B22a.webp
 - id: sg-c20a
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -3717,7 +3717,7 @@ questions:
   img: /code-img/v4-light-amber.webp
 - id: lig-flash
   theme: circulation
-  ref: "Code de la route, art. R412-32"
+  ref: Code de la route, art. R412-32
   q:
     fr: Ce feu orange clignote. Que signifie-t-il ?
     en: This amber light is flashing. What does it mean?
@@ -3759,15 +3759,15 @@ questions:
   - fr: Au milieu du carrefour
     en: In the middle of the junction
     zh: 停在路口中间
-  - fr: "Derrière la ligne d'arrêt ; à défaut, avant le passage piétons s'il précède le feu, sinon à hauteur du feu"
-    en: "Behind the stop line; otherwise before the pedestrian crossing if it comes before the light, else level with the light"
-    zh: "停在停止线后；没有停止线时，若人行横道在信号灯前则停在其前，否则停在信号灯处"
+  - fr: Derrière la ligne d'arrêt ; à défaut, avant le passage piétons s'il précède le feu, sinon à hauteur du feu
+    en: Behind the stop line; otherwise before the pedestrian crossing if it comes before the light, else level with the light
+    zh: 停在停止线后；没有停止线时，若人行横道在信号灯前则停在其前，否则停在信号灯处
   answers:
   - 3
   explain:
-    fr: "Le feu rouge impose l'arrêt absolu : derrière la ligne d'arrêt, sinon avant le passage piétons s'il précède le feu, sinon à hauteur du feu. Franchir un feu rouge est une infraction grave."
-    en: "A red light requires a full stop: behind the stop line, otherwise before the pedestrian crossing if it precedes the light, otherwise level with the light. Running a red light is a serious offence."
-    zh: "红灯要求完全停下：停在停止线后；没有停止线时，若人行横道在信号灯前则停在其前，否则停在信号灯处。闯红灯是严重违法。"
+    fr: 'Le feu rouge impose l''arrêt absolu : derrière la ligne d''arrêt, sinon avant le passage piétons s''il précède le feu, sinon à hauteur du feu. Franchir un feu rouge est une infraction grave.'
+    en: 'A red light requires a full stop: behind the stop line, otherwise before the pedestrian crossing if it precedes the light, otherwise level with the light. Running a red light is a serious offence.'
+    zh: 红灯要求完全停下：停在停止线后；没有停止线时，若人行横道在信号灯前则停在其前，否则停在信号灯处。闯红灯是严重违法。
   img: /code-img/v4-light-red.webp
 - id: tel-oil
   theme: mecanique
@@ -3973,9 +3973,9 @@ questions:
   answers:
   - 3
   explain:
-    fr: "Un voyant moteur orange demande un contrôle rapide ; s'il clignote, réduisez la charge et la vitesse et faites contrôler dès que possible."
-    en: "An orange engine light calls for a prompt check; if it flashes, reduce load and speed and have it checked as soon as possible."
-    zh: "橙色发动机灯需尽快检查；若闪烁，应降低负荷和车速，并尽快送检。"
+    fr: Un voyant moteur orange demande un contrôle rapide ; s'il clignote, réduisez la charge et la vitesse et faites contrôler dès que possible.
+    en: An orange engine light calls for a prompt check; if it flashes, reduce load and speed and have it checked as soon as possible.
+    zh: 橙色发动机灯需尽快检查；若闪烁，应降低负荷和车速，并尽快送检。
   img: /code-img/v4-tell-engine.webp
 - id: tel-esp
   theme: mecanique
@@ -4162,7 +4162,7 @@ questions:
   img: /code-img/v4-prio-right-1.webp
 - id: pri-right-2
   theme: circulation
-  ref: "Code de la route, art. R415-4 III"
+  ref: Code de la route, art. R415-4 III
   q:
     fr: Vous conduisez le véhicule A. Je tourne à gauche, B arrive en face et va tout droit. Il n'y a pas de panneau. Qui passe en premier ?
     en: You drive vehicle A. I turn left, B comes straight towards me. No sign. Who goes first?
@@ -4218,9 +4218,9 @@ questions:
   theme: circulation
   ref: Code de la route, art. R415-7
   q:
-    fr: "Vous conduisez le véhicule A. Je suis face à un « Cédez le passage », B arrive par ma gauche. Que dois-je faire ?"
-    en: "You drive vehicle A. I face a Give Way sign and B comes from my left. What must I do?"
-    zh: "你驾驶的是 A 车。我面前是让行标志，B 车从左侧驶来。我该怎么做？"
+    fr: Vous conduisez le véhicule A. Je suis face à un « Cédez le passage », B arrive par ma gauche. Que dois-je faire ?
+    en: You drive vehicle A. I face a Give Way sign and B comes from my left. What must I do?
+    zh: 你驾驶的是 A 车。我面前是让行标志，B 车从左侧驶来。我该怎么做？
   choices:
   - fr: M'arrêter toujours complètement
     en: Always stop completely
@@ -4297,7 +4297,7 @@ questions:
   img: /code-img/v4-prio-ped-turn.webp
 - id: pri-tram
   theme: circulation
-  ref: "Code de la route, art. R422-3"
+  ref: Code de la route, art. R422-3
   q:
     fr: Vous conduisez le véhicule A. Je croise une voie de tramway, sans panneau. Qui est prioritaire ?
     en: You drive vehicle A. I cross a tram track, with no sign. Who has priority?
@@ -4634,8 +4634,8 @@ questions:
   - 0
   explain:
     fr: 'La distance d''arrêt est la distance de réaction (environ 1 s) plus la distance de freinage : environ 27 m + 41 m.'
-    en: "Stopping distance is reaction distance (about 1 s) plus braking distance: roughly 27 m + 41 m = 68 m, about 70 m."
-    zh: "停车距离 = 反应距离（约 1 秒）+ 制动距离：大约 27 米 + 41 米 = 68 米，约 70 米。"
+    en: 'Stopping distance is reaction distance (about 1 s) plus braking distance: roughly 27 m + 41 m = 68 m, about 70 m.'
+    zh: 停车距离 = 反应距离（约 1 秒）+ 制动距离：大约 27 米 + 41 米 = 68 米，约 70 米。
   img: /code-img/v5-dis-stop90.webp
 - id: dis-2s
   theme: circulation
@@ -4771,7 +4771,7 @@ questions:
   img: /code-img/v4-aid-alert.webp
 - id: sg-a1c
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4798,7 +4798,7 @@ questions:
   img: /code-img/v4-sign-A1c.webp
 - id: sg-a3
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4825,7 +4825,7 @@ questions:
   img: /code-img/v5-sign-A3.webp
 - id: sg-a16
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4852,7 +4852,7 @@ questions:
   img: /code-img/v4-sign-A16.webp
 - id: sg-a2b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 3
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4879,7 +4879,7 @@ questions:
   img: /code-img/v4-sign-A2b.webp
 - id: sg-b7b
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4900,13 +4900,13 @@ questions:
   answers:
   - 1
   explain:
-    fr: "Le disque blanc bordé de rouge, avec une voiture, une moto et un cyclomoteur barrés d'une diagonale rouge, interdit l'accès à tous les véhicules à moteur."
-    en: "The white disc with a red border, showing a car, a motorbike and a moped crossed by a red diagonal, bans all motor vehicles."
-    zh: "白底红圈、红色斜杠下画有汽车、摩托车和轻便摩托车的标志，禁止所有机动车通行。"
+    fr: Le disque blanc bordé de rouge, avec une voiture, une moto et un cyclomoteur barrés d'une diagonale rouge, interdit l'accès à tous les véhicules à moteur.
+    en: The white disc with a red border, showing a car, a motorbike and a moped crossed by a red diagonal, bans all motor vehicles.
+    zh: 白底红圈、红色斜杠下画有汽车、摩托车和轻便摩托车的标志，禁止所有机动车通行。
   img: /code-img/v7-sg-b7b.webp
 - id: sg-b15
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4933,7 +4933,7 @@ questions:
   img: /code-img/v4-sign-B15.webp
 - id: sg-b2c
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4954,13 +4954,13 @@ questions:
   answers:
   - 0
   explain:
-    fr: "Il est interdit de faire demi-tour à partir de ce panneau, jusqu'à la prochaine intersection."
-    en: "U-turns are banned from this sign until the next intersection."
-    zh: "从此标志起至下一个路口禁止掉头。"
+    fr: Il est interdit de faire demi-tour à partir de ce panneau, jusqu'à la prochaine intersection.
+    en: U-turns are banned from this sign until the next intersection.
+    zh: 从此标志起至下一个路口禁止掉头。
   img: /code-img/v4-sign-B2c.webp
 - id: sg-b21-2
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -4987,7 +4987,7 @@ questions:
   img: /code-img/v5-sign-B21-2.webp
 - id: sg-b18c
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5014,7 +5014,7 @@ questions:
   img: /code-img/v7-sg-b18c.webp
 - id: sg-c13
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5028,7 +5028,7 @@ questions:
     zh: 前方有信号灯
   - fr: Fin de route
     en: End of route
-    zh: "道路结束"
+    zh: 道路结束
   - fr: Voie sans issue (impasse)
     en: Dead end
     zh: 此路不通（死路）
@@ -5041,7 +5041,7 @@ questions:
   img: /code-img/v4-sign-C13.webp
 - id: sg-ce2
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5-8"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 5-8
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5141,12 +5141,12 @@ questions:
   - 2
   explain:
     fr: Un FAP encrassé augmente la pollution et peut endommager le moteur ; roulez quelque temps à régime soutenu ou consultez un garage.
-    en: "A clogged DPF raises pollution and can damage the engine; drive for a while at sustained engine revs or see a garage."
+    en: A clogged DPF raises pollution and can damage the engine; drive for a while at sustained engine revs or see a garage.
     zh: 颗粒过滤器堵塞会增加污染并可能损坏发动机；可持续较高转速行驶一段时间，或到修理厂处理。
   img: /code-img/v4-tell-dpf.webp
 - id: mrk-continuous
   theme: route
-  ref: "Code de la route, art. R412-19"
+  ref: Code de la route, art. R412-19
   q:
     fr: Une ligne continue sépare votre voie de la voie opposée. Que devez-vous faire ?
     en: A continuous line separates your lane from the opposite lane. What must you do?
@@ -5155,9 +5155,9 @@ questions:
   - fr: La franchir si la route est libre
     en: Cross it if the road is clear
     zh: 路上没车就可以跨越
-  - fr: "Ne pas la franchir (la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM)"
-    en: "Not cross it (straddling is allowed only to overtake a cycle, light moped or e-scooter)"
-    zh: "不得跨越（仅为超越自行车、轻便摩托车或电动滑板车时可压线）"
+  - fr: Ne pas la franchir (la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM)
+    en: Not cross it (straddling is allowed only to overtake a cycle, light moped or e-scooter)
+    zh: 不得跨越（仅为超越自行车、轻便摩托车或电动滑板车时可压线）
   - fr: La franchir pour dépasser un cycliste
     en: Cross it to overtake a cyclist
     zh: 为超越骑行者可以跨越
@@ -5167,9 +5167,9 @@ questions:
   answers:
   - 1
   explain:
-    fr: "Une ligne continue interdit de la franchir ; la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM, dans les conditions prévues."
-    en: "A continuous line must not be crossed; straddling it is allowed only to overtake a cycle, light moped or e-scooter under the stated conditions."
-    zh: "实线不得跨越；仅在规定条件下为超越自行车、轻便摩托车或电动滑板车时才可压线行驶。"
+    fr: Une ligne continue interdit de la franchir ; la chevaucher n'est permis que pour dépasser un cycle, un cyclomobile léger ou un EDPM, dans les conditions prévues.
+    en: A continuous line must not be crossed; straddling it is allowed only to overtake a cycle, light moped or e-scooter under the stated conditions.
+    zh: 实线不得跨越；仅在规定条件下为超越自行车、轻便摩托车或电动滑板车时才可压线行驶。
   img: /code-img/v4-mark-axis-continuous.webp
 - id: mrk-dashed
   theme: route
@@ -5200,7 +5200,7 @@ questions:
   img: /code-img/v4-mark-axis-dashed.webp
 - id: mrk-double
   theme: route
-  ref: "Code de la route, art. R412-20"
+  ref: Code de la route, art. R412-20
   q:
     fr: 'Deux lignes côte à côte : à votre côté une ligne discontinue, de l''autre côté une continue. Pouvez-vous dépasser ?'
     en: 'Two lines side by side: dashed on your side, continuous on the other. May you overtake?'
@@ -5221,9 +5221,9 @@ questions:
   answers:
   - 3
   explain:
-    fr: "Seule la ligne la plus proche de votre voie s'applique à vous : terminez le dépassement avant la fin de la discontinue."
-    en: "Only the line nearest your lane applies to you: finish overtaking before the broken line ends."
-    zh: "只有靠近你车道的那条线对你适用：须在虚线结束前完成超车。"
+    fr: 'Seule la ligne la plus proche de votre voie s''applique à vous : terminez le dépassement avant la fin de la discontinue.'
+    en: 'Only the line nearest your lane applies to you: finish overtaking before the broken line ends.'
+    zh: 只有靠近你车道的那条线对你适用：须在虚线结束前完成超车。
   img: /code-img/v5-mrk-double.webp
 - id: mrk-hatch
   theme: route
@@ -5439,7 +5439,7 @@ questions:
   img: /code-img/v4-mark-cyclelane.webp
 - id: pri-emerg
   theme: circulation
-  ref: "Code de la route, art. R414-9"
+  ref: Code de la route, art. R414-9
   q:
     fr: Vous conduisez A. Une ambulance avec gyrophare arrive derrière vous. Que faites-vous ?
     en: You drive A. An ambulance with its beacon on comes up behind you. What do you do?
@@ -5460,9 +5460,9 @@ questions:
   answers:
   - 0
   explain:
-    fr: "Facilitez le passage de l'ambulance dès que vous le pouvez sans danger."
-    en: "Make way for the ambulance as soon as you can do so safely."
-    zh: "在安全的前提下，应尽快为救护车让路。"
+    fr: Facilitez le passage de l'ambulance dès que vous le pouvez sans danger.
+    en: Make way for the ambulance as soon as you can do so safely.
+    zh: 在安全的前提下，应尽快为救护车让路。
   img: /code-img/v4-prio-emergency.webp
 - id: pri-merge
   theme: circulation
@@ -5518,7 +5518,7 @@ questions:
   img: /code-img/v4-prio-narrow.webp
 - id: cop-slow
   theme: circulation
-  ref: "Code de la route, art. R411-28"
+  ref: Code de la route, art. R411-28
   q:
     fr: Un agent de la circulation lève un bras verticalement. Que signifie ce geste ?
     en: A traffic officer raises one arm vertically. What does this signal mean?
@@ -5533,19 +5533,19 @@ questions:
   - fr: Passez rapidement
     en: Go quickly
     zh: 快速通过
-  - fr: "Attention, arrêt pour tous"
-    en: "Attention, stop for everyone"
-    zh: "注意，所有车辆须停车"
+  - fr: Attention, arrêt pour tous
+    en: Attention, stop for everyone
+    zh: 注意，所有车辆须停车
   answers:
   - 3
   explain:
-    fr: "Le bras levé verticalement signifie « attention, arrêt » pour tous les usagers : arrêtez-vous, sauf si vous ne pouvez plus le faire en sécurité."
-    en: "A raised vertical arm means “attention, stop” for all road users: stop, unless you can no longer do so safely."
-    zh: "手臂竖直上举表示“注意，停车”，适用于所有道路使用者：除非已无法安全停下，否则应停车。"
+    fr: 'Le bras levé verticalement signifie « attention, arrêt » pour tous les usagers : arrêtez-vous, sauf si vous ne pouvez plus le faire en sécurité.'
+    en: 'A raised vertical arm means “attention, stop” for all road users: stop, unless you can no longer do so safely.'
+    zh: 手臂竖直上举表示“注意，停车”，适用于所有道路使用者：除非已无法安全停下，否则应停车。
   img: /code-img/v4-cop-slow.webp
 - id: cop-stop
   theme: circulation
-  ref: "Code de la route, art. R411-28"
+  ref: Code de la route, art. R411-28
   q:
     fr: Un agent de la circulation, face à vous, tend les deux bras à l'horizontale. Que devez-vous faire ?
     en: A traffic officer facing you holds both arms out horizontally. What must you do?
@@ -5658,9 +5658,9 @@ questions:
     en: In a shared-space zone, who has priority on the roadway?
     zh: 在共享街区里，车行道上谁享有优先权？
   choices:
-  - fr: "Les piétons, sur les véhicules sauf tramways"
-    en: "Pedestrians, over vehicles except trams"
-    zh: "行人，优先于车辆（有轨电车除外）"
+  - fr: Les piétons, sur les véhicules sauf tramways
+    en: Pedestrians, over vehicles except trams
+    zh: 行人，优先于车辆（有轨电车除外）
   - fr: Les voitures
     en: Cars
     zh: 汽车
@@ -5705,7 +5705,7 @@ questions:
   img: /code-img/v4-eq-lights.webp
 - id: sg-b8
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5720,19 +5720,19 @@ questions:
   - fr: Stationnement des camions autorisé
     en: Lorry parking allowed
     zh: 允许货车停放
-  - fr: "Accès interdit aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t"
-    en: "No goods vehicles whose GVW or gross train weight exceeds 3.5 t"
-    zh: "禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行"
+  - fr: Accès interdit aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t
+    en: No goods vehicles whose GVW or gross train weight exceeds 3.5 t
+    zh: 禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行
   answers:
   - 3
   explain:
-    fr: "Le panneau avec panonceau « 3,5 t » interdit l'accès aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t."
-    en: "The sign with a “3.5 t” plate bans goods vehicles whose gross vehicle weight or gross train weight exceeds 3.5 t."
-    zh: "带“3,5 t”附牌的标志禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行。"
+    fr: Le panneau avec panonceau « 3,5 t » interdit l'accès aux véhicules de transport de marchandises dont le PTAC ou le PTRA dépasse 3,5 t.
+    en: The sign with a “3.5 t” plate bans goods vehicles whose gross vehicle weight or gross train weight exceeds 3.5 t.
+    zh: 带“3,5 t”附牌的标志禁止总重（PTAC/PTRA）超过 3.5 吨的货运车辆通行。
   img: /code-img/v5-sign-B8-M4f.webp
 - id: sg-b11
   theme: route
-  ref: "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4"
+  ref: Arrêté du 24 novembre 1967 relatif à la signalisation des routes et autoroutes (IISR), art. 4
   q:
     fr: Que signifie ce panneau ?
     en: What does this sign mean?
@@ -5759,7 +5759,7 @@ questions:
   img: /code-img/v4-sign-B11.webp
 - id: mrk-bau
   theme: route
-  ref: "Code de la route, art. R421-7 et R412-22"
+  ref: Code de la route, art. R421-7 et R412-22
   q:
     fr: Sur ce schéma, que représente la zone grise à droite, marquée B.A.U. ?
     en: In this diagram, what is the grey area on the right marked B.A.U.?
@@ -5786,7 +5786,7 @@ questions:
   img: /code-img/v4-mark-edge.webp
 - id: pri-oncoming
   theme: circulation
-  ref: "Code de la route, art. R415-4 III"
+  ref: Code de la route, art. R415-4 III
   q:
     fr: Vous conduisez A et allez tout droit. C arrive en face et tourne à gauche. Qui doit céder le passage ?
     en: You drive A straight on. C comes from the opposite direction and turns left. Who must give way?
@@ -5813,7 +5813,7 @@ questions:
   img: /code-img/v5-pri-oncoming.webp
 - id: cop-side
   theme: circulation
-  ref: "Code de la route, art. R411-28"
+  ref: Code de la route, art. R411-28
   q:
     fr: Un agent de la circulation tend les deux bras à l'horizontale ; vous arrivez sur son côté (il est de profil pour vous). Que signifie ce geste ?
     en: A traffic officer holds both arms out horizontally and you approach from the officer's side. What does this signal mean?
@@ -5892,3 +5892,295 @@ questions:
     en: Signal your exit with the right indicator to inform those waiting to enter.
     zh: 驶出环岛时要打右转向灯，告知等待驶入的车辆。
   img: /code-img/v4-prio-roundabout-exit.webp
+- id: gen-reglementation-001
+  theme: reglementation
+  review: pending
+  ref: Code des assurances, art. L113-2
+  q:
+    fr: En cas d'accident matériel sans blessé, sous quel délai maximal doit-on généralement transmettre le constat amiable à son assureur ?
+    en: In the event of a material accident without injuries, within what maximum timeframe must the amicable accident report generally be sent to your insurer?
+    fr-CA: ''
+    zh: 在无人受伤的财产损失事故中，通常必须在多大期限内将友好的事故报告发送给您的保险公司？
+  choices:
+  - fr: 2 jours ouvrés
+    en: 2 working days
+    zh: 2个工作日
+  - fr: 5 jours ouvrés
+    en: 5 working days
+    zh: 5个工作日
+  - fr: 10 jours calendaires
+    en: 10 calendar days
+    zh: 10个日历日
+  answers:
+  - 1
+  explain:
+    fr: En cas de dégâts matériels, le Code des assurances impose d'informer son assureur et d'envoyer le constat dans les 5 jours ouvrés suivant l'accident.
+    en: In the event of material damage, the Insurance Code requires notifying your insurer and sending the report within 5 working days following the accident.
+    zh: 如有财产损失，保险法规定必须在事故发生后的5个工作日内通知保险公司并寄送事故报告。
+- id: gen-reglementation-002
+  theme: reglementation
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: Quelles mentions sont obligatoires pour qu'un constat amiable d'accident automobile soit pleinement valide ?
+    en: What details are mandatory for a car accident amicable report to be fully valid?
+    zh: 汽车事故友好报告要完全有效，必须包含哪些强制性信息？
+  choices:
+  - fr: La signature des deux conducteurs impliqués
+    en: The signatures of both drivers involved
+    zh: 涉及的两名司机的签名
+  - fr: L'intervention obligatoire des forces de l'ordre sur les lieux
+    en: The mandatory intervention of law enforcement at the scene
+    zh: 执法人员必须强制介入现场
+  - fr: Les circonstances précises de l'accrochage
+    en: The precise circumstances of the collision
+    zh: 碰撞的具体情况
+  answers:
+  - 0
+  - 2
+  explain:
+    fr: Le constat amiable doit être complété par les circonstances exactes et signé par les deux parties pour lier leurs déclarations. L'appel des forces de l'ordre n'est pas obligatoire en cas de simple accident matériel.
+    en: The amicable report must be completed with the exact circumstances and signed by both parties to bind their statements. Calling law enforcement is not mandatory for a simple material accident.
+    zh: 友好报告必须填写确切情况并由双方签字以约束其陈述。在简单的财产损失事故中，并非强制必须呼叫执法人员。
+- id: gen-reglementation-003
+  theme: reglementation
+  review: pending
+  ref: Code pénal, art. 223-6 & Code de la route, art. F231-1
+  q:
+    fr: Quel comportement doit-on adopter immédiatement après un accident corporel de la route pour éviter le délit de fuite ?
+    en: What behavior should be adopted immediately after a personal injury road accident to avoid hit-and-run charges?
+    zh: 在发生人员受伤的道路交通事故后，应立即采取什么行为以避免肇事逃逸罪？
+  choices:
+  - fr: S'arrêter impérativement pour permettre l'identification
+    en: Stop imperatively to allow identification
+    zh: 务必停车以便进行身份确认
+  - fr: Quitter les lieux rapidement si l'on n'est pas responsable
+    en: Leave the scene quickly if you are not responsible
+    zh: 如果自己没有责任，快速离开现场
+  - fr: Porter assistance aux blessés ou alerter les secours
+    en: Provide assistance to the injured or alert emergency services
+    zh: 协助伤者或报警求助
+  answers:
+  - 0
+  - 2
+  explain:
+    fr: Tout conducteur impliqué dans un accident doit s'arrêter immédiatement (pour éviter le délit de fuite) et porter secours aux blessés (pour éviter la non-assistance à personne en danger).
+    en: Any driver involved in an accident must stop immediately (to avoid hit-and-run) and assist the injured (to avoid failure to rescue a person in danger).
+    zh: 任何涉及事故的司机都必须立即停车（以避免肇事逃逸）并救助伤者（以避免不援助陷入危险的人）。
+- id: gen-reglementation-004
+  theme: reglementation
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: Le verso du constat amiable européen sert principalement à...
+    en: The back of the European amicable report is mainly used to...
+    zh: 欧洲友好事故报告的背面主要用于...
+  choices:
+  - fr: Rédiger des observations complémentaires et détailler l'évaluation des dommages
+    en: Write additional observations and detail the damage assessment
+    zh: 编写补充意见并详细评估损失
+  - fr: Dessiner le plan définitif de l'accident en 3D
+    en: Draw the definitive 3D map of the accident
+    zh: 绘制事故的3D最终平面图
+  - fr: Rien, il s'agit d'une page blanche sans importance
+    en: Nothing, it is an unimportant blank page
+    zh: 什么都没有，这只是无关紧要的空白页
+  answers:
+  - 0
+  explain:
+    fr: Le verso du constat amiable comporte des cases pour formuler des observations complémentaires propres à chaque conducteur et faciliter l'évaluation des dégâts par l'assureur.
+    en: The back of the amicable report includes boxes for formulating additional observations specific to each driver and facilitating damage assessment by the insurer.
+    zh: 友好报告的背面包含用于针对每个司机提出补充意见并方便保险公司评估损失的格子。
+- id: gen-equipements-001
+  theme: equipements
+  review: pending
+  ref: Code de la route, art. R412-2
+  q:
+    fr: Sur un siège équipé d'un airbag frontal en état de marche, est-il permis d'installer dos à la route un siège enfant ?
+    en: On a seat equipped with a working frontal airbag, is it permitted to install a rear-facing child safety seat?
+    zh: 在配有正常工作的正面安全气囊的座位上，是否允许安装反向儿童安全座椅？
+  choices:
+  - fr: Oui, sans aucune manipulation
+    en: Yes, without any manipulation
+    zh: 可以，无需任何操作
+  - fr: Oui, à condition de désactiver préalablement cet airbag
+    en: Yes, provided this airbag is deactivated beforehand
+    zh: 可以，前提是事先关闭该安全气囊
+  - fr: Non, c'est strictement interdit dans tous les cas
+    en: No, it is strictly prohibited in all cases
+    zh: 不行，任何情况下都严格禁止
+  answers:
+  - 1
+  explain:
+    fr: Installer un siège enfant dos à la route sur un siège avant est autorisé uniquement si l'airbag frontal a été désactivé. S'il ne peut pas être désactivé, l'installation de ce siège à cet endroit est interdite.
+    en: Installing a rear-facing child seat on a front seat is only permitted if the frontal airbag has been deactivated. If it cannot be deactivated, installing the seat in this position is prohibited.
+    zh: 只有在关闭正面安全气囊的情况下，才允许在前排座位上安装反向儿童安全座椅。如果无法关闭，则禁止在此位置安装。
+- id: gen-equipements-002
+  theme: equipements
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: Quelle est la conséquence réglementaire et sécuritaire d'une sangle de ceinture de sécurité vrillée lors de son bouclage ?
+    en: What is the regulatory and safety consequence of a twisted seatbelt strap when buckling up?
+    zh: 系安全带时，安全带织带扭曲会带来什么法规和安全后果？
+  choices:
+  - fr: Elle réduit l'efficacité de retenue et peut aggraver les blessures en cas de choc
+    en: It reduces restraint effectiveness and can worsen injuries in the event of a crash
+    zh: 它会降低约束效果，并在发生碰撞时加重伤害
+  - fr: Cela n'a aucune importance, la résistance reste identique
+    en: It does not matter at all, the strength remains identical
+    zh: 这无关紧要，强度保持不变
+  - fr: Elle entraîne systématiquement un refus au contrôle technique
+    en: It systematically leads to a failure at the technical inspection
+    zh: 这会导致车辆在技术检验中系统性地不合格
+  answers:
+  - 0
+  explain:
+    fr: Une ceinture vrillée répartit mal la pression exercée sur le corps en cas de freinage brutal ou de collision, ce qui augmente le risque de blessures graves.
+    en: A twisted seatbelt poorly distributes the pressure exerted on the body during sudden braking or a collision, increasing the risk of serious injury.
+    zh: 扭曲的安全带在急刹车或碰撞时无法均匀分散对身体的压力，从而增加严重受伤的风险。
+- id: gen-equipements-003
+  theme: equipements
+  review: pending
+  ref: Code de la route, art. R412-1
+  q:
+    fr: En roulant, un passager adulte refuse de boucler sa ceinture de sécurité. Qui est passible de l'amende forfaitaire lors d'un contrôle ?
+    en: While driving, an adult passenger refuses to fasten their seatbelt. Who is liable for the fixed fine during a check?
+    zh: 行驶中，一名成年乘客拒绝系安全带。在接受检查时，谁会被处以定额罚款？
+  choices:
+  - fr: Le passager uniquement
+    en: The passenger only
+    zh: 仅限乘客
+  - fr: Le conducteur uniquement
+    en: The driver only
+    zh: 仅限驾驶人
+  - fr: Le conducteur et le passager
+    en: Both the driver and the passenger
+    zh: 驾驶人和乘客双方
+  answers:
+  - 0
+  explain:
+    fr: Chaque passager majeur est responsable du port de sa propre ceinture. L'amende est donc directement attribuée au passager majeur en infraction (sauf si le passager est mineur, auquel cas c'est le conducteur qui est responsable).
+    en: Each adult passenger is responsible for wearing their own seatbelt. The fine is therefore directly assigned to the adult passenger in violation (unless the passenger is a minor, in which case the driver is responsible).
+    zh: 每位成年乘客都有责任系好自己的安全带。因此，罚款直接开给违法的成年乘客（除非乘客未满成年，这种情况下由驾驶人负责）。
+- id: gen-equipements-004
+  theme: equipements
+  review: pending
+  ref: Code de la route, art. R412-1
+  q:
+    fr: Le port de la ceinture de sécurité est-il obligatoire pour une femme enceinte circulant en agglomération ?
+    en: Is wearing a seatbelt compulsory for a pregnant woman driving in a built-up area?
+    zh: 在市区行驶时，孕妇是否有义务系安全带？
+  choices:
+  - fr: Non, jamais
+    en: No, never
+    zh: 不，从不
+  - fr: Oui, sauf si un certificat médical d'exemption est délivré
+    en: Oui, unless a medical exemption certificate is issued
+    zh: 是的，除非出具了医疗豁免证明
+  - fr: Uniquement sur les voies rapides et autoroutes
+    en: Only on expressways and motorways
+    zh: 仅在快速路和高速公路上
+  answers:
+  - 1
+  explain:
+    fr: La ceinture est obligatoire pour tous, y compris les femmes enceintes, sauf si ces dernières disposent d'un certificat médical d'exemption delivré par un médecin agréé.
+    en: The seatbelt is mandatory for everyone, including pregnant women, unless they have a medical exemption certificate issued by an approved doctor.
+    zh: 所有人都必须系安全带，包括孕妇，除非他们持有经批准的医生开具的医疗豁免证明。
+- id: gen-conducteur-001
+  theme: conducteur
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: 'Concernant les médicaments classés au niveau 1 (pictogramme jaune) :'
+    en: 'Regarding medications classified as level 1 (yellow pictogram):'
+    en_alt: 'Regarding medications classified as level 1 (yellow pictogram):'
+    zh: 关于被归类为1级（黄色图标）的药物：
+  choices:
+  - fr: La conduite est formellement interdite dès la première prise.
+    en: Driving is strictly prohibited from the very first dose.
+    zh: 自第一次服用起严禁驾驶。
+  - fr: Ils n'ont absolument aucun effet secondaire sur la vigilance.
+    en: They have absolutely no side effects on alertness.
+    zh: 它们对警觉性绝对没有任何副作用。
+  - fr: Ils nécessitent de prêter attention aux risques potentiels avant de conduire.
+    en: They require paying attention to potential risks before driving.
+    zh: 它们要求在驾驶前注意潜在风险。
+  answers:
+  - 2
+  explain:
+    fr: Le pictogramme de niveau 1 (jaune) indique un risque potentiel. Il est recommandé de lire la notice et d'être vigilant avant de prendre la route.
+    en: The level 1 (yellow) pictogram indicates a potential risk. It is recommended to read the leaflet and be vigilant before driving.
+    zh: 1级（黄色图标）表示存在潜在风险。建议在上路前阅读说明书并保持警惕。
+- id: gen-conducteur-002
+  theme: conducteur
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: Où peut-on trouver l'information sur l'impact d'un médicament sur la conduite ?
+    en: Where can you find information on the impact of a medication on driving?
+    zh: 在哪里可以找到关于药物对驾驶影响的信息？
+  choices:
+  - fr: Uniquement sur la facture de la pharmacie.
+    en: Exclusively on the pharmacy receipt.
+    zh: 仅在药房收据上。
+  - fr: Sur la boîte du médicament, représenté par un pictogramme coloré.
+    en: On the medication box, represented by a colored pictogram.
+    zh: 在药盒上，由彩色图标表示。
+  - fr: Nulle part, cette information n'est jamais mentionnée.
+    en: Nowhere, this information is never mentioned.
+    zh: 哪里都没有，从不提及此信息。
+  answers:
+  - 1
+  explain:
+    fr: Les boîtes de médicaments comportent un pictogramme (niveaux 1, 2 ou 3) informant clairement sur les dangers liés à la conduite.
+    en: Medication boxes feature a pictogram (levels 1, 2, or 3) clearly informing about the dangers related to driving.
+    zh: 药盒上印有图标（1级、2级或3级），明确告知与驾驶相关的危险。
+- id: gen-conducteur-003
+  theme: conducteur
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: 'Si un médicament comporte un pictogramme de niveau 2 (orange) :'
+    en: 'If a medication has a level 2 (orange) pictogram:'
+    zh: 如果药物带有2级（橙色）图标：
+  choices:
+  - fr: Il est conseillé de demander l'avis de son médecin ou de son pharmacien.
+    en: It is advisable to seek the advice of your doctor or pharmacist.
+    zh: 建议征求医生或药剂师的意见。
+  - fr: La conduite est toujours totalement inoffensive.
+    en: Driving is always completely harmless.
+    zh: 驾驶总是完全无害的。
+  - fr: Il n'y a aucune précaution particulière à prendre.
+    en: There are no special precautions to take.
+    zh: 无需采取任何特别预防措施。
+  answers:
+  - 0
+  explain:
+    fr: 'Le niveau 2 (orange) indique un avertissement important : il faut être très prudent et consulter un professionnel de santé pour savoir si la conduite est compatible.'
+    en: 'Level 2 (orange) indicates an important warning: you must be very careful and consult a healthcare professional to know if driving is compatible.'
+    zh: 2级（橙色）表示重要警告：必须非常谨慎并咨询医疗专业人员，以了解驾驶是否可行。
+- id: gen-conducteur-004
+  theme: conducteur
+  review: pending
+  ref: securite-routiere.gouv.fr
+  q:
+    fr: Qu'est-ce qui caractérise les médicaments classés au niveau 3 (rouge) ?
+    en: What characterizes medications classified as level 3 (red)?
+    zh: 被归类为3级（红色）的药物有什么特征？
+  choices:
+  - fr: Ils améliorent les réflexes en situation d'urgence.
+    en: They improve reflexes in emergency situations.
+    zh: 它们在紧急情况下能改善反射。
+  - fr: Ils nécessitent simplement de rouler un peu moins vite.
+    en: They simply require driving a little slower.
+    zh: 它们只要求开车稍微慢一点。
+  - fr: Ils rendent la conduite formellement incompatible avec la prise du traitement.
+    en: They make driving strictly incompatible with taking the treatment.
+    zh: 它们使驾驶与接受治疗绝对不相容。
+  answers:
+  - 2
+  explain:
+    fr: 'Le pictogramme rouge (niveau 3) signifie ''Attention, danger : ne conduisez pas''. Seul le médecin prescripteur peut autoriser la reprise de la conduite.'
+    en: 'The red pictogram (level 3) means ''Warning, danger: do not drive''. Only the prescribing doctor can authorize resuming driving.'
+    zh: 红色图标（3级）意味着“注意，危险：请勿驾驶”。只有开处方的医生才能授权恢复驾驶。
