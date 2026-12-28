@@ -40,5 +40,8 @@ concepts:
   - { id: fr.phonologie, topicId: fr-vocabulaire, kind: skill, grade: GS }
   - { id: fr.lettres, topicId: fr-orthographe, kind: skill, grade: GS }
   - { id: fr.vocab-gs, topicId: fr-vocabulaire, kind: skill, grade: GS }
+  - { id: fr.cp-lecture, topicId: fr-grammaire, kind: skill, grade: CP }
+  - { id: fr.ce1-gram, topicId: fr-grammaire, kind: skill, grade: CE1 }
+  - { id: fr.ce2-conj, topicId: fr-conjugaison, kind: skill, grade: CE2 }
 edges: []
 curriculumRefs: []
