@@ -41,7 +41,15 @@
   "m-ce2-calcul",
   "m-ce2-geo",
   "m-cm1-nombres",
-  "m-cm1-geo"
+  "m-cm1-geo",
+  "f-cp-lecture",
+  "f-ce1-grammaire",
+  "f-ce2-conjugaison"
  ],
- "failed": {}
+ "failed": {
+  "f-cm1-orthographe": {
+   "tries": 1,
+   "reason": "consigne"
+  }
+ }
 }

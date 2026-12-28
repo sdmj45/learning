@@ -697,3 +697,61 @@ templates:
         bins: ["Fruit", "Légume"]
         pick: 6
         cards: [["🍎", 0], ["🥕", 1], ["🍌", 0], ["🥦", 1], ["🍓", 0], ["🌽", 1]]
+  - id: f-cp-lecture-1
+    conceptId: fr.cp-lecture
+    hints: 2
+    items:
+      - { id: q1, q: f-cp-lecture-1.q1, options: ["lac", "bal", "sac"] }
+      - { id: q2, q: f-cp-lecture-1.q2, options: ["chat", "rat", "moto"] }
+      - { id: q3, q: f-cp-lecture-1.q3, options: ["Il a ri.", "Le chat", "Un beau loup"] }
+      - { id: q4, q: f-cp-lecture-1.q4, options: ["loup", "lapin", "chat"] }
+      - { id: q5, q: f-cp-lecture-1.q5, options: ["mur", "dur", "pur"] }
+      - { id: q6, q: f-cp-lecture-1.q6, options: ["maman", "papa", "tonton"] }
+      - { id: q7, q: f-cp-lecture-1.q7, options: ["maman", "mousse", "tapis"] }
+      - { id: q8, q: f-cp-lecture-1.q8, options: ["ami", "maison", "chapeau"] }
+  - id: f-cp-lecture-2
+    conceptId: fr.cp-lecture
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Son [ou]", "Son [ch]"]
+        pick: 6
+        cards: [["loup", 0], ["chat", 1], ["chou", 0], ["chapi", 1], ["mou", 0], ["chose", 1], ["roue", 0], ["chameau", 1]]
+  - id: f-ce1-grammaire-1
+    conceptId: fr.ce1-gram
+    hints: 2
+    items:
+      - { id: q1, q: f-ce1-grammaire-1.q1, options: ["mange", "chat", "souris"] }
+      - { id: q2, q: f-ce1-grammaire-1.q2, options: ["Un", "grand", "aboie"] }
+      - { id: q3, q: f-ce1-grammaire-1.q3, options: ["petit", "garçon", "joue"] }
+      - { id: q4, q: f-ce1-grammaire-1.q4, options: ["des chevaux", "des chevals", "des chevales"] }
+      - { id: q5, q: f-ce1-grammaire-1.q5, options: ["une chatte", "un chatte", "une chate"] }
+      - { id: q6, q: f-ce1-grammaire-1.q6, options: ["Phrase impérative", "Phrase interrogative", "Phrase déclarative"] }
+  - id: f-ce1-grammaire-2
+    conceptId: fr.ce1-gram
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Nom", "Verbe", "Déterminant"]
+        pick: 6
+        cards: [["maison", 0], ["courir", 1], ["la", 2], ["table", 0], ["chanter", 1], ["un", 2], ["chat", 0], ["manger", 1], ["les", 2]]
+  - id: f-ce2-conjugaison-1
+    conceptId: fr.ce2-conj
+    hints: 2
+    items:
+      - { id: q1, q: f-ce2-conjugaison-1.q1, options: ["parle", "parles", "parlons"] }
+      - { id: q2, q: f-ce2-conjugaison-1.q2, options: ["as", "a", "avez"] }
+      - { id: q3, q: f-ce2-conjugaison-1.q3, options: ["sommes", "sont", "êtes"] }
+      - { id: q4, q: f-ce2-conjugaison-1.q4, options: ["allez", "allons", "vont"] }
+      - { id: q5, q: f-ce2-conjugaison-1.q5, options: ["font", "faisons", "faites"] }
+      - { id: q6, q: f-ce2-conjugaison-1.q6, options: ["chante", "chantes", "chantent"] }
+      - { id: q7, q: f-ce2-conjugaison-1.q7, options: ["jouerons", "jouons", "jouerez"] }
+      - { id: q8, q: f-ce2-conjugaison-1.q8, options: ["as mangé", "as manger", "es mangé"] }
+  - id: f-ce2-conjugaison-2
+    conceptId: fr.ce2-conj
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Verbe en -er", "Verbe être ou avoir"]
+        pick: 6
+        cards: [["je chante", 0], ["tu as", 1], ["nous sommes", 1], ["vous jouez", 0], ["ils ont", 1], ["elle regarde", 0], ["je suis", 1], ["tu marches", 0]]
