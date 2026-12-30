@@ -43,5 +43,6 @@ concepts:
   - { id: fr.cp-lecture, topicId: fr-grammaire, kind: skill, grade: CP }
   - { id: fr.ce1-gram, topicId: fr-grammaire, kind: skill, grade: CE1 }
   - { id: fr.ce2-conj, topicId: fr-conjugaison, kind: skill, grade: CE2 }
+  - { id: fr.cm1-ortho, topicId: fr-orthographe, kind: skill, grade: CM1 }
 edges: []
 curriculumRefs: []

@@ -36,6 +36,7 @@ objectives:
   - { id: o.f-cp-lecture, conceptId: fr.cp-lecture, band: core, ageRange: [6, 7], minutes: 8 }
   - { id: o.f-ce1-grammaire, conceptId: fr.ce1-gram, band: core, ageRange: [7, 8], minutes: 8 }
   - { id: o.f-ce2-conjugaison, conceptId: fr.ce2-conj, band: core, ageRange: [8, 9], minutes: 8 }
+  - { id: o.f-cm1-orthographe, conceptId: fr.cm1-ortho, band: core, ageRange: [9, 10], minutes: 8 }
 activities:
   - { id: fr-phrase, step: 1, objectiveId: o.fr-phrase, mode: mission, stage: practise, difficulty: 1, templates: [fr-phrase, fr-ordre-phrase], count: 6 }
   - { id: fr-nature-mots, step: 2, objectiveId: o.fr-nature-mots, mode: mission, stage: practise, difficulty: 1, templates: [fr-nature-mots, fr-tri-nature], count: 6 }
@@ -74,3 +75,4 @@ activities:
   - { id: f-cp-lecture, step: 35, objectiveId: o.f-cp-lecture, mode: mission, stage: practise, difficulty: 2, templates: [f-cp-lecture-1, f-cp-lecture-2], count: 6 }
   - { id: f-ce1-grammaire, step: 36, objectiveId: o.f-ce1-grammaire, mode: mission, stage: practise, difficulty: 2, templates: [f-ce1-grammaire-1, f-ce1-grammaire-2], count: 6 }
   - { id: f-ce2-conjugaison, step: 37, objectiveId: o.f-ce2-conjugaison, mode: mission, stage: practise, difficulty: 3, templates: [f-ce2-conjugaison-1, f-ce2-conjugaison-2], count: 6 }
+  - { id: f-cm1-orthographe, step: 38, objectiveId: o.f-cm1-orthographe, mode: mission, stage: practise, difficulty: 3, templates: [f-cm1-orthographe-1, f-cm1-orthographe-2], count: 6 }

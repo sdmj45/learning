@@ -44,12 +44,8 @@
   "m-cm1-geo",
   "f-cp-lecture",
   "f-ce1-grammaire",
-  "f-ce2-conjugaison"
+  "f-ce2-conjugaison",
+  "f-cm1-orthographe"
  ],
- "failed": {
-  "f-cm1-orthographe": {
-   "tries": 1,
-   "reason": "consigne"
-  }
- }
+ "failed": {}
 }
