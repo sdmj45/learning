@@ -755,3 +755,24 @@ templates:
         bins: ["Verbe en -er", "Verbe être ou avoir"]
         pick: 6
         cards: [["je chante", 0], ["tu as", 1], ["nous sommes", 1], ["vous jouez", 0], ["ils ont", 1], ["elle regarde", 0], ["je suis", 1], ["tu marches", 0]]
+  - id: f-cm1-orthographe-1
+    conceptId: fr.cm1-ortho
+    hints: 2
+    items:
+      - { id: q1, q: f-cm1-orthographe-1.q1, options: ["arrivées", "arrivé", "arrivée"] }
+      - { id: q2, q: f-cm1-orthographe-1.q2, options: ["a / à", "à / a", "a / a"] }
+      - { id: q3, q: f-cm1-orthographe-1.q3, options: ["est / et", "et / est", "est / est"] }
+      - { id: q4, q: f-cm1-orthographe-1.q4, options: ["animaux", "animals", "animau"] }
+      - { id: q5, q: f-cm1-orthographe-1.q5, options: ["ravies", "ravi", "ravie"] }
+      - { id: q6, q: f-cm1-orthographe-1.q6, options: ["ont / on", "on / ont", "ont / ont"] }
+      - { id: q7, q: f-cm1-orthographe-1.q7, options: ["fenêtre", "fenetre", "fenètre"] }
+      - { id: q8, q: f-cm1-orthographe-1.q8, options: ["bijoux", "bijous", "bijouxes"] }
+      - { id: q9, q: f-cm1-orthographe-1.q9, options: ["son / sont", "sont / son", "son / son"] }
+  - id: f-cm1-orthographe-2
+    conceptId: fr.cm1-ortho
+    hints: 2
+    classify:
+      - id: c1
+        bins: ["Prend un -s au pluriel", "Prend un -x au pluriel"]
+        pick: 6
+        cards: [["un bateau", 1], ["un clou", 0], ["un hibou", 1], ["un cahier", 0], ["un cheval", 1], ["un pneu", 0], ["un cheveu", 1], ["un trou", 0]]
