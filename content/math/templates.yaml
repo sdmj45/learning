@@ -1096,3 +1096,22 @@ templates:
         bins: ["Les angles", "Les triangles"]
         pick: 6
         cards: [["Angle aigu", 0], ["Triangle équilatéral", 1], ["Angle obtus", 0], ["Triangle rectangle", 1], ["Angle droit", 0], ["Triangle isocèle", 1], ["Angle plat", 0], ["Triangle quelconque", 1]]
+  - id: m-6e-fractions-1
+    conceptId: col6.fractions-comp
+    hints: 2
+    items:
+      - { id: q1, q: m-6e-fractions-1.q1, options: ["5/7", "1/7", "2/7"] }
+      - { id: q2, q: m-6e-fractions-1.q2, options: ["7/5", "3/5", "5/5"] }
+      - { id: q3, q: m-6e-fractions-1.q3, options: ["3/4", "2/4", "3/8"] }
+      - { id: q4, q: m-6e-fractions-1.q4, options: ["6/9", "4/9", "5/6"] }
+      - { id: q5, q: m-6e-fractions-1.q5, options: ["35/100", "35/10", "35/1000"] }
+      - { id: q6, q: m-6e-fractions-1.q6, options: ["2/3", "2/5", "5/3"] }
+      - { id: q7, q: m-6e-fractions-1.q7, options: ["12/4", "7/4", "15/3"] }
+      - { id: q8, q: m-6e-fractions-1.q8, options: ["est plus petit que", "est plus grand que", "est égal à"] }
+  - id: m-6e-fractions-2
+    conceptId: col6.fractions-comp
+    hints: 2
+    sort:
+      - { id: s1, cards: ["1/8", "3/8", "5/8", "7/8"] }
+      - { id: s2, cards: ["2/5", "4/5", "5/5", "7/5"] }
+      - { id: s3, cards: ["7/100", "3/10", "65/100", "1"] }
