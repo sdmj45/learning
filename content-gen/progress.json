@@ -45,7 +45,20 @@
   "f-cp-lecture",
   "f-ce1-grammaire",
   "f-ce2-conjugaison",
-  "f-cm1-orthographe"
+  "f-cm1-orthographe",
+  "m-6e-fractions",
+  "m-6e-decimaux",
+  "m-6e-perim-aire",
+  "m-6e-durees"
  ],
- "failed": {}
+ "failed": {
+  "m-6e-symetrie": {
+   "tries": 1,
+   "reason": "classify"
+  },
+  "m-6e-droites": {
+   "tries": 1,
+   "reason": "items < 6"
+  }
+ }
 }
