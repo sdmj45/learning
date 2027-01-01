@@ -1096,3 +1096,85 @@ templates:
         bins: ["Les angles", "Les triangles"]
         pick: 6
         cards: [["Angle aigu", 0], ["Triangle équilatéral", 1], ["Angle obtus", 0], ["Triangle rectangle", 1], ["Angle droit", 0], ["Triangle isocèle", 1], ["Angle plat", 0], ["Triangle quelconque", 1]]
+  - id: m-6e-fractions-1
+    conceptId: col6.fractions-comp
+    hints: 2
+    items:
+      - { id: q1, q: m-6e-fractions-1.q1, options: ["5/7", "3/7", "Elles sont égales"] }
+      - { id: q2, q: m-6e-fractions-1.q2, options: ["Elles sont égales", "4/9 est plus grand", "4/9 est plus petit"] }
+      - { id: q3, q: m-6e-fractions-1.q3, options: ["3/8", "7/5", "4/4"] }
+      - { id: q4, q: m-6e-fractions-1.q4, options: ["6/6", "5/6", "7/6"] }
+      - { id: q5, q: m-6e-fractions-1.q5, options: ["1/2", "2/4", "1/4"] }
+      - { id: q6, q: m-6e-fractions-1.q6, options: ["4/6", "3/4", "2/5"] }
+      - { id: q7, q: m-6e-fractions-1.q7, options: ["1/2", "5/10", "2/5"] }
+      - { id: q8, q: m-6e-fractions-1.q8, options: ["6", "4", "5"] }
+  - id: m-6e-fractions-2
+    conceptId: col6.fractions-comp
+    hints: 2
+    sort:
+      - { id: s1, cards: ["1/5", "3/5", "4/5"] }
+      - { id: s2, cards: ["2/10", "5/10", "9/10"] }
+      - { id: s3, cards: ["1/4", "2/4", "3/4"] }
+  - id: m-6e-decimaux-1
+    conceptId: col6.decimaux-lire
+    hints: 2
+    items:
+      - { id: q1, q: m-6e-decimaux-1.q1, options: ["7", "3", "4"] }
+      - { id: q2, q: m-6e-decimaux-1.q2, options: ["0,5", "0,05", "5,0"] }
+      - { id: q3, q: m-6e-decimaux-1.q3, options: ["4,2", "4,15", "Ils sont égaux"] }
+      - { id: q4, q: m-6e-decimaux-1.q4, options: ["6,5", "6,4", "6,0"] }
+      - { id: q5, q: m-6e-decimaux-1.q5, options: ["75/100", "75/10", "7/5"] }
+      - { id: q6, q: m-6e-decimaux-1.q6, options: ["2,35", "2,25", "2,45"] }
+      - { id: q7, q: m-6e-decimaux-1.q7, options: ["9", "0", "8"] }
+      - { id: q8, q: m-6e-decimaux-1.q8, options: ["7,03", "7,3", "7,33"] }
+  - id: m-6e-decimaux-2
+    conceptId: col6.decimaux-lire
+    hints: 2
+    sort:
+      - { id: s1, cards: ["2,05", "2,1", "2,45"] }
+      - { id: s2, cards: ["5,3", "5,32", "5,4"] }
+      - { id: s3, cards: ["12,1", "12,15", "12,2"] }
+  - id: m-6e-decimaux-3
+    conceptId: col6.decimaux-lire
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["3/10", "0,3"], ["3/100", "0,03"], ["35/10", "3,5"], ["75/100", "0,75"], ["4/10", "0,4"]]
+  - id: m-6e-perim-aire-1
+    conceptId: col6.perimetre-aire
+    hints: 2
+    items:
+      - { id: q1, q: m-6e-perim-aire-1.q1, options: ["20 cm", "25 cm", "10 cm"] }
+      - { id: q2, q: m-6e-perim-aire-1.q2, options: ["24 cm²", "20 cm²", "10 cm²"] }
+      - { id: q3, q: m-6e-perim-aire-1.q3, options: ["20 cm", "21 cm", "14 cm"] }
+      - { id: q4, q: m-6e-perim-aire-1.q4, options: ["64 cm²", "32 cm²", "16 cm²"] }
+      - { id: q5, q: m-6e-perim-aire-1.q5, options: ["31,4 cm", "15,7 cm", "78,5 cm"] }
+      - { id: q6, q: m-6e-perim-aire-1.q6, options: ["2 dm²", "20 dm²", "0,2 dm²"] }
+  - id: m-6e-perim-aire-2
+    conceptId: col6.perimetre-aire
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["Aire d'un carré de côté c", "c x c"], ["Périmètre d'un carré de côté c", "4 x c"], ["Aire d'un rectangle (L et l)", "L x l"], ["Périmètre d'un disque de rayon r", "2 x 3,14 x r"], ["1 cm² en mm²", "100 mm²"]]
+  - id: m-6e-durees-1
+    conceptId: col6.durees
+    hints: 2
+    items:
+      - { id: q1, q: m-6e-durees-1.q1, options: ["135 minutes", "125 minutes", "115 minutes"] }
+      - { id: q2, q: m-6e-durees-1.q2, options: ["3000 g", "300 g", "30 000 g"] }
+      - { id: q3, q: m-6e-durees-1.q3, options: ["1h45", "1h15", "2h15"] }
+      - { id: q4, q: m-6e-durees-1.q4, options: ["250 cL", "205 cL", "2500 cL"] }
+      - { id: q5, q: m-6e-durees-1.q5, options: ["4,5 m", "45 m", "0,45 m"] }
+      - { id: q6, q: m-6e-durees-1.q6, options: ["10h50", "10h40", "11h00"] }
+      - { id: q7, q: m-6e-durees-1.q7, options: ["0,45 g", "4,5 g", "45 g"] }
+      - { id: q8, q: m-6e-durees-1.q8, options: ["3500 m", "350 m", "35 000 m"] }
+      - { id: q9, q: m-6e-durees-1.q9, options: ["3 minutes", "2 minutes", "6 minutes"] }
+  - id: m-6e-durees-2
+    conceptId: col6.durees
+    hints: 2
+    match:
+      - id: m1
+        pick: 4
+        pairs: [["1 heure et 30 minutes", "90 minutes"], ["2 kilomètres", "2000 mètres"], ["1 kilogramme et demi", "1500 grammes"], ["3 litres", "300 centilitres"], ["120 secondes", "2 minutes"]]
